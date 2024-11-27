@@ -1,0 +1,60 @@
+'use client'
+import { useEffect, useRef, useState } from "react";
+import Fs from "./components/fs/page";
+import RS from "./components/rs/page";
+import LR from "./components/lr/page";
+import RetellComponent from "./components/retell_ai/page";
+import DeviceCompatibilityCheck from "./components/device_compatibility/page";
+import NewRetell from "./components/temp_retell_ai/page";
+import FS_New from "./components/fs_new/page";
+import LS from "./components/ls/page";
+import FS_Conversation from "./components/fs_new/conversation/page";
+import Custom_Conversation from "./components/fs_new/custom_conversation/page";
+import FS_Main from "./components/fs_total/page";
+
+
+
+export default function Home() {
+  const [section, setSection] = useState("FS_Main");
+  const [total_time, set_total_time] = useState(60);
+  const mainTimerIntervalId = useRef<any>();
+  const formatTime = (seconds: number) => {
+    if (seconds < 0){
+      seconds = 0;
+    }
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+    return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
+};
+  const session_id = useRef<string>(`${Date.now()}_${Math.random().toString(36).substr(2, 9)}`);
+  useEffect(() => {
+    console.log("session id is", session_id);
+    mainTimerIntervalId.current  =setInterval( ()=>{ if(total_time <=0){ clearInterval(mainTimerIntervalId.current); }else {set_total_time((time)=>(time-1)); } },1000 )
+  }, [])
+
+  return (
+
+    <>
+      <div className="box-border text-xl font-bold  p-2 border-black flex justify-between items-center">
+        <img src="/SHL-LOGO-1.png" alt="SHL" className="h-6" />
+        <span className="text-gray-700">{formatTime(total_time)}</span>
+      </div>
+      <div className="h-full w-full bg-gray-100 ">
+        <div className="h-full w-full">
+          {section == "Device" && <DeviceCompatibilityCheck />}
+          {/* Realtimer */}
+          {section == "FS" && <Fs section={section} setSection={setSection} />}
+          {section == "RS" && <RS section={section} setSection={setSection} session_id={session_id} />}
+          {section == "LR" && <LR section={section} setSection={setSection} session_id={session_id} />}
+          {section == "RR" && <NewRetell />}
+          {section == 'LS' && <LS section={section} setSection={setSection} session_id={session_id} />}
+          {/* {section == "FS_New" && <FS_New section={section} setSection={setSection} session_id ={session_id} /> } */}
+          {/* Retell */}
+          {/* {section == "FS_Conversation" && <FS_Conversation  section={section} setSection={setSection}  /> } */}
+          {/* {section == "Custom_Conversation" && <Custom_Conversation  section={section} setSection={setSection} session_id ={session_id} /> } */}
+          {section == "FS_Main" && <FS_Main section={section} setSection={setSection} session_id={session_id} />}
+        </div>
+      </div>
+    </>
+  );
+}

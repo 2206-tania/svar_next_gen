@@ -1,0 +1,225 @@
+
+> new_svar_gen_2@0.1.0 dev
+> next dev --port 5173
+
+  ▲ Next.js 15.0.1
+  - Local:        http://localhost:5173
+
+ ✓ Starting...
+ ✓ Ready in 1582ms
+ ○ Compiling / ...
+ ✓ Compiled / in 1731ms (613 modules)
+ GET / 200 in 2100ms
+ ✓ Compiled in 350ms (289 modules)
+ ✓ Compiled /favicon.ico in 244ms (365 modules)
+ GET /favicon.ico 200 in 344ms
+ GET / 200 in 97ms
+ GET /favicon.ico 200 in 8ms
+ ✓ Compiled in 446ms (654 modules)
+ GET / 200 in 49ms
+ ⨯ ./src/app/components/fs/page.tsx
+Error:   [31mx[0m Unexpected token `div`. Expected jsx identifier
+     ,-[[36;1;4m/home/vikash/svar_gen2/new_svar_gen_2/src/app/components/fs/page.tsx[0m:530:1]
+ [2m527[0m |         }, 1000)
+ [2m528[0m |     }
+ [2m529[0m |     return (
+ [2m530[0m |         <div className="main-container flex items-center justify-center min-h-screen">
+     : [35;1m         ^^^[0m
+ [2m531[0m |             <div id="timer" className="timer-container  text-2xl font-bold text-center text-white bg-blue-500 p-4 rounded-lg shadow-md">
+ [2m532[0m |                 {/* Add your timer display logic here */}
+ [2m533[0m |                 {formatTime(timeLeft)}
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/app/components/fs/page.tsx
+./src/app/page.tsx
+ ⨯ ./src/app/components/fs/page.tsx
+Error:   [31mx[0m Unexpected token `div`. Expected jsx identifier
+     ,-[[36;1;4m/home/vikash/svar_gen2/new_svar_gen_2/src/app/components/fs/page.tsx[0m:530:1]
+ [2m527[0m |         }, 1000)
+ [2m528[0m |     }
+ [2m529[0m |     return (
+ [2m530[0m |         <div className="main-container flex items-center justify-center min-h-screen">
+     : [35;1m         ^^^[0m
+ [2m531[0m |             <div id="timer" className="timer-container  text-2xl font-bold text-center text-white bg-blue-500 p-4 rounded-lg shadow-md">
+ [2m532[0m |                 {/* Add your timer display logic here */}
+ [2m533[0m |                 {formatTime(timeLeft)}
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/app/components/fs/page.tsx
+./src/app/page.tsx
+ ⨯ ./src/app/components/fs/page.tsx
+Error:   [31mx[0m Unexpected token `div`. Expected jsx identifier
+     ,-[[36;1;4m/home/vikash/svar_gen2/new_svar_gen_2/src/app/components/fs/page.tsx[0m:530:1]
+ [2m527[0m |         }, 1000)
+ [2m528[0m |     }
+ [2m529[0m |     return (
+ [2m530[0m |         <div className="main-container flex items-center justify-center min-h-screen">
+     : [35;1m         ^^^[0m
+ [2m531[0m |             <div id="timer" className="timer-container  text-2xl font-bold text-center text-white bg-blue-500 p-4 rounded-lg shadow-md">
+ [2m532[0m |                 {/* Add your timer display logic here */}
+ [2m533[0m |                 {formatTime(timeLeft)}
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/app/components/fs/page.tsx
+./src/app/page.tsx
+ ⨯ ./src/app/components/fs/page.tsx
+Error:   [31mx[0m Unexpected token `div`. Expected jsx identifier
+     ,-[[36;1;4m/home/vikash/svar_gen2/new_svar_gen_2/src/app/components/fs/page.tsx[0m:530:1]
+ [2m527[0m |         }, 1000)
+ [2m528[0m |     }
+ [2m529[0m |     return (
+ [2m530[0m |         <div className="main-container flex items-center justify-center min-h-screen">
+     : [35;1m         ^^^[0m
+ [2m531[0m |             <div id="timer" className="timer-container  text-2xl font-bold text-center text-white bg-blue-500 p-4 rounded-lg shadow-md">
+ [2m532[0m |                 {/* Add your timer display logic here */}
+ [2m533[0m |                 {formatTime(timeLeft)}
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/app/components/fs/page.tsx
+./src/app/page.tsx
+ ⨯ ./src/app/components/fs/page.tsx
+Error:   [31mx[0m Unexpected token `div`. Expected jsx identifier
+     ,-[[36;1;4m/home/vikash/svar_gen2/new_svar_gen_2/src/app/components/fs/page.tsx[0m:531:1]
+ [2m528[0m |         }, 1000)
+ [2m529[0m |     }
+ [2m530[0m |     return (
+ [2m531[0m |         <div className="main-container flex items-center justify-center min-h-screen">
+     : [35;1m         ^^^[0m
+ [2m532[0m |             <div id="timer" className="timer-container  text-2xl font-bold text-center text-white bg-blue-500 p-4 rounded-lg shadow-md">
+ [2m533[0m |                 {/* Add your timer display logic here */}
+ [2m534[0m |                 {formatTime(timeLeft)}
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/app/components/fs/page.tsx
+./src/app/page.tsx
+ ⨯ ./src/app/components/fs/page.tsx
+Error:   [31mx[0m Unexpected token `div`. Expected jsx identifier
+     ,-[[36;1;4m/home/vikash/svar_gen2/new_svar_gen_2/src/app/components/fs/page.tsx[0m:531:1]
+ [2m528[0m |         }, 1000)
+ [2m529[0m |     }
+ [2m530[0m |     return (
+ [2m531[0m |         <div className="main-container flex items-center justify-center min-h-screen">
+     : [35;1m         ^^^[0m
+ [2m532[0m |             <div id="timer" className="timer-container  text-2xl font-bold text-center text-white bg-blue-500 p-4 rounded-lg shadow-md">
+ [2m533[0m |                 {/* Add your timer display logic here */}
+ [2m534[0m |                 {formatTime(timeLeft)}
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/app/components/fs/page.tsx
+./src/app/page.tsx
+ ⨯ ./src/app/components/fs/page.tsx
+Error:   [31mx[0m Unexpected token `div`. Expected jsx identifier
+     ,-[[36;1;4m/home/vikash/svar_gen2/new_svar_gen_2/src/app/components/fs/page.tsx[0m:531:1]
+ [2m528[0m |         }, 1000)
+ [2m529[0m |     }
+ [2m530[0m |     return (
+ [2m531[0m |         <div className="main-container flex items-center justify-center min-h-screen">
+     : [35;1m         ^^^[0m
+ [2m532[0m |             <div id="timer" className="timer-container  text-2xl font-bold text-center text-white bg-blue-500 p-4 rounded-lg shadow-md">
+ [2m533[0m |                 {/* Add your timer display logic here */}
+ [2m534[0m |                 {formatTime(timeLeft)}
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/app/components/fs/page.tsx
+./src/app/page.tsx
+ ⨯ ./src/app/components/fs/page.tsx
+Error:   [31mx[0m Unexpected token `div`. Expected jsx identifier
+     ,-[[36;1;4m/home/vikash/svar_gen2/new_svar_gen_2/src/app/components/fs/page.tsx[0m:531:1]
+ [2m528[0m |         }, 1000)
+ [2m529[0m |     }
+ [2m530[0m |     return (
+ [2m531[0m |         <div className="main-container flex items-center justify-center min-h-screen">
+     : [35;1m         ^^^[0m
+ [2m532[0m |             <div id="timer" className="timer-container  text-2xl font-bold text-center text-white bg-blue-500 p-4 rounded-lg shadow-md">
+ [2m533[0m |                 {/* Add your timer display logic here */}
+ [2m534[0m |                 {formatTime(timeLeft)}
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/app/components/fs/page.tsx
+./src/app/page.tsx
+ ⨯ ./src/app/components/fs/page.tsx
+Error:   [31mx[0m Unexpected token `div`. Expected jsx identifier
+     ,-[[36;1;4m/home/vikash/svar_gen2/new_svar_gen_2/src/app/components/fs/page.tsx[0m:531:1]
+ [2m528[0m |         }, 1000)
+ [2m529[0m |     }
+ [2m530[0m |     return (
+ [2m531[0m |         <div className="main-container flex items-center justify-center min-h-screen">
+     : [35;1m         ^^^[0m
+ [2m532[0m |             <div id="timer" className="timer-container  text-2xl font-bold text-center text-white bg-blue-500 p-4 rounded-lg shadow-md">
+ [2m533[0m |                 {/* Add your timer display logic here */}
+ [2m534[0m |                 {formatTime(timeLeft)}
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/app/components/fs/page.tsx
+./src/app/page.tsx
+ ✓ Compiled in 458ms (613 modules)
+ GET / 200 in 91ms
+ ✓ Compiled in 280ms (613 modules)
+ GET / 200 in 53ms
+ GET / 200 in 63ms
+ ✓ Compiled /favicon.ico in 152ms (365 modules)
+ GET /favicon.ico 200 in 227ms
+ ✓ Compiled in 370ms (613 modules)
+ GET / 200 in 85ms
+ ✓ Compiled in 260ms (613 modules)
+ GET / 200 in 41ms
+ ✓ Compiled in 175ms (613 modules)
+ GET / 200 in 17ms
+ ✓ Compiled in 226ms (613 modules)
+ GET / 200 in 20ms
+ ✓ Compiled in 489ms (613 modules)
+ GET / 200 in 116ms
+ GET / 200 in 20ms
+ ✓ Compiled /favicon.ico in 232ms (365 modules)
+ GET /favicon.ico 200 in 305ms
+ ✓ Compiled in 303ms (613 modules)
+ GET / 200 in 85ms
+ GET / 200 in 56ms
+ GET / 200 in 20ms
+ GET / 200 in 18ms
+ ✓ Compiled /favicon.ico in 131ms (365 modules)
+ GET /favicon.ico 200 in 203ms
+ GET / 200 in 68ms
+ GET /favicon.ico 200 in 6ms
+ GET / 200 in 18ms
+ GET /favicon.ico 200 in 6ms
+ GET / 200 in 17ms
+ GET /favicon.ico 200 in 7ms
+ GET / 200 in 18ms
+ GET /favicon.ico 200 in 11ms
