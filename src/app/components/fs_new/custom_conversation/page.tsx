@@ -1,27 +1,31 @@
-import { memo, useEffect, useRef, useState } from "react";
+"use client"
+import { useEffect, useRef, useState } from "react";
 import * as SpeechSDK from "microsoft-cognitiveservices-speech-sdk";
 import Speaking_Circle from "../speaking_circle/page";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
-import { Checkbox } from "@nextui-org/react";
 import Success_Circle from "../success_circle/page";
-import { ToastContainer, toast } from "react-toastify";
+import { ToastContainer } from "react-toastify";
+// import {toast} from "react-toastify"
 import 'react-toastify/dist/ReactToastify.css';
 
 
-export default (function Custom_Conversation({ section, setSection, session_id, main_question_arr }: { section: any, setSection: any, session_id: any, main_question_arr: any }) {
+
+export default function Custom_Conversation({  session_id, main_question_arr }  ) {
     const moduleId = "1234"
     const [timeLeft, setTimeLeft] = useState(-10);
     const [current_state, set_current_state] = useState<string>("");
-    const timerIntervalId = useRef<any>();
-    const turn_timeout_id = useRef<any>(null);
-    const bargein_timeout_id = useRef<any>(null);
-    const silence_timeout_id = useRef<any>(null);
-    const conversationRef = useRef<any[]>([]);
+    const timerIntervalId = useRef<number>();
+    const turn_timeout_id = useRef<number |null >(null);
+    const bargein_timeout_id = useRef(null);
+    const silence_timeout_id = useRef(null);
+    const conversationRef = useRef([]);
 
-    const audio_chunks = useRef<any>([]);
-    const mediaRecorderRef = useRef<any>(null);
-    const recognizer = useRef<any>(null);
+    const audio_chunks = useRef([]);
+    const mediaRecorderRef = useRef(null);
+    const recognizer = useRef(null);
     const [microphone_state, set_microphone_state] = useState<boolean>(false);
+
+    const azureSpeechSynthesisRef = useRef<AzureSpeechSynthesis | null>(null);
 
     const isbargein_enabled = useRef<boolean>(false);
 
@@ -29,30 +33,106 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
     const maxQuestionRef = useRef<number>(1);
     const stageIndexRef = useRef<number>(0);
     const numberOfTurns = useRef<number>(1);
-    const max_turn_config = useRef<any>({ "main_question": 3, "followup_question": 2 });
+    const max_turn_config = useRef({ "main_question": 3, "followup_question": 2 });
     const is_first_quest_Ref = useRef<boolean>(true);
     const isTestEnded = useRef<boolean>(false);
 
     const isbargein_started = useRef<boolean>(false);
     const total_audio_generated = useRef<number>(0);
 
-    const has_handle_microphone_called = useRef<any>(false);
+    const has_handle_microphone_called = useRef(false);
 
-    const response_number = useRef<number>(1);
+    const isAudioAPI_Free = useRef<boolean>(true);
 
-    const { isOpen, onOpen, onOpenChange } = useDisclosure();
+    const allLogsArr = useRef<string[]>([]);
+    const maxLogsLimit = 10;
+    const max_retries_limit = { 
+        "conversational_response" :3 , 
+    }
 
-    const flowArr = useRef<any>([
+
+
+    const { isOpen, onOpenChange } = useDisclosure();
+
+    const flowArr = useRef([
         { "question_type": "main", "question": "First free speech question", "audio_path": "./FS/fs_Q1_main.mp3" },
         { "question_type": "followup", "question": "follow up 1 for question 1", "audio_path": "./FS/fs_Q1_F1.mp3" },
         { "question_type": "followup", "question": "follow up 2 for question 1", "audio_path": "./FS/fs_Q1_F2.mp3" },
     ]);
 
-    const last_request = useRef<any>(null);
+    const last_request = useRef(null);
     const last_response_remaining_time = useRef<number>(0);
     const last_recognizing = useRef<string>("");
 
     const audioPlayerQueue = useRef<string[]>([]);
+
+    const recordingIntervalId = useRef();
+
+    const recordingStartTime = useRef();
+
+
+
+    const configRef = useRef({
+        "speaking_time": {
+            "main": 30000,
+            "followup": 30000,
+        },
+        "thinking_time": {
+            "main": 0,
+            "followup": 0,
+        },
+        "silence_threshold": {
+            "main": 3000,
+            "followup": 3000
+        },
+        "no_speech_threshold": {
+            "main": 5000,
+            "followup": 5000,
+        },
+        "bargein_threshold": 5000,
+    });
+
+    async function sendLogs(logBatch: string[]) {
+        // const logBatch = [...allLogsArr.current];
+        // allLogsArr.current = [];
+
+
+        try {
+            const response = await fetch('http://192.168.48.218:2501/api/save_logs/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ logs: logBatch, session_id: session_id.current, moduleId: moduleId }),
+            });
+
+            if (!response.ok) {
+                throw new Error(`Failed to send logs: ${response.statusText}`);
+            }
+
+            // consoleLog('Logs sent to backend:' + logBatch);
+            return await response.json();
+        } catch (error) {
+            consoleLog('Error sending logs to backend:' + JSON.stringify(error));
+            return { success: false, message: error.message };
+        }
+
+
+    }
+    const consoleLog = (msg: string) => {
+        const timestampedLog = `[${new Date().toISOString()}] ${msg}`;
+        // const timestampedLog = msg
+        console.log(timestampedLog);
+        allLogsArr.current.push(timestampedLog);
+
+        if (allLogsArr.current.length > maxLogsLimit) {
+            // save logs to backend 
+            const logBatch = [...allLogsArr.current];
+            allLogsArr.current = [];
+            sendLogs(logBatch);
+
+        }
+    }
 
     class AzureSpeechSynthesis {
         constructor() {
@@ -70,9 +150,8 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
 
 
             this.player.internalAudio.onwaiting = this.onAudioComplete.bind(this);
-            this.player.internalAudio.onComplete = () => {
-                console.log("audio completed");
-            }
+            // this.player.interalAudio.oncomplete = this.onAudioComplete.bind(this);
+
             this.player.internalAudio.onplaying = this.onStart.bind(this);
 
             // we can add this if needed
@@ -89,16 +168,16 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
         }
 
         async speakText(text: string) {
+
             try {
-                console.log(`BOT - SPOKE2 - MSG - ${text}`);
+                consoleLog(`BOT - SPOKE2 - MSG - ${text}`);
                 await this.speechSynthesizer.speakTextAsync(text, this.handleResult, this.handleError);
             }
             catch (err) {
-                console.error(err);
+                consoleLog(JSON.stringify(err, Object.getOwnPropertyNames(err), 2));
             }
         }
         onStart() {
-
             if (isbargein_started.current == true) {
                 this.stopSpeech.call(this);
             }
@@ -109,21 +188,20 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
             this.botSpeechTime = this.player.internalAudio.currentTime;
 
 
-            console.log(`PLAYER - AUDIO STARTED - ${this.player.internalAudio.readyState}`);
-            console.log("player current time , ", this.player.internalAudio.currentTime);
+            consoleLog(`PLAYER - AUDIO STARTED - ${this.player.internalAudio.readyState}`);
             this.audioPlayed = true;
 
-            console.log(`Bot - speechLoadingEnd`);
-            console.log(`Bot - startedSpeaking`);
+            consoleLog(`Bot - speechLoadingEnd`);
+            consoleLog(`Bot - startedSpeaking`);
 
         }
         onAudioComplete() {
-
             if (this.player.internalAudio.readyState != 2) return;
             // if (this.player.currentTime < this.botSpeechTime + this.currentDuration - 0.6) return;
 
-            console.log("audio player queue on audio complete", audioPlayerQueue.current);
-            audio_chunks.current = [];
+            consoleLog("Audio completed")
+
+            // audio_chunks.current = [];
             if (audioPlayerQueue.current.length > 0) {
                 let firstElement = ""
 
@@ -166,8 +244,8 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
 
             }
 
-            console.log(`PLAYER - AUDIO COMPLETE - ${this.player.internalAudio.readyState}`);
-            console.log(`Bot - finishedSpeaking`);
+            consoleLog(`PLAYER - AUDIO COMPLETE - ${this.player.internalAudio.readyState}`);
+            consoleLog(`Bot - finishedSpeaking`);
 
             this.botSpeechTime = null;
             this.botSpeechTimeArr = []
@@ -181,40 +259,38 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
 
         }
         onRunning() {
-            console.log("SYNTHESIS - RUNNING");
+            consoleLog("SYNTHESIS - RUNNING");
         }
 
         onComplete() {
-            console.log("SYNTHESIS - COMPLETE");
+            consoleLog("SYNTHESIS - COMPLETE");
         }
         stopSpeech() {
 
             this.player.pause();
-            console.log("Bot - stopSpeaking");
-            console.log("this ")
+            consoleLog("Bot - stopSpeaking");
 
             this.isSpeechPaused = true;
 
-            console.log(`System - {'prevTTSTime': ${this.player.internalAudio.currentTime}}`)
-
+            consoleLog(`System - {'prevTTSTime': ${this.player.internalAudio.currentTime}}`)
 
             if (this.isSynthesisComplete) {
-                console.log(`System - TimeUpdated`);
+                consoleLog(`System - TimeUpdated`);
                 this.isSynthesisComplete = false;
 
                 // let currTime = this.botSpeechTime
-                // console.log("player current time before speech stopped", this.player.internalAudio.currentTime);
+                // consoleLog("player current time before speech stopped", this.player.internalAudio.currentTime);
                 // for (let time in this.botSpeechTimeArr){
                 //     currTime += time ;
                 // }
 
                 // this.player.internalAudio.currentTime = currTime - 0.1;
                 this.player.internalAudio.currentTime = this.botSpeechTime + this.currentDuration;
-                // console.log("player current after speech stopped", this.player.internalAudio.currentTime);
+                // consoleLog("player current after speech stopped", this.player.internalAudio.currentTime);
                 // this.player.internalAudio.currentTime = this.botSpeechTime + this.currentDuration - 0.1;
             }
             // this.player.internalAudio.currentTime = total_audio_generated.current ; 
-            console.log(`System - {'currentTTSTime': ${this.player.internalAudio.currentTime}, "botSpeechTime": ${this.botSpeechTime}, "currentDuration": ${this.currentDuration}}`)
+            consoleLog(`System - {'currentTTSTime': ${this.player.internalAudio.currentTime}, "botSpeechTime": ${this.botSpeechTime}, "currentDuration": ${this.currentDuration}}`)
 
 
         }
@@ -222,22 +298,16 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
 
             if (result.reason === SpeechSDK.ResultReason.SynthesizingAudioCompleted) {
                 this.isSynthesisComplete = true;
-                console.log("synthesis finished");
+                consoleLog("synthesis finished");
             } else if (result.reason === SpeechSDK.ResultReason.Canceled) {
-                console.log("synthesis failed. Error detail: " + result.errorDetails);
+                consoleLog("synthesis failed. Error detail: " + result.errorDetails);
             }
 
             if (result) {
 
+                consoleLog(`Bot - speechSynthesis - {"audioToSpeak": ${JSON.stringify({ result })}}`);
 
-                // turnMessage = "";
-                // isEmptySpeech = true;
-
-
-
-                console.log(`Bot - speechSynthesis - {"audioToSpeak": ${JSON.stringify({ result })}}`);
-
-                let curDuration = result.privAudioDuration / 10000000;
+                const curDuration = result.privAudioDuration / 10000000;
                 total_audio_generated.current += curDuration;
 
                 this.botSpeechTimeArr.push(curDuration);
@@ -248,16 +318,7 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
                     this.botSpeechTime = this.player.internalAudio.currentTime;
                 }
 
-                // let duration = 2000;
 
-                // if (result.privAudioDuration) {
-                //     duration = result.privAudioDuration / 10000;
-                // }
-
-                // if (isBargeIn) {
-                //     this.stopSpeech.call(this);
-                //     return result;
-                // }
                 if (isbargein_started.current == true) {
                     this.stopSpeech.call(this);
                     return result;
@@ -274,53 +335,44 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
         }
 
         onError(err) {
-            console.log(`ERROR: ${err}`);
+            consoleLog(`ERROR: ${err}`);
             this.speechSynthesizer.close();
         }
     }
 
-    const azureSpeechSynthesisRef = useRef<AzureSpeechSynthesis | null>(null)
+
     useEffect(() => {
         azureSpeechSynthesisRef.current = new AzureSpeechSynthesis();
+        if (has_handle_microphone_called.current == false) { handle_microphone(); has_handle_microphone_called.current = true; }
+        window.addEventListener('beforeunload', () => {
+            const logBatch = [...allLogsArr.current];
+            allLogsArr.current = []; sendLogs(logBatch); 
+        });
+    }, [])
+    useEffect(() => {
+
     }, [])
 
 
 
-    const configRef = useRef<any>({
-        "speaking_time": {
-            "main": 30000,
-            "followup": 30000,
-        },
-        "thinking_time": {
-            "main": 0,
-            "followup": 0,
-        },
-        "silence_threshold": {
-            "main": 3000,
-            "followup": 3000
-        },
-        "no_speech_threshold": {
-            "main": 5000,
-            "followup": 5000,
-        },
-        "bargein_threshold": 5000,
-    });
-
-
-
-
-    async function sendAudioToServer(audioBlob: any , file_name:string ) {
+    async function sendAudioChunks() {
+        const file_name = "fs_1"
         const formData = new FormData();
-
-
-
+        // const tempChunks = [...audio_chunks.current];
+        
+        const audioBlob = new Blob(audio_chunks.current, { type: 'audio/wav' });
+        if (audio_chunks.current.length == 0) {
+            return;
+        }
+        // audio_chunks.current = [];
+        
         formData.append('file', audioBlob);
         formData.append('session_id', session_id.current);
         formData.append('file_name', file_name)
-        formData.append('moduleId', moduleId )
-
-
-        const response = await fetch('http://192.168.48.218:2501/api', {
+        formData.append('moduleId', moduleId)
+        try {
+            isAudioAPI_Free.current = false ; 
+        const response = await fetch('http://192.168.48.218:2501/api/save_fs_audio', {
             mode: 'no-cors',
 
             method: 'POST',
@@ -329,30 +381,41 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
             credentials: 'include',
         });
 
-
+        isAudioAPI_Free.current = true ; 
         if (response.ok) {
-            console.log('Audio uploaded successfully');
+            consoleLog('Audio uploaded successfully');
         } else {
-            console.log('Failed to upload audio');
+            consoleLog('Failed to upload audio');
         }
     }
+    catch{
+        isAudioAPI_Free.current = true ; 
+        consoleLog("unable to save audio chunk")
+    }
+    }
+
+
     const startRecording = async () => {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         mediaRecorderRef.current = new MediaRecorder(stream);
-        mediaRecorderRef.current.ondataavailable = (event: any) => {
-            audio_chunks.current.push(event.data);
+        mediaRecorderRef.current.ondataavailable = (event) => {
+            if (event.data && event.data.size > 0) {
+                audio_chunks.current.push(event.data);
+            }
         };
 
         mediaRecorderRef.current.onstop = () => {
-            const audioBlob = new Blob(audio_chunks.current, { type: 'audio/wav' });
-            // const audioFile = new File([audioBlob], 'recorded_audio.wav', { type: 'audio/wav' });
-            sendAudioToServer(audioBlob ,"fs_total");
+            sendAudioChunks();
         };
-        mediaRecorderRef.current.start(200);
+        mediaRecorderRef.current.start(300);
+        consoleLog("STARTED RECORDING");
+        recordingStartTime.current = Date.now();
+        recordingIntervalId.current = setInterval(sendAudioChunks, 5000);
     };
 
     const stopRecording = () => {
-        console.log("Asked to Stop Recording")
+        consoleLog("Asked to Stop Recording")
+        clearInterval(recordingIntervalId.current);
         mediaRecorderRef.current.stop();
     };
 
@@ -360,12 +423,11 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
 
     useEffect(() => {
         if (recognizer.current != null) {
-            recognizer.current.recognizing = (s: any, e: any) => {
+            recognizer.current.recognizing = (s, e) => {
                 last_recognizing.current = e.result.text;
-                console.log(`Recognizing: ${e.result.text}`);
+                consoleLog(`Recognizing: ${e.result.text}`);
                 clearTimeout(silence_timeout_id.current);
                 if (current_state == "LISTENING") {
-                    console.log("silence thresholddd", configRef.current['silence_threshold'][flowArr.current[stageIndexRef.current]['question_type']])
                     silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['silence_threshold'][flowArr.current[stageIndexRef.current]['question_type']])
 
                 }
@@ -373,12 +435,13 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
                     bargedIn();
                 }
             };
-            recognizer.current.recognized = (s: any, e: any) => {
+            recognizer.current.recognized = (s, e) => {
                 if (e.result.reason === SpeechSDK.ResultReason.RecognizedSpeech) {
                     last_recognizing.current = "";
+                    consoleLog(`Recognized: ${e.result.text}`);
                     if (current_state == "LISTENING") {
                         let length_of_arr = conversationRef.current.length;
-                        if (length_of_arr == 0 || conversationRef.current[length_of_arr - 1]["turn"] != "user" ) {
+                        if (length_of_arr == 0 || conversationRef.current[length_of_arr - 1]["turn"] != "user") {
                             conversationRef.current.push({ "answer": "", "turn": "user" });
                             length_of_arr += 1;
                         }
@@ -387,7 +450,7 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
 
                     // Here you can send the recognized text to your chatbot's logic
                 } else if (e.result.reason === SpeechSDK.ResultReason.NoMatch) {
-                    console.log('No speech could be recognized.');
+                    consoleLog('No speech could be recognized.');
                 }
             };
 
@@ -401,7 +464,6 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
             return;
         }
         const text = partial_res + " " + question;
-        console.log("current remaining array is  :", audioPlayerQueue.current, "current response is: ", partial_res + " " + question );
         if (audioPlayerQueue.current.length == 0) {
             azureSpeechSynthesisRef.current?.speakText(text);
         }
@@ -416,48 +478,33 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
         }
 
 
-        console.log("partial speech is : ", partial_res, "main question is : ", question)
-        
-        let length_of_arr = conversationRef.current.length ; 
-        if (length_of_arr == 0 || conversationRef.current[length_of_arr -1]["turn"] != "assistant"  ){
+        let length_of_arr = conversationRef.current.length;
+        if (length_of_arr == 0 || conversationRef.current[length_of_arr - 1]["turn"] != "assistant") {
             conversationRef.current.push({ "question": "", "turn": "assistant", "partial_res": "" });
         }
-        length_of_arr += 1; 
-        if (is_last == true ){
-            conversationRef.current[conversationRef.current.length-1]["question"] += (question );
+        length_of_arr += 1;
+        if (is_last == true) {
+            conversationRef.current[conversationRef.current.length - 1]["question"] += (question);
         }
         else {
-            conversationRef.current[conversationRef.current.length-1]["partial_res"] += (partial_res  );
+            conversationRef.current[conversationRef.current.length - 1]["partial_res"] += (partial_res);
         }
 
     }
     function pauseAudio() {
-        console.log("tried to pause audio ");
         audioPlayerQueue.current = []
         azureSpeechSynthesisRef.current?.stopSpeech();
     }
     async function disable_bargein() {
-        console.log("Bargein disabled", last_response_remaining_time.current);
-        // if (last_response_remaining_time.current  > 0){
-        // toast("Your turn has been ended", { autoClose: 2000 }); 
-        // }
         last_response_remaining_time.current = 0;
         isbargein_enabled.current = false;
         isbargein_started.current = false;
         bargein_timeout_id.current = null;
 
-        const audioBlob = new Blob(audio_chunks.current, { type: 'audio/wav' });
-        // const audioFile = new File([audioBlob], 'recorded_audio.wav', { type: 'audio/wav' });
-
-        await sendAudioToServer(audioBlob,"fs_"+ response_number.current );
-        audio_chunks.current = [];
-        response_number.current += 1;
-
-        // stopRecording()
     }
 
     function bargedIn() {
-        console.log("user bargedin ");
+        consoleLog("****USER BARGED IN****");
         clearTimeout(turn_timeout_id.current);
         clearTimeout(bargein_timeout_id.current);
 
@@ -476,19 +523,23 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
 
         audioPlayerQueue.current = [];
 
-        pauseAudio();
         // pauseAudio();
         turnChange_to_listening();
+        create_new_tts_object();
     }
 
     function turnChange_to_listening() {
 
-        let length_of_arr = conversationRef.current.length;
-        if (length_of_arr == 0 || conversationRef.current[length_of_arr - 1]["turn"] != "user" ) {
+        consoleLog("TURN : ****LISTENING****");
+
+        console.log("conversation arr : ", conversationRef.current)
+
+        const length_of_arr = conversationRef.current.length;
+        if (length_of_arr == 0 || conversationRef.current[length_of_arr - 1]["turn"] != "user") {
             conversationRef.current.push({ "answer": "", "turn": "user" });
         }
 
-        console.log("TURN : LISTENING");
+
         set_current_state("LISTENING");
         audioPlayerQueue.current = [];
 
@@ -515,9 +566,9 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
         // startRecording()
     }
     const turnChange_to_user_thinking = (timer: number) => {
-        console.log("TURN : USER THINKING");
+        consoleLog("TURN : ****THINKING****");
         clearTimeout(silence_timeout_id.current);
-        set_current_state("User Thinking");
+        set_current_state("THINKING");
         clearTimeout(turn_timeout_id.current);
         turn_timeout_id.current = setTimeout(turnChange_to_listening, timer);
 
@@ -527,7 +578,7 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
     }
     async function turnChange_to_speaking() {
 
-        console.log("TURN : SPEAKING");
+        consoleLog("TURN : ****SPEAKING****");
 
         audioPlayerQueue.current = [];
 
@@ -538,10 +589,7 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
         clearTimeout(silence_timeout_id.current);
 
         setTimeLeft((a) => { last_response_remaining_time.current = a * 1000; return a; });
-        // setTimeLeft(-1);
-        console.log(conversationRef.current);
 
-        // current_Question.current += 1;
 
         if (stageIndexRef.current == flowArr.current.length && questionNumberRef.current == maxQuestionRef.current) {
             recognizer.current.stopContinuousRecognitionAsync();
@@ -553,21 +601,20 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
             return;
         }
 
-        console.log("bargein enabled")
 
         set_current_state("SPEAKING")
 
         if (is_first_quest_Ref.current == true) {
             isbargein_enabled.current = false;
 
-            console.log("first question");
+            consoleLog("FIRST QUESTION");
             // playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "Hi my name is Emily, lets start with free speech part one, can you please tell me");
             playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "", true);
 
             is_first_quest_Ref.current = false;
         }
         else {
-            toast("Your turn has been ended", { autoClose: 2000 });
+            // toast("Your turn has been ended", { autoClose: 2000 });
 
             const bargein_threshold = configRef.current['bargein_threshold']
             isbargein_enabled.current = true;
@@ -608,59 +655,83 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
                 question_type: question_typeee,
                 current_state: current_stage,
                 is_last: is_last,
-                turn: numberOfTurns.current
+                turn: numberOfTurns.current,
+                test_form: "free_speech"
             };
             last_request.current = {
                 "stageIndexRef": stageIndexRef.current,
                 "questionNumberRef": questionNumberRef.current, "numberOfTurns": numberOfTurns.current
             };
 
-            console.log("request sentttt");
-
-            if (countWords(candidate_response) < 6) {
-                audioPlayerQueue.current = [];
-                playAudio("", "Please respond with some longer response", false);
+            audioPlayerQueue.current = [];
+            if (question_typeee == "main_question" && last_response_remaining_time.current < 20) {
+                const partial_options = ['All right! Thank you for responding.', 'Okay, Thank you for reply.', "All right!! I appreciate your response", "All right!! your response is noted"];
+                const randomIndex = Math.floor(Math.random() * 4);
+                playAudio("", partial_options[randomIndex], false);
             }
-            else {
-                audioPlayerQueue.current = [];
-                playAudio("", "Thank you for your response.", false);
+            if (question_typeee == "follow_up" && last_response_remaining_time.current < 13) {
+                const partial_options = ['All right! Thank you for responding.', 'Okay, Thank you for reply.', "All right!! I appreciate your response", "All right!! your response is noted"];
+                const randomIndex = Math.floor(Math.random() * 4);
+                playAudio("", partial_options[randomIndex], false);
             }
+            // if (countWords(candidate_response) < 6) {
+
+            //     playAudio("", "Please respond with some longer response", false);
+            // }
+            // else {
+            //     audioPlayerQueue.current = [];
+            //     playAudio("", "Thank you for your response.", false);
+            // }
 
 
-
-            const responseTemp = await fetch('http://192.168.48.218:2502/run_pipeline/', {
+            consoleLog("api request sent: " + JSON.stringify(inputData))
+            consoleLog(`question Number : ${questionNumberRef.current}, stageIndexRef: ${stageIndexRef.current} ` )
+            let responseTemp = null;
+            let retries_count = 0;
+            while(retries_count < max_retries_limit["conversational_response"]){
+            try{
+            responseTemp = await fetch('http://192.168.48.218:2502/run_pipeline/', {
                 method: 'POST',
                 body: JSON.stringify(inputData),
                 headers: {
                     'Content-Type': 'application/json',
                 },
-            })
-            console.log("got responseeee")
+            });
+            break;
+            }
+            catch{
+                consoleLog("unable to get api response retry count: "+ retries_count);
+                retries_count += 1;
+            }
 
+        }
 
+        if (responseTemp == null){
+            // Return to ERROR SCREEN
+            // exit_interview();
+            return ; 
+        }
+            const response = await responseTemp?.json();
 
-
-
-            let response = await responseTemp.json();
-
-            console.log("api response is : ", response)
-
+            consoleLog("api response is : " + JSON.stringify(response))
 
             if (isbargein_started.current == true) {
-                console.log('returned after getting api response because of barge in', isbargein_started.current)
+                consoleLog('IGNORING API RESPONSE BECAUSE OF BARGEIN')
                 return;
             }
 
-
-
             let partial_response = response["partial_speech"]
-            const main_response = response["output"]
-            if ((!partial_response) || partial_response == null){
+            let main_response = response["output"]
+            if ((!partial_response) || partial_response == null || partial_response == "null") {
                 partial_response = ""
             }
+            if ((!main_response) || main_response == null || main_response == "null") {
+                main_response = ""
+            }
+
+
 
             if (response["final_status"] == "success") {
-                console.log("final status success");
                 // reset number of turns 
                 // move to the next stage or move to the next question and reset the stage or end the test
                 numberOfTurns.current = 1;
@@ -690,7 +761,7 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
                 }
             }
             else {
-                console.log("final status failure ", max_turn_config.current[response["question_type"]])
+
                 const main_response = response["output"]
                 let partial_res = response["partial_speech"]
                 const is_last = response["is_last"]
@@ -708,7 +779,7 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
                 else {
                     numberOfTurns.current = 1;
                     // for last followup or question_type == main question
-                    if (is_last == "true" || is_last == true || stageIndexRef.current == 0  ) {
+                    if (is_last == "true" || is_last == true || stageIndexRef.current == 0) {
                         questionNumberRef.current += 1;
                         stageIndexRef.current = 0;
                         if (questionNumberRef.current > maxQuestionRef.current) {
@@ -727,17 +798,17 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
             }
 
         }
-
-
     }
 
     function create_new_tts_object() {
         pauseAudio();
         azureSpeechSynthesisRef.current?.speechSynthesizer.close();
+        azureSpeechSynthesisRef.current.player = null;
         azureSpeechSynthesisRef.current = new AzureSpeechSynthesis()
     }
 
     function exit_interview() {
+        consoleLog("EXITING INTERVIEW")
         pauseAudio();
         set_current_state(() => ("Test Ended"));
         recognizer.current.stopContinuousRecognitionAsync();
@@ -752,21 +823,22 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
     }
 
     function handle_microphone() {
-        console.log("microphone state is : ", microphone_state)
+
         if (microphone_state == false) {
+            consoleLog("Interview started for sessionId : " + session_id.current)
+            startRecording();
             if (recognizer.current == null) {
                 const speechConfig = SpeechSDK.SpeechConfig.fromSubscription('7e426ca26a2148978a53422986addaef', 'eastus');
                 const audioConfig = SpeechSDK.AudioConfig.fromDefaultMicrophoneInput();
                 recognizer.current = new SpeechSDK.SpeechRecognizer(speechConfig, audioConfig);
             }
 
-            recognizer.current.recognizing = (s: any, e: any) => {
-                console.log(`Recognizing: ${e.result.text}`);
+            recognizer.current.recognizing = (s, e) => {
+                consoleLog(`Recognizing: ${e.result.text}`);
 
                 clearTimeout(silence_timeout_id.current);
 
                 if (current_state == "LISTENING") {
-                    console.log("went into listening threshold", configRef.current['silence_threshold'][flowArr.current[stageIndexRef.current]['question_type']]);
                     silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['silence_threshold'][flowArr.current[stageIndexRef.current]['question_type']])
                 }
 
@@ -775,13 +847,14 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
                 }
             };
 
-            recognizer.current.recognized = (s: any, e: any) => {
+            recognizer.current.recognized = (s, e) => {
                 if (e.result.reason === SpeechSDK.ResultReason.RecognizedSpeech) {
-                    console.log(`Recognized: ${e.result.text}`);
+                    last_recognizing.current = ""
+                    consoleLog(`Recognized: ${e.result.text}`);
                     if (current_state == "LISTENING") {
 
                         let length_of_arr = conversationRef.current.length;
-                        if (length_of_arr == 0 || conversationRef.current[length_of_arr - 1]["turn"] != "user" ) {
+                        if (length_of_arr == 0 || conversationRef.current[length_of_arr - 1]["turn"] != "user") {
                             conversationRef.current.push({ "answer": "", "turn": "user" });
                             length_of_arr += 1;
                         }
@@ -790,10 +863,10 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
 
                     // Here you can send the recognized text to your chatbot's logic
                 } else if (e.result.reason === SpeechSDK.ResultReason.NoMatch) {
-                    console.log('No speech could be recognized.');
+                    consoleLog('No speech could be recognized.');
                 }
             };
-            startRecording();
+
             recognizer.current.startContinuousRecognitionAsync();
             set_microphone_state(true);
             turnChange_to_speaking();
@@ -802,12 +875,12 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
         }
         else {
             //    exit_interview();
-            console.log("hereeee");
+            consoleLog("EXITING INTERVIEW")
+            create_new_tts_object();
+            isTestEnded.current = true;
             pauseAudio();
             recognizer.current.stopContinuousRecognitionAsync();
             azureSpeechSynthesisRef.current?.speechSynthesizer.close();
-            console.log("here")
-            azureSpeechSynthesisRef.current.player = null; 
             set_microphone_state(false);
             clearTimeout(turn_timeout_id.current);
             clearInterval(timerIntervalId.current);
@@ -827,13 +900,12 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
         const remainingSeconds = seconds % 60;
         return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
     };
-    function countWords(sentence: string) {
-        // Split the sentence into words based on spaces and filter out empty strings
-        const words = sentence.trim().split(/\s+/);
-        return words.length;
-    }
+    // function countWords(sentence: string) {
+    //     // Split the sentence into words based on spaces and filter out empty strings
+    //     const words = sentence.trim().split(/\s+/);
+    //     return words.length;
+    // }
 
-    useEffect(() => { if (has_handle_microphone_called.current == false) { handle_microphone(); has_handle_microphone_called.current = true; } }, [])
     return (
         <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
             <div className=" w-[100%] lg:w-[60%] h-full bg-white rounded-lg shadow-lg p-4 flex flex-col justify-between items-center">
@@ -847,16 +919,6 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
                     closeOnClick
                     draggable
                 />
-
-                {/* Speaking Circle */}
-                {/* <div 
-                    className={`w-48 h-48 rounded-full bg-gradient-to-r from-pink-400 via-sky-400 to-violet-400 
-                        transition-transform duration-50 ease-out`}
-                    style={{ transform: `scale(${pulseScale})`,
-                    backgroundSize: '400% 400%',
-                    animation: 'gradient-xy 15s ease infinite' }}
-                >
-                </div> */}
                 <div >
                     {current_state == "Test Ended" ? (<Success_Circle />) : <Speaking_Circle current_state={current_state} />}
                 </div>
@@ -893,7 +955,7 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
                                             <Button color="danger" variant="light" onPress={onClose}>
                                                 Close
                                             </Button>
-                                            <Button color="primary" onPress={onClose} onClick={() => { console.log("clicked for exit interview "); exit_interview(); }}  >
+                                            <Button color="primary" onPress={onClose} onClick={() => { exit_interview(); }}  >
                                                 Exit Interview
                                             </Button>
                                         </ModalFooter>
@@ -909,4 +971,4 @@ export default (function Custom_Conversation({ section, setSection, session_id, 
             </div>
         </main>
     )
-})
+}

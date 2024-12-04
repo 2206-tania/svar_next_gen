@@ -1,12 +1,9 @@
 "use client"
-import { Play, Mic } from 'lucide-react'
+import { Play } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react';
-import AudioVisualizer from '../audio_visualiser/page';
-import TimerVisualizer from '../time_left/page';
-
-export default function Instructions({ sectionString, session_id, next_part, set_next_part, instructions, audioPath }: { sectionString: any, setSection: any, session_id: any, instructions: string, next_part: any, set_next_part: any, audioPath: string }) {
 
 
+export default function Instructions({ sectionString, next_part, set_next_part, instructions, audioPath }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [audioProgress, setAudioProgress] = useState(0);
 
@@ -24,21 +21,6 @@ export default function Instructions({ sectionString, session_id, next_part, set
   const updateQuestion = () => {
     set_next_part(next_part)
   };
-
-  function formatTime(seconds: number) {
-    // if (seconds > 10) {
-    //   seconds = 10;
-    // }
-    if (seconds < 0){
-      seconds = 0;
-    }
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${mins}:${secs.toString().padStart(2, '0')}`;
-  }
-
-
-
 
   return (
     <main className="flex-grow flex h-full flex-col justify-center items-center p-4">

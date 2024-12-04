@@ -41,6 +41,7 @@ export class Recorder {
       this.workletNode.connect(this.audioContext.destination);
     } catch (error) {
       this.stop();
+      console.log("got error", error)
     }
   }
 

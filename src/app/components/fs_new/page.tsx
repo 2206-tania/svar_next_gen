@@ -1,22 +1,22 @@
 "use client"
-import { useEffect, useRef, useState } from 'react';
+import { useEffect } from 'react';
 
 
-export default function FS_Instructions({  session_id ,selectedTopic, setSelectedTopic ,set_fs_part, set_main_question_arr  }: {   session_id:any, selectedTopic:number, setSelectedTopic:any , set_fs_part:any, set_main_question_arr:any}) {
-  const [questionNo, setQuestionNo] = useState<number>(0);
-  const [timeLeft, setTimeLeft] = useState(10);
-  const [isNextDisabled, setIsNextDisabled] = useState<boolean>(false)
+export default function FS_Instructions({  selectedTopic, setSelectedTopic ,set_fs_part, set_main_question_arr , next_part , instructions, topics, sectionString  }) {
+  // const [questionNo, setQuestionNo] = useState<number>(0);
+  // const [timeLeft, setTimeLeft] = useState(10);
+  // const [isNextDisabled, setIsNextDisabled] = useState<boolean>(false)
 
 
   // const fsInstructions = 'This assessment aims to assess your conversational capabilities. This assessment is divided into two sections. The first part will be a generic conversation. The second part will involve a detailed conversation on some specific topics. For each part you can select the topic of your choice below. Click the start assessment to move ahead.'
-  const fsInstructions = `In this section, you will be provided with topics to speak about. For each topic, you will be provided with 3 cue questions to help you speak about the topic. Please note that these are just suggestions and you don't neccessarily need to answer these 3 suggested cue questions. You will have 30 seconds to think about the topic and 1 minute to speak about it. Please speak about the topic in as much detail and depth as you can for at least 45 seconds. You may take notes during preparation in order to structure your thoughts. Begin speaking on the topic when you see the message SPEAK NOW on the screen.`;
+  // const fsInstructions = `In this section, you will be provided with topics to speak about. For each topic, you will be provided with 3 cue questions to help you speak about the topic. Please note that these are just suggestions and you don't neccessarily need to answer these 3 suggested cue questions. You will have 30 seconds to think about the topic and 1 minute to speak about it. Please speak about the topic in as much detail and depth as you can for at least 45 seconds. You may take notes during preparation in order to structure your thoughts. Begin speaking on the topic when you see the message SPEAK NOW on the screen.`;
 
-  const topics = [
-    {'value':0, "Text" :"Random" , "sID":0 , "question_text":"" },
-    {'value':1, "Text" :"Weekend", "sID":1 , "question_text":"What is your favorite way to spend a weekend?" },
-    {'value':2, "Text" :"Recent Meal", "sID":2, "question_text":"Describe a memorable meal you had recently?" },
-    {'value':3, "Text" :"Favourite Season", "sID":5, "question_text":"What is your favorite season?" },
-  ]
+  // const topics = [
+  //   {'value':0, "Text" :"Random" , "sID":0 , "question_text":"" },
+  //   {'value':1, "Text" :"Weekend", "sID":1 , "question_text":"What is your favorite way to spend a weekend?" },
+  //   {'value':2, "Text" :"Recent Meal", "sID":2, "question_text":"Describe a memorable meal you had recently?" },
+  //   {'value':3, "Text" :"Favourite Season", "sID":5, "question_text":"What is your favorite season?" },
+  // ]
 
   useEffect(()=>{
     
@@ -34,19 +34,19 @@ export default function FS_Instructions({  session_id ,selectedTopic, setSelecte
   },[selectedTopic])
 
   const updateQuestion = ()=>{
-    set_fs_part("Custom_Conversation");
+    set_fs_part(next_part);
   }
   return (
     <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
       <div className=" w-[100%] lg:w-[60%]  h-full bg-white rounded-lg shadow-lg p-4 flex flex-col justify-between items-center">
         <div className='w-full'>
-          <h2 className="text-2xl font-bold  text-left mb-1">Section D: Free Speech</h2>
+          <h2 className="text-2xl font-bold  text-left mb-1">{sectionString}</h2>
           <hr className='mb-2'></hr>
           <div className="space-y-6">
             <div className='text-left w-full' >
-              {questionNo != 0 && <h3 className="text-lg font-semibold mb-2 text-blue-500">Read out loud the given sentence.</h3>}
+              {/* {questionNo != 0 && <h3 className="text-lg font-semibold mb-2 text-blue-500">Read out loud the given sentence.</h3>} */}
               <p className="text-gray-700 text-xl font-medium leading-normal  rounded-lg text-justify ">
-                {fsInstructions}
+                {instructions}
               </p>
             </div>
           </div>
@@ -68,12 +68,10 @@ export default function FS_Instructions({  session_id ,selectedTopic, setSelecte
         </div>
       </div>
       <button
-        className={`bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105 mt-4 ${(isNextDisabled) ? 'opacity-50 cursor-not-allowed' : 'hover:bg-blue-600'
-          }`}
+        className={`bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105 mt-4  hover:bg-blue-600`}
         onClick={updateQuestion}
-        disabled={isNextDisabled}
       >
-        {questionNo == 0 ? "Start Assessment" : "Submit"}
+        Start Assessment 
       </button>
     </main>
   )

@@ -1,0 +1,44 @@
+[2024-12-04T05:21:34.100Z] Interview started for sessionId : 1733289690786_3cf8zdgi4
+[2024-12-04T05:21:34.103Z] TURN : ****SPEAKING****
+[2024-12-04T05:21:34.103Z] FIRST QUESTION
+[2024-12-04T05:21:34.103Z] BOT - SPOKE2 - MSG -  What is your favorite season?
+[2024-12-04T05:21:36.417Z] STARTED RECORDING
+[2024-12-04T05:21:38.019Z] synthesis finished
+[2024-12-04T05:21:38.019Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"20957B7516B04BE68A3351650EABACDA","privReason":10,"privAudioData":{},"privAudioDuration":24875000}}}
+[2024-12-04T05:21:38.107Z] PLAYER - AUDIO STARTED - 4
+[2024-12-04T05:21:38.107Z] Bot - speechLoadingEnd
+[2024-12-04T05:21:38.107Z] Bot - startedSpeaking
+[2024-12-04T05:21:40.742Z] Audio completed
+[2024-12-04T05:21:40.743Z] TURN : ****LISTENING****
+[2024-12-04T05:21:40.743Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-04T05:21:40.744Z] Bot - finishedSpeaking
+[2024-12-04T05:21:42.162Z] Audio uploaded successfully
+[2024-12-04T05:21:42.650Z] Recognizing: hey
+[2024-12-04T05:21:42.946Z] Recognizing: hey can you please
+[2024-12-04T05:21:43.252Z] Recognizing: hey can you please repeat
+[2024-12-04T05:21:43.727Z] Recognizing: hey can you please repeat the
+[2024-12-04T05:21:43.896Z] Recognizing: hey can you please repeat the question
+[2024-12-04T05:21:44.550Z] Recognized: Hey, can you please repeat the question?
+[2024-12-04T05:21:46.902Z] TURN : ****SPEAKING****
+[2024-12-04T05:21:46.903Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":5,"section":"freeSpeech.1","question":"What is your favorite season?","response":" Hey, can you please repeat the question?","question_type":"main_question","current_state":"freeSpeech.1.question.1","is_last":"false","turn":1,"test_form":"free_speech"}
+[2024-12-04T05:21:46.903Z] question Number : 1, stageIndexRef: 0 
+[2024-12-04T05:21:47.068Z] Audio uploaded successfully
+[2024-12-04T05:21:47.443Z] Recognizing: yehuda
+[2024-12-04T05:21:47.444Z] ****USER BARGED IN****
+[2024-12-04T05:21:47.444Z] TURN : ****LISTENING****
+[2024-12-04T05:21:47.445Z] Bot - stopSpeaking
+[2024-12-04T05:21:47.445Z] System - {'prevTTSTime': 0}
+[2024-12-04T05:21:47.445Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-04T05:21:49.257Z] Recognized: Yehuda.
+[2024-12-04T05:21:52.246Z] Audio uploaded successfully
+[2024-12-04T05:21:52.453Z] TURN : ****SPEAKING****
+[2024-12-04T05:21:52.453Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":5,"section":"freeSpeech.1","question":"What is your favorite season?","response":" Hey, can you please repeat the question? Yehuda.","question_type":"main_question","current_state":"freeSpeech.1.question.1","is_last":"false","turn":1,"test_form":"free_speech"}
+[2024-12-04T05:21:52.453Z] question Number : 1, stageIndexRef: 0 
+[2024-12-04T05:21:53.040Z] EXITING INTERVIEW
+[2024-12-04T05:21:53.040Z] Bot - stopSpeaking
+[2024-12-04T05:21:53.040Z] System - {'prevTTSTime': 0}
+[2024-12-04T05:21:53.040Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-04T05:21:53.041Z] Bot - stopSpeaking
+[2024-12-04T05:21:53.042Z] System - {'prevTTSTime': 0}
+[2024-12-04T05:21:53.042Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-04T05:21:53.043Z] Asked to Stop Recording

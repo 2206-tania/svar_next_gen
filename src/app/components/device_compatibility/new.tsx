@@ -19,21 +19,21 @@ export default function SystemRequirements() {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
       stream.getTracks().forEach(track => track.stop())
       setHasMicrophone(true)
-    } catch (err) {
+    } catch {
       setHasMicrophone(false)
     }
   }
 
   const checkAudio = () => {
     try {
-      const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)()
+      const audioContext = new (window.AudioContext || (window).webkitAudioContext)()
       if (audioContext.state === 'running') {
         setHasAudio(true)
       } else {
         setHasAudio(false)
       }
       audioContext.close()
-    } catch (err) {
+    } catch  {
       setHasAudio(false)
     }
   }

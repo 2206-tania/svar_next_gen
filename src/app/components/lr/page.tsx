@@ -1,33 +1,24 @@
 "use client"
-import { Play, Mic } from 'lucide-react'
+import { Play } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react';
 import AudioVisualizer from '../audio_visualiser/page';
 import TimerVisualizer from '../time_left/page';
 
-export default function Component({ section, setSection,  session_id }: { section: any, setSection: any, session_id:any }) {
+export default function Component({setSection,  session_id }) {
   const moduleId= "1234";
   const [questionNo, setQuestionNo] = useState<number>(0);
-  const [waveArray, setWaveArray] = useState<number[]>(new Array(50, 15));
+  // const [waveArray, setWaveArray] = useState<number[]>(new Array(50, 15));
   const [timeLeft, setTimeLeft] = useState(10);
   const [isRecording, setIsRecording] = useState(false);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const [isNextDisabled, setIsNextDisabled] = useState<boolean>(true)
-  const lenOfWavesArr = 60
   const audioChunks = useRef<Blob[]>([])
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isAudioPlayed, setIsAudioPlayed] = useState<boolean>(false);
   const [filled, setFilled] = useState(0);
   const [audioProgress, setAudioProgress] = useState(0);
   const maxTime = 10;
-
-
-  useEffect(() => {
-    let arr = new Array(50)
-    for (let i = 0; i < 50; i++) {
-      arr[i] = Math.random() * 20 + 5
-    }
-    setWaveArray(arr)
-  }, [])
+  
   useEffect(() => {
     setFilled(100 - (timeLeft * 100) / maxTime)
   }, [timeLeft])
@@ -119,11 +110,9 @@ export default function Component({ section, setSection,  session_id }: { sectio
   };
 
 
-  async function sendAudioToServer(audioBlob: any) {
+  async function sendAudioToServer(audioBlob) {
     const formData = new FormData();
-
-
-
+    
     formData.append('file', audioBlob);
     formData.append('session_id', session_id.current);
     formData.append('file_name',"lr_" + String(questionNo));
@@ -167,7 +156,7 @@ export default function Component({ section, setSection,  session_id }: { sectio
   const stopRecording = () => {
     if (mediaRecorderRef.current && isRecording) {
       mediaRecorderRef.current.stop();
-      const audioBlob = new Blob(audioChunks.current, { type: 'audio/wav' });
+      // const audioBlob = new Blob(audioChunks.current, { type: 'audio/wav' });
       audioChunks.current = []
       setIsRecording(false);
       // console.log("loooo", lowest_buffer_size.current)

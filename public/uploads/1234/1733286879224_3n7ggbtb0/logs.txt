@@ -1,0 +1,22 @@
+[2024-12-04T04:34:47.829Z] Interview started for sessionId : 1733286879224_3n7ggbtb0
+[2024-12-04T04:34:47.834Z] TURN : ****SPEAKING****
+[2024-12-04T04:34:47.834Z] FIRST QUESTION
+[2024-12-04T04:34:47.834Z] BOT - SPOKE2 - MSG -  What is your favorite way to spend a weekend?
+[2024-12-04T04:34:49.832Z] synthesis finished
+[2024-12-04T04:34:49.832Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"2659FBB9A03E49C6A94D5E88782CF5BE","privReason":10,"privAudioData":{},"privAudioDuration":33250000}}}
+[2024-12-04T04:34:49.978Z] STARTED RECORDING
+[2024-12-04T04:34:50.060Z] PLAYER - AUDIO STARTED - 4
+[2024-12-04T04:34:50.060Z] Bot - speechLoadingEnd
+[2024-12-04T04:34:50.060Z] Bot - startedSpeaking
+[2024-12-04T04:34:53.266Z] EXITING INTERVIEW
+[2024-12-04T04:34:53.268Z] Bot - stopSpeaking
+[2024-12-04T04:34:53.268Z] System - {'prevTTSTime': 0}
+[2024-12-04T04:34:53.268Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-04T04:34:53.269Z] Bot - stopSpeaking
+[2024-12-04T04:34:53.270Z] System - {'prevTTSTime': 0}
+[2024-12-04T04:34:53.270Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-04T04:34:53.270Z] Asked to Stop Recording
+[2024-12-04T04:34:53.630Z] Recognizing: play
+[2024-12-04T04:34:53.631Z] No speech could be recognized.
+[2024-12-04T04:34:53.631Z] No speech could be recognized.
+[2024-12-04T04:34:53.737Z] Audio completed

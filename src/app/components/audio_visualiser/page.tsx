@@ -1,6 +1,6 @@
 'use client'
 import { Volume2 } from 'lucide-react'
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 export default function AudioVisualizer() {
 
   class AudioVisualizer {
@@ -46,34 +46,22 @@ export default function AudioVisualizer() {
   }
 
 
-  const createDOMElements = (visualMainElement, visualValueCount) => {
-    let i;
-    for (i = 0; i < visualValueCount; ++i) {
-      const elm = document.createElement('div');
-      visualMainElement.appendChild(elm);
-    }
-
-    return document.querySelectorAll(`#${visualMainElement.id} div`);
-  };
-  // createDOMElements();
-
-  const initAudViz = (elId: any) => {
+  const initAudViz = (elId: string|number) => {
     const audioContext = new AudioContext();
     const visualMainElement = document.querySelector(`#${elId}`);
     
     const initDOM = () => {
+    if (visualMainElement){
       visualMainElement.innerHTML = '';
       const elm = document.createElement('div');
       elm.className = 'audio-line';
       visualMainElement.appendChild(elm);
-      return elm;
+      return elm;}
     };
     
     const visualElement = initDOM();
   
-    // Swapping values around for a better visual effect
-    // const dataMap = { 0: 15, 1: 10, 2: 8, 3: 9, 4: 6, 5: 5, 6: 2, 7: 1, 8: 0, 9: 4, 10: 3, 11: 7, 12: 11, 13: 12, 14: 13, 15: 14 };
-    const processFrame = (data) => {
+     const processFrame = (data) => {
       // Calculate average of all frequency values
       const values = Object.values(data);
       const average = values.reduce((sum, val) => sum + val, 0) / values.length;
@@ -92,26 +80,10 @@ export default function AudioVisualizer() {
   };
 
 
-
-
-
-  const [lengthOfArray, setLengthOfArray] = useState(20);
-  const [filled, setFilled] = useState<number>(10);
-
-  const [audioLevel, setAudioLevel] = useState(0);
   useEffect(() => {
     initAudViz("new" )
   }, [])
 
-  // useEffect(() => {
-  //   const interval = setInterval(() => {
-  //     // Simulate random audio levels between 0 and 100
-  //     const newLevel = Math.floor(Math.random() * 100);
-  //     setAudioLevel(newLevel);
-  //   }, 100); // Update every 100ms
-
-  //   return () => clearInterval(interval);
-  // }, []);
 
 
 

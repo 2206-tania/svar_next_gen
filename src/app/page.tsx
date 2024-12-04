@@ -1,23 +1,24 @@
 'use client'
 import { useEffect, useRef, useState } from "react";
-import Fs from "./components/fs/page";
+// import Fs from "./components/fs/page";
 import RS from "./components/rs/page";
 import LR from "./components/lr/page";
-import RetellComponent from "./components/retell_ai/page";
+// import RetellComponent from "./components/retell_ai/page";
 import DeviceCompatibilityCheck from "./components/device_compatibility/page";
-import NewRetell from "./components/temp_retell_ai/page";
-import FS_New from "./components/fs_new/page";
+// import NewRetell from "./components/temp_retell_ai/page";
+// import FS_New from "./components/fs_new/page";
 import LS from "./components/ls/page";
-import FS_Conversation from "./components/fs_new/conversation/page";
-import Custom_Conversation from "./components/fs_new/custom_conversation/page";
+// import FS_Conversation from "./components/fs_new/conversation/page";
+// import Custom_Conversation from "./components/fs_new/custom_conversation/page";
 import FS_Main from "./components/fs_total/page";
+import QuesAnsConversational from "./components/ques_ans_conv/page";
 
 
 
 export default function Home() {
   const [section, setSection] = useState("FS_Main");
   const [total_time, set_total_time] = useState(60);
-  const mainTimerIntervalId = useRef<any>();
+  const mainTimerIntervalId = useRef();
   const formatTime = (seconds: number) => {
     if (seconds < 0){
       seconds = 0;
@@ -29,7 +30,7 @@ export default function Home() {
   const session_id = useRef<string>(`${Date.now()}_${Math.random().toString(36).substr(2, 9)}`);
   useEffect(() => {
     console.log("session id is", session_id);
-    mainTimerIntervalId.current  =setInterval( ()=>{ if(total_time <=0){ clearInterval(mainTimerIntervalId.current); }else {set_total_time((time)=>(time-1)); } },1000 )
+    mainTimerIntervalId.current  = setInterval( ()=>{ if(total_time <=0){ clearInterval(mainTimerIntervalId.current); }else {set_total_time((time)=>(time-1)); } },1000 )
   }, [])
 
   return (
@@ -43,16 +44,18 @@ export default function Home() {
         <div className="h-full w-full">
           {section == "Device" && <DeviceCompatibilityCheck />}
           {/* Realtimer */}
-          {section == "FS" && <Fs section={section} setSection={setSection} />}
-          {section == "RS" && <RS section={section} setSection={setSection} session_id={session_id} />}
-          {section == "LR" && <LR section={section} setSection={setSection} session_id={session_id} />}
-          {section == "RR" && <NewRetell />}
-          {section == 'LS' && <LS section={section} setSection={setSection} session_id={session_id} />}
+          {/* {section == "FS" && <Fs section={section} setSection={setSection} />} */}
+          {section == "RS" && <RS  setSection={setSection} session_id={session_id} />}
+          {section == "LR" && <LR  setSection={setSection} session_id={session_id} />}
+          {/* {section == "RR" && <NewRetell />} */}
+          {section == 'LS' && <LS  setSection={setSection} session_id={session_id} />}
           {/* {section == "FS_New" && <FS_New section={section} setSection={setSection} session_id ={session_id} /> } */}
           {/* Retell */}
           {/* {section == "FS_Conversation" && <FS_Conversation  section={section} setSection={setSection}  /> } */}
           {/* {section == "Custom_Conversation" && <Custom_Conversation  section={section} setSection={setSection} session_id ={session_id} /> } */}
-          {section == "FS_Main" && <FS_Main section={section} setSection={setSection} session_id={session_id} />}
+          {section == "FS_Main" && <FS_Main session_id={session_id} />}
+
+          {section == "QuesAnsConversational" && <QuesAnsConversational session_id={session_id} />}
         </div>
       </div>
     </>

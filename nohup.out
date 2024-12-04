@@ -223,3 +223,936 @@ Import trace for requested module:
  GET /favicon.ico 200 in 7ms
  GET / 200 in 18ms
  GET /favicon.ico 200 in 11ms
+
+> new_svar_gen_2@0.1.0 dev
+> next dev --port 2501
+
+  ▲ Next.js 15.0.1
+  - Local:        http://localhost:2501
+
+ ✓ Starting...
+ ✓ Ready in 1905ms
+ ○ Compiling /api/save_logs ...
+ ✓ Compiled /api/save_logs in 11.7s (5071 modules)
+ POST /api/save_logs 400 in 11663ms
+ POST /api/save_logs 400 in 4142ms
+ POST /api/save_logs 400 in 3683ms
+ POST /api/save_logs 200 in 11665ms
+ GET / 200 in 4700ms
+ ○ Compiling /favicon.ico ...
+ ✓ Compiled /favicon.ico in 1655ms (2734 modules)
+ GET /favicon.ico 200 in 1731ms
+ GET /favicon.ico 200 in 11ms
+ POST /api/save_logs 200 in 18ms
+ ○ Compiling /api/save_fs_audio ...
+ ✓ Compiled /api/save_fs_audio in 787ms (5097 modules)
+file doesnt exist , first time visit
+ POST /api/save_fs_audio 200 in 842ms
+ POST /api/save_logs 200 in 9ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 329ms
+ POST /api/save_logs 200 in 6ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 405ms
+ POST /api/save_logs 200 in 5ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 363ms
+ POST /api/save_logs 200 in 6ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 329ms
+ POST /api/save_logs 200 in 6ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 385ms
+ POST /api/save_logs 200 in 5ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 242ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 276ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 191ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 196ms
+ POST /api/save_logs 200 in 7ms
+ POST /api/save_logs 200 in 8ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 184ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 244ms
+ POST /api/save_logs 200 in 8ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 335ms
+ POST /api/save_logs 200 in 6ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 303ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 316ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 385ms
+ POST /api/save_logs 200 in 5ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 401ms
+Error: Part terminated early due to unexpected end of multipart data
+    at node:internal/deps/undici/undici:2887:40
+    at process.processTicksAndRejections (node:internal/process/task_queues:77:11)
+ ⨯ uncaughtException: Error: Part terminated early due to unexpected end of multipart data
+    at node:internal/deps/undici/undici:2887:40
+    at process.processTicksAndRejections (node:internal/process/task_queues:77:11)
+ ⨯ uncaughtException: Error: Part terminated early due to unexpected end of multipart data
+    at node:internal/deps/undici/undici:2887:40
+    at process.processTicksAndRejections (node:internal/process/task_queues:77:11)
+unable to save the audio  TypeError: Error: Unexpected end of multipart data
+    at Busboy.<anonymous> (node:internal/deps/undici/undici:5499:50)
+    at Busboy.emit (node:events:518:28)
+    at Busboy.emit (node:internal/deps/undici/undici:4529:37)
+    at Dicer.<anonymous> (node:internal/deps/undici/undici:4041:13)
+    at Dicer.emit (node:events:518:28)
+    at Dicer.emit (node:internal/deps/undici/undici:2902:39)
+    at node:internal/deps/undici/undici:2884:18
+    at process.processTicksAndRejections (node:internal/process/task_queues:77:11)
+ ⨯ Error: No response is returned from route handler '/home/vikash/svar_gen2/svar_nextjs_realtime/src/app/api/save_fs_audio/route.ts'. Ensure you return a `Response` or a `NextResponse` in all branches of your handler.
+    at AppRouteRouteModule.do (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:10:33648)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async AppRouteRouteModule.handle (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:10:38302)
+    at async doRender (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/base-server.js:1493:42)
+    at async responseGenerator (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/base-server.js:1834:28)
+    at async DevServer.renderToResponseWithComponentsImpl (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/base-server.js:1878:28)
+    at async DevServer.renderPageComponent (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/base-server.js:2292:24)
+    at async DevServer.renderToResponseImpl (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/base-server.js:2330:32)
+    at async DevServer.pipeImpl (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/base-server.js:984:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/next-server.js:281:17)
+    at async DevServer.handleRequestImpl (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/base-server.js:877:17)
+    at async /home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/dev/next-dev-server.js:373:20
+    at async Span.traceAsyncFn (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/trace/trace.js:157:20)
+    at async DevServer.handleRequest (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/dev/next-dev-server.js:370:24)
+    at async invokeRender (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/lib/router-server.js:183:21)
+    at async handleRequest (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/lib/router-server.js:360:24)
+    at async requestHandlerImpl (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/lib/router-server.js:384:13)
+    at async Server.requestListener (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/lib/start-server.js:142:13)
+ POST /api/save_fs_audio 500 in 189ms
+ ⨯ next/dist/src/server/route-modules/app-route/module.ts (570:13) @ AppRouteRouteModule.do
+ ⨯ Internal error: Error: No response is returned from route handler '/home/vikash/svar_gen2/svar_nextjs_realtime/src/app/api/save_fs_audio/route.ts'. Ensure you return a `Response` or a `NextResponse` in all branches of your handler.
+    at AppRouteRouteModule.do (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:10:33648)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async AppRouteRouteModule.handle (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:10:38302)
+    at async doRender (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/base-server.js:1493:42)
+    at async responseGenerator (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/base-server.js:1834:28)
+    at async DevServer.renderToResponseWithComponentsImpl (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/base-server.js:1878:28)
+    at async DevServer.renderPageComponent (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/base-server.js:2292:24)
+    at async DevServer.renderToResponseImpl (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/base-server.js:2330:32)
+    at async DevServer.pipeImpl (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/base-server.js:984:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/next-server.js:281:17)
+    at async DevServer.handleRequestImpl (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/base-server.js:877:17)
+    at async /home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/dev/next-dev-server.js:373:20
+    at async Span.traceAsyncFn (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/trace/trace.js:157:20)
+    at async DevServer.handleRequest (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/dev/next-dev-server.js:370:24)
+    at async invokeRender (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/lib/router-server.js:183:21)
+    at async handleRequest (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/lib/router-server.js:360:24)
+    at async requestHandlerImpl (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/lib/router-server.js:384:13)
+    at async Server.requestListener (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/lib/start-server.js:142:13)
+[0m [90m 568 |[39m     [90m// Validate that the response is a valid response object.[39m[0m
+[0m [90m 569 |[39m     [36mif[39m ([33m![39m(res [36minstanceof[39m [33mResponse[39m)) {[0m
+[0m[31m[1m>[22m[39m[90m 570 |[39m       [36mthrow[39m [36mnew[39m [33mError[39m([0m
+[0m [90m     |[39m             [31m[1m^[22m[39m[0m
+[0m [90m 571 |[39m         [32m`No response is returned from route handler '${this.resolvedPagePath}'. Ensure you return a \`Response\` or a \`NextResponse\` in all branches of your handler.`[39m[0m
+[0m [90m 572 |[39m       )[0m
+[0m [90m 573 |[39m     }[0m
+ POST /api/save_logs 200 in 8ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 186ms
+ POST /api/save_logs 200 in 5ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 185ms
+ POST /api/save_logs 200 in 8ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 334ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 395ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 343ms
+ POST /api/save_logs 200 in 8ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 349ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 252ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 252ms
+ POST /api/save_logs 200 in 8ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 304ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 255ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 251ms
+ POST /api/save_logs 200 in 6ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 313ms
+ POST /api/save_logs 200 in 9ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 357ms
+ POST /api/save_logs 200 in 6ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 251ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 314ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 243ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 261ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733226744935_kfraru72l/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 18ms
+ POST /api/save_logs 200 in 6ms
+ GET / 200 in 258ms
+ POST /api/save_logs 200 in 8ms
+ POST /api/save_logs 400 in 10ms
+ GET /favicon.ico 200 in 20ms
+ GET /favicon.ico 200 in 7ms
+ POST /api/save_logs 200 in 8ms
+file doesnt exist , first time visit
+ POST /api/save_fs_audio 200 in 91ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227094793_3ys9rpwfx/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 343ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227094793_3ys9rpwfx/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 293ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227094793_3ys9rpwfx/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 279ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227094793_3ys9rpwfx/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 381ms
+ POST /api/save_logs 200 in 6ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227094793_3ys9rpwfx/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 383ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227094793_3ys9rpwfx/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 260ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227094793_3ys9rpwfx/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 183ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227094793_3ys9rpwfx/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 238ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227094793_3ys9rpwfx/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 240ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227094793_3ys9rpwfx/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 390ms
+ POST /api/save_logs 200 in 8ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227094793_3ys9rpwfx/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 184ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227094793_3ys9rpwfx/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 368ms
+ POST /api/save_logs 200 in 7ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227094793_3ys9rpwfx/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 239ms
+ POST /api/save_logs 200 in 9ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227094793_3ys9rpwfx/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 389ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227094793_3ys9rpwfx/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 191ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227094793_3ys9rpwfx/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 197ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227094793_3ys9rpwfx/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 197ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227094793_3ys9rpwfx/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 10ms
+ POST /api/save_logs 200 in 7ms
+ GET / 200 in 22ms
+ POST /api/save_logs 400 in 13ms
+ POST /api/save_logs 200 in 11ms
+ GET /favicon.ico 200 in 7ms
+ GET /favicon.ico 200 in 7ms
+ POST /api/save_logs 200 in 9ms
+file doesnt exist , first time visit
+ POST /api/save_fs_audio 200 in 147ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227604636_7w3j57iai/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 181ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227604636_7w3j57iai/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 257ms
+ POST /api/save_logs 200 in 8ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227604636_7w3j57iai/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 184ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227604636_7w3j57iai/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 311ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227604636_7w3j57iai/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 20ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227604636_7w3j57iai/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 314ms
+ POST /api/save_logs 200 in 6ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227604636_7w3j57iai/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 294ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227604636_7w3j57iai/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 262ms
+ POST /api/save_logs 200 in 6ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227604636_7w3j57iai/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 326ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227604636_7w3j57iai/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 387ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227604636_7w3j57iai/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 177ms
+ POST /api/save_logs 200 in 8ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227604636_7w3j57iai/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 281ms
+ POST /api/save_logs 200 in 6ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227604636_7w3j57iai/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 240ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227604636_7w3j57iai/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 302ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227604636_7w3j57iai/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 10ms
+ POST /api/save_logs 200 in 6ms
+ GET / 200 in 23ms
+ GET / 200 in 22ms
+ POST /api/save_logs 200 in 9ms
+ POST /api/save_logs 200 in 9ms
+Error saving logs: SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>)
+    at parseJSONFromBytes (node:internal/deps/undici/undici:5584:19)
+    at successSteps (node:internal/deps/undici/undici:5555:27)
+    at specConsumeBody (node:internal/deps/undici/undici:5561:9)
+    at NextRequest.json (node:internal/deps/undici/undici:5451:18)
+    at POST (webpack-internal:///(rsc)/./src/app/api/save_logs/route.ts:24:44)
+    at AsyncLocalStorage.run (node:async_hooks:335:14)
+    at AppRouteRouteModule.do (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:10:32880)
+    at /home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:10:40780
+    at /home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/lib/trace/tracer.js:171:36
+    at NoopContextManager.with (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
+    at ContextAPI.with (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
+    at NoopTracer.startActiveSpan (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093)
+    at ProxyTracer.startActiveSpan (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18854)
+    at /home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/lib/trace/tracer.js:153:103
+    at NoopContextManager.with (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
+    at ContextAPI.with (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
+    at NextTracerImpl.trace (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/lib/trace/tracer.js:153:28)
+    at /home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:10:40641
+    at AsyncLocalStorage.run (node:async_hooks:346:14)
+    at withWorkStore (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:70698)
+    at /home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:10:38399
+    at AsyncLocalStorage.run (node:async_hooks:346:14)
+    at /home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:10:38378
+    at AsyncLocalStorage.run (node:async_hooks:346:14)
+    at AppRouteRouteModule.handle (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:10:38332)
+    at doRender (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/base-server.js:1493:60)
+    at responseGenerator (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/base-server.js:1834:34)
+    at ResponseCache.get (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/response-cache/index.js:49:20)
+    at DevServer.renderToResponseWithComponentsImpl (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/base-server.js:1878:53)
+    at /home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/base-server.js:1095:121
+    at NextTracerImpl.trace (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/lib/trace/tracer.js:136:20)
+    at DevServer.renderToResponseWithComponents (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/base-server.js:1095:41)
+    at DevServer.renderPageComponent (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/base-server.js:2292:35)
+    at async DevServer.renderToResponseImpl (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/base-server.js:2330:32)
+    at async DevServer.pipeImpl (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/base-server.js:984:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/next-server.js:281:17)
+    at async DevServer.handleRequestImpl (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/base-server.js:877:17)
+    at async /home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/dev/next-dev-server.js:373:20
+    at async Span.traceAsyncFn (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/trace/trace.js:157:20)
+    at async DevServer.handleRequest (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/dev/next-dev-server.js:370:24)
+    at async invokeRender (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/lib/router-server.js:183:21)
+    at async handleRequest (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/lib/router-server.js:360:24)
+    at async requestHandlerImpl (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/lib/router-server.js:384:13)
+    at async Server.requestListener (/home/vikash/svar_gen2/svar_nextjs_realtime/node_modules/next/dist/server/lib/start-server.js:142:13)
+ GET /favicon.ico 200 in 8ms
+ GET /favicon.ico 200 in 7ms
+ POST /api/save_logs 200 in 6ms
+file doesnt exist , first time visit
+ POST /api/save_fs_audio 200 in 236ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 293ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 374ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 329ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 241ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 293ms
+ POST /api/save_logs 200 in 6ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 316ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 305ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 201ms
+ POST /api/save_logs 200 in 8ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 198ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 186ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 193ms
+ POST /api/save_logs 200 in 7ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 186ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 192ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 204ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 190ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 206ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 205ms
+ POST /api/save_logs 200 in 8ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 194ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 217ms
+ POST /api/save_logs 200 in 7ms
+ POST /api/save_logs 200 in 6ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 194ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 198ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 204ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 189ms
+ POST /api/save_logs 200 in 11ms
+ POST /api/save_logs 200 in 10ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 217ms
+ POST /api/save_logs 200 in 8ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 256ms
+ POST /api/save_logs 200 in 8ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 321ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 205ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 216ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 195ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 197ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733227915378_98l8257cy/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 21ms
+ POST /api/save_logs 200 in 7ms
+ GET / 200 in 24ms
+ POST /api/save_logs 400 in 7ms
+ GET /favicon.ico 200 in 11ms
+ GET /favicon.ico 200 in 4ms
+ POST /api/save_logs 200 in 8ms
+file doesnt exist , first time visit
+ POST /api/save_fs_audio 200 in 91ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 186ms
+ POST /api/save_logs 200 in 8ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 190ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 191ms
+ POST /api/save_logs 200 in 7ms
+ POST /api/save_logs 200 in 8ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 192ms
+ POST /api/save_logs 200 in 8ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 194ms
+ POST /api/save_logs 200 in 9ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 186ms
+ POST /api/save_logs 200 in 6ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 187ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 206ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 187ms
+ POST /api/save_logs 200 in 6ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 186ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 192ms
+ POST /api/save_logs 200 in 6ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 188ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 145ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 190ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 202ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 189ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 188ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 195ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 186ms
+ POST /api/save_logs 200 in 8ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 97ms
+ POST /api/save_logs 200 in 6ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 186ms
+ POST /api/save_logs 200 in 8ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 188ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 188ms
+ POST /api/save_logs 200 in 8ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 197ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 192ms
+ POST /api/save_logs 200 in 9ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 191ms
+ POST /api/save_logs 200 in 10ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 195ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 193ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 193ms
+ POST /api/save_logs 200 in 6ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228093607_1yj6m8mn8/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 16ms
+ GET / 200 in 25ms
+ POST /api/save_logs 200 in 7ms
+ POST /api/save_logs 400 in 7ms
+ GET /favicon.ico 200 in 8ms
+ GET / 200 in 20ms
+ GET /favicon.ico 200 in 7ms
+ GET /favicon.ico 200 in 6ms
+ POST /api/save_logs 200 in 7ms
+file doesnt exist , first time visit
+ POST /api/save_fs_audio 200 in 103ms
+ POST /api/save_logs 200 in 8ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 198ms
+ POST /api/save_logs 200 in 6ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 185ms
+ POST /api/save_logs 200 in 6ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 192ms
+ POST /api/save_logs 200 in 6ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 184ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 194ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 194ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 200ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 194ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 184ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 201ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 186ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 192ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 188ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 196ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 186ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 193ms
+ POST /api/save_logs 200 in 6ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 205ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 107ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 187ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 197ms
+ POST /api/save_logs 200 in 6ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 185ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 99ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 197ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 193ms
+ POST /api/save_logs 200 in 6ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 197ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 189ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 199ms
+ POST /api/save_logs 200 in 7ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 14ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 203ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 197ms
+ POST /api/save_logs 200 in 6ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 193ms
+current path  /home/vikash/svar_gen2/svar_nextjs_realtime/public/uploads/1234/1733228395881_qhuje4l7g/fs_1.wav
+next time visit file already exits  
+existing file and successfully ended 
+ POST /api/save_fs_audio 200 in 15ms
+ POST /api/save_logs 200 in 6ms

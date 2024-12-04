@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev --port 2501",
     "build": "next build",
-    "start": "next start",
+    "start": "next start --port 2501",
     "lint": "next lint"
   },
   "dependencies": {
@@ -26,7 +26,6 @@
     "react-toastify": "^10.0.6",
     "retell-client-js-sdk": "^2.0.4",
     "retell-sdk": "^4.7.0",
-    "rt-client": "file:./rt-client-0.4.6.tgz",
     "utf-8-validate": "^6.0.4",
     "uuid": "^10.0.0"
   },

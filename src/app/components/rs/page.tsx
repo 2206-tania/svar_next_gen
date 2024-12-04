@@ -1,19 +1,17 @@
 "use client"
-import { Play, Mic } from 'lucide-react'
+import { Play } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react';
-import { inspect } from 'util';
 import AudioVisualizer from '../audio_visualiser/page';
 import TimerVisualizer from '../time_left/page';
 
-export default function Component({ section, setSection,session_id }: { section: any, setSection: any, session_id:any }) {
+export default function Component({  setSection,session_id }) {
   const moduleId= "1234";
   const [questionNo, setQuestionNo] = useState<number>(0);
-  const [waveArray, setWaveArray] = useState<number[]>(new Array(50, 15));
   const [timeLeft, setTimeLeft] = useState(10);
   const [isRecording, setIsRecording] = useState(false);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const [isNextDisabled, setIsNextDisabled] = useState<boolean>(true)
-  const timeIntervalRef = useRef<any>(null)
+  const timeIntervalRef = useRef(null)
   const [filled, setFilled] = useState(0);
 
   const audioChunks = useRef<Blob[]>([])
@@ -23,13 +21,7 @@ export default function Component({ section, setSection,session_id }: { section:
   const maxTime = 10;
 
   useEffect(()=>{audioRef.current?.load()},[])
-  useEffect(() => {
-    let arr = new Array(50)
-    for (let i = 0; i < 50; i++) {
-      arr[i] = Math.random() * 20 + 5
-    }
-    setWaveArray(arr)
-  }, [])
+  
 
   const questionArray = ["In this section, speak the sentence displayed on the screen. Make sure you read the sentence out loud only once. Click on the Next button to move ahead in the assessment. ",
     "Let's relax before we start working again.",
@@ -84,7 +76,7 @@ export default function Component({ section, setSection,session_id }: { section:
     return `${mins}:${secs.toString().padStart(2, '0')}`;
   }
  
-  async function sendAudioToServer(audioBlob: any) {
+  async function sendAudioToServer(audioBlob) {
     const formData = new FormData();
 
 
@@ -147,7 +139,6 @@ export default function Component({ section, setSection,session_id }: { section:
   };
 
   useEffect(() => {
-    let timer: NodeJS.Timeout;
     if (timeLeft < 10 && isRecording) {
 
       setIsNextDisabled(false);

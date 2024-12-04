@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { FaMicrophone, FaVolumeUp, FaChrome, FaCheck, FaTimes, FaVolumeOff } from 'react-icons/fa';
+import { FaMicrophone, FaVolumeUp, FaChrome, FaCheck, FaTimes } from 'react-icons/fa';
 
 export default function DeviceCompatibilityCheck() {
   const [microphoneAccess, setMicrophoneAccess] = useState<boolean | null>(null);
@@ -21,7 +21,7 @@ export default function DeviceCompatibilityCheck() {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         stream.getTracks().forEach(track => track.stop());
         setMicrophoneAccess(true);
-      } catch (error) {
+      } catch {
         setMicrophoneAccess(false);
       }
     };
@@ -35,7 +35,7 @@ export default function DeviceCompatibilityCheck() {
         }).catch(() => {
           setAudioPlayback(false);
         });
-      } catch (error) {
+      } catch {
         setAudioPlayback(false);
       }
     };

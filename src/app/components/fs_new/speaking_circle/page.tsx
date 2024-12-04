@@ -1,3 +1,4 @@
+"use client"
 import { useEffect, useRef, useState } from "react";
 
 export default function Speaking_Circle({current_state}:{current_state: string}) {
