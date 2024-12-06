@@ -8,10 +8,8 @@ import { ToastContainer } from "react-toastify";
 // import {toast} from "react-toastify"
 import 'react-toastify/dist/ReactToastify.css';
 
-
-
 export default function Custom_Conversation({  session_id, main_question_arr }  ) {
-    const moduleId = "1234"
+    const moduleId = "1234";
     const [timeLeft, setTimeLeft] = useState(-10);
     const [current_state, set_current_state] = useState<string>("");
     const timerIntervalId = useRef<number>();
@@ -30,7 +28,7 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
     const isbargein_enabled = useRef<boolean>(false);
 
     const questionNumberRef = useRef<number>(1);
-    const maxQuestionRef = useRef<number>(1);
+    const maxQuestionRef = useRef<number>(2);
     const stageIndexRef = useRef<number>(0);
     const numberOfTurns = useRef<number>(1);
     const max_turn_config = useRef({ "main_question": 3, "followup_question": 2 });
@@ -70,7 +68,9 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
 
     const recordingStartTime = useRef();
 
-
+    useEffect(()=>{
+        maxQuestionRef.current = main_question_arr.length;
+    },[])
 
     const configRef = useRef({
         "speaking_time": {
@@ -78,7 +78,7 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
             "followup": 30000,
         },
         "thinking_time": {
-            "main": 0,
+            "main": 5000,
             "followup": 0,
         },
         "silence_threshold": {
@@ -95,8 +95,6 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
     async function sendLogs(logBatch: string[]) {
         // const logBatch = [...allLogsArr.current];
         // allLogsArr.current = [];
-
-
         try {
             const response = await fetch('http://192.168.48.218:2501/api/save_logs/', {
                 method: 'POST',
@@ -229,17 +227,15 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
                 set_current_state("Test Ended");
                 stopRecording();
 
-
-
             }
             else {
-
                 const thinking_timer = configRef.current['thinking_time'][flowArr.current[stageIndexRef.current]['question_type']];
-                if (thinking_timer == 0) {
-                    turnChange_to_listening();
+                
+                if (thinking_timer > 0 && numberOfTurns.current ==1 ) {
+                    turnChange_to_user_thinking(thinking_timer);
                 }
                 else {
-                    turnChange_to_user_thinking(thinking_timer);
+                    turnChange_to_listening();
                 }
 
             }
@@ -560,7 +556,7 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
 
         setTimeLeft(() => (speaking_timer / 1000));
         clearInterval(timerIntervalId.current);
-        timerIntervalId.current = setInterval(() => { setTimeLeft((a) => (a - 1)); }, 1000)
+        timerIntervalId.current = setInterval(() => { setTimeLeft((a) => { last_response_remaining_time.current = (a-1)*1000; return (a - 1); }); }, 1000)
 
 
         // startRecording()
@@ -588,7 +584,12 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
         clearInterval(timerIntervalId.current);
         clearTimeout(silence_timeout_id.current);
 
-        setTimeLeft((a) => { last_response_remaining_time.current = a * 1000; return a; });
+        // setTimeLeft((a) => { last_response_remaining_time.current = a * 1000; return a; });
+        // console.log("time left when went into speaking state : ", timeLeft , last_response_remaining_time.current);
+        // setTimeLeft((a)=>{last_response_remaining_time.current  = a*1000; return a;});
+        
+        // console.log("time left when went into speaking state after : ", timeLeft , last_response_remaining_time.current)
+
 
 
         if (stageIndexRef.current == flowArr.current.length && questionNumberRef.current == maxQuestionRef.current) {
@@ -631,7 +632,7 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
             if (stageIndexRef.current > 0) {
                 question_typeee = "followup_question"
             }
-            let current_stage = "freeSpeech."
+            let current_stage = "freeSpeech.";
             if (question_typeee == "main_question") {
                 current_stage = current_stage + questionNumberRef.current + ".question." + String(questionNumberRef.current)
             }
@@ -664,12 +665,18 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
             };
 
             audioPlayerQueue.current = [];
-            if (question_typeee == "main_question" && last_response_remaining_time.current < 20) {
+           
+            if (last_response_remaining_time.current <= 2000 ){
+                playAudio("", "Alright, your time to speak is up.", false);
+            }
+            else if (question_typeee == "main_question" && last_response_remaining_time.current < 20000) {
+                
                 const partial_options = ['All right! Thank you for responding.', 'Okay, Thank you for reply.', "All right!! I appreciate your response", "All right!! your response is noted"];
                 const randomIndex = Math.floor(Math.random() * 4);
                 playAudio("", partial_options[randomIndex], false);
+                
             }
-            if (question_typeee == "follow_up" && last_response_remaining_time.current < 13) {
+            else if (question_typeee == "follow_up" && last_response_remaining_time.current < 13000) {
                 const partial_options = ['All right! Thank you for responding.', 'Okay, Thank you for reply.', "All right!! I appreciate your response", "All right!! your response is noted"];
                 const randomIndex = Math.floor(Math.random() * 4);
                 playAudio("", partial_options[randomIndex], false);
@@ -689,6 +696,7 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
             let responseTemp = null;
             let retries_count = 0;
             while(retries_count < max_retries_limit["conversational_response"]){
+                consoleLog("Api request count: "+ retries_count)
             try{
             responseTemp = await fetch('http://192.168.48.218:2502/run_pipeline/', {
                 method: 'POST',
@@ -711,7 +719,7 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
             // exit_interview();
             return ; 
         }
-            const response = await responseTemp?.json();
+            const response = await responseTemp.json();
 
             consoleLog("api response is : " + JSON.stringify(response))
 
@@ -742,7 +750,7 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
                 if (response["is_last"] == "true" && questionNumberRef.current >= maxQuestionRef.current) {
                     // end the interview on audio end 
 
-                    playAudio("", partial_response + "Thank you for your time, your test has been completed.", true);
+                    playAudio("", "Thanks for your time, your test has been completed", true);
                     isTestEnded.current = true;
                 }
                 else if (response["is_last"] == "true") {
@@ -913,12 +921,12 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
                     {formatTime(timeLeft)}
                 </div>
 
-                <ToastContainer
+                {/* <ToastContainer
                     position="top-center"
                     pauseOnHover
                     closeOnClick
                     draggable
-                />
+                /> */}
                 <div >
                     {current_state == "Test Ended" ? (<Success_Circle />) : <Speaking_Circle current_state={current_state} />}
                 </div>

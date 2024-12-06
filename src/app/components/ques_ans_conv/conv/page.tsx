@@ -1,23 +1,23 @@
 "use client"
 import { useEffect, useRef, useState } from "react";
 import * as SpeechSDK from "microsoft-cognitiveservices-speech-sdk";
-import Speaking_Circle from "../speaking_circle/page";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
-import Success_Circle from "../success_circle/page";
+import Success_Circle from "../../fs_new/success_circle/page";
+import Speaking_Circle from "../../fs_new/speaking_circle/page";
 import { ToastContainer } from "react-toastify";
 // import {toast} from "react-toastify"
 import 'react-toastify/dist/ReactToastify.css';
 
 
 
-export default function ConversationQuesAns({  session_id, main_question_arr }  ) {
+export default function ConversationQuesAns({ session_id, main_question_arr }) {
     const moduleId = "1234"
     const [timeLeft, setTimeLeft] = useState(-10);
     const [current_state, set_current_state] = useState<string>("");
     const timerIntervalId = useRef<number>();
-    const turn_timeout_id = useRef<number |null >(null);
-    const bargein_timeout_id = useRef(null);
-    const silence_timeout_id = useRef(null);
+    const turn_timeout_id = useRef<number >();
+    const bargein_timeout_id = useRef();
+    const silence_timeout_id = useRef();
     const conversationRef = useRef([]);
 
     const audio_chunks = useRef([]);
@@ -30,10 +30,9 @@ export default function ConversationQuesAns({  session_id, main_question_arr }  
     const isbargein_enabled = useRef<boolean>(false);
 
     const questionNumberRef = useRef<number>(1);
-    const maxQuestionRef = useRef<number>(1);
     const stageIndexRef = useRef<number>(0);
     const numberOfTurns = useRef<number>(1);
-    const max_turn_config = useRef({ "main_question": 3, "followup_question": 2 });
+    const maxInvalidAttempts = 3;
     const is_first_quest_Ref = useRef<boolean>(true);
     const isTestEnded = useRef<boolean>(false);
 
@@ -46,26 +45,24 @@ export default function ConversationQuesAns({  session_id, main_question_arr }  
 
     const allLogsArr = useRef<string[]>([]);
     const maxLogsLimit = 10;
-    const max_retries_limit = { 
-        "conversational_response" :3 , 
+    const max_retries_limit = {
+        "conversational_response": 3,
     }
 
-    const inValidAttemptsCounts = useRef<number>(0);
-    const maxInvalidAttempts = 3; 
+   
 
     const { isOpen, onOpenChange } = useDisclosure();
 
-    const flowArr = useRef([
-        { "question_type": "main", "question": "First free speech question" },
-        { "question_type": "followup", "question": "follow up 1 for question 1"},
-        { "question_type": "followup", "question": "follow up 2 for question 1" }
-    ]);
+    // const flowArr = useRef([
+    //     { "question_type": "main", "question": "First free speech question" },
+    //     { "question_type": "followup", "question": "follow up 1 for question 1" },
+    //     { "question_type": "followup", "question": "follow up 2 for question 1" }
+    // ]);
 
-    const tempFlowArr =[ "conversational.1.question.1","conversational.1.question.2","conversational.1.question.3", "conversational.1.question.4", "conversational.1.question.5", "conversational.1.question.6","conversational.1.question.7", "conversational.1.question.8"]
-   
+    const flowArr =useRef(["conversational.1.question.1", "conversational.1.question.2", "conversational.1.question.3", "conversational.1.question.4", "conversational.1.question.5", "conversational.1.question.6", "conversational.1.question.7", "conversational.1.question.8"])
 
     const last_request = useRef(null);
-    const last_response_remaining_time = useRef<number>(0);
+    // const last_response_remaining_time = useRef<number>(0);
     const last_recognizing = useRef<string>("");
 
     const audioPlayerQueue = useRef<string[]>([]);
@@ -75,24 +72,11 @@ export default function ConversationQuesAns({  session_id, main_question_arr }  
     const recordingStartTime = useRef();
 
 
-
     const configRef = useRef({
-        "speaking_time": {
-            "main": 30000,
-            "followup": 30000,
-        },
-        "thinking_time": {
-            "main": 0,
-            "followup": 0,
-        },
-        "silence_threshold": {
-            "main": 3000,
-            "followup": 3000
-        },
-        "no_speech_threshold": {
-            "main": 5000,
-            "followup": 5000,
-        },
+        "speaking_time": 30000,
+        "thinking_time": 0,
+        "silence_threshold": 3000,
+        "no_speech_threshold": 5000,
         "bargein_threshold": 5000,
     });
 
@@ -236,7 +220,7 @@ export default function ConversationQuesAns({  session_id, main_question_arr }  
             }
             else {
 
-                const thinking_timer = configRef.current['thinking_time'][flowArr.current[stageIndexRef.current]['question_type']];
+                const thinking_timer = configRef.current['thinking_time'];
                 if (thinking_timer == 0) {
                     turnChange_to_listening();
                 }
@@ -257,7 +241,6 @@ export default function ConversationQuesAns({  session_id, main_question_arr }  
 
 
 
-            // const thinking_timer = configRef.current['thinking_time'][flowArr.current[current_Question.current]['question_type']];
 
         }
         onRunning() {
@@ -348,7 +331,7 @@ export default function ConversationQuesAns({  session_id, main_question_arr }  
         if (has_handle_microphone_called.current == false) { handle_microphone(); has_handle_microphone_called.current = true; }
         window.addEventListener('beforeunload', () => {
             const logBatch = [...allLogsArr.current];
-            allLogsArr.current = []; sendLogs(logBatch); 
+            allLogsArr.current = []; sendLogs(logBatch);
         });
     }, [])
     useEffect(() => {
@@ -360,38 +343,38 @@ export default function ConversationQuesAns({  session_id, main_question_arr }  
     async function sendAudioChunks() {
         const file_name = "fs_1"
         const formData = new FormData();
-        
+
         const audioBlob = new Blob(audio_chunks.current, { type: 'audio/wav' });
         if (audio_chunks.current.length == 0) {
             return;
         }
-        
+
         formData.append('file', audioBlob);
         formData.append('session_id', session_id.current);
         formData.append('file_name', file_name)
         formData.append('moduleId', moduleId)
         try {
-            isAudioAPI_Free.current = false ; 
-        const response = await fetch('http://192.168.48.218:2501/api/save_fs_audio', {
-            mode: 'no-cors',
+            isAudioAPI_Free.current = false;
+            const response = await fetch('http://192.168.48.218:2501/api/save_fs_audio', {
+                mode: 'no-cors',
 
-            method: 'POST',
-            body: formData,
+                method: 'POST',
+                body: formData,
 
-            credentials: 'include',
-        });
+                credentials: 'include',
+            });
 
-        isAudioAPI_Free.current = true ; 
-        if (response.ok) {
-            consoleLog('Audio uploaded successfully');
-        } else {
-            consoleLog('Failed to upload audio');
+            isAudioAPI_Free.current = true;
+            if (response.ok) {
+                consoleLog('Audio uploaded successfully');
+            } else {
+                consoleLog('Failed to upload audio');
+            }
         }
-    }
-    catch{
-        isAudioAPI_Free.current = true ; 
-        consoleLog("unable to save audio chunk")
-    }
+        catch {
+            isAudioAPI_Free.current = true;
+            consoleLog("unable to save audio chunk")
+        }
     }
 
 
@@ -428,10 +411,10 @@ export default function ConversationQuesAns({  session_id, main_question_arr }  
                 consoleLog(`Recognizing: ${e.result.text}`);
                 clearTimeout(silence_timeout_id.current);
                 if (current_state == "LISTENING") {
-                    silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['silence_threshold'][flowArr.current[stageIndexRef.current]['question_type']])
+                    silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['silence_threshold'])
 
                 }
-                if (current_state == "SPEAKING" && isbargein_enabled.current == true && last_response_remaining_time.current > 2000) {
+                if (current_state == "SPEAKING" && isbargein_enabled.current == true ) {
                     bargedIn();
                 }
             };
@@ -496,7 +479,7 @@ export default function ConversationQuesAns({  session_id, main_question_arr }  
         azureSpeechSynthesisRef.current?.stopSpeech();
     }
     async function disable_bargein() {
-        last_response_remaining_time.current = 0;
+        // last_response_remaining_time.current = 0;
         isbargein_enabled.current = false;
         isbargein_started.current = false;
         bargein_timeout_id.current = null;
@@ -505,7 +488,7 @@ export default function ConversationQuesAns({  session_id, main_question_arr }  
 
     function bargedIn() {
         consoleLog("****USER BARGED IN****");
-        clearTimeout(turn_timeout_id.current);
+        // clearTimeout(turn_timeout_id.current);
         clearTimeout(bargein_timeout_id.current);
 
         // create_new_tts_object();
@@ -545,18 +528,18 @@ export default function ConversationQuesAns({  session_id, main_question_arr }  
 
         last_recognizing.current = "";
 
-        let speaking_timer = configRef.current['speaking_time'][flowArr.current[stageIndexRef.current]['question_type']]
+        // let speaking_timer = configRef.current['speaking_time']
 
-        if (last_response_remaining_time.current > 2000 && isbargein_started.current == true) {
-            speaking_timer = last_response_remaining_time.current;
-        }
+        // if (last_response_remaining_time.current > 2000 && isbargein_started.current == true) {
+        //     speaking_timer = last_response_remaining_time.current;
+        // }
 
         isbargein_enabled.current = false;
 
-        turn_timeout_id.current = setTimeout(() => { disable_bargein(); turnChange_to_speaking(); }, speaking_timer);
+        // turn_timeout_id.current = setTimeout(() => { disable_bargein(); turnChange_to_speaking(); }, speaking_timer);
 
         clearTimeout(silence_timeout_id.current);
-        silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['no_speech_threshold'][flowArr.current[stageIndexRef.current]['question_type']])
+        silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['no_speech_threshold'])
 
         setTimeLeft(() => (speaking_timer / 1000));
         clearInterval(timerIntervalId.current);
@@ -584,22 +567,22 @@ export default function ConversationQuesAns({  session_id, main_question_arr }  
 
         isbargein_started.current = false;
 
-        clearTimeout(turn_timeout_id.current);
+        // clearTimeout(turn_timeout_id.current);
         clearInterval(timerIntervalId.current);
         clearTimeout(silence_timeout_id.current);
 
-        setTimeLeft((a) => { last_response_remaining_time.current = a * 1000; return a; });
+        // setTimeLeft((a) => { last_response_remaining_time.current = a * 1000; return a; });
 
 
-        if (stageIndexRef.current == flowArr.current.length && questionNumberRef.current == maxQuestionRef.current) {
-            recognizer.current.stopContinuousRecognitionAsync();
-            set_microphone_state(false);
-            pauseAudio();
-            clearTimeout(turn_timeout_id.current);
-            set_current_state("Test Ended");
-            stopRecording();
-            return;
-        }
+        // if (stageIndexRef.current == flowArr.current.length && questionNumberRef.current == maxQuestionRef.current) {
+        //     recognizer.current.stopContinuousRecognitionAsync();
+        //     set_microphone_state(false);
+        //     pauseAudio();
+        //     clearTimeout(turn_timeout_id.current);
+        //     set_current_state("Test Ended");
+        //     stopRecording();
+        //     return;
+        // }
 
 
         set_current_state("SPEAKING")
@@ -609,7 +592,8 @@ export default function ConversationQuesAns({  session_id, main_question_arr }  
 
             consoleLog("FIRST QUESTION");
             // playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "Hi my name is Emily, lets start with free speech part one, can you please tell me");
-            playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "", true);
+            // playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "", true);
+            playAudio("Let start the conversation, can you start questioning now.","", true );
 
             is_first_quest_Ref.current = false;
         }
@@ -627,19 +611,20 @@ export default function ConversationQuesAns({  session_id, main_question_arr }  
             const candidate_response = conversationRef.current[length_of_arr - 1]["answer"]
             const bot_question = conversationRef.current[length_of_arr - 2]["question"]
 
-            let question_typeee = "main_question";
-            if (stageIndexRef.current > 0) {
-                question_typeee = "followup_question"
-            }
-            let current_stage = "freeSpeech."
-            if (question_typeee == "main_question") {
-                current_stage = current_stage + questionNumberRef.current + ".question." + String(questionNumberRef.current)
-            }
-            else {
-                current_stage = current_stage + questionNumberRef.current + ".followup." + String(stageIndexRef.current);
-            }
+            const question_typeee = "main_question";
+            // if (stageIndexRef.current > 0) {
+            //     question_typeee = "followup_question"
+            // }
+            // let current_stage = "freeSpeech."
+            // if (question_typeee == "main_question") {
+            //     current_stage = current_stage + questionNumberRef.current + ".question." + String(questionNumberRef.current)
+            // }
+            // else {
+            //     current_stage = current_stage + questionNumberRef.current + ".followup." + String(stageIndexRef.current);
+            // }
+            const current_stage = flowArr.current[stageIndexRef.current];
 
-            const section = "freeSpeech.1";
+            const section = "conversational.1";
             let is_last = "false";
             if (stageIndexRef.current == flowArr.current.length - 1) {
                 is_last = "true";
@@ -648,7 +633,7 @@ export default function ConversationQuesAns({  session_id, main_question_arr }  
             const inputData = {
                 CandidateID: "42003",
                 moduleID: moduleId,
-                sID: main_question_arr[questionNumberRef.current - 1]["sID"],
+                sID: 1,
                 section: section,
                 question: bot_question,
                 response: candidate_response,
@@ -656,62 +641,66 @@ export default function ConversationQuesAns({  session_id, main_question_arr }  
                 current_state: current_stage,
                 is_last: is_last,
                 turn: numberOfTurns.current,
-                test_form: "free_speech"
+                test_form: "conversational"
             };
             last_request.current = {
                 "stageIndexRef": stageIndexRef.current,
-                "questionNumberRef": questionNumberRef.current, "numberOfTurns": numberOfTurns.current
+                "questionNumberRef": questionNumberRef.current, 
+                "numberOfTurns": numberOfTurns.current
             };
 
             audioPlayerQueue.current = [];
-            if (question_typeee == "main_question" && last_response_remaining_time.current < 20) {
-                const partial_options = ['All right! Thank you for responding.', 'Okay, Thank you for reply.', "All right!! I appreciate your response", "All right!! your response is noted"];
-                const randomIndex = Math.floor(Math.random() * 4);
-                playAudio("", partial_options[randomIndex], false);
-            }
-            if (question_typeee == "follow_up" && last_response_remaining_time.current < 13) {
-                const partial_options = ['All right! Thank you for responding.', 'Okay, Thank you for reply.', "All right!! I appreciate your response", "All right!! your response is noted"];
-                const randomIndex = Math.floor(Math.random() * 4);
-                playAudio("", partial_options[randomIndex], false);
-            }
-            // if (countWords(candidate_response) < 6) {
-
-            //     playAudio("", "Please respond with some longer response", false);
+            // console.log("Last Response Remaining Time is : " , last_response_remaining_time)
+            // if (last_response_remaining_time.current <= 2000 ){
+            //     playAudio("", "Alright, your time to speak is up. lets move to a another question", false);
             // }
-            // else {
-            //     audioPlayerQueue.current = [];
-            //     playAudio("", "Thank you for your response.", false);
+            // else if (last_response_remaining_time.current < 20000) {
+            //     const partial_options = ['All right! Thank you for responding.', 'Okay, Thank you for reply.', "All right!! I appreciate your response", "All right!! your response is noted"];
+            //     const randomIndex = Math.floor(Math.random() * 4);
+            //     playAudio("", partial_options[randomIndex], false);
+            // }
+
+            // else if (question_typeee == "follow_up" && last_response_remaining_time.current < 13) {
+            //     const partial_options = ['All right! Thank you for responding.', 'Okay, Thank you for reply.', "All right!! I appreciate your response", "All right!! your response is noted"];
+            //     const randomIndex = Math.floor(Math.random() * 4);
+            //     playAudio("", partial_options[randomIndex], false);
             // }
 
 
             consoleLog("api request sent: " + JSON.stringify(inputData))
-            consoleLog(`question Number : ${questionNumberRef.current}, stageIndexRef: ${stageIndexRef.current} ` )
+            consoleLog(`question Number : ${questionNumberRef.current}, stageIndexRef: ${stageIndexRef.current} `)
             let responseTemp = null;
             let retries_count = 0;
-            while(retries_count < max_retries_limit["conversational_response"]){
-            try{
-            responseTemp = await fetch('http://192.168.48.218:2502/run_pipeline/', {
-                method: 'POST',
-                body: JSON.stringify(inputData),
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            });
-            break;
-            }
-            catch{
-                consoleLog("unable to get api response retry count: "+ retries_count);
-                retries_count += 1;
+            while (retries_count < max_retries_limit["conversational_response"]) {
+                try {
+                    responseTemp = await fetch('http://192.168.48.218:2502/run_pipeline/', {
+                        method: 'POST',
+                        body: JSON.stringify(inputData),
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                    });
+                    break;
+                }
+                catch {
+                    consoleLog("unable to get api response retry count: " + retries_count);
+                    retries_count += 1;
+                }
+
             }
 
-        }
-
-        if (responseTemp == null){
-            // Return to ERROR SCREEN
-            // exit_interview();
-            return ; 
-        }
-            const response = await responseTemp?.json();
+            if (responseTemp == null) {
+                // Return to ERROR SCREEN
+                // exit_interview();
+                return;
+            }
+            // Change here
+            const response = await responseTemp.json();
+            // const response = {
+            //     "output":"Dumy response output",
+            //     "final_status" :"Dummy partial speech",
+            //     "time_taken" : "" 
+            // }
 
             consoleLog("api response is : " + JSON.stringify(response))
 
@@ -720,41 +709,36 @@ export default function ConversationQuesAns({  session_id, main_question_arr }  
                 return;
             }
 
-            let partial_response = response["partial_speech"]
+            let partial_response = ""
+
             let main_response = response["output"]
-            if ((!partial_response) || partial_response == null || partial_response == "null") {
-                partial_response = ""
-            }
+                        
             if ((!main_response) || main_response == null || main_response == "null") {
                 main_response = ""
             }
 
 
 
-            if (response["final_status"] == "success") {
-                // reset number of turns 
+            if (response["final_status"] == "valid") {
                 // move to the next stage or move to the next question and reset the stage or end the test
-                numberOfTurns.current = 1;
-
-                if (main_response == "") {
-                    response["is_last"] = "true"
-                }
-                if (response["is_last"] == "true" && questionNumberRef.current >= maxQuestionRef.current) {
+                // move to the next question or end the test 
+                
+                if (stageIndexRef.current >= flowArr.current.length - 1) {
                     // end the interview on audio end 
 
                     playAudio("", partial_response + "Thank you for your time, your test has been completed.", true);
                     isTestEnded.current = true;
                 }
-                else if (response["is_last"] == "true") {
-                    questionNumberRef.current += 1;
-                    if (partial_response != "") {
-                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], partial_response, true)
-                    }
-                    else {
-                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "Let's move on the next question.", true);
-                    }
-                    stageIndexRef.current = 0;
-                }
+                // else if (response["is_last"] == "true") {
+                //     questionNumberRef.current += 1;
+                //     if (partial_response != "") {
+                //         playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], partial_response, true)
+                //     }
+                //     else {
+                //         playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "Let's move on the next question.", true);
+                //     }
+                //     stageIndexRef.current = 0;
+                // }
                 else {
                     playAudio(response["output"], partial_response, true);
                     stageIndexRef.current += 1;
@@ -763,37 +747,40 @@ export default function ConversationQuesAns({  session_id, main_question_arr }  
             else {
 
                 const main_response = response["output"]
-                let partial_res = response["partial_speech"]
-                const is_last = response["is_last"]
-                const questionType = response["question_type"];
-                const number_of_turns = response['turn']
+                let partial_res = ""
+                // const is_last = response["is_last"]
+                // const questionType = response["question_type"];
 
                 if ((!partial_res) || partial_res == null) {
                     partial_res = ""
                 }
 
-                if (number_of_turns < max_turn_config.current[questionType]) {
+                if (numberOfTurns.current < maxInvalidAttempts) {
                     playAudio(main_response, partial_res, true);
-                    numberOfTurns.current = number_of_turns + 1;
+                    numberOfTurns.current = numberOfTurns.current + 1;
                 }
+                // else {
+                //     numberOfTurns.current = 1;
+                //     // for last followup or question_type == main question
+                //     if (is_last == "true" || is_last == true || stageIndexRef.current == 0) {
+                //         questionNumberRef.current += 1;
+                //         stageIndexRef.current = 0;
+                //         if (questionNumberRef.current > maxQuestionRef.current) {
+                //             playAudio("", "Thanks for your time, your test has been completed.", true);
+                //             isTestEnded.current = true;
+                //         }
+                //         else {
+                //             playAudio(main_question_arr[questionNumberRef.current - 1]["text"], partial_res, true);
+                //         }
+                //     }
+                //     else {
+                //         playAudio(main_response, partial_res, true);
+                //         stageIndexRef.current += 1;
+                //     }
+                // }
                 else {
-                    numberOfTurns.current = 1;
-                    // for last followup or question_type == main question
-                    if (is_last == "true" || is_last == true || stageIndexRef.current == 0) {
-                        questionNumberRef.current += 1;
-                        stageIndexRef.current = 0;
-                        if (questionNumberRef.current > maxQuestionRef.current) {
-                            playAudio("", "Thanks for your time, your test has been completed.", true);
-                            isTestEnded.current = true;
-                        }
-                        else {
-                            playAudio(main_question_arr[questionNumberRef.current - 1]["text"], partial_res, true);
-                        }
-                    }
-                    else {
-                        playAudio(main_response, partial_res, true);
-                        stageIndexRef.current += 1;
-                    }
+                    playAudio("", main_response, true);
+                    isTestEnded.current = true;
                 }
             }
 
@@ -839,10 +826,10 @@ export default function ConversationQuesAns({  session_id, main_question_arr }  
                 clearTimeout(silence_timeout_id.current);
 
                 if (current_state == "LISTENING") {
-                    silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['silence_threshold'][flowArr.current[stageIndexRef.current]['question_type']])
+                    silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['silence_threshold'])
                 }
 
-                if (current_state == "SPEAKING" && isbargein_enabled.current == true && last_response_remaining_time.current > 2000) {
+                if (current_state == "SPEAKING" && isbargein_enabled.current == true ) {
                     bargedIn();
                 }
             };
@@ -909,9 +896,10 @@ export default function ConversationQuesAns({  session_id, main_question_arr }  
     return (
         <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
             <div className=" w-[100%] lg:w-[60%] h-full bg-white rounded-lg shadow-lg p-4 flex flex-col justify-between items-center">
-                <div className="text-2xl font-bold mb-4 h-[5%]  ">
+                
+                {/* <div className="text-2xl font-bold mb-4 h-[5%]  ">
                     {formatTime(timeLeft)}
-                </div>
+                </div> */}
 
                 <ToastContainer
                     position="top-center"

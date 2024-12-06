@@ -2,7 +2,7 @@
 import { useEffect } from 'react';
 
 
-export default function FS_Instructions({  selectedTopic, setSelectedTopic ,set_fs_part, set_main_question_arr , next_part , instructions, topics, sectionString  }) {
+export default function FS_Instructions({ selectedTopic, setSelectedTopic, set_fs_part, set_main_question_arr, next_part, instructions, topics, sectionString }) {
   // const [questionNo, setQuestionNo] = useState<number>(0);
   // const [timeLeft, setTimeLeft] = useState(10);
   // const [isNextDisabled, setIsNextDisabled] = useState<boolean>(false)
@@ -18,60 +18,70 @@ export default function FS_Instructions({  selectedTopic, setSelectedTopic ,set_
   //   {'value':3, "Text" :"Favourite Season", "sID":5, "question_text":"What is your favorite season?" },
   // ]
 
-  useEffect(()=>{
-    
-    if (selectedTopic == 0){
+  useEffect(() => {
+
+    if (selectedTopic == 0) {
       const len = topics.length;
-      
-      const randomIndex = Math.floor(Math.random() * (len -1) + 1 )  ;
-      set_main_question_arr([{"question_text" : topics[randomIndex]["question_text"] , "sID" :topics[randomIndex]["sID"] }]);
-      console.log([{"question_text" : topics[randomIndex]["question_text"] , "sID" :topics[randomIndex]["sID"] }])
+
+      const randomIndex = Math.floor(Math.random() * (len - 1) + 1);
+      set_main_question_arr([{ "question_text": topics[randomIndex]["question_text"], "sID": topics[randomIndex]["sID"] },{"question_text": topics[randomIndex]["question_text"], "sID": topics[randomIndex]["sID"] }]);
+      console.log([{ "question_text": topics[randomIndex]["question_text"], "sID": topics[randomIndex]["sID"] }])
     }
     else {
-      set_main_question_arr([{"question_text" : topics[selectedTopic]["question_text"] , "sID" :topics[selectedTopic]["sID"] }]);
-      console.log([{"question_text" : topics[selectedTopic]["question_text"] , "sID" :topics[selectedTopic]["sID"] }])
+      set_main_question_arr([{ "question_text": topics[selectedTopic]["question_text"], "sID": topics[selectedTopic]["sID"] },{ "question_text": topics[selectedTopic]["question_text"], "sID": topics[selectedTopic]["sID"] }]);
+      console.log([{ "question_text": topics[selectedTopic]["question_text"], "sID": topics[selectedTopic]["sID"] }])
     }
-  },[selectedTopic])
+  }, [selectedTopic])
 
-  const updateQuestion = ()=>{
+  const updateQuestion = () => {
     set_fs_part(next_part);
   }
   return (
     <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
       <div className=" w-[100%] lg:w-[60%]  h-full bg-white rounded-lg shadow-lg p-4 flex flex-col justify-between items-center">
+        {/* <div className='w-full'> */}
         <div className='w-full'>
           <h2 className="text-2xl font-bold  text-left mb-1">{sectionString}</h2>
           <hr className='mb-2'></hr>
-          <div className="space-y-6">
-            <div className='text-left w-full' >
-              {/* {questionNo != 0 && <h3 className="text-lg font-semibold mb-2 text-blue-500">Read out loud the given sentence.</h3>} */}
-              <p className="text-gray-700 text-xl font-medium leading-normal  rounded-lg text-justify ">
-                {instructions}
-              </p>
-            </div>
+        </div>
+
+
+        {/* </div> */}
+
+
+        <div className="w-full flex items-center">
+          <h3 className="text-lg font-semibold mb-2 text-gray-700 mr-4">Please select a topic</h3>
+          <select
+            value={selectedTopic}
+            onChange={(e) => setSelectedTopic(e.target.value)}
+            className="w-[40%]  p-2 border border-gray-300 rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500"
+          >
+            {topics.map((item) => { return (<option key={item['value']} value={item['value']}>{item['Text']}</option>) })}
+          </select>
+        </div>
+
+
+
+        <div className='h-[3%]'></div>
+
+        <div className="space-y-6">
+          <div className='text-left w-full' >
+            {/* {questionNo != 0 && <h3 className="text-lg font-semibold mb-2 text-blue-500">Read out loud the given sentence.</h3>} */}
+            <p className="text-gray-700 text-xl font-medium leading-normal  rounded-lg text-justify ">
+              {instructions}
+            </p>
           </div>
         </div>
 
         <div className="flex-grow"></div>
-        <div className="w-full max-w-md">
-          <h3 className="text-lg font-semibold mb-2 text-gray-700">Please select a topic</h3>
-          <select 
-            value={selectedTopic}
-            onChange={(e) => setSelectedTopic(e.target.value)}
-            className="w-full p-2 border border-gray-300 rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500"
-          >
-           { topics.map((item) => {return (<option key={item['value']} value={item['value']}>{item['Text']}</option>) }) }
-          </select>
-        </div>
-        <div className='h-[10%]'>
 
-        </div>
+
       </div>
       <button
         className={`bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105 mt-4  hover:bg-blue-600`}
         onClick={updateQuestion}
       >
-        Start Assessment 
+        Start Assessment
       </button>
     </main>
   )

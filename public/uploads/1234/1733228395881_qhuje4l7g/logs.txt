@@ -1,7 +1,0 @@
-[2024-12-03T12:22:46.311Z] System - TimeUpdated
-[2024-12-03T12:22:46.312Z] System - {'currentTTSTime': 43.675167, "botSpeechTime": 39.762667, "currentDuration": 3.9125}
-[2024-12-03T12:22:46.312Z] Asked to Stop Recording
-[2024-12-03T12:22:46.312Z] PLAYER - AUDIO COMPLETE - 1
-[2024-12-03T12:22:46.312Z] Bot - finishedSpeaking
-[2024-12-03T12:22:46.583Z] No speech could be recognized.
-[2024-12-03T12:22:46.877Z] Audio uploaded successfully

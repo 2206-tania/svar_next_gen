@@ -1,9 +1,10 @@
 'use client'
 import { useState } from "react";
-import Custom_Conversation from "../fs_new/custom_conversation/page";
-import FS_Instructions from "../fs_new/page";
+// import Custom_Conversation from "../fs_new/custom_conversation/page";
 // import FS_SysReq from "./systemReq/page";
 import Instructions from "../instructions/page";
+import ConversationQuesAns from "./conv/page";
+import FS_Instructions from "../fs_new/page";
 
 export default function QuesAnsConversational({  session_id }) {
 
@@ -26,10 +27,10 @@ export default function QuesAnsConversational({  session_id }) {
             {'value':2, "Text" :"Recent Meal", "sID":2, "question_text":"Describe a memorable meal you had recently?" },
             {'value':3, "Text" :"Favourite Season", "sID":5, "question_text":"What is your favorite season?" },
           ]
-        return <FS_Instructions instructions={fsInstructions} selectedTopic={selectedTopic} setSelectedTopic={setSelectedTopic} set_fs_part={set_fs_part} set_main_question_arr={set_main_question_arr} next_part="Custom_Conversation" topics={topics} sectionString="Section D: Free Speech"   />
+        return <FS_Instructions instructions={fsInstructions} selectedTopic={selectedTopic} setSelectedTopic={setSelectedTopic} set_fs_part={set_fs_part} set_main_question_arr={set_main_question_arr} next_part="ConversationQuesAns" topics={topics} sectionString="Section D: Free Speech"   />
     }
-    else if(fs_part == "Custom_Conversation"){
-        return  <Custom_Conversation  session_id ={session_id}  main_question_arr={main_question_arr} /> 
+    else if(fs_part == "ConversationQuesAns"){
+        return  <ConversationQuesAns  session_id ={session_id}  main_question_arr={main_question_arr} /> 
     }
     
 }
