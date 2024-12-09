@@ -33,7 +33,7 @@ export default function Login({ setSection}) {
                     <hr className='mb-2'></hr>
 
                 </div>
-                <div className='w-full'>
+                <div className='w-full flex justify-center mt-4'>
                     <h3 className="text-lg font-semibold mb-2 text-gray-700 mr-4">Name</h3>
                     <input
                         type="text"
@@ -43,7 +43,7 @@ export default function Login({ setSection}) {
                         onChange={(e) => setUserName(e.target.value)}
                     />
                 </div>
-                <div className='w-full mt-4'>
+                <div className='w-full flex justify-center mt-4'>
                     <h3 className="text-lg font-semibold mb-2 text-gray-700 mr-4">Email</h3>
                     <input
                         type="email"
@@ -54,9 +54,7 @@ export default function Login({ setSection}) {
                     />
                 </div>
                 <div className="flex-grow"></div>
-                <div className="mt-8 mb-4 w-full">
-
-                </div>
+                
                 <ToastContainer />
                 <div className='h-[5%]' ></div>
             </div>
@@ -65,7 +63,7 @@ export default function Login({ setSection}) {
                     }`}
                 onClick={handleSubmit}
             >
-                Start Assessment
+                Next
             </button>
         </main>
     )

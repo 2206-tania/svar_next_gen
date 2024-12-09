@@ -1,0 +1,277 @@
+[2024-12-06T06:53:47.681Z] Interview started for sessionId : 1733468026316_idjwkt5t0
+[2024-12-06T06:53:47.685Z] TURN : ****SPEAKING****
+[2024-12-06T06:53:47.686Z] FIRST QUESTION
+[2024-12-06T06:53:47.686Z] BOT - SPOKE2 - MSG -  What is your favorite way to spend a weekend?
+[2024-12-06T06:53:48.656Z] STARTED RECORDING
+[2024-12-06T06:53:49.427Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T06:53:49.427Z] Bot - speechLoadingEnd
+[2024-12-06T06:53:49.427Z] Bot - startedSpeaking
+[2024-12-06T06:53:49.582Z] synthesis finished
+[2024-12-06T06:53:49.582Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"EDF182493816496ABDD998CC2533EE42","privReason":10,"privAudioData":{},"privAudioDuration":33250000}}}
+[2024-12-06T06:53:52.760Z] Audio completed
+[2024-12-06T06:53:52.762Z] TURN : ****LISTENING****
+[2024-12-06T06:53:52.762Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-06T06:53:52.762Z] Bot - finishedSpeaking
+[2024-12-06T06:53:54.212Z] Audio uploaded successfully
+[2024-12-06T06:53:54.802Z] Recognizing: yeah so
+[2024-12-06T06:53:55.202Z] Recognizing: yeah so i really
+[2024-12-06T06:53:55.409Z] Recognizing: yeah so i really enjoy
+[2024-12-06T06:53:55.803Z] Recognizing: yeah so i really enjoy cooking
+[2024-12-06T06:53:56.007Z] Recognizing: yeah so i really enjoy cooking on my
+[2024-12-06T06:53:56.710Z] Recognizing: yeah so i really enjoy cooking on my weekends
+[2024-12-06T06:53:57.109Z] Recognizing: yeah so i really enjoy cooking on my weekends and i
+[2024-12-06T06:53:57.307Z] Recognizing: yeah so i really enjoy cooking on my weekends and i cook
+[2024-12-06T06:53:57.707Z] Recognizing: yeah so i really enjoy cooking on my weekends and i cook various
+[2024-12-06T06:53:58.019Z] Recognizing: yeah so i really enjoy cooking on my weekends and i cook various south
+[2024-12-06T06:53:58.411Z] Recognizing: yeah so i really enjoy cooking on my weekends and i cook various south indian
+[2024-12-06T06:53:58.612Z] Recognizing: yeah so i really enjoy cooking on my weekends and i cook various south indian dishes includ
+[2024-12-06T06:53:59.014Z] Recognizing: yeah so i really enjoy cooking on my weekends and i cook various south indian dishes including
+[2024-12-06T06:53:59.207Z] Recognizing: yeah so i really enjoy cooking on my weekends and i cook various south indian dishes including sambal
+[2024-12-06T06:53:59.287Z] Audio uploaded successfully
+[2024-12-06T06:53:59.610Z] Recognizing: yeah so i really enjoy cooking on my weekends and i cook various south indian dishes including sambal and
+[2024-12-06T06:53:59.911Z] Recognizing: yeah so i really enjoy cooking on my weekends and i cook various south indian dishes including sambal and idli
+[2024-12-06T06:54:00.312Z] Recognizing: yeah so i really enjoy cooking on my weekends and i cook various south indian dishes including sambal and idli and
+[2024-12-06T06:54:00.512Z] Recognizing: yeah so i really enjoy cooking on my weekends and i cook various south indian dishes including sambal and idli and i
+[2024-12-06T06:54:00.909Z] Recognizing: yeah so i really enjoy cooking on my weekends and i cook various south indian dishes including sambal and idli and i served
+[2024-12-06T06:54:01.215Z] Recognizing: yeah so i really enjoy cooking on my weekends and i cook various south indian dishes including sambal and idli and i serve those
+[2024-12-06T06:54:01.612Z] Recognizing: yeah so i really enjoy cooking on my weekends and i cook various south indian dishes including sambal and idli and i served with my friends
+[2024-12-06T06:54:02.433Z] Recognized: Yeah, so I really enjoy cooking on my weekends and I cook various South Indian dishes, including sambal and idli, and I serve those.
+[2024-12-06T06:54:04.324Z] Audio uploaded successfully
+[2024-12-06T06:54:04.619Z] TURN : ****SPEAKING****
+[2024-12-06T06:54:04.619Z] last_response_remaining_time19000
+[2024-12-06T06:54:04.619Z] BOT - SPOKE2 - MSG - Okay, Thank you for reply. 
+[2024-12-06T06:54:04.619Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"What is your favorite way to spend a weekend?","response":" Yeah, so I really enjoy cooking on my weekends and I cook various South Indian dishes, including sambal and idli, and I serve those.","question_type":"main_question","current_state":"freeSpeech.1.question.1","is_last":"false","turn":1,"test_form":"free_speech"}
+[2024-12-06T06:54:04.619Z] question Number : 1, stageIndexRef: 0 
+[2024-12-06T06:54:04.620Z] Api request count: 0
+[2024-12-06T06:54:06.016Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T06:54:06.016Z] Bot - speechLoadingEnd
+[2024-12-06T06:54:06.016Z] Bot - startedSpeaking
+[2024-12-06T06:54:06.146Z] synthesis finished
+[2024-12-06T06:54:06.146Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"6ECC52725116460CA7173B065CBCD8D7","privReason":10,"privAudioData":{},"privAudioDuration":28750000}}}
+[2024-12-06T06:54:06.937Z] api response is : {"final_status":"failed","partial_speech":"Thank you for your input but can you please elaborate on your response?","output":"What is your favorite way to spend a weekend?","time_taken":1.6883749961853027,"CandidateID":"42003","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"What is your favorite way to spend a weekend?","response":" Yeah, so I really enjoy cooking on my weekends and I cook various South Indian dishes, including sambal and idli, and I serve those.","question_type":"main_question","current_state":"freeSpeech.1.question.1","is_last":"false","turn":1,"test_form":"free_speech"}
+[2024-12-06T06:54:08.880Z] Audio completed
+[2024-12-06T06:54:08.880Z] BOT - SPOKE2 - MSG - Thank you for your input but can you please elaborate on your response? What is your favorite way to spend a weekend?
+[2024-12-06T06:54:09.230Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T06:54:09.230Z] Bot - speechLoadingEnd
+[2024-12-06T06:54:09.230Z] Bot - startedSpeaking
+[2024-12-06T06:54:09.308Z] Audio uploaded successfully
+[2024-12-06T06:54:09.646Z] synthesis finished
+[2024-12-06T06:54:09.646Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"94424996D14B4A85A21720A2BE418FCB","privReason":10,"privAudioData":{},"privAudioDuration":79250000}}}
+[2024-12-06T06:54:14.374Z] Audio uploaded successfully
+[2024-12-06T06:54:17.201Z] Audio completed
+[2024-12-06T06:54:17.201Z] TURN : ****LISTENING****
+[2024-12-06T06:54:17.201Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-06T06:54:17.201Z] Bot - finishedSpeaking
+[2024-12-06T06:54:18.707Z] Recognizing: yeah my
+[2024-12-06T06:54:19.224Z] Recognizing: yeah my favor
+[2024-12-06T06:54:19.315Z] Recognizing: yeah my favorite
+[2024-12-06T06:54:19.385Z] Audio uploaded successfully
+[2024-12-06T06:54:19.909Z] Recognizing: yeah my favorite on my
+[2024-12-06T06:54:20.012Z] Recognizing: yeah my favorite on my weekends
+[2024-12-06T06:54:20.307Z] Recognizing: yeah my favorite on my weekends i
+[2024-12-06T06:54:20.524Z] Recognizing: yeah my favorite on my weekends i usually
+[2024-12-06T06:54:20.607Z] Recognizing: yeah my favorite on my weekends i usually do
+[2024-12-06T06:54:20.909Z] Recognizing: yeah my favorite on my weekends i usually do cooking
+[2024-12-06T06:54:21.210Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i
+[2024-12-06T06:54:21.608Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know
+[2024-12-06T06:54:21.908Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook
+[2024-12-06T06:54:22.410Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens
+[2024-12-06T06:54:22.926Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger
+[2024-12-06T06:54:23.112Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and
+[2024-12-06T06:54:24.113Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i
+[2024-12-06T06:54:24.417Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve
+[2024-12-06T06:54:24.512Z] Audio uploaded successfully
+[2024-12-06T06:54:24.714Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those
+[2024-12-06T06:54:25.009Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dis
+[2024-12-06T06:54:25.117Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my
+[2024-12-06T06:54:25.413Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends
+[2024-12-06T06:54:25.512Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and
+[2024-12-06T06:54:25.729Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family
+[2024-12-06T06:54:26.116Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we
+[2024-12-06T06:54:26.318Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually
+[2024-12-06T06:54:27.020Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat
+[2024-12-06T06:54:27.420Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those
+[2024-12-06T06:54:27.725Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together
+[2024-12-06T06:54:28.226Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and
+[2024-12-06T06:54:28.626Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we
+[2024-12-06T06:54:28.815Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit
+[2024-12-06T06:54:29.315Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit and
+[2024-12-06T06:54:29.392Z] Audio uploaded successfully
+[2024-12-06T06:54:29.520Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh
+[2024-12-06T06:54:30.121Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and you
+[2024-12-06T06:54:30.223Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and you know
+[2024-12-06T06:54:30.520Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and you know it's
+[2024-12-06T06:54:30.826Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and you know it's really
+[2024-12-06T06:54:30.927Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and you know it's really happening
+[2024-12-06T06:54:31.427Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and you know it's really happening and
+[2024-12-06T06:54:31.918Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and you know it's really happening and it's
+[2024-12-06T06:54:32.028Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and you know it's really happening and it's really
+[2024-12-06T06:54:32.725Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and you know it's really happening and it's really stress
+[2024-12-06T06:54:33.323Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and you know it's really happening and it's really stress bust
+[2024-12-06T06:54:33.422Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and you know it's really happening and it's really stress buster for me
+[2024-12-06T06:54:34.020Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and you know it's really happening and it's really stress buster for me so
+[2024-12-06T06:54:34.119Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and you know it's really happening and it's really stress buster for me so yeah
+[2024-12-06T06:54:34.727Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and you know it's really happening and it's really stress buster for me so yeah that's how
+[2024-12-06T06:54:34.845Z] Audio uploaded successfully
+[2024-12-06T06:54:35.224Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and you know it's really happening and it's really stress buster for me so yeah that's how i
+[2024-12-06T06:54:35.620Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and you know it's really happening and it's really stress buster for me so yeah that's how i spend
+[2024-12-06T06:54:36.029Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and you know it's really happening and it's really stress buster for me so yeah that's how i spend my weekends
+[2024-12-06T06:54:37.043Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and you know it's really happening and it's really stress buster for me so yeah that's how i spend my weekends so
+[2024-12-06T06:54:37.932Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and you know it's really happening and it's really stress buster for me so yeah that's how i spend my weekends so yeah
+[2024-12-06T06:54:38.235Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and you know it's really happening and it's really stress buster for me so yeah that's how i spend my weekends so yeah that
+[2024-12-06T06:54:38.328Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and you know it's really happening and it's really stress buster for me so yeah that's how i spend my weekends so yeah that's
+[2024-12-06T06:54:38.466Z] Recognizing: yeah my favorite on my weekends i usually do cooking and i you know cook aliens hamburger and i serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and you know it's really happening and it's really stress buster for me so yeah that's how i spend my weekends so yeah that's all
+[2024-12-06T06:54:39.781Z] Recognized: Yeah, my favorite. On my weekends, I usually do cooking and I, you know, cook Aliens hamburger and I serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and, you know, it's really happening and it's really stress Buster for me. So yeah, that's how I spend my weekends. So yeah, that's all.
+[2024-12-06T06:54:39.835Z] Audio uploaded successfully
+[2024-12-06T06:54:41.467Z] TURN : ****SPEAKING****
+[2024-12-06T06:54:41.467Z] last_response_remaining_time6000
+[2024-12-06T06:54:41.467Z] BOT - SPOKE2 - MSG - All right!! I appreciate your response 
+[2024-12-06T06:54:41.468Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"What is your favorite way to spend a weekend?","response":" Yeah, my favorite. On my weekends, I usually do cooking and I, you know, cook Aliens hamburger and I serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and, you know, it's really happening and it's really stress Buster for me. So yeah, that's how I spend my weekends. So yeah, that's all.","question_type":"main_question","current_state":"freeSpeech.1.question.1","is_last":"false","turn":2,"test_form":"free_speech"}
+[2024-12-06T06:54:41.468Z] question Number : 1, stageIndexRef: 0 
+[2024-12-06T06:54:41.468Z] Api request count: 0
+[2024-12-06T06:54:41.802Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T06:54:41.803Z] Bot - speechLoadingEnd
+[2024-12-06T06:54:41.803Z] Bot - startedSpeaking
+[2024-12-06T06:54:42.088Z] synthesis finished
+[2024-12-06T06:54:42.088Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"7FDD030EE6B54E2E9E0B1ED13705A2BD","privReason":10,"privAudioData":{},"privAudioDuration":44500000}}}
+[2024-12-06T06:54:44.392Z] Audio uploaded successfully
+[2024-12-06T06:54:46.311Z] Audio completed
+[2024-12-06T06:54:47.064Z] api response is : {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"What is your favorite way to spend a weekend?","response":" Yeah, my favorite. On my weekends, I usually do cooking and I, you know, cook Aliens hamburger and I serve those dishes to my friends and family and we usually eat those dishes together and we sit and laugh and, you know, it's really happening and it's really stress Buster for me. So yeah, that's how I spend my weekends. So yeah, that's all.","question_type":"main_question","current_state":"freeSpeech.1.question.1","is_last":"false","turn":2,"test_form":"free_speech","output":"How do you balance chores and leisure on the weekend.","final_status":"success","time_taken":4.986642360687256}
+[2024-12-06T06:54:47.064Z] BOT - SPOKE2 - MSG -  How do you balance chores and leisure on the weekend.
+[2024-12-06T06:54:47.543Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T06:54:47.543Z] Bot - speechLoadingEnd
+[2024-12-06T06:54:47.543Z] Bot - startedSpeaking
+[2024-12-06T06:54:47.595Z] synthesis finished
+[2024-12-06T06:54:47.595Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"B61BBE40C3B141DB9B283817033EB171","privReason":10,"privAudioData":{},"privAudioDuration":37000000}}}
+[2024-12-06T06:54:49.496Z] Audio uploaded successfully
+[2024-12-06T06:54:51.296Z] Audio completed
+[2024-12-06T06:54:51.296Z] TURN : ****LISTENING****
+[2024-12-06T06:54:51.297Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-06T06:54:51.297Z] Bot - finishedSpeaking
+[2024-12-06T06:54:53.313Z] Recognizing: uh yeah so
+[2024-12-06T06:54:53.915Z] Recognizing: yeah so
+[2024-12-06T06:54:54.309Z] Recognizing: uh yeah so uh uh
+[2024-12-06T06:54:54.494Z] Audio uploaded successfully
+[2024-12-06T06:54:54.507Z] Recognizing: uh yeah so uh uh if
+[2024-12-06T06:54:55.208Z] Recognizing: uh yeah so uh uh if there are you know
+[2024-12-06T06:54:55.608Z] Recognizing: uh yeah so uh uh if there are you know any
+[2024-12-06T06:54:55.817Z] Recognizing: uh yeah so uh uh if there are you know any high
+[2024-12-06T06:54:56.209Z] Recognizing: uh yeah so uh uh if there are you know any high priority
+[2024-12-06T06:54:56.517Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh
+[2024-12-06T06:54:56.809Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task
+[2024-12-06T06:54:57.114Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need
+[2024-12-06T06:54:57.515Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do
+[2024-12-06T06:54:57.713Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i
+[2024-12-06T06:54:58.114Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do
+[2024-12-06T06:54:58.718Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then
+[2024-12-06T06:54:58.816Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do
+[2024-12-06T06:54:59.015Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those
+[2024-12-06T06:54:59.424Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks
+[2024-12-06T06:54:59.567Z] Audio uploaded successfully
+[2024-12-06T06:54:59.744Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier
+[2024-12-06T06:55:00.018Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier in my
+[2024-12-06T06:55:00.619Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier in my weeke
+[2024-12-06T06:55:00.743Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier in my weekends
+[2024-12-06T06:55:00.917Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier in my weekends and after
+[2024-12-06T06:55:01.316Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier in my weekends and after that i
+[2024-12-06T06:55:01.621Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier in my weekends and after that i do
+[2024-12-06T06:55:02.020Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier in my weekends and after that i do those
+[2024-12-06T06:55:02.224Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier in my weekends and after that i do those tasks
+[2024-12-06T06:55:02.629Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier in my weekends and after that i do those tasks after
+[2024-12-06T06:55:03.132Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier in my weekends and after that i do those tasks after i
+[2024-12-06T06:55:03.517Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier in my weekends and after that i do those tasks after i mostly
+[2024-12-06T06:55:04.120Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier in my weekends and after that i do those tasks after i mostly my
+[2024-12-06T06:55:04.498Z] Audio uploaded successfully
+[2024-12-06T06:55:04.532Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier in my weekends and after that i do those tasks after i mostly my time is
+[2024-12-06T06:55:04.832Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier in my weekends and after that i do those tasks after i mostly my time is for
+[2024-12-06T06:55:05.219Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier in my weekends and after that i do those tasks after i mostly my time is for leisure
+[2024-12-06T06:55:05.426Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier in my weekends and after that i do those tasks after i mostly my time is for leisure so yeah
+[2024-12-06T06:55:05.833Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier in my weekends and after that i do those tasks after i mostly my time is for leisure so yeah uh
+[2024-12-06T06:55:06.725Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier in my weekends and after that i do those tasks after i mostly my time is for leisure so yeah uh my major
+[2024-12-06T06:55:07.124Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier in my weekends and after that i do those tasks after i mostly my time is for leisure so yeah uh my major time goes
+[2024-12-06T06:55:07.328Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier in my weekends and after that i do those tasks after i mostly my time is for leisure so yeah uh my major time goes in the
+[2024-12-06T06:55:07.728Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier in my weekends and after that i do those tasks after i mostly my time is for leisure so yeah uh my major time goes in the leisure
+[2024-12-06T06:55:08.027Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier in my weekends and after that i do those tasks after i mostly my time is for leisure so yeah uh my major time goes in the leisure activities
+[2024-12-06T06:55:08.426Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier in my weekends and after that i do those tasks after i mostly my time is for leisure so yeah uh my major time goes in the leisure activities on my
+[2024-12-06T06:55:08.626Z] Recognizing: uh yeah so uh uh if there are you know any high priority uh task that i need to do that i do uh then i do those tasks earlier in my weekends and after that i do those tasks after i mostly my time is for leisure so yeah uh my major time goes in the leisure activities on my weekends
+[2024-12-06T06:55:09.514Z] Audio uploaded successfully
+[2024-12-06T06:55:10.360Z] Recognized: Uh, yeah. So, uh, uh, if there are, you know, any high priority, uh, task that I need to do that I do, then I do those tasks earlier in my weekends and after that I do those tasks after I mostly my time is for leisure. So yeah, uh, my major time goes in the leisure activities on my weekends.
+[2024-12-06T06:55:11.626Z] TURN : ****SPEAKING****
+[2024-12-06T06:55:11.626Z] last_response_remaining_time10000
+[2024-12-06T06:55:11.626Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"How do you balance chores and leisure on the weekend.","response":" Uh, yeah. So, uh, uh, if there are, you know, any high priority, uh, task that I need to do that I do, then I do those tasks earlier in my weekends and after that I do those tasks after I mostly my time is for leisure. So yeah, uh, my major time goes in the leisure activities on my weekends.","question_type":"followup_question","current_state":"freeSpeech.1.followup.1","is_last":"false","turn":1,"test_form":"free_speech"}
+[2024-12-06T06:55:11.626Z] question Number : 1, stageIndexRef: 1 
+[2024-12-06T06:55:11.626Z] Api request count: 0
+[2024-12-06T06:55:14.499Z] Audio uploaded successfully
+[2024-12-06T06:55:17.893Z] api response is : {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"How do you balance chores and leisure on the weekend.","response":" Uh, yeah. So, uh, uh, if there are, you know, any high priority, uh, task that I need to do that I do, then I do those tasks earlier in my weekends and after that I do those tasks after I mostly my time is for leisure. So yeah, uh, my major time goes in the leisure activities on my weekends.","question_type":"followup_question","current_state":"freeSpeech.1.followup.1","is_last":"false","turn":1,"test_form":"free_speech","output":"Do you prefer spending weekends alone or with others.","final_status":"success","time_taken":5.63429856300354}
+[2024-12-06T06:55:17.893Z] BOT - SPOKE2 - MSG -  Do you prefer spending weekends alone or with others.
+[2024-12-06T06:55:18.438Z] synthesis finished
+[2024-12-06T06:55:18.438Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"F51D0260211F4BFABCFDC616B8AA9D0F","privReason":10,"privAudioData":{},"privAudioDuration":41750000}}}
+[2024-12-06T06:55:18.444Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T06:55:18.445Z] Bot - speechLoadingEnd
+[2024-12-06T06:55:18.445Z] Bot - startedSpeaking
+[2024-12-06T06:55:19.797Z] Audio uploaded successfully
+[2024-12-06T06:55:22.651Z] Audio completed
+[2024-12-06T06:55:22.651Z] TURN : ****LISTENING****
+[2024-12-06T06:55:22.651Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-06T06:55:22.651Z] Bot - finishedSpeaking
+[2024-12-06T06:55:24.412Z] Recognizing: alone
+[2024-12-06T06:55:24.412Z] Recognized: Alone.
+[2024-12-06T06:55:24.503Z] Audio uploaded successfully
+[2024-12-06T06:55:27.414Z] TURN : ****SPEAKING****
+[2024-12-06T06:55:27.414Z] last_response_remaining_time26000
+[2024-12-06T06:55:27.415Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"Do you prefer spending weekends alone or with others.","response":" Alone.","question_type":"followup_question","current_state":"freeSpeech.1.followup.2","is_last":"true","turn":1,"test_form":"free_speech"}
+[2024-12-06T06:55:27.415Z] question Number : 1, stageIndexRef: 2 
+[2024-12-06T06:55:27.415Z] Api request count: 0
+[2024-12-06T06:55:28.810Z] Recognizing: alone
+[2024-12-06T06:55:28.810Z] ****USER BARGED IN****
+[2024-12-06T06:55:28.810Z] TURN : ****LISTENING****
+[2024-12-06T06:55:28.811Z] Bot - stopSpeaking
+[2024-12-06T06:55:28.811Z] System - {'prevTTSTime': 23.378667}
+[2024-12-06T06:55:28.811Z] System - {'currentTTSTime': 23.378667, "botSpeechTime": null, "currentDuration": 0}
+[2024-12-06T06:55:29.042Z] Recognized: Alone.
+[2024-12-06T06:55:29.295Z] api response is : {"final_status":"success","partial_speech":null,"output":null,"time_taken":1.245572805404663,"CandidateID":"42003","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"Do you prefer spending weekends alone or with others.","response":" Alone.","question_type":"followup_question","current_state":"freeSpeech.1.followup.2","is_last":"true","turn":1,"test_form":"free_speech"}
+[2024-12-06T06:55:29.295Z] IGNORING API RESPONSE BECAUSE OF BARGEIN
+[2024-12-06T06:55:29.521Z] Audio uploaded successfully
+[2024-12-06T06:55:33.811Z] TURN : ****SPEAKING****
+[2024-12-06T06:55:33.811Z] last_response_remaining_time22000
+[2024-12-06T06:55:33.811Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"Do you prefer spending weekends alone or with others.","response":" Alone. Alone.","question_type":"followup_question","current_state":"freeSpeech.1.followup.2","is_last":"true","turn":1,"test_form":"free_speech"}
+[2024-12-06T06:55:33.811Z] question Number : 1, stageIndexRef: 2 
+[2024-12-06T06:55:33.811Z] Api request count: 0
+[2024-12-06T06:55:34.224Z] Recognizing: i
+[2024-12-06T06:55:34.224Z] ****USER BARGED IN****
+[2024-12-06T06:55:34.224Z] TURN : ****LISTENING****
+[2024-12-06T06:55:34.225Z] Bot - stopSpeaking
+[2024-12-06T06:55:34.225Z] System - {'prevTTSTime': 0}
+[2024-12-06T06:55:34.225Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-06T06:55:34.626Z] Audio uploaded successfully
+[2024-12-06T06:55:34.825Z] Recognizing: i prefer
+[2024-12-06T06:55:35.126Z] Recognizing: i prefer spending
+[2024-12-06T06:55:35.425Z] Recognizing: i prefer spending weekends alone
+[2024-12-06T06:55:36.051Z] api response is : {"final_status":"success","partial_speech":null,"output":null,"time_taken":1.2208926677703857,"CandidateID":"42003","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"Do you prefer spending weekends alone or with others.","response":" Alone. Alone.","question_type":"followup_question","current_state":"freeSpeech.1.followup.2","is_last":"true","turn":1,"test_form":"free_speech"}
+[2024-12-06T06:55:36.051Z] IGNORING API RESPONSE BECAUSE OF BARGEIN
+[2024-12-06T06:55:36.443Z] Recognized: I prefer spending weekends alone.
+[2024-12-06T06:55:38.425Z] TURN : ****SPEAKING****
+[2024-12-06T06:55:38.426Z] last_response_remaining_time18000
+[2024-12-06T06:55:38.426Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"Do you prefer spending weekends alone or with others.","response":" Alone. Alone. I prefer spending weekends alone.","question_type":"followup_question","current_state":"freeSpeech.1.followup.2","is_last":"true","turn":1,"test_form":"free_speech"}
+[2024-12-06T06:55:38.426Z] question Number : 1, stageIndexRef: 2 
+[2024-12-06T06:55:38.426Z] Api request count: 0
+[2024-12-06T06:55:39.541Z] Audio uploaded successfully
+[2024-12-06T06:55:40.082Z] api response is : {"final_status":"success","partial_speech":null,"output":null,"time_taken":1.2617735862731934,"CandidateID":"42003","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"Do you prefer spending weekends alone or with others.","response":" Alone. Alone. I prefer spending weekends alone.","question_type":"followup_question","current_state":"freeSpeech.1.followup.2","is_last":"true","turn":1,"test_form":"free_speech"}
+[2024-12-06T06:55:40.082Z] BOT - SPOKE2 - MSG - This concludes this section of the test. Thank you for your responses. 
+[2024-12-06T06:55:41.521Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T06:55:41.521Z] Bot - speechLoadingEnd
+[2024-12-06T06:55:41.521Z] Bot - startedSpeaking
+[2024-12-06T06:55:41.853Z] synthesis finished
+[2024-12-06T06:55:41.854Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"812EEAA10C1549EF891DA7480A3051A3","privReason":10,"privAudioData":{},"privAudioDuration":60500000}}}
+[2024-12-06T06:55:44.585Z] Audio uploaded successfully
+[2024-12-06T06:55:45.637Z] Recognized: Tumir.
+[2024-12-06T06:55:47.570Z] Audio completed
+[2024-12-06T06:55:47.571Z] Bot - stopSpeaking
+[2024-12-06T06:55:47.571Z] System - {'prevTTSTime': 6.009473}
+[2024-12-06T06:55:47.571Z] System - TimeUpdated
+[2024-12-06T06:55:47.571Z] System - {'currentTTSTime': 6.05, "botSpeechTime": 0, "currentDuration": 6.05}
+[2024-12-06T06:55:47.571Z] Asked to Stop Recording
+[2024-12-06T06:55:47.572Z] PLAYER - AUDIO COMPLETE - 1
+[2024-12-06T06:55:47.572Z] Bot - finishedSpeaking
+[2024-12-06T06:55:47.898Z] No speech could be recognized.
+[2024-12-06T06:55:48.819Z] Audio uploaded successfully

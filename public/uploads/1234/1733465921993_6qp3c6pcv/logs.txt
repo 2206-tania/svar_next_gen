@@ -1,0 +1,290 @@
+[2024-12-06T06:20:53.129Z] Interview started for sessionId : 1733465921993_6qp3c6pcv
+[2024-12-06T06:20:53.141Z] TURN : ****SPEAKING****
+[2024-12-06T06:20:53.141Z] FIRST QUESTION
+[2024-12-06T06:20:53.142Z] BOT - SPOKE2 - MSG - Hello, my name is Emily, and I will be your examiner for this part of the test. Please make sure to follow the given instructions carefully throughout the test. Now, I will ask you the first question. What is your favorite season?
+[2024-12-06T06:20:56.073Z] synthesis finished
+[2024-12-06T06:20:56.073Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"AC6C1C32A0D14538B10B79C436DD9B51","privReason":10,"privAudioData":{},"privAudioDuration":175000000}}}
+[2024-12-06T06:20:56.540Z] STARTED RECORDING
+[2024-12-06T06:20:56.678Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T06:20:56.678Z] Bot - speechLoadingEnd
+[2024-12-06T06:20:56.678Z] Bot - startedSpeaking
+[2024-12-06T06:21:02.948Z] Audio uploaded successfully
+[2024-12-06T06:21:07.262Z] Audio uploaded successfully
+[2024-12-06T06:21:12.470Z] Audio uploaded successfully
+[2024-12-06T06:21:13.262Z] No speech could be recognized.
+[2024-12-06T06:21:13.271Z] No speech could be recognized.
+[2024-12-06T06:21:14.756Z] Audio completed
+[2024-12-06T06:21:14.756Z] TURN : ****THINKING****
+[2024-12-06T06:21:14.757Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-06T06:21:14.757Z] Bot - finishedSpeaking
+[2024-12-06T06:21:17.473Z] Audio uploaded successfully
+[2024-12-06T06:21:18.521Z] Recognizing: my favorite
+[2024-12-06T06:21:18.921Z] Recognizing: my favorite season is
+[2024-12-06T06:21:19.019Z] Recognizing: my favorite season is winter
+[2024-12-06T06:21:19.387Z] Recognized: My favorite season is winter.
+[2024-12-06T06:21:19.758Z] TURN : ****LISTENING****
+[2024-12-06T06:21:22.565Z] Audio uploaded successfully
+[2024-12-06T06:21:24.749Z] Recognizing: my
+[2024-12-06T06:21:25.322Z] Recognizing: my favorite season is
+[2024-12-06T06:21:26.123Z] Recognizing: my favorite season is winter and
+[2024-12-06T06:21:26.542Z] Recognizing: my favorite season is winter and i really
+[2024-12-06T06:21:27.223Z] Recognizing: my favorite season is winter and i really enjoy in
+[2024-12-06T06:21:27.423Z] Recognizing: my favorite season is winter and i really enjoy in winter
+[2024-12-06T06:21:27.514Z] Audio uploaded successfully
+[2024-12-06T06:21:28.123Z] Recognizing: my favorite season is winter and i really enjoy in winter and
+[2024-12-06T06:21:28.429Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know
+[2024-12-06T06:21:29.238Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really
+[2024-12-06T06:21:29.321Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i
+[2024-12-06T06:21:29.721Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy
+[2024-12-06T06:21:30.027Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i
+[2024-12-06T06:21:30.523Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy
+[2024-12-06T06:21:30.922Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends
+[2024-12-06T06:21:31.123Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for
+[2024-12-06T06:21:31.425Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing
+[2024-12-06T06:21:31.737Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my
+[2024-12-06T06:21:32.132Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends
+[2024-12-06T06:21:32.471Z] Audio uploaded successfully
+[2024-12-06T06:21:33.027Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and
+[2024-12-06T06:21:33.324Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i
+[2024-12-06T06:21:33.723Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm
+[2024-12-06T06:21:33.928Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm clothes and
+[2024-12-06T06:21:34.347Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm clothes and its
+[2024-12-06T06:21:34.731Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm clothes and it's really
+[2024-12-06T06:21:35.031Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm clothes and its really happening for me
+[2024-12-06T06:21:35.728Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm clothes and its really happening for me so
+[2024-12-06T06:21:35.938Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm clothes and its really happening for me so yeah
+[2024-12-06T06:21:37.036Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm clothes and its really happening for me so yeah so
+[2024-12-06T06:21:37.230Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm clothes and its really happening for me so yeah so winters
+[2024-12-06T06:21:37.388Z] Audio uploaded successfully
+[2024-12-06T06:21:37.639Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm clothes and its really happening for me so yeah so winters are
+[2024-12-06T06:21:37.939Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm clothes and its really happening for me so yeah so winters are really
+[2024-12-06T06:21:38.538Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm clothes and its really happening for me so yeah so winters are really helpful
+[2024-12-06T06:21:39.137Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm clothes and its really happening for me so yeah so winters are really helpful and
+[2024-12-06T06:21:39.834Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm clothes and its really happening for me so yeah so winters are really helpful and uh you
+[2024-12-06T06:21:39.939Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm clothes and its really happening for me so yeah so winters are really helpful and uh you know
+[2024-12-06T06:21:40.338Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm clothes and its really happening for me so yeah so winters are really helpful and uh you know we do
+[2024-12-06T06:21:40.536Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm clothes and its really happening for me so yeah so winters are really helpful and uh you know we do not
+[2024-12-06T06:21:40.962Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm clothes and its really happening for me so yeah so winters are really helpful and uh you know we do not have
+[2024-12-06T06:21:41.243Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm clothes and its really happening for me so yeah so winters are really helpful and uh you know we do not have to
+[2024-12-06T06:21:41.540Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm clothes and its really happening for me so yeah so winters are really helpful and uh you know we do not have to wear many
+[2024-12-06T06:21:42.355Z] Audio uploaded successfully
+[2024-12-06T06:21:42.837Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm clothes and its really happening for me so yeah so winters are really helpful and uh you know we do not have to wear many umm things
+[2024-12-06T06:21:43.541Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm clothes and its really happening for me so yeah so winters are really helpful and uh you know we do not have to wear many umm things and
+[2024-12-06T06:21:44.244Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm clothes and its really happening for me so yeah so winters are really helpful and uh you know we do not have to wear many umm things and uh we do not
+[2024-12-06T06:21:44.541Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm clothes and its really happening for me so yeah so winters are really helpful and uh you know we do not have to wear many umm things and uh we do not have
+[2024-12-06T06:21:45.042Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know we really i enjoy i enjoy my friends i go for outing with my friends i and i wear warm clothes and its really happening for me so yeah so winters are really helpful and uh you know we do not have to wear many umm things and uh we do not have to
+[2024-12-06T06:21:46.098Z] Recognized: My favorite season is winter and I really enjoy in winter and you know, we really, I enjoy, I enjoy my friends. I go for outing with my friends. I and I wear warm clothes and it's really happening for me. So yeah, so winters are really helpful and uh, you know, we do not have to wear many umm, things and uh, we do not have to.
+[2024-12-06T06:21:47.622Z] Audio uploaded successfully
+[2024-12-06T06:21:48.044Z] TURN : ****SPEAKING****
+[2024-12-06T06:21:48.046Z] BOT - SPOKE2 - MSG - Alright, your time to speak is up. 
+[2024-12-06T06:21:48.048Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":5,"section":"freeSpeech.1","question":"What is your favorite season?","response":" My favorite season is winter and I really enjoy in winter and you know, we really, I enjoy, I enjoy my friends. I go for outing with my friends. I and I wear warm clothes and it's really happening for me. So yeah, so winters are really helpful and uh, you know, we do not have to wear many umm, things and uh, we do not have to.","question_type":"main_question","current_state":"freeSpeech.1.question.1","is_last":"false","turn":1,"test_form":"free_speech"}
+[2024-12-06T06:21:48.048Z] question Number : 1, stageIndexRef: 0 
+[2024-12-06T06:21:48.050Z] Api request count: 0
+[2024-12-06T06:21:49.714Z] synthesis finished
+[2024-12-06T06:21:49.715Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"CF03F3EF26424167BD2ADBD1635525E1","privReason":10,"privAudioData":{},"privAudioDuration":32250000}}}
+[2024-12-06T06:21:49.759Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T06:21:49.759Z] Bot - speechLoadingEnd
+[2024-12-06T06:21:49.759Z] Bot - startedSpeaking
+[2024-12-06T06:21:52.527Z] Audio uploaded successfully
+[2024-12-06T06:21:53.007Z] Audio completed
+[2024-12-06T06:21:55.438Z] api response is : {"CandidateID":"42003","moduleID":"1234","sID":5,"section":"freeSpeech.1","question":"What is your favorite season?","response":" My favorite season is winter and I really enjoy in winter and you know, we really, I enjoy, I enjoy my friends. I go for outing with my friends. I and I wear warm clothes and it's really happening for me. So yeah, so winters are really helpful and uh, you know, we do not have to wear many umm, things and uh, we do not have to.","question_type":"main_question","current_state":"freeSpeech.1.question.1","is_last":"false","turn":1,"test_form":"free_speech","output":"Are there any specific traditions  you look forward to in this season?","final_status":"success","time_taken":5.650131464004517}
+[2024-12-06T06:21:55.438Z] BOT - SPOKE2 - MSG -  Are there any specific traditions  you look forward to in this season?
+[2024-12-06T06:21:55.844Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T06:21:55.844Z] Bot - speechLoadingEnd
+[2024-12-06T06:21:55.844Z] Bot - startedSpeaking
+[2024-12-06T06:21:56.140Z] synthesis finished
+[2024-12-06T06:21:56.140Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"0B2B06F400C24380B9AC063A2E43E798","privReason":10,"privAudioData":{},"privAudioDuration":47250000}}}
+[2024-12-06T06:21:57.646Z] Audio uploaded successfully
+[2024-12-06T06:22:00.587Z] Audio completed
+[2024-12-06T06:22:00.587Z] TURN : ****LISTENING****
+[2024-12-06T06:22:00.592Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-06T06:22:00.592Z] Bot - finishedSpeaking
+[2024-12-06T06:22:02.429Z] Audio uploaded successfully
+[2024-12-06T06:22:02.758Z] Recognizing: uh yes
+[2024-12-06T06:22:03.342Z] Recognizing: uh yes in my culture
+[2024-12-06T06:22:04.637Z] Recognizing: uh yes in my culture there are
+[2024-12-06T06:22:04.837Z] Recognizing: uh yes in my culture there are many
+[2024-12-06T06:22:05.070Z] Recognizing: uh yes in my culture there are many specific traditions
+[2024-12-06T06:22:05.239Z] Recognizing: uh yes in my culture there are many specific traditions that i do
+[2024-12-06T06:22:05.636Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow
+[2024-12-06T06:22:07.039Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow and
+[2024-12-06T06:22:07.136Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow and specifically
+[2024-12-06T06:22:07.431Z] Audio uploaded successfully
+[2024-12-06T06:22:07.742Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow and specifically there is a
+[2024-12-06T06:22:07.937Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow and specifically there is a festival
+[2024-12-06T06:22:08.539Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow and specifically there is a festival called
+[2024-12-06T06:22:08.946Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow and specifically there is a festival called called
+[2024-12-06T06:22:09.244Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow and specifically there is a festival called called lohri
+[2024-12-06T06:22:09.642Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow and specifically there is a festival called called lohri so
+[2024-12-06T06:22:09.838Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow and specifically there is a festival called called lohri so we
+[2024-12-06T06:22:10.238Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow and specifically there is a festival called called lohri so we usually
+[2024-12-06T06:22:10.540Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow and specifically there is a festival called called lohri so we usually celebrate
+[2024-12-06T06:22:10.837Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow and specifically there is a festival called called lohri so we usually celebrate that in
+[2024-12-06T06:22:11.137Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow and specifically there is a festival called called lohri so we usually celebrate that in january
+[2024-12-06T06:22:11.943Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow and specifically there is a festival called called lohri so we usually celebrate that in january and you know
+[2024-12-06T06:22:12.477Z] Audio uploaded successfully
+[2024-12-06T06:22:12.540Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow and specifically there is a festival called called lohri so we usually celebrate that in january and you know uh we
+[2024-12-06T06:22:12.941Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow and specifically there is a festival called called lohri so we usually celebrate that in january and you know uh we usually
+[2024-12-06T06:22:13.839Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow and specifically there is a festival called called lohri so we usually celebrate that in january and you know uh we usually share
+[2024-12-06T06:22:14.154Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow and specifically there is a festival called called lohri so we usually celebrate that in january and you know uh we usually share uh
+[2024-12-06T06:22:14.438Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow and specifically there is a festival called called lohri so we usually celebrate that in january and you know uh we usually share uh you know
+[2024-12-06T06:22:15.044Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow and specifically there is a festival called called lohri so we usually celebrate that in january and you know uh we usually share uh you know uh
+[2024-12-06T06:22:15.442Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow and specifically there is a festival called called lohri so we usually celebrate that in january and you know uh we usually share uh you know uh jaggery
+[2024-12-06T06:22:15.739Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow and specifically there is a festival called called lohri so we usually celebrate that in january and you know uh we usually share uh you know uh jaggery goods
+[2024-12-06T06:22:16.142Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow and specifically there is a festival called called lohri so we usually celebrate that in january and you know uh we usually share uh you know uh jaggery goods and
+[2024-12-06T06:22:16.344Z] Recognizing: uh yes in my culture there are many specific traditions that i do follow and specifically there is a festival called called lohri so we usually celebrate that in january and you know uh we usually share uh you know uh jaggery goods and peanuts
+[2024-12-06T06:22:17.426Z] Audio uploaded successfully
+[2024-12-06T06:22:17.571Z] Recognized: Uh, yes, in my culture, there are many specific traditions that I do follow. And specifically there is a festival called called Lohri. So we usually celebrate that in January and you know, uh, we usually share, uh, you know, uh, jaggery goods and peanuts.
+[2024-12-06T06:22:19.345Z] TURN : ****SPEAKING****
+[2024-12-06T06:22:19.345Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":5,"section":"freeSpeech.1","question":"Are there any specific traditions  you look forward to in this season?","response":" Uh, yes, in my culture, there are many specific traditions that I do follow. And specifically there is a festival called called Lohri. So we usually celebrate that in January and you know, uh, we usually share, uh, you know, uh, jaggery goods and peanuts.","question_type":"followup_question","current_state":"freeSpeech.1.followup.1","is_last":"false","turn":1,"test_form":"free_speech"}
+[2024-12-06T06:22:19.346Z] question Number : 1, stageIndexRef: 1 
+[2024-12-06T06:22:19.346Z] Api request count: 0
+[2024-12-06T06:22:22.480Z] Audio uploaded successfully
+[2024-12-06T06:22:24.923Z] api response is : {"CandidateID":"42003","moduleID":"1234","sID":5,"section":"freeSpeech.1","question":"Are there any specific traditions  you look forward to in this season?","response":" Uh, yes, in my culture, there are many specific traditions that I do follow. And specifically there is a festival called called Lohri. So we usually celebrate that in January and you know, uh, we usually share, uh, you know, uh, jaggery goods and peanuts.","question_type":"followup_question","current_state":"freeSpeech.1.followup.1","is_last":"false","turn":1,"test_form":"free_speech","output":"How does your favorite season influence your daily activities?","final_status":"success","time_taken":4.871473789215088}
+[2024-12-06T06:22:24.927Z] BOT - SPOKE2 - MSG -  How does your favorite season influence your daily activities?
+[2024-12-06T06:22:27.365Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T06:22:27.365Z] Bot - speechLoadingEnd
+[2024-12-06T06:22:27.367Z] Bot - startedSpeaking
+[2024-12-06T06:22:27.502Z] synthesis finished
+[2024-12-06T06:22:27.502Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"E162682329734CCDA2444A859E3722AE","privReason":10,"privAudioData":{},"privAudioDuration":45750000}}}
+[2024-12-06T06:22:27.640Z] Audio uploaded successfully
+[2024-12-06T06:22:31.991Z] Audio completed
+[2024-12-06T06:22:31.991Z] TURN : ****LISTENING****
+[2024-12-06T06:22:31.994Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-06T06:22:31.995Z] Bot - finishedSpeaking
+[2024-12-06T06:22:32.674Z] Audio uploaded successfully
+[2024-12-06T06:22:36.999Z] TURN : ****SPEAKING****
+[2024-12-06T06:22:37.002Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":5,"section":"freeSpeech.1","question":"How does your favorite season influence your daily activities?","response":"","question_type":"followup_question","current_state":"freeSpeech.1.followup.2","is_last":"true","turn":1,"test_form":"free_speech"}
+[2024-12-06T06:22:37.002Z] question Number : 1, stageIndexRef: 2 
+[2024-12-06T06:22:37.003Z] Api request count: 0
+[2024-12-06T06:22:37.565Z] Audio uploaded successfully
+[2024-12-06T06:22:37.713Z] api response is : {"final_status":"failed","partial_speech":"It appears I missed your response. Could you please speak again? Allow me to restate the question.","output":"How does your favorite season influence your daily activities?","time_taken":0.00030159950256347656,"CandidateID":"42003","moduleID":"1234","sID":5,"section":"freeSpeech.1","question":"How does your favorite season influence your daily activities?","response":"","question_type":"followup_question","current_state":"freeSpeech.1.followup.2","is_last":"true","turn":1,"test_form":"free_speech","fail_message":"empty_response"}
+[2024-12-06T06:22:37.713Z] BOT - SPOKE2 - MSG - It appears I missed your response. Could you please speak again? Allow me to restate the question. How does your favorite season influence your daily activities?
+[2024-12-06T06:22:38.022Z] No speech could be recognized.
+[2024-12-06T06:22:38.024Z] No speech could be recognized.
+[2024-12-06T06:22:38.220Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T06:22:38.221Z] Bot - speechLoadingEnd
+[2024-12-06T06:22:38.221Z] Bot - startedSpeaking
+[2024-12-06T06:22:38.597Z] synthesis finished
+[2024-12-06T06:22:38.598Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"3F06DFAD086F4C9CABDBF729C41BDF3D","privReason":10,"privAudioData":{},"privAudioDuration":129875000}}}
+[2024-12-06T06:22:42.638Z] Audio uploaded successfully
+[2024-12-06T06:22:47.750Z] Audio uploaded successfully
+[2024-12-06T06:22:51.266Z] Audio completed
+[2024-12-06T06:22:51.266Z] TURN : ****LISTENING****
+[2024-12-06T06:22:51.270Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-06T06:22:51.270Z] Bot - finishedSpeaking
+[2024-12-06T06:22:52.538Z] Audio uploaded successfully
+[2024-12-06T06:22:52.928Z] Recognizing: IS
+[2024-12-06T06:22:53.526Z] Recognizing: is it you know my
+[2024-12-06T06:22:53.828Z] Recognizing: is it you know my favorite
+[2024-12-06T06:22:54.241Z] Recognizing: is it you know my favorite season
+[2024-12-06T06:22:55.167Z] Recognizing: is it you know my favorite season doom
+[2024-12-06T06:22:55.656Z] Recognizing: is it you know my favorite season doom influenced
+[2024-12-06T06:22:55.871Z] Recognizing: is it you know my favorite season doom influenced my
+[2024-12-06T06:22:56.244Z] Recognizing: is it you know my favorite season doom influenced my daily
+[2024-12-06T06:22:56.531Z] Recognizing: is it you know my favorite season doom influenced my daily activities
+[2024-12-06T06:22:57.133Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically
+[2024-12-06T06:22:57.538Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically in
+[2024-12-06T06:22:57.627Z] Audio uploaded successfully
+[2024-12-06T06:22:57.731Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically in winters
+[2024-12-06T06:22:58.138Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically in winters you know
+[2024-12-06T06:22:58.854Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically in winters you know i
+[2024-12-06T06:22:59.038Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically in winters you know i wake up
+[2024-12-06T06:22:59.739Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically in winters you know i wake up late in the
+[2024-12-06T06:23:00.040Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically in winters you know i wake up late in the morning
+[2024-12-06T06:23:00.744Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically in winters you know i wake up late in the morning and
+[2024-12-06T06:23:00.939Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically in winters you know i wake up late in the morning and you know
+[2024-12-06T06:23:01.442Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically in winters you know i wake up late in the morning and you know i go
+[2024-12-06T06:23:01.734Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically in winters you know i wake up late in the morning and you know i go to the
+[2024-12-06T06:23:02.141Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically in winters you know i wake up late in the morning and you know i go to the bed
+[2024-12-06T06:23:02.340Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically in winters you know i wake up late in the morning and you know i go to the bed early in
+[2024-12-06T06:23:02.624Z] Audio uploaded successfully
+[2024-12-06T06:23:02.663Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically in winters you know i wake up late in the morning and you know i go to the bed early in the
+[2024-12-06T06:23:02.750Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically in winters you know i wake up late in the morning and you know i go to the bed early in the morning
+[2024-12-06T06:23:03.241Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically in winters you know i wake up late in the morning and you know i go to the bed early in the morning yeah
+[2024-12-06T06:23:03.349Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically in winters you know i wake up late in the morning and you know i go to the bed early in the morning yeah that
+[2024-12-06T06:23:03.643Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically in winters you know i wake up late in the morning and you know i go to the bed early in the morning yeah that's all
+[2024-12-06T06:23:04.043Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically in winters you know i wake up late in the morning and you know i go to the bed early in the morning yeah that's all that's all
+[2024-12-06T06:23:04.942Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically in winters you know i wake up late in the morning and you know i go to the bed early in the morning yeah that's all that's all i
+[2024-12-06T06:23:05.339Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically in winters you know i wake up late in the morning and you know i go to the bed early in the morning yeah that's all that's all i that's how
+[2024-12-06T06:23:05.945Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically in winters you know i wake up late in the morning and you know i go to the bed early in the morning yeah that's all that's all i that's how my
+[2024-12-06T06:23:06.245Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically in winters you know i wake up late in the morning and you know i go to the bed early in the morning yeah that's all that's all i that's how my activ
+[2024-12-06T06:23:06.628Z] Recognizing: is it you know my favorite season doom influenced my daily activities specifically in winters you know i wake up late in the morning and you know i go to the bed early in the morning yeah that's all that's all i that's how my activities change
+[2024-12-06T06:23:07.615Z] Audio uploaded successfully
+[2024-12-06T06:23:08.210Z] Recognized: Is it, you know, my favorite season, Doom influenced my daily activities, specifically in winters. You know, I wake up late in the morning and, you know, I go to the bed early in the morning. Yeah, that's all. That's all. I that's how my activities change.
+[2024-12-06T06:23:09.628Z] TURN : ****SPEAKING****
+[2024-12-06T06:23:09.629Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":5,"section":"freeSpeech.1","question":"How does your favorite season influence your daily activities?","response":" Is it, you know, my favorite season, Doom influenced my daily activities, specifically in winters. You know, I wake up late in the morning and, you know, I go to the bed early in the morning. Yeah, that's all. That's all. I that's how my activities change.","question_type":"followup_question","current_state":"freeSpeech.1.followup.2","is_last":"true","turn":2,"test_form":"free_speech"}
+[2024-12-06T06:23:09.629Z] question Number : 1, stageIndexRef: 2 
+[2024-12-06T06:23:09.629Z] Api request count: 0
+[2024-12-06T06:23:11.928Z] api response is : {"final_status":"success","partial_speech":null,"output":null,"time_taken":1.6459414958953857,"CandidateID":"42003","moduleID":"1234","sID":5,"section":"freeSpeech.1","question":"How does your favorite season influence your daily activities?","response":" Is it, you know, my favorite season, Doom influenced my daily activities, specifically in winters. You know, I wake up late in the morning and, you know, I go to the bed early in the morning. Yeah, that's all. That's all. I that's how my activities change.","question_type":"followup_question","current_state":"freeSpeech.1.followup.2","is_last":"true","turn":2,"test_form":"free_speech"}
+[2024-12-06T06:23:11.928Z] BOT - SPOKE2 - MSG - Let's move on the next question. What is your favorite season?
+[2024-12-06T06:23:12.626Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T06:23:12.627Z] Bot - speechLoadingEnd
+[2024-12-06T06:23:12.627Z] Bot - startedSpeaking
+[2024-12-06T06:23:12.763Z] synthesis finished
+[2024-12-06T06:23:12.764Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"484B34DBD03A4D7EBE4E93C45A86BFDF","privReason":10,"privAudioData":{},"privAudioDuration":53500000}}}
+[2024-12-06T06:23:12.766Z] Audio uploaded successfully
+[2024-12-06T06:23:17.575Z] Audio uploaded successfully
+[2024-12-06T06:23:17.995Z] Audio completed
+[2024-12-06T06:23:17.995Z] TURN : ****THINKING****
+[2024-12-06T06:23:17.995Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-06T06:23:17.995Z] Bot - finishedSpeaking
+[2024-12-06T06:23:22.488Z] Recognizing: same question
+[2024-12-06T06:23:22.566Z] Audio uploaded successfully
+[2024-12-06T06:23:22.996Z] TURN : ****LISTENING****
+[2024-12-06T06:23:23.582Z] Recognizing: my favorite
+[2024-12-06T06:23:23.890Z] Recognizing: my favorite season is
+[2024-12-06T06:23:24.189Z] Recognizing: my favorite season is winter
+[2024-12-06T06:23:24.893Z] Recognizing: my favorite season is winter and i really
+[2024-12-06T06:23:25.093Z] Recognizing: my favorite season is winter and i really enjoy
+[2024-12-06T06:23:25.488Z] Recognizing: my favorite season is winter and i really enjoy in winter
+[2024-12-06T06:23:25.788Z] Recognizing: my favorite season is winter and i really enjoy in winter and
+[2024-12-06T06:23:26.388Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know
+[2024-12-06T06:23:27.489Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know there
+[2024-12-06T06:23:27.597Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know there are many
+[2024-12-06T06:23:27.705Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know there are many there are many
+[2024-12-06T06:23:27.790Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know there are many there are many things
+[2024-12-06T06:23:27.947Z] Audio uploaded successfully
+[2024-12-06T06:23:28.393Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know there are many there are many things i do in
+[2024-12-06T06:23:28.810Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know there are many there are many things i do in winter
+[2024-12-06T06:23:29.392Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know there are many there are many things i do in winter and
+[2024-12-06T06:23:30.111Z] Recognizing: my favorite season is winter and i really enjoy in winter and you know there are many there are many things i do in winter and yeah
+[2024-12-06T06:23:31.018Z] Recognized: My favorite season is winter and I really enjoy in winter. And you know, there are many, there are many things I do in winter and yeah.
+[2024-12-06T06:23:32.170Z] Recognizing: my friend i
+[2024-12-06T06:23:32.264Z] Recognizing: my friend i go to my
+[2024-12-06T06:23:32.547Z] Audio uploaded successfully
+[2024-12-06T06:23:32.900Z] Recognizing: my friend i go to my friend's vikas
+[2024-12-06T06:23:33.273Z] Recognizing: my friend i go to my friend's vikas home in my
+[2024-12-06T06:23:34.266Z] Recognizing: my friend i go to my friend's vikas home in my winter
+[2024-12-06T06:23:34.573Z] Recognizing: my friend i go to my friend's vikas home in my wind
+[2024-12-06T06:23:35.108Z] Recognized: My friend I go to my friend's Vikas home in my winter.
+[2024-12-06T06:23:37.579Z] TURN : ****SPEAKING****
+[2024-12-06T06:23:37.580Z] BOT - SPOKE2 - MSG - Okay, Thank you for reply. 
+[2024-12-06T06:23:37.580Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":5,"section":"freeSpeech.1","question":"What is your favorite season?","response":" My favorite season is winter and I really enjoy in winter. And you know, there are many, there are many things I do in winter and yeah. My friend I go to my friend's Vikas home in my winter.","question_type":"main_question","current_state":"freeSpeech.2.question.2","is_last":"false","turn":1,"test_form":"free_speech"}
+[2024-12-06T06:23:37.580Z] question Number : 2, stageIndexRef: 0 
+[2024-12-06T06:23:37.581Z] Api request count: 0
+[2024-12-06T06:23:37.649Z] Audio uploaded successfully
+[2024-12-06T06:23:38.129Z] synthesis finished
+[2024-12-06T06:23:38.129Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"631091ED1D524A6DA150F5874519C44B","privReason":10,"privAudioData":{},"privAudioDuration":28750000}}}
+[2024-12-06T06:23:39.797Z] api response is : {"final_status":"failed","partial_speech":"Thank you for your input but can you please elaborate on your response?","output":"What is your favorite season?","time_taken":1.5639848709106445,"CandidateID":"42003","moduleID":"1234","sID":5,"section":"freeSpeech.1","question":"What is your favorite season?","response":" My favorite season is winter and I really enjoy in winter. And you know, there are many, there are many things I do in winter and yeah. My friend I go to my friend's Vikas home in my winter.","question_type":"main_question","current_state":"freeSpeech.2.question.2","is_last":"false","turn":1,"test_form":"free_speech"}
+[2024-12-06T06:23:42.654Z] Audio uploaded successfully
+[2024-12-06T06:23:47.701Z] Audio uploaded successfully
+[2024-12-06T06:23:51.043Z] Recognizing: the second
+[2024-12-06T06:23:51.332Z] Recognizing: the second question
+[2024-12-06T06:23:51.625Z] Recognizing: the second question was mere
+[2024-12-06T06:23:51.926Z] Recognizing: the second question was mere passe to
+[2024-12-06T06:23:52.527Z] Recognizing: the second question was mere passe to rekha's
+[2024-12-06T06:23:52.924Z] Recognizing: the second question was mere passe to rekha's gay
+[2024-12-06T06:23:53.022Z] Recognizing: the second question was mere passe to rekha's gayer
+[2024-12-06T06:23:53.676Z] Recognized: The second question was mere passe to Rekha's gayer.
+[2024-12-06T06:23:54.092Z] Audio uploaded successfully
+[2024-12-06T06:23:58.502Z] Audio uploaded successfully
+[2024-12-06T06:24:02.226Z] Recognizing: kavita krishnamurthy
+[2024-12-06T06:24:02.523Z] Recognizing: kavita krishnamurthy's risk
+[2024-12-06T06:24:03.550Z] Audio uploaded successfully
+[2024-12-06T06:24:04.194Z] Recognized: Kavita Krishnamurthy.
+[2024-12-06T06:24:08.508Z] Audio uploaded successfully
+[2024-12-06T06:24:09.411Z] Recognizing: play
+[2024-12-06T06:24:13.558Z] Audio uploaded successfully
+[2024-12-06T06:24:17.829Z] Recognizing: DAYY
+[2024-12-06T06:24:18.240Z] Audio uploaded successfully

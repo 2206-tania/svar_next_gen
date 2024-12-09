@@ -74,8 +74,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr }) {
 
     const configRef = useRef({
         "speaking_time": 30000,
-        "thinking_time": 0,
-        "silence_threshold": 3000,
+        "thinking_time": 5000,
+        "silence_threshold": 1000,
         "no_speech_threshold": 5000,
         "bargein_threshold": 5000,
     });
@@ -221,12 +221,20 @@ export default function ConversationQuesAns({ session_id, main_question_arr }) {
             else {
 
                 const thinking_timer = configRef.current['thinking_time'];
-                if (thinking_timer == 0) {
-                    turnChange_to_listening();
-                }
-                else {
+
+                if (thinking_timer > 0 && numberOfTurns.current > 0 && stageIndexRef.current ==0  ){
                     turnChange_to_user_thinking(thinking_timer);
                 }
+                else {
+                    turnChange_to_listening();
+                }
+
+                // if (thinking_timer == 0) {
+                //     turnChange_to_listening();
+                // }
+                // else {
+                //     turnChange_to_user_thinking(thinking_timer);
+                // }
 
             }
 
@@ -541,7 +549,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr }) {
         clearTimeout(silence_timeout_id.current);
         silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['no_speech_threshold'])
 
-        setTimeLeft(() => (speaking_timer / 1000));
+        // setTimeLeft(() => (speaking_timer / 1000));
         clearInterval(timerIntervalId.current);
         timerIntervalId.current = setInterval(() => { setTimeLeft((a) => (a - 1)); }, 1000)
 
@@ -593,7 +601,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr }) {
             consoleLog("FIRST QUESTION");
             // playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "Hi my name is Emily, lets start with free speech part one, can you please tell me");
             // playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "", true);
-            playAudio("Let start the conversation, can you start questioning now.","", true );
+            playAudio("You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.","", true );
 
             is_first_quest_Ref.current = false;
         }
@@ -726,7 +734,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr }) {
                 if (stageIndexRef.current >= flowArr.current.length - 1) {
                     // end the interview on audio end 
 
-                    playAudio("", partial_response + "Thank you for your time, your test has been completed.", true);
+                    playAudio("", "This concludes this section of the test. Thank you for your responses.", true);
                     isTestEnded.current = true;
                 }
                 // else if (response["is_last"] == "true") {
@@ -880,8 +888,12 @@ export default function ConversationQuesAns({ session_id, main_question_arr }) {
 
 
     const formatTime = (seconds: number) => {
+
         if (seconds < 0 || current_state == "SPEAKING" || current_state == "Test Ended") {
             return ""
+        }
+        if(current_state != "THINKING"){
+            return "";
         }
         const minutes = Math.floor(seconds / 60);
         const remainingSeconds = seconds % 60;
@@ -897,9 +909,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr }) {
         <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
             <div className=" w-[100%] lg:w-[60%] h-full bg-white rounded-lg shadow-lg p-4 flex flex-col justify-between items-center">
                 
-                {/* <div className="text-2xl font-bold mb-4 h-[5%]  ">
+                <div className="text-2xl font-bold mb-4 h-[5%]  ">
                     {formatTime(timeLeft)}
-                </div> */}
+                </div>
 
                 <ToastContainer
                     position="top-center"

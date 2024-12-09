@@ -28,7 +28,7 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
     const isbargein_enabled = useRef<boolean>(false);
 
     const questionNumberRef = useRef<number>(1);
-    const maxQuestionRef = useRef<number>(2);
+    const maxQuestionRef = useRef<number>(1);
     const stageIndexRef = useRef<number>(0);
     const numberOfTurns = useRef<number>(1);
     const max_turn_config = useRef({ "main_question": 3, "followup_question": 2 });
@@ -68,9 +68,9 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
 
     const recordingStartTime = useRef();
 
-    useEffect(()=>{
-        maxQuestionRef.current = main_question_arr.length;
-    },[])
+    // useEffect(()=>{
+    //     maxQuestionRef.current = main_question_arr.length;
+    // },[])
 
     const configRef = useRef({
         "speaking_time": {
@@ -78,7 +78,7 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
             "followup": 30000,
         },
         "thinking_time": {
-            "main": 5000,
+            "main": 0,
             "followup": 0,
         },
         "silence_threshold": {
@@ -609,7 +609,7 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
             isbargein_enabled.current = false;
 
             consoleLog("FIRST QUESTION");
-            // playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "Hi my name is Emily, lets start with free speech part one, can you please tell me");
+            // playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "Hello, my name is Emily, and I will be your examiner for this part of the test. Please make sure to follow the given instructions carefully throughout the test. Now, I will ask you the first question.");
             playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "", true);
 
             is_first_quest_Ref.current = false;
@@ -666,6 +666,7 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
 
             audioPlayerQueue.current = [];
            
+            consoleLog("last_response_remaining_time" +  last_response_remaining_time.current );
             if (last_response_remaining_time.current <= 2000 ){
                 playAudio("", "Alright, your time to speak is up.", false);
             }
@@ -676,7 +677,7 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
                 playAudio("", partial_options[randomIndex], false);
                 
             }
-            else if (question_typeee == "follow_up" && last_response_remaining_time.current < 13000) {
+            else if (question_typeee == "followup_question" && last_response_remaining_time.current < 13000) {
                 const partial_options = ['All right! Thank you for responding.', 'Okay, Thank you for reply.', "All right!! I appreciate your response", "All right!! your response is noted"];
                 const randomIndex = Math.floor(Math.random() * 4);
                 playAudio("", partial_options[randomIndex], false);
@@ -750,7 +751,7 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
                 if (response["is_last"] == "true" && questionNumberRef.current >= maxQuestionRef.current) {
                     // end the interview on audio end 
 
-                    playAudio("", "Thanks for your time, your test has been completed", true);
+                    playAudio("", "This concludes this section of the test. Thank you for your responses.", true);
                     isTestEnded.current = true;
                 }
                 else if (response["is_last"] == "true") {
@@ -791,7 +792,7 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
                         questionNumberRef.current += 1;
                         stageIndexRef.current = 0;
                         if (questionNumberRef.current > maxQuestionRef.current) {
-                            playAudio("", "Thanks for your time, your test has been completed.", true);
+                            playAudio("", "This concludes this section of the test. Thank you for your responses.", true);
                             isTestEnded.current = true;
                         }
                         else {
@@ -828,6 +829,8 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
         setTimeLeft(0);
 
         stopRecording();
+
+        
     }
 
     function handle_microphone() {

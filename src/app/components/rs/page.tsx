@@ -179,7 +179,7 @@ export default function Component({  setSection,session_id }) {
           <div className="space-y-6">
             <div className='text-left w-full' >
               {questionNo != 0 && <h3 className="text-lg font-semibold mb-2 text-blue-500">Read out loud the given sentence.</h3>}
-              <p className="text-gray-700 text-xl font-medium leading-relaxed  rounded-lg ">
+              <p className="text-gray-700 text-lg font-medium leading-relaxed  rounded-lg ">
                 {questionArray[questionNo]}
               </p>
             </div>
@@ -188,7 +188,7 @@ export default function Component({  setSection,session_id }) {
 
         {/* Audio waveform */}
         <div className="flex-grow"></div>
-        <div className="mt-8 mb-4 w-full">
+        <div className="mt-4 mb-4 w-full">
           <p className=" text-center text-lg font-semibold ">{questionNo == 0 ? "Tap on the play icon to listen to the instructions" : SpeakNowText()}</p>
 
           {questionNo == 0 ? <div className="flex items-center justify-center space-x-4 mx-auto bg-white rounded-lg shadow-md p-4 ">

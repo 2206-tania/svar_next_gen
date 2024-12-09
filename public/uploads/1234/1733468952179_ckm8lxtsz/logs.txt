@@ -1,0 +1,215 @@
+[2024-12-06T07:09:14.429Z] Interview started for sessionId : 1733468952179_ckm8lxtsz
+[2024-12-06T07:09:14.433Z] TURN : ****SPEAKING****
+[2024-12-06T07:09:14.433Z] FIRST QUESTION
+[2024-12-06T07:09:14.433Z] BOT - SPOKE2 - MSG -  You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.
+[2024-12-06T07:09:15.354Z] STARTED RECORDING
+[2024-12-06T07:09:16.101Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T07:09:16.101Z] Bot - speechLoadingEnd
+[2024-12-06T07:09:16.101Z] Bot - startedSpeaking
+[2024-12-06T07:09:16.446Z] synthesis finished
+[2024-12-06T07:09:16.446Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"DC93DE5C045E43B280BC1BB8774F8664","privReason":10,"privAudioData":{},"privAudioDuration":123250000}}}
+[2024-12-06T07:09:19.159Z] Recognizing: 30
+[2024-12-06T07:09:19.461Z] Recognizing: 36
+[2024-12-06T07:09:19.771Z] Recognizing: 37 to two BHK flats for sale in
+[2024-12-06T07:09:20.170Z] Recognizing: 37 to two BHK flats for rent
+[2024-12-06T07:09:20.364Z] Recognizing: 37 to two BHK builder floor for sale in
+[2024-12-06T07:09:20.718Z] Recognizing: 37 to two BHK builder floor for sale in chandkheda
+[2024-12-06T07:09:20.734Z] Recognized: 37 to two BHK builder floor for sale in.
+[2024-12-06T07:09:20.988Z] Audio uploaded successfully
+[2024-12-06T07:09:25.992Z] Audio uploaded successfully
+[2024-12-06T07:09:28.438Z] Audio completed
+[2024-12-06T07:09:28.438Z] TURN : ****THINKING****
+[2024-12-06T07:09:28.439Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-06T07:09:28.440Z] Bot - finishedSpeaking
+[2024-12-06T07:09:31.090Z] Audio uploaded successfully
+[2024-12-06T07:09:33.448Z] TURN : ****LISTENING****
+[2024-12-06T07:09:36.294Z] Audio uploaded successfully
+[2024-12-06T07:09:36.763Z] Recognizing: hi
+[2024-12-06T07:09:37.169Z] Recognizing: hi what is your
+[2024-12-06T07:09:37.465Z] Recognizing: hi what is your name
+[2024-12-06T07:09:38.285Z] Recognized: Hi, what is your name?
+[2024-12-06T07:09:38.465Z] TURN : ****SPEAKING****
+[2024-12-06T07:09:38.466Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.","response":" Hi, what is your name?","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-06T07:09:38.466Z] question Number : 1, stageIndexRef: 0 
+[2024-12-06T07:09:39.626Z] api response is : {"output":"My name is Alex Morgan.","final_status":"valid","time_taken":0.549663782119751}
+[2024-12-06T07:09:39.626Z] BOT - SPOKE2 - MSG -  My name is Alex Morgan.
+[2024-12-06T07:09:40.986Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T07:09:40.987Z] Bot - speechLoadingEnd
+[2024-12-06T07:09:40.987Z] Bot - startedSpeaking
+[2024-12-06T07:09:41.135Z] synthesis finished
+[2024-12-06T07:09:41.135Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"22B3230DF89246B5B0BA8FDC41C667CD","privReason":10,"privAudioData":{},"privAudioDuration":26250000}}}
+[2024-12-06T07:09:41.202Z] Audio uploaded successfully
+[2024-12-06T07:09:43.607Z] Audio completed
+[2024-12-06T07:09:43.607Z] TURN : ****LISTENING****
+[2024-12-06T07:09:43.607Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-06T07:09:43.608Z] Bot - finishedSpeaking
+[2024-12-06T07:09:45.472Z] Recognizing: can you
+[2024-12-06T07:09:45.773Z] Recognizing: can you please
+[2024-12-06T07:09:46.171Z] Recognizing: can you please tell me
+[2024-12-06T07:09:46.272Z] Recognizing: can you please tell me how
+[2024-12-06T07:09:46.331Z] Audio uploaded successfully
+[2024-12-06T07:09:46.674Z] Recognizing: can you please tell me how many
+[2024-12-06T07:09:46.974Z] Recognizing: can you please tell me how many nights
+[2024-12-06T07:09:47.372Z] Recognizing: can you please tell me how many nights you will be
+[2024-12-06T07:09:47.574Z] Recognizing: can you please tell me how many nights you will be staying with
+[2024-12-06T07:09:47.977Z] Recognizing: can you please tell me how many nights you will be staying with us
+[2024-12-06T07:09:48.908Z] Recognized: Can you please tell me how many nights you will be staying with us?
+[2024-12-06T07:09:48.979Z] TURN : ****SPEAKING****
+[2024-12-06T07:09:48.979Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"My name is Alex Morgan.","response":" Can you please tell me how many nights you will be staying with us?","question_type":"main_question","current_state":"conversational.1.question.2","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-06T07:09:48.979Z] question Number : 1, stageIndexRef: 1 
+[2024-12-06T07:09:50.158Z] api response is : {"output":"I will be staying for three nights.","final_status":"valid","time_taken":0.5595932006835938}
+[2024-12-06T07:09:50.158Z] BOT - SPOKE2 - MSG -  I will be staying for three nights.
+[2024-12-06T07:09:50.500Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T07:09:50.500Z] Bot - speechLoadingEnd
+[2024-12-06T07:09:50.500Z] Bot - startedSpeaking
+[2024-12-06T07:09:50.707Z] synthesis finished
+[2024-12-06T07:09:50.708Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"ACBA73DCF8D04DDEAB5FB9937EDF469D","privReason":10,"privAudioData":{},"privAudioDuration":29375000}}}
+[2024-12-06T07:09:51.088Z] Audio uploaded successfully
+[2024-12-06T07:09:53.508Z] Audio completed
+[2024-12-06T07:09:53.508Z] TURN : ****LISTENING****
+[2024-12-06T07:09:53.508Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-06T07:09:53.509Z] Bot - finishedSpeaking
+[2024-12-06T07:09:55.355Z] Recognizing: do you have
+[2024-12-06T07:09:55.458Z] Recognizing: do you have any
+[2024-12-06T07:09:55.858Z] Recognizing: do you have any spec
+[2024-12-06T07:09:55.957Z] Recognizing: do you have any specific
+[2024-12-06T07:09:56.164Z] Recognizing: do you have any specific room
+[2024-12-06T07:09:56.220Z] Audio uploaded successfully
+[2024-12-06T07:09:56.658Z] Recognizing: do you have any specific room preferences
+[2024-12-06T07:09:57.659Z] TURN : ****SPEAKING****
+[2024-12-06T07:09:57.659Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"I will be staying for three nights.","response":" do you have any specific room preferences","question_type":"main_question","current_state":"conversational.1.question.3","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-06T07:09:57.659Z] question Number : 1, stageIndexRef: 2 
+[2024-12-06T07:09:58.493Z] Recognized: Do you have any specific room preferences?
+[2024-12-06T07:09:59.052Z] api response is : {"output":"I prefer a quiet room on a higher floor with a good view.","final_status":"valid","time_taken":0.8059072494506836}
+[2024-12-06T07:09:59.052Z] BOT - SPOKE2 - MSG -  I prefer a quiet room on a higher floor with a good view.
+[2024-12-06T07:09:59.385Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T07:09:59.385Z] Bot - speechLoadingEnd
+[2024-12-06T07:09:59.385Z] Bot - startedSpeaking
+[2024-12-06T07:09:59.593Z] synthesis finished
+[2024-12-06T07:09:59.593Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"6EDD0B0ECCF844428B6CD5B075C858CE","privReason":10,"privAudioData":{},"privAudioDuration":41875000}}}
+[2024-12-06T07:10:01.094Z] Audio uploaded successfully
+[2024-12-06T07:10:03.627Z] Audio completed
+[2024-12-06T07:10:03.627Z] TURN : ****LISTENING****
+[2024-12-06T07:10:03.627Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-06T07:10:03.627Z] Bot - finishedSpeaking
+[2024-12-06T07:10:04.971Z] Recognizing: can i
+[2024-12-06T07:10:05.173Z] Recognizing: can i please
+[2024-12-06T07:10:05.471Z] Recognizing: can i please know
+[2024-12-06T07:10:05.586Z] Recognizing: can i please know about
+[2024-12-06T07:10:05.771Z] Recognizing: can i please know about your
+[2024-12-06T07:10:06.272Z] Recognizing: can i please know about your dining
+[2024-12-06T07:10:06.339Z] Audio uploaded successfully
+[2024-12-06T07:10:06.482Z] Recognizing: can i please know about your dining preferences
+[2024-12-06T07:10:07.092Z] Recognized: Can I please know about your dining preferences?
+[2024-12-06T07:10:07.482Z] TURN : ****SPEAKING****
+[2024-12-06T07:10:07.483Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"I prefer a quiet room on a higher floor with a good view.","response":" Can I please know about your dining preferences?","question_type":"main_question","current_state":"conversational.1.question.4","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-06T07:10:07.483Z] question Number : 1, stageIndexRef: 3 
+[2024-12-06T07:10:08.535Z] api response is : {"output":"I prefer Italian and Chinese cuisine.","final_status":"valid","time_taken":0.4590339660644531}
+[2024-12-06T07:10:08.536Z] BOT - SPOKE2 - MSG -  I prefer Italian and Chinese cuisine.
+[2024-12-06T07:10:09.009Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T07:10:09.009Z] Bot - speechLoadingEnd
+[2024-12-06T07:10:09.009Z] Bot - startedSpeaking
+[2024-12-06T07:10:09.139Z] synthesis finished
+[2024-12-06T07:10:09.139Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"2FF0580455824C4E9651290231464661","privReason":10,"privAudioData":{},"privAudioDuration":34250000}}}
+[2024-12-06T07:10:11.315Z] Audio uploaded successfully
+[2024-12-06T07:10:12.487Z] Audio completed
+[2024-12-06T07:10:12.487Z] TURN : ****LISTENING****
+[2024-12-06T07:10:12.487Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-06T07:10:12.487Z] Bot - finishedSpeaking
+[2024-12-06T07:10:13.869Z] Recognizing: will you
+[2024-12-06T07:10:14.071Z] Recognizing: will you need
+[2024-12-06T07:10:14.676Z] Recognizing: will you need any
+[2024-12-06T07:10:15.071Z] Recognizing: will you need any trans
+[2024-12-06T07:10:15.195Z] Recognizing: will you need any transport
+[2024-12-06T07:10:15.895Z] Recognizing: will you need any transportation services
+[2024-12-06T07:10:16.260Z] Audio uploaded successfully
+[2024-12-06T07:10:16.780Z] Recognizing: will you need any transportation services and
+[2024-12-06T07:10:17.087Z] Recognizing: will you need any transportation services and if
+[2024-12-06T07:10:17.370Z] Recognizing: will you need any transportation services and if yes where will you
+[2024-12-06T07:10:17.788Z] Recognizing: will you need any transportation services and if yes where will you commute
+[2024-12-06T07:10:18.789Z] TURN : ****SPEAKING****
+[2024-12-06T07:10:18.789Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"I prefer Italian and Chinese cuisine.","response":" will you need any transportation services and if yes where will you commute","question_type":"main_question","current_state":"conversational.1.question.5","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-06T07:10:18.789Z] question Number : 1, stageIndexRef: 4 
+[2024-12-06T07:10:19.110Z] Recognized: Will you need any transportation services and if yes, where will you commute?
+[2024-12-06T07:10:20.105Z] api response is : {"output":"I am interested in transportation services for exploring the city during my free time.","final_status":"valid","time_taken":0.7089118957519531}
+[2024-12-06T07:10:20.105Z] BOT - SPOKE2 - MSG -  I am interested in transportation services for exploring the city during my free time.
+[2024-12-06T07:10:20.704Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T07:10:20.704Z] Bot - speechLoadingEnd
+[2024-12-06T07:10:20.704Z] Bot - startedSpeaking
+[2024-12-06T07:10:20.778Z] synthesis finished
+[2024-12-06T07:10:20.778Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"5293ADF3D7044BE884D849E3C82C3C57","privReason":10,"privAudioData":{},"privAudioDuration":60500000}}}
+[2024-12-06T07:10:21.225Z] Audio uploaded successfully
+[2024-12-06T07:10:26.277Z] Audio uploaded successfully
+[2024-12-06T07:10:26.827Z] Audio completed
+[2024-12-06T07:10:26.827Z] TURN : ****LISTENING****
+[2024-12-06T07:10:26.827Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-06T07:10:26.828Z] Bot - finishedSpeaking
+[2024-12-06T07:10:31.070Z] Recognizing: do you need
+[2024-12-06T07:10:31.185Z] Audio uploaded successfully
+[2024-12-06T07:10:31.469Z] Recognizing: do you need any
+[2024-12-06T07:10:31.670Z] Recognizing: do you need any information
+[2024-12-06T07:10:32.070Z] Recognizing: do you need any information about
+[2024-12-06T07:10:32.371Z] Recognizing: do you need any information about hotel
+[2024-12-06T07:10:32.969Z] Recognizing: do you need any information about hotel amenities
+[2024-12-06T07:10:33.369Z] Recognizing: do you need any information about hotel amenities that
+[2024-12-06T07:10:33.671Z] Recognizing: do you need any information about hotel amenities that we have
+[2024-12-06T07:10:34.672Z] TURN : ****SPEAKING****
+[2024-12-06T07:10:34.672Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"I am interested in transportation services for exploring the city during my free time.","response":" do you need any information about hotel amenities that we have","question_type":"main_question","current_state":"conversational.1.question.6","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-06T07:10:34.672Z] question Number : 1, stageIndexRef: 5 
+[2024-12-06T07:10:35.512Z] Recognized: Do you need any information about hotel amenities that we have?
+[2024-12-06T07:10:35.970Z] api response is : {"output":"Yes, I would like information about the hotel's gym, restaurant, and any other amenities available to guests.","final_status":"valid","time_taken":0.637706995010376}
+[2024-12-06T07:10:35.970Z] BOT - SPOKE2 - MSG -  Yes, I would like information about the hotel's gym, restaurant, and any other amenities available to guests.
+[2024-12-06T07:10:36.274Z] Audio uploaded successfully
+[2024-12-06T07:10:36.527Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T07:10:36.528Z] Bot - speechLoadingEnd
+[2024-12-06T07:10:36.528Z] Bot - startedSpeaking
+[2024-12-06T07:10:36.726Z] synthesis finished
+[2024-12-06T07:10:36.726Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"08A53C6B63754C7E83AEAFD2E9BE7228","privReason":10,"privAudioData":{},"privAudioDuration":84500000}}}
+[2024-12-06T07:10:41.197Z] Audio uploaded successfully
+[2024-12-06T07:10:45.068Z] Audio completed
+[2024-12-06T07:10:45.068Z] TURN : ****LISTENING****
+[2024-12-06T07:10:45.069Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-06T07:10:45.069Z] Bot - finishedSpeaking
+[2024-12-06T07:10:46.269Z] Audio uploaded successfully
+[2024-12-06T07:10:46.475Z] Recognizing: can
+[2024-12-06T07:10:46.580Z] Recognizing: can you
+[2024-12-06T07:10:46.675Z] Recognizing: can you please
+[2024-12-06T07:10:46.974Z] Recognizing: can you please tell
+[2024-12-06T07:10:47.075Z] Recognizing: can you please tell me
+[2024-12-06T07:10:47.576Z] Recognizing: can you please tell me which
+[2024-12-06T07:10:47.878Z] Recognizing: can you please tell me which ID
+[2024-12-06T07:10:48.276Z] Recognizing: can you please tell me which ID you
+[2024-12-06T07:10:48.395Z] Recognizing: can you please tell me which ID you're carrying
+[2024-12-06T07:10:48.578Z] Recognizing: can you please tell me which ID you're carrying with
+[2024-12-06T07:10:48.885Z] Recognizing: can you please tell me which ID you're carrying with your
+[2024-12-06T07:10:48.978Z] Recognizing: can you please tell me which ID you're carrying with yourself
+[2024-12-06T07:10:49.278Z] Recognizing: can you please tell me which ID you're carrying with yourself for
+[2024-12-06T07:10:49.578Z] Recognizing: can you please tell me which ID you're carrying with yourself for verific
+[2024-12-06T07:10:49.678Z] Recognizing: can you please tell me which ID you're carrying with yourself for verification
+[2024-12-06T07:10:50.680Z] TURN : ****SPEAKING****
+[2024-12-06T07:10:50.681Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"Yes, I would like information about the hotel's gym, restaurant, and any other amenities available to guests.","response":" can you please tell me which ID you're carrying with yourself for verification","question_type":"main_question","current_state":"conversational.1.question.7","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-06T07:10:50.681Z] question Number : 1, stageIndexRef: 6 
+[2024-12-06T07:10:51.283Z] Audio uploaded successfully
+[2024-12-06T07:10:51.424Z] Recognized: Can you please tell me which ID you're carrying with yourself for verification?
+[2024-12-06T07:10:52.495Z] api response is : {"output":"I am carrying my passport ID for verification.","final_status":"valid","time_taken":0.5967166423797607}
+[2024-12-06T07:10:52.495Z] BOT - SPOKE2 - MSG -  I am carrying my passport ID for verification.
+[2024-12-06T07:10:53.058Z] synthesis finished
+[2024-12-06T07:10:53.058Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"01E218435B884C3AA9BCBA73AE7B0813","privReason":10,"privAudioData":{},"privAudioDuration":40625000}}}
+[2024-12-06T07:10:53.064Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T07:10:53.064Z] Bot - speechLoadingEnd
+[2024-12-06T07:10:53.064Z] Bot - startedSpeaking
+[2024-12-06T07:10:56.286Z] Audio uploaded successfully
+[2024-12-06T07:10:57.169Z] Audio completed
+[2024-12-06T07:10:57.170Z] TURN : ****LISTENING****
+[2024-12-06T07:10:57.170Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-06T07:10:57.170Z] Bot - finishedSpeaking
+[2024-12-06T07:11:00.158Z] EXITING INTERVIEW
+[2024-12-06T07:11:00.158Z] Bot - stopSpeaking
+[2024-12-06T07:11:00.158Z] System - {'prevTTSTime': 32.146667}
+[2024-12-06T07:11:00.159Z] System - {'currentTTSTime': 32.146667, "botSpeechTime": null, "currentDuration": 0}
+[2024-12-06T07:11:00.161Z] Bot - stopSpeaking
+[2024-12-06T07:11:00.161Z] System - {'prevTTSTime': 0}
+[2024-12-06T07:11:00.161Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-06T07:11:00.162Z] Asked to Stop Recording
+[2024-12-06T07:11:00.462Z] No speech could be recognized.
+[2024-12-06T07:11:01.542Z] Audio uploaded successfully

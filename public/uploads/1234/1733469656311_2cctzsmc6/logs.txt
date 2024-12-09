@@ -1,0 +1,264 @@
+[2024-12-06T07:20:59.501Z] Interview started for sessionId : 1733469656311_2cctzsmc6
+[2024-12-06T07:20:59.503Z] TURN : ****SPEAKING****
+[2024-12-06T07:20:59.503Z] FIRST QUESTION
+[2024-12-06T07:20:59.503Z] BOT - SPOKE2 - MSG -  What is your favorite way to spend a weekend?
+[2024-12-06T07:21:00.927Z] STARTED RECORDING
+[2024-12-06T07:21:01.290Z] synthesis finished
+[2024-12-06T07:21:01.290Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"B5CA892EF5FC4C119CB19426D4C69A57","privReason":10,"privAudioData":{},"privAudioDuration":33250000}}}
+[2024-12-06T07:21:01.464Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T07:21:01.464Z] Bot - speechLoadingEnd
+[2024-12-06T07:21:01.464Z] Bot - startedSpeaking
+[2024-12-06T07:21:05.149Z] Audio completed
+[2024-12-06T07:21:05.151Z] TURN : ****LISTENING****
+[2024-12-06T07:21:05.151Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-06T07:21:05.151Z] Bot - finishedSpeaking
+[2024-12-06T07:21:05.187Z] Recognizing: they were
+[2024-12-06T07:21:05.299Z] Recognizing: they were just
+[2024-12-06T07:21:06.820Z] Audio uploaded successfully
+[2024-12-06T07:21:07.288Z] Recognizing: i usually cook
+[2024-12-06T07:21:07.898Z] Recognizing: i usually cook on
+[2024-12-06T07:21:08.297Z] Recognizing: i usually cook on my weekends
+[2024-12-06T07:21:08.888Z] Recognizing: i usually cook on my weekends and
+[2024-12-06T07:21:09.688Z] Recognizing: i usually cook on my weekends and you know
+[2024-12-06T07:21:09.893Z] Recognizing: i usually cook on my weekends and you know i
+[2024-12-06T07:21:10.199Z] Recognizing: i usually cook on my weekends and you know i love cooking
+[2024-12-06T07:21:10.890Z] Recognizing: i usually cook on my weekends and you know i love cooking south
+[2024-12-06T07:21:11.099Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian
+[2024-12-06T07:21:11.493Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes
+[2024-12-06T07:21:11.571Z] Audio uploaded successfully
+[2024-12-06T07:21:11.693Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically
+[2024-12-06T07:21:12.093Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like
+[2024-12-06T07:21:12.411Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like it
+[2024-12-06T07:21:12.492Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy
+[2024-12-06T07:21:12.792Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and
+[2024-12-06T07:21:12.995Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and summer
+[2024-12-06T07:21:13.092Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar
+[2024-12-06T07:21:13.394Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and
+[2024-12-06T07:21:13.694Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we
+[2024-12-06T07:21:14.299Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together
+[2024-12-06T07:21:14.697Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with
+[2024-12-06T07:21:14.995Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family
+[2024-12-06T07:21:15.297Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends
+[2024-12-06T07:21:15.707Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we
+[2024-12-06T07:21:16.001Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat
+[2024-12-06T07:21:16.214Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those
+[2024-12-06T07:21:16.601Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dis
+[2024-12-06T07:21:16.628Z] Audio uploaded successfully
+[2024-12-06T07:21:16.698Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes
+[2024-12-06T07:21:16.903Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and
+[2024-12-06T07:21:17.321Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really
+[2024-12-06T07:21:17.503Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening
+[2024-12-06T07:21:18.105Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and
+[2024-12-06T07:21:18.804Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i
+[2024-12-06T07:21:18.901Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i really
+[2024-12-06T07:21:19.198Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i really enjoyed
+[2024-12-06T07:21:19.506Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i really enjoyed that time
+[2024-12-06T07:21:19.806Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i really enjoyed that time so
+[2024-12-06T07:21:20.103Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i really enjoyed that time so it's
+[2024-12-06T07:21:20.508Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i really enjoyed that time so it's really
+[2024-12-06T07:21:21.102Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i really enjoyed that time so it's really stress
+[2024-12-06T07:21:21.303Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i really enjoyed that time so it's really stress bust
+[2024-12-06T07:21:21.410Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i really enjoyed that time so it's really stress buster
+[2024-12-06T07:21:21.566Z] Audio uploaded successfully
+[2024-12-06T07:21:22.002Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i really enjoyed that time so it's really stress buster and
+[2024-12-06T07:21:22.121Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i really enjoyed that time so it's really stress buster and apart from
+[2024-12-06T07:21:22.515Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i really enjoyed that time so it's really stress buster and apart from that i
+[2024-12-06T07:21:22.701Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i really enjoyed that time so it's really stress buster and apart from that i also
+[2024-12-06T07:21:23.713Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i really enjoyed that time so it's really stress buster and apart from that i also you know
+[2024-12-06T07:21:23.915Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i really enjoyed that time so it's really stress buster and apart from that i also you know do
+[2024-12-06T07:21:24.006Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i really enjoyed that time so it's really stress buster and apart from that i also you know do some
+[2024-12-06T07:21:24.312Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i really enjoyed that time so it's really stress buster and apart from that i also you know do some sort of
+[2024-12-06T07:21:24.510Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i really enjoyed that time so it's really stress buster and apart from that i also you know do some sort of reading
+[2024-12-06T07:21:24.906Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i really enjoyed that time so it's really stress buster and apart from that i also you know do some sort of reading on
+[2024-12-06T07:21:26.309Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i really enjoyed that time so it's really stress buster and apart from that i also you know do some sort of reading on reading
+[2024-12-06T07:21:26.514Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i really enjoyed that time so it's really stress buster and apart from that i also you know do some sort of reading on reading sess
+[2024-12-06T07:21:26.606Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i really enjoyed that time so it's really stress buster and apart from that i also you know do some sort of reading on reading sessions
+[2024-12-06T07:21:26.641Z] Audio uploaded successfully
+[2024-12-06T07:21:26.926Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i really enjoyed that time so it's really stress buster and apart from that i also you know do some sort of reading on reading sessions on
+[2024-12-06T07:21:27.120Z] Recognizing: i usually cook on my weekends and you know i love cooking south indian dishes specifically like italy and sambar and we all together like with my family and friends we eat those dishes and it's really happening and i really enjoyed that time so it's really stress buster and apart from that i also you know do some sort of reading on reading sessions on my
+[2024-12-06T07:21:28.345Z] Recognized: I usually cook on my weekends and you know, I love cooking South Indian dishes specifically like Italy and summer. And we all together like with my family and friends, we eat those dishes and it's really happening and I really enjoyed that time. So it's really stress Buster. And apart from that, I also, you know, do some sort of reading on reading sessions on my.
+[2024-12-06T07:21:30.123Z] TURN : ****SPEAKING****
+[2024-12-06T07:21:30.126Z] last_response_remaining_time6000
+[2024-12-06T07:21:30.126Z] BOT - SPOKE2 - MSG - All right!! your response is noted 
+[2024-12-06T07:21:30.127Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"What is your favorite way to spend a weekend?","response":" I usually cook on my weekends and you know, I love cooking South Indian dishes specifically like Italy and summer. And we all together like with my family and friends, we eat those dishes and it's really happening and I really enjoyed that time. So it's really stress Buster. And apart from that, I also, you know, do some sort of reading on reading sessions on my.","question_type":"main_question","current_state":"freeSpeech.1.question.1","is_last":"false","turn":1,"test_form":"free_speech"}
+[2024-12-06T07:21:30.127Z] question Number : 1, stageIndexRef: 0 
+[2024-12-06T07:21:30.127Z] Api request count: 0
+[2024-12-06T07:21:31.472Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T07:21:31.472Z] Bot - speechLoadingEnd
+[2024-12-06T07:21:31.472Z] Bot - startedSpeaking
+[2024-12-06T07:21:31.574Z] synthesis finished
+[2024-12-06T07:21:31.574Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"46FC15C5567D47C9A458722CC248232F","privReason":10,"privAudioData":{},"privAudioDuration":41625000}}}
+[2024-12-06T07:21:31.663Z] Audio uploaded successfully
+[2024-12-06T07:21:35.619Z] Audio completed
+[2024-12-06T07:21:36.662Z] Audio uploaded successfully
+[2024-12-06T07:21:36.954Z] api response is : {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"What is your favorite way to spend a weekend?","response":" I usually cook on my weekends and you know, I love cooking South Indian dishes specifically like Italy and summer. And we all together like with my family and friends, we eat those dishes and it's really happening and I really enjoyed that time. So it's really stress Buster. And apart from that, I also, you know, do some sort of reading on reading sessions on my.","question_type":"main_question","current_state":"freeSpeech.1.question.1","is_last":"false","turn":1,"test_form":"free_speech","output":"How do you balance chores and leisure on the weekend.","final_status":"success","time_taken":5.600945234298706}
+[2024-12-06T07:21:36.954Z] BOT - SPOKE2 - MSG -  How do you balance chores and leisure on the weekend.
+[2024-12-06T07:21:37.236Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T07:21:37.237Z] Bot - speechLoadingEnd
+[2024-12-06T07:21:37.237Z] Bot - startedSpeaking
+[2024-12-06T07:21:37.426Z] synthesis finished
+[2024-12-06T07:21:37.427Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"22BB4DB3BBC44BB6A0194A70219FFF1A","privReason":10,"privAudioData":{},"privAudioDuration":37000000}}}
+[2024-12-06T07:21:40.999Z] Audio completed
+[2024-12-06T07:21:40.999Z] TURN : ****LISTENING****
+[2024-12-06T07:21:40.999Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-06T07:21:40.999Z] Bot - finishedSpeaking
+[2024-12-06T07:21:41.688Z] Audio uploaded successfully
+[2024-12-06T07:21:46.000Z] TURN : ****SPEAKING****
+[2024-12-06T07:21:46.000Z] last_response_remaining_time26000
+[2024-12-06T07:21:46.000Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"How do you balance chores and leisure on the weekend.","response":"","question_type":"followup_question","current_state":"freeSpeech.1.followup.1","is_last":"false","turn":1,"test_form":"free_speech"}
+[2024-12-06T07:21:46.000Z] question Number : 1, stageIndexRef: 1 
+[2024-12-06T07:21:46.000Z] Api request count: 0
+[2024-12-06T07:21:46.162Z] Recognizing: in my
+[2024-12-06T07:21:46.162Z] ****USER BARGED IN****
+[2024-12-06T07:21:46.162Z] TURN : ****LISTENING****
+[2024-12-06T07:21:46.163Z] Bot - stopSpeaking
+[2024-12-06T07:21:46.163Z] System - {'prevTTSTime': 7.954667}
+[2024-12-06T07:21:46.163Z] System - {'currentTTSTime': 7.954667, "botSpeechTime": null, "currentDuration": 0}
+[2024-12-06T07:21:46.463Z] Recognizing: in my first
+[2024-12-06T07:21:46.654Z] Audio uploaded successfully
+[2024-12-06T07:21:46.978Z] api response is : {"final_status":"failed","partial_speech":"It appears I missed your response. Could you please speak again? Allow me to restate the question.","output":"How do you balance chores and leisure on the weekend.","time_taken":0.0003273487091064453,"CandidateID":"42003","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"How do you balance chores and leisure on the weekend.","response":"","question_type":"followup_question","current_state":"freeSpeech.1.followup.1","is_last":"false","turn":1,"test_form":"free_speech","fail_message":"empty_response"}
+[2024-12-06T07:21:46.979Z] IGNORING API RESPONSE BECAUSE OF BARGEIN
+[2024-12-06T07:21:47.264Z] Recognizing: in my first i
+[2024-12-06T07:21:47.363Z] Recognizing: in my first i usually
+[2024-12-06T07:21:47.772Z] Recognizing: in my first i usually you know
+[2024-12-06T07:21:49.066Z] Recognizing: in my first i usually you know give preference
+[2024-12-06T07:21:49.369Z] Recognizing: in my first i usually you know give preference to
+[2024-12-06T07:21:49.667Z] Recognizing: in my first i usually you know give preference to leisure
+[2024-12-06T07:21:49.875Z] Recognizing: in my first i usually you know give preference to leisure activ
+[2024-12-06T07:21:49.971Z] Recognizing: in my first i usually you know give preference to leisure activity
+[2024-12-06T07:21:50.827Z] Recognized: In my first I usually, you know, give preference to leisure activity.
+[2024-12-06T07:21:51.659Z] Audio uploaded successfully
+[2024-12-06T07:21:52.973Z] TURN : ****SPEAKING****
+[2024-12-06T07:21:52.973Z] last_response_remaining_time20000
+[2024-12-06T07:21:52.975Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"How do you balance chores and leisure on the weekend.","response":" In my first I usually, you know, give preference to leisure activity.","question_type":"followup_question","current_state":"freeSpeech.1.followup.1","is_last":"false","turn":1,"test_form":"free_speech"}
+[2024-12-06T07:21:52.975Z] question Number : 1, stageIndexRef: 1 
+[2024-12-06T07:21:52.975Z] Api request count: 0
+[2024-12-06T07:21:54.827Z] api response is : {"final_status":"failed","partial_speech":"Thank you for your input but can you please elaborate on your response?","output":"How do you balance chores and leisure on the weekend.","time_taken":1.2643942832946777,"CandidateID":"42003","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"How do you balance chores and leisure on the weekend.","response":" In my first I usually, you know, give preference to leisure activity.","question_type":"followup_question","current_state":"freeSpeech.1.followup.1","is_last":"false","turn":1,"test_form":"free_speech"}
+[2024-12-06T07:21:54.827Z] BOT - SPOKE2 - MSG - Thank you for your input but can you please elaborate on your response? How do you balance chores and leisure on the weekend.
+[2024-12-06T07:21:56.032Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T07:21:56.032Z] Bot - speechLoadingEnd
+[2024-12-06T07:21:56.032Z] Bot - startedSpeaking
+[2024-12-06T07:21:56.286Z] synthesis finished
+[2024-12-06T07:21:56.286Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"995CFADCD5FB4625A99EA7321E09A8C1","privReason":10,"privAudioData":{},"privAudioDuration":83000000}}}
+[2024-12-06T07:21:56.731Z] Audio uploaded successfully
+[2024-12-06T07:22:01.803Z] Audio uploaded successfully
+[2024-12-06T07:22:04.319Z] Audio completed
+[2024-12-06T07:22:04.320Z] TURN : ****LISTENING****
+[2024-12-06T07:22:04.320Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-06T07:22:04.321Z] Bot - finishedSpeaking
+[2024-12-06T07:22:06.160Z] Recognizing: yes
+[2024-12-06T07:22:06.572Z] Recognizing: uh yes i i
+[2024-12-06T07:22:06.863Z] Recognizing: yes i i specifically
+[2024-12-06T07:22:06.961Z] Audio uploaded successfully
+[2024-12-06T07:22:07.461Z] Recognizing: yes i i specifically my major
+[2024-12-06T07:22:07.863Z] Recognizing: yes i i specifically my major time goes
+[2024-12-06T07:22:08.160Z] Recognizing: yes i i specifically my major time goes for
+[2024-12-06T07:22:09.170Z] Recognizing: yes i i specifically my major time goes for major time
+[2024-12-06T07:22:09.365Z] Recognizing: yes i i specifically my major time goes for major time is leisure
+[2024-12-06T07:22:09.766Z] Recognizing: yes i i specifically my major time goes for major time is leisure time on my
+[2024-12-06T07:22:10.063Z] Recognizing: yes i i specifically my major time goes for major time is leisure time on my weekends
+[2024-12-06T07:22:10.474Z] Recognizing: yes i i specifically my major time goes for major time is leisure time on my weekends and
+[2024-12-06T07:22:10.665Z] Recognizing: yes i i specifically my major time goes for major time is leisure time on my weekends and if
+[2024-12-06T07:22:11.368Z] Recognizing: yes i i specifically my major time goes for major time is leisure time on my weekends and if the high
+[2024-12-06T07:22:11.773Z] Recognizing: yes i i specifically my major time goes for major time is leisure time on my weekends and if the high priority
+[2024-12-06T07:22:11.777Z] Audio uploaded successfully
+[2024-12-06T07:22:11.964Z] Recognizing: yes i i specifically my major time goes for major time is leisure time on my weekends and if the high priority task
+[2024-12-06T07:22:12.367Z] Recognizing: yes i i specifically my major time goes for major time is leisure time on my weekends and if the high priority task then you know
+[2024-12-06T07:22:12.974Z] Recognizing: yes i i specifically my major time goes for major time is leisure time on my weekends and if the high priority task then you know i usually
+[2024-12-06T07:22:13.682Z] Recognizing: yes i i specifically my major time goes for major time is leisure time on my weekends and if the high priority task then you know i usually i
+[2024-12-06T07:22:13.890Z] Recognizing: yes i i specifically my major time goes for major time is leisure time on my weekends and if the high priority task then you know i usually i spend a little
+[2024-12-06T07:22:14.271Z] Recognizing: yes i i specifically my major time goes for major time is leisure time on my weekends and if the high priority task then you know i usually i spend a little time
+[2024-12-06T07:22:16.184Z] Recognizing: yes i i specifically my major time goes for major time is leisure time on my weekends and if the high priority task then you know i usually i spend a little time working on
+[2024-12-06T07:22:16.469Z] Recognizing: yes i i specifically my major time goes for major time is leisure time on my weekends and if the high priority task then you know i usually i spend a little time working on them
+[2024-12-06T07:22:16.772Z] Audio uploaded successfully
+[2024-12-06T07:22:16.877Z] Recognizing: yes i i specifically my major time goes for major time is leisure time on my weekends and if the high priority task then you know i usually i spend a little time working on them so
+[2024-12-06T07:22:17.072Z] Recognizing: yes i i specifically my major time goes for major time is leisure time on my weekends and if the high priority task then you know i usually i spend a little time working on them so yeah that's
+[2024-12-06T07:22:17.784Z] Recognizing: yes i i specifically my major time goes for major time is leisure time on my weekends and if the high priority task then you know i usually i spend a little time working on them so yeah that's how
+[2024-12-06T07:22:18.396Z] Recognizing: yes i i specifically my major time goes for major time is leisure time on my weekends and if the high priority task then you know i usually i spend a little time working on them so yeah that's how i
+[2024-12-06T07:22:18.773Z] Recognizing: yes i i specifically my major time goes for major time is leisure time on my weekends and if the high priority task then you know i usually i spend a little time working on them so yeah that's how i manage my
+[2024-12-06T07:22:19.374Z] Recognizing: yes i i specifically my major time goes for major time is leisure time on my weekends and if the high priority task then you know i usually i spend a little time working on them so yeah that's how i manage my share
+[2024-12-06T07:22:20.077Z] Recognizing: yes i i specifically my major time goes for major time is leisure time on my weekends and if the high priority task then you know i usually i spend a little time working on them so yeah that's how i manage my share of
+[2024-12-06T07:22:20.277Z] Recognizing: yes i i specifically my major time goes for major time is leisure time on my weekends and if the high priority task then you know i usually i spend a little time working on them so yeah that's how i manage my share of between both
+[2024-12-06T07:22:21.793Z] Audio uploaded successfully
+[2024-12-06T07:22:21.998Z] Recognized: Yes, I, I specifically my major time goes for major time is leisure time on my weekends. And if the high priority task then you know, I usually I spend a little time working on them. So yeah, that's how I manage my share of between both.
+[2024-12-06T07:22:23.278Z] TURN : ****SPEAKING****
+[2024-12-06T07:22:23.278Z] last_response_remaining_time12000
+[2024-12-06T07:22:23.278Z] BOT - SPOKE2 - MSG - All right!! I appreciate your response 
+[2024-12-06T07:22:23.278Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"How do you balance chores and leisure on the weekend.","response":" Yes, I, I specifically my major time goes for major time is leisure time on my weekends. And if the high priority task then you know, I usually I spend a little time working on them. So yeah, that's how I manage my share of between both.","question_type":"followup_question","current_state":"freeSpeech.1.followup.1","is_last":"false","turn":2,"test_form":"free_speech"}
+[2024-12-06T07:22:23.279Z] question Number : 1, stageIndexRef: 1 
+[2024-12-06T07:22:23.279Z] Api request count: 0
+[2024-12-06T07:22:23.548Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T07:22:23.548Z] Bot - speechLoadingEnd
+[2024-12-06T07:22:23.548Z] Bot - startedSpeaking
+[2024-12-06T07:22:23.730Z] synthesis finished
+[2024-12-06T07:22:23.730Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"C6FBB1B1DC6F4A2BB53CA158FB320D5E","privReason":10,"privAudioData":{},"privAudioDuration":44500000}}}
+[2024-12-06T07:22:26.769Z] Audio uploaded successfully
+[2024-12-06T07:22:27.810Z] api response is : {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"How do you balance chores and leisure on the weekend.","response":" Yes, I, I specifically my major time goes for major time is leisure time on my weekends. And if the high priority task then you know, I usually I spend a little time working on them. So yeah, that's how I manage my share of between both.","question_type":"followup_question","current_state":"freeSpeech.1.followup.1","is_last":"false","turn":2,"test_form":"free_speech","output":"How do you balance chores and leisure on the weekend.","final_status":"success","time_taken":3.924027919769287}
+[2024-12-06T07:22:28.028Z] Audio completed
+[2024-12-06T07:22:28.028Z] BOT - SPOKE2 - MSG -  How do you balance chores and leisure on the weekend.
+[2024-12-06T07:22:28.276Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T07:22:28.276Z] Bot - speechLoadingEnd
+[2024-12-06T07:22:28.276Z] Bot - startedSpeaking
+[2024-12-06T07:22:28.478Z] synthesis finished
+[2024-12-06T07:22:28.478Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"8AE32DE1070D4904AD2ADA67718CD494","privReason":10,"privAudioData":{},"privAudioDuration":37000000}}}
+[2024-12-06T07:22:31.776Z] Audio uploaded successfully
+[2024-12-06T07:22:32.048Z] Audio completed
+[2024-12-06T07:22:32.049Z] TURN : ****LISTENING****
+[2024-12-06T07:22:32.049Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-06T07:22:32.049Z] Bot - finishedSpeaking
+[2024-12-06T07:22:34.003Z] Recognizing: mm-hmm
+[2024-12-06T07:22:34.654Z] Recognized: Mm-hmm.
+[2024-12-06T07:22:36.530Z] Recognizing: director quit
+[2024-12-06T07:22:36.783Z] Audio uploaded successfully
+[2024-12-06T07:22:37.447Z] Recognizing: director quit the over
+[2024-12-06T07:22:37.464Z] Recognized: Director quit.
+[2024-12-06T07:22:39.417Z] Recognizing: so
+[2024-12-06T07:22:39.810Z] Recognizing: so detective
+[2024-12-06T07:22:39.999Z] Recognizing: so detective over
+[2024-12-06T07:22:41.772Z] Audio uploaded successfully
+[2024-12-06T07:22:42.999Z] TURN : ****SPEAKING****
+[2024-12-06T07:22:43.000Z] last_response_remaining_time20000
+[2024-12-06T07:22:43.000Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"How do you balance chores and leisure on the weekend.","response":" Mm-hmm. Director quit. so detective over","question_type":"followup_question","current_state":"freeSpeech.1.followup.2","is_last":"true","turn":1,"test_form":"free_speech"}
+[2024-12-06T07:22:43.000Z] question Number : 1, stageIndexRef: 2 
+[2024-12-06T07:22:43.000Z] Api request count: 0
+[2024-12-06T07:22:44.923Z] api response is : {"final_status":"failed","partial_speech":"To ensure I understand you correctly, can you please refine your response with essential information? ","output":"How do you balance chores and leisure on the weekend.","time_taken":1.2755744457244873,"CandidateID":"42003","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"How do you balance chores and leisure on the weekend.","response":" Mm-hmm. Director quit. so detective over","question_type":"followup_question","current_state":"freeSpeech.1.followup.2","is_last":"true","turn":1,"test_form":"free_speech","fail_message":"vague_response"}
+[2024-12-06T07:22:44.923Z] BOT - SPOKE2 - MSG - To ensure I understand you correctly, can you please refine your response with essential information?  How do you balance chores and leisure on the weekend.
+[2024-12-06T07:22:45.334Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T07:22:45.334Z] Bot - speechLoadingEnd
+[2024-12-06T07:22:45.334Z] Bot - startedSpeaking
+[2024-12-06T07:22:45.651Z] synthesis finished
+[2024-12-06T07:22:45.651Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"B5B693F018FB4CC5BA21A7D7ACBD06EA","privReason":10,"privAudioData":{},"privAudioDuration":106875000}}}
+[2024-12-06T07:22:46.770Z] Audio uploaded successfully
+[2024-12-06T07:22:51.835Z] Audio uploaded successfully
+[2024-12-06T07:22:56.059Z] Audio completed
+[2024-12-06T07:22:56.059Z] TURN : ****LISTENING****
+[2024-12-06T07:22:56.059Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-06T07:22:56.059Z] Bot - finishedSpeaking
+[2024-12-06T07:22:56.846Z] Audio uploaded successfully
+[2024-12-06T07:22:57.618Z] No speech could be recognized.
+[2024-12-06T07:22:57.619Z] No speech could be recognized.
+[2024-12-06T07:22:59.513Z] Recognizing: i don't
+[2024-12-06T07:22:59.920Z] Recognizing: i don't want to answer
+[2024-12-06T07:23:00.513Z] Recognizing: i don't want to answer this question
+[2024-12-06T07:23:01.225Z] Recognized: I don't want to answer this question.
+[2024-12-06T07:23:02.087Z] Audio uploaded successfully
+[2024-12-06T07:23:03.515Z] TURN : ****SPEAKING****
+[2024-12-06T07:23:03.515Z] last_response_remaining_time23000
+[2024-12-06T07:23:03.515Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"How do you balance chores and leisure on the weekend.","response":" I don't want to answer this question.","question_type":"followup_question","current_state":"freeSpeech.1.followup.2","is_last":"true","turn":2,"test_form":"free_speech"}
+[2024-12-06T07:23:03.515Z] question Number : 1, stageIndexRef: 2 
+[2024-12-06T07:23:03.515Z] Api request count: 0
+[2024-12-06T07:23:05.633Z] api response is : {"final_status":"success","partial_speech":"Okay, let us go on to another question.","output":null,"time_taken":1.519258737564087,"CandidateID":"42003","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"How do you balance chores and leisure on the weekend.","response":" I don't want to answer this question.","question_type":"followup_question","current_state":"freeSpeech.1.followup.2","is_last":"true","turn":2,"test_form":"free_speech"}
+[2024-12-06T07:23:05.633Z] BOT - SPOKE2 - MSG - This concludes this section of the test. Thank you for your responses. 
+[2024-12-06T07:23:06.099Z] PLAYER - AUDIO STARTED - 4
+[2024-12-06T07:23:06.100Z] Bot - speechLoadingEnd
+[2024-12-06T07:23:06.100Z] Bot - startedSpeaking
+[2024-12-06T07:23:06.237Z] synthesis finished
+[2024-12-06T07:23:06.237Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"2D931B87975849DDA6694E7136D385A8","privReason":10,"privAudioData":{},"privAudioDuration":60500000}}}
+[2024-12-06T07:23:06.848Z] Audio uploaded successfully
+[2024-12-06T07:23:11.974Z] Audio uploaded successfully
+[2024-12-06T07:23:12.209Z] Audio completed
+[2024-12-06T07:23:12.210Z] Bot - stopSpeaking
+[2024-12-06T07:23:12.210Z] System - {'prevTTSTime': 33.41656}
+[2024-12-06T07:23:12.210Z] System - TimeUpdated
+[2024-12-06T07:23:12.210Z] System - {'currentTTSTime': 33.396667, "botSpeechTime": 27.346667, "currentDuration": 6.05}
+[2024-12-06T07:23:12.210Z] Asked to Stop Recording

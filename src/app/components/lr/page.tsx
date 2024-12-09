@@ -191,7 +191,7 @@ export default function Component({setSection,  session_id }) {
           <div className="space-y-6">
             <div className='text-left w-full' >
               {questionNo != 0 && <h3 className="text-lg font-semibold mb-2 text-blue-500">{questionArray[questionNo]["type"] == "ques" ? "Listen to the sentence carefully." :  "Repeat the sentence that you hear." }</h3>}
-              <p className="text-gray-700 text-xl font-medium leading-relaxed  rounded-lg ">
+              <p className="text-gray-700 text-lg font-medium leading-relaxed  rounded-lg ">
                 {questionNo == 0 && questionArray[questionNo]["ques"]}
               </p>
             </div>
@@ -200,7 +200,7 @@ export default function Component({setSection,  session_id }) {
 
         {/* Audio waveform */}
         <div className="flex-grow"></div>
-        <div className="mt-8 mb-4 w-full">
+        <div className="mt-4 mb-4 w-full">
           <p className=" text-center text-lg font-semibold ">{questionArray[questionNo]["type"] == "ques" ? InstructionsText() : SpeakNowText()}</p>
 
           {questionArray[questionNo]["type"] == "ques" ?

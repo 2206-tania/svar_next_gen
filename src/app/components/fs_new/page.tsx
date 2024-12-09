@@ -1,8 +1,9 @@
 "use client"
-import { useEffect } from 'react';
+import { Play } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 
 
-export default function FS_Instructions({ selectedTopic, setSelectedTopic, set_fs_part, set_main_question_arr, next_part, instructions, topics, sectionString }) {
+export default function FS_Instructions({ selectedTopic, setSelectedTopic, set_fs_part, set_main_question_arr, next_part, instructions, topics, sectionString , audioPath }) {
   // const [questionNo, setQuestionNo] = useState<number>(0);
   // const [timeLeft, setTimeLeft] = useState(10);
   // const [isNextDisabled, setIsNextDisabled] = useState<boolean>(false)
@@ -18,17 +19,28 @@ export default function FS_Instructions({ selectedTopic, setSelectedTopic, set_f
   //   {'value':3, "Text" :"Favourite Season", "sID":5, "question_text":"What is your favorite season?" },
   // ]
 
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [audioProgress, setAudioProgress] = useState(0);
+  useEffect(() => { audioRef.current?.load() }, [])
+
+  const playAudio = () => {
+    if (audioRef.current) {
+      audioRef.current.currentTime = 0;
+      audioRef.current.play();
+    }
+  };
+
   useEffect(() => {
 
     if (selectedTopic == 0) {
       const len = topics.length;
 
       const randomIndex = Math.floor(Math.random() * (len - 1) + 1);
-      set_main_question_arr([{ "question_text": topics[randomIndex]["question_text"], "sID": topics[randomIndex]["sID"] },{"question_text": topics[randomIndex]["question_text"], "sID": topics[randomIndex]["sID"] }]);
+      set_main_question_arr([{ "question_text": topics[randomIndex]["question_text"], "sID": topics[randomIndex]["sID"] }]);
       console.log([{ "question_text": topics[randomIndex]["question_text"], "sID": topics[randomIndex]["sID"] }])
     }
     else {
-      set_main_question_arr([{ "question_text": topics[selectedTopic]["question_text"], "sID": topics[selectedTopic]["sID"] },{ "question_text": topics[selectedTopic]["question_text"], "sID": topics[selectedTopic]["sID"] }]);
+      set_main_question_arr([{ "question_text": topics[selectedTopic]["question_text"], "sID": topics[selectedTopic]["sID"] }]);
       console.log([{ "question_text": topics[selectedTopic]["question_text"], "sID": topics[selectedTopic]["sID"] }])
     }
   }, [selectedTopic])
@@ -64,10 +76,10 @@ export default function FS_Instructions({ selectedTopic, setSelectedTopic, set_f
 
         <div className='h-[3%]'></div>
 
-        <div className="space-y-6">
-          <div className='text-left w-full' >
+        <div className="w-full overflow-y-auto  ">
+          <div className='text-left w-full ' >
             {/* {questionNo != 0 && <h3 className="text-lg font-semibold mb-2 text-blue-500">Read out loud the given sentence.</h3>} */}
-            <p className="text-gray-700 text-xl font-medium leading-normal  rounded-lg text-justify ">
+            <p className="text-gray-700 text-lg font-medium leading-normal  rounded-lg text-justify ">
               {instructions}
             </p>
           </div>
@@ -75,6 +87,33 @@ export default function FS_Instructions({ selectedTopic, setSelectedTopic, set_f
 
         <div className="flex-grow"></div>
 
+        <div className="mt-4 mb-4 w-full">
+          <p className=" text-center text-lg font-semibold ">Tap on the play icon to listen to the instructions</p>
+
+          {<div className="flex items-center justify-center space-x-4 mx-auto bg-white rounded-lg shadow-md p-4 ">
+            {<button
+              // className="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded-full "
+              className={`bg-blue-500 text-white p-2 rounded-full ${'hover:bg-blue-600'
+                }`}
+              aria-label="Play audio instructions"
+              onClick={playAudio}
+            >
+              <Play size={24} />
+            </button>}
+            <audio ref={audioRef} src={audioPath} onPlaying={() => { setAudioProgress(100); }} />
+
+            <div className="w-[60%] h-2 bg-gray-200 rounded-full overflow-hidden">
+              <div
+                className="h-full bg-blue-500"
+                style={{
+                  width: `${audioProgress}%`,
+                  transition: `width ${audioRef.current?.duration || 0}s linear`
+                }}
+              ></div>
+            </div>
+          </div>
+          }
+        </div>
 
       </div>
       <button

@@ -37,11 +37,11 @@ export default function Home() {
   return (
 
     <>
-      <div className="box-border text-xl font-bold  p-2 border-black flex justify-between items-center">
+      <div className="box-border text-xl font-bold h-[7%]  p-2 border-black flex justify-between items-center">
         <img src="/SHL-LOGO-1.png" alt="SHL" className="h-6" />
         <span className="text-gray-700">{formatTime(total_time)}</span>
       </div>
-      <div className="h-full w-full bg-gray-100 ">
+      <div className="flex-1 w-full bg-gray-100 ">
         <div className="h-full w-full">
           {section == "Login" && <Login setSection={setSection} />}
           {section == "SystemRequirements" && <SystemRequirements setSection={setSection} />}
