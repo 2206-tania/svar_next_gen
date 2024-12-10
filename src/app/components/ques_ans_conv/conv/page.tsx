@@ -339,12 +339,14 @@ export default function ConversationQuesAns({ session_id, main_question_arr , se
 
 
     useEffect(() => {
+        if (azureSpeechSynthesisRef.current == null){
         azureSpeechSynthesisRef.current = new AzureSpeechSynthesis();
         if (has_handle_microphone_called.current == false) { handle_microphone(); has_handle_microphone_called.current = true; }
         window.addEventListener('beforeunload', () => {
             const logBatch = [...allLogsArr.current];
             allLogsArr.current = []; sendLogs(logBatch);
         });
+        }
     }, [])
     useEffect(() => {
 

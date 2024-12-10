@@ -1,0 +1,55 @@
+[2024-12-10T07:00:37.163Z] Interview started for sessionId : 1733814036022_dj9okgmu0
+[2024-12-10T07:00:37.166Z] TURN : ****SPEAKING****
+[2024-12-10T07:00:37.166Z] FIRST QUESTION
+[2024-12-10T07:00:37.166Z] BOT - SPOKE2 - MSG -  You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.
+[2024-12-10T07:00:38.098Z] STARTED RECORDING
+[2024-12-10T07:00:38.841Z] PLAYER - AUDIO STARTED - 4
+[2024-12-10T07:00:38.841Z] Bot - speechLoadingEnd
+[2024-12-10T07:00:38.841Z] Bot - startedSpeaking
+[2024-12-10T07:00:39.226Z] synthesis finished
+[2024-12-10T07:00:39.226Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"A139D21B439E4F5C876CBF271BAEAD35","privReason":10,"privAudioData":{},"privAudioDuration":123250000}}}
+[2024-12-10T07:00:43.807Z] Audio uploaded successfully
+[2024-12-10T07:00:48.882Z] Audio uploaded successfully
+[2024-12-10T07:00:51.168Z] Audio completed
+[2024-12-10T07:00:51.169Z] TURN : ****THINKING****
+[2024-12-10T07:00:51.169Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-10T07:00:51.169Z] Bot - finishedSpeaking
+[2024-12-10T07:00:53.942Z] Audio uploaded successfully
+[2024-12-10T07:00:54.254Z] No speech could be recognized.
+[2024-12-10T07:00:54.255Z] No speech could be recognized.
+[2024-12-10T07:00:56.173Z] BOT - SPOKE2 - MSG - You can start the conversation now
+[2024-12-10T07:00:57.713Z] PLAYER - AUDIO STARTED - 4
+[2024-12-10T07:00:57.713Z] Bot - speechLoadingEnd
+[2024-12-10T07:00:57.714Z] Bot - startedSpeaking
+[2024-12-10T07:00:57.802Z] synthesis finished
+[2024-12-10T07:00:57.802Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"F633123BE8414C0DA77C6713AA1C0EFF","privReason":10,"privAudioData":{},"privAudioDuration":29750000}}}
+[2024-12-10T07:00:59.383Z] Audio uploaded successfully
+[2024-12-10T07:01:00.708Z] Audio completed
+[2024-12-10T07:01:00.708Z] TURN : ****LISTENING****
+[2024-12-10T07:01:00.708Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-10T07:01:00.708Z] Bot - finishedSpeaking
+[2024-12-10T07:01:04.018Z] Audio uploaded successfully
+[2024-12-10T07:01:05.711Z] TURN : ****SPEAKING****
+[2024-12-10T07:01:05.711Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.","response":"","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-10T07:01:05.713Z] question Number : 1, stageIndexRef: 0 
+[2024-12-10T07:01:07.801Z] api response is : {"output":"Yes, I have a reservation under the name Alex Morgan for a three-night stay, and I would like to check in now.","final_status":"valid","time_taken":0.957880973815918}
+[2024-12-10T07:01:07.801Z] BOT - SPOKE2 - MSG -  Yes, I have a reservation under the name Alex Morgan for a three-night stay, and I would like to check in now.
+[2024-12-10T07:01:08.124Z] PLAYER - AUDIO STARTED - 4
+[2024-12-10T07:01:08.124Z] Bot - speechLoadingEnd
+[2024-12-10T07:01:08.124Z] Bot - startedSpeaking
+[2024-12-10T07:01:08.557Z] synthesis finished
+[2024-12-10T07:01:08.557Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"517E9EE201D749278CAB5AC73A4F6C1B","privReason":10,"privAudioData":{},"privAudioDuration":74500000}}}
+[2024-12-10T07:01:08.876Z] Audio uploaded successfully
+[2024-12-10T07:01:09.241Z] No speech could be recognized.
+[2024-12-10T07:01:09.317Z] No speech could be recognized.
+[2024-12-10T07:01:10.348Z] EXITING INTERVIEW
+[2024-12-10T07:01:10.348Z] Bot - stopSpeaking
+[2024-12-10T07:01:10.349Z] System - {'prevTTSTime': 5.153099}
+[2024-12-10T07:01:10.349Z] System - TimeUpdated
+[2024-12-10T07:01:10.349Z] System - {'currentTTSTime': 10.434, "botSpeechTime": 2.984, "currentDuration": 7.45}
+[2024-12-10T07:01:10.350Z] Bot - stopSpeaking
+[2024-12-10T07:01:10.350Z] System - {'prevTTSTime': 0}
+[2024-12-10T07:01:10.350Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-10T07:01:10.350Z] Asked to Stop Recording
+[2024-12-10T07:01:10.656Z] No speech could be recognized.
+[2024-12-10T07:01:10.658Z] No speech could be recognized.

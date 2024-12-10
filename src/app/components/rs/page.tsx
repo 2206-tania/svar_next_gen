@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import AudioVisualizer from '../audio_visualiser/page';
 import TimerVisualizer from '../time_left/page';
 
-export default function Component({  setSection,session_id }) {
-  const moduleId= "1234";
+export default function Component({ setSection, session_id }) {
+  const moduleId = "1234";
   const [questionNo, setQuestionNo] = useState<number>(0);
   const [timeLeft, setTimeLeft] = useState(10);
   const [isRecording, setIsRecording] = useState(false);
@@ -20,8 +20,8 @@ export default function Component({  setSection,session_id }) {
   const [audioProgress, setAudioProgress] = useState(0);
   const maxTime = 10;
 
-  useEffect(()=>{audioRef.current?.load()},[])
-  
+  useEffect(() => { audioRef.current?.load() }, [])
+
 
   const questionArray = ["In this section, speak the sentence displayed on the screen. Make sure you read the sentence out loud only once. Click on the Next button to move ahead in the assessment. ",
     "Let's relax before we start working again.",
@@ -39,7 +39,7 @@ export default function Component({  setSection,session_id }) {
       //   const progress = (audioRef.current!.currentTime / audioRef.current!.duration) * 100;
       //   setAudioProgress(progress);
       // };
-      
+
       audioRef.current.onended = () => {
         setIsNextDisabled(false);
         // setAudioProgress(100);
@@ -53,6 +53,7 @@ export default function Component({  setSection,session_id }) {
     setTimeLeft(10);
     setFilled(0);
     // setIsNextDisabled(true);
+    audioRef.current?.pause();
     setIsNextDisabled(false);
     setIsAudioPlayed(false)
     if (questionNo < questionArray.length - 1) {
@@ -75,7 +76,7 @@ export default function Component({  setSection,session_id }) {
     const secs = seconds % 60;
     return `${mins}:${secs.toString().padStart(2, '0')}`;
   }
- 
+
   async function sendAudioToServer(audioBlob) {
     const formData = new FormData();
 
@@ -83,8 +84,8 @@ export default function Component({  setSection,session_id }) {
 
     formData.append('file', audioBlob);
     formData.append('session_id', session_id.current);
-    formData.append('file_name',  "rs_"+ String(questionNo) );
-    formData.append('moduleId', moduleId );
+    formData.append('file_name', "rs_" + String(questionNo));
+    formData.append('moduleId', moduleId);
 
 
     const response = await fetch('http://192.168.48.218:2501/api', {
@@ -202,7 +203,7 @@ export default function Component({  setSection,session_id }) {
             >
               <Play size={24} />
             </button>}
-            <audio ref={audioRef} src="./LR/LR_1.mp3" onPlaying={()=>{setAudioProgress(100);}} />
+            <audio ref={audioRef} src="./LR/LR_1.mp3" onPlaying={() => { setAudioProgress(100); }} />
 
             <div className="w-[60%] h-2 bg-gray-200 rounded-full overflow-hidden">
               <div
@@ -213,12 +214,9 @@ export default function Component({  setSection,session_id }) {
                 }}
               ></div>
             </div>
-
-            
-
           </div>
             :
-            <div className=' mx-4 rounded-lg  shadow-sm  p-4  '>
+            <div className=' mx-4 rounded-lg  shadow-sm  p-4 '>
 
               {/* <Mic size={48} className={timeLeft > 10 || timeLeft == 0 ? "text-blue-500" : "text-red-500"} /> */}
 
@@ -232,10 +230,10 @@ export default function Component({  setSection,session_id }) {
         <div className='h-[3%]' ></div>
       </div>
       <button
-        className={`bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4 ${(isNextDisabled) ? 'opacity-50 cursor-not-allowed' : 'hover:bg-blue-600'
+        className={`bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4 ${(false) ? 'opacity-50 cursor-not-allowed' : 'hover:bg-blue-600'
           }`}
         onClick={updateQuestion}
-        disabled={isNextDisabled}
+        // disabled={isNextDisabled}
       >
         {questionNo == 0 ? "Start Assessment" : "Submit"}
       </button>

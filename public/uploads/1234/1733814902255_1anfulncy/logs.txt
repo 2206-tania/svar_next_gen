@@ -1,0 +1,22 @@
+[2024-12-10T07:15:03.425Z] Interview started for sessionId : 1733814902255_1anfulncy
+[2024-12-10T07:15:03.427Z] TURN : ****SPEAKING****
+[2024-12-10T07:15:03.427Z] FIRST QUESTION
+[2024-12-10T07:15:03.427Z] BOT - SPOKE2 - MSG -  You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.
+[2024-12-10T07:15:04.369Z] STARTED RECORDING
+[2024-12-10T07:15:05.123Z] PLAYER - AUDIO STARTED - 4
+[2024-12-10T07:15:05.123Z] Bot - speechLoadingEnd
+[2024-12-10T07:15:05.123Z] Bot - startedSpeaking
+[2024-12-10T07:15:05.502Z] synthesis finished
+[2024-12-10T07:15:05.502Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"D50AF3D4F14E4E539BC051E3D9EB2AD3","privReason":10,"privAudioData":{},"privAudioDuration":123250000}}}
+[2024-12-10T07:15:06.591Z] EXITING INTERVIEW
+[2024-12-10T07:15:06.591Z] Bot - stopSpeaking
+[2024-12-10T07:15:06.591Z] System - {'prevTTSTime': 1.424917}
+[2024-12-10T07:15:06.592Z] System - TimeUpdated
+[2024-12-10T07:15:06.592Z] System - {'currentTTSTime': 12.325, "botSpeechTime": 0, "currentDuration": 12.325}
+[2024-12-10T07:15:06.592Z] Bot - stopSpeaking
+[2024-12-10T07:15:06.592Z] System - {'prevTTSTime': 0}
+[2024-12-10T07:15:06.592Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-10T07:15:06.593Z] Asked to Stop Recording
+[2024-12-10T07:15:06.907Z] Recognizing: play
+[2024-12-10T07:15:06.909Z] No speech could be recognized.
+[2024-12-10T07:15:06.910Z] No speech could be recognized.

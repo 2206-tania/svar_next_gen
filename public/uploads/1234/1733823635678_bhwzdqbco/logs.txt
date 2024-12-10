@@ -1,0 +1,94 @@
+[2024-12-10T09:40:46.481Z] Interview started for sessionId : 1733823635678_bhwzdqbco
+[2024-12-10T09:40:46.482Z] TURN : ****SPEAKING****
+[2024-12-10T09:40:46.482Z] FIRST QUESTION
+[2024-12-10T09:40:46.482Z] BOT - SPOKE2 - MSG -  You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.
+[2024-12-10T09:40:49.177Z] STARTED RECORDING
+[2024-12-10T09:40:49.240Z] PLAYER - AUDIO STARTED - 4
+[2024-12-10T09:40:49.240Z] Bot - speechLoadingEnd
+[2024-12-10T09:40:49.240Z] Bot - startedSpeaking
+[2024-12-10T09:40:49.417Z] synthesis finished
+[2024-12-10T09:40:49.417Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"508BA188DAAA4E6D806E06B845D8340C","privReason":10,"privAudioData":{},"privAudioDuration":123250000}}}
+[2024-12-10T09:40:54.834Z] Audio uploaded successfully
+[2024-12-10T09:40:59.880Z] Audio uploaded successfully
+[2024-12-10T09:41:01.887Z] Audio completed
+[2024-12-10T09:41:01.888Z] TURN : ****THINKING****
+[2024-12-10T09:41:01.888Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-10T09:41:01.888Z] Bot - finishedSpeaking
+[2024-12-10T09:41:04.997Z] Audio uploaded successfully
+[2024-12-10T09:41:05.341Z] No speech could be recognized.
+[2024-12-10T09:41:05.343Z] No speech could be recognized.
+[2024-12-10T09:41:06.897Z] BOT - SPOKE2 - MSG - You can start the conversation now
+[2024-12-10T09:41:07.207Z] PLAYER - AUDIO STARTED - 4
+[2024-12-10T09:41:07.207Z] Bot - speechLoadingEnd
+[2024-12-10T09:41:07.207Z] Bot - startedSpeaking
+[2024-12-10T09:41:07.441Z] synthesis finished
+[2024-12-10T09:41:07.441Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"7903030933FF4454A3EB84F4BFB3849F","privReason":10,"privAudioData":{},"privAudioDuration":29750000}}}
+[2024-12-10T09:41:10.031Z] Audio uploaded successfully
+[2024-12-10T09:41:10.246Z] Audio completed
+[2024-12-10T09:41:10.247Z] TURN : ****LISTENING****
+[2024-12-10T09:41:10.247Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-10T09:41:10.247Z] Bot - finishedSpeaking
+[2024-12-10T09:41:12.815Z] Recognizing: can i
+[2024-12-10T09:41:13.215Z] Recognizing: can i have your
+[2024-12-10T09:41:13.516Z] Recognizing: can i have your full name for
+[2024-12-10T09:41:13.917Z] Recognizing: can i have your full name for the
+[2024-12-10T09:41:14.027Z] Recognizing: can i have your full name for the res
+[2024-12-10T09:41:14.116Z] Recognizing: can i have your full name for the reservation please
+[2024-12-10T09:41:14.642Z] Recognized: Can I have your full name for the reservation please?
+[2024-12-10T09:41:15.034Z] Audio uploaded successfully
+[2024-12-10T09:41:15.117Z] TURN : ****SPEAKING****
+[2024-12-10T09:41:15.117Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.","response":" Can I have your full name for the reservation please?","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-10T09:41:15.117Z] question Number : 1, stageIndexRef: 0 
+[2024-12-10T09:41:16.646Z] api response is : {"output":"My full name is Alex Morgan.","final_status":"valid","time_taken":0.9255001544952393}
+[2024-12-10T09:41:16.646Z] BOT - SPOKE2 - MSG -  My full name is Alex Morgan.
+[2024-12-10T09:41:17.160Z] PLAYER - AUDIO STARTED - 4
+[2024-12-10T09:41:17.160Z] Bot - speechLoadingEnd
+[2024-12-10T09:41:17.160Z] Bot - startedSpeaking
+[2024-12-10T09:41:17.241Z] synthesis finished
+[2024-12-10T09:41:17.241Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"63147E38C99642768C79C760271D4714","privReason":10,"privAudioData":{},"privAudioDuration":29500000}}}
+[2024-12-10T09:41:19.994Z] Audio uploaded successfully
+[2024-12-10T09:41:20.157Z] Audio completed
+[2024-12-10T09:41:20.157Z] TURN : ****LISTENING****
+[2024-12-10T09:41:20.157Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-10T09:41:20.157Z] Bot - finishedSpeaking
+[2024-12-10T09:41:25.157Z] TURN : ****SPEAKING****
+[2024-12-10T09:41:25.157Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"My full name is Alex Morgan.","response":"","question_type":"main_question","current_state":"conversational.1.question.2","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-10T09:41:25.158Z] question Number : 1, stageIndexRef: 1 
+[2024-12-10T09:41:25.256Z] Audio uploaded successfully
+[2024-12-10T09:41:26.671Z] api response is : {"output":"Yes, I have a reservation under the name Alex Morgan for a three-night stay, and I would like to check in now.","final_status":"valid","time_taken":0.8665769100189209}
+[2024-12-10T09:41:26.671Z] BOT - SPOKE2 - MSG -  Yes, I have a reservation under the name Alex Morgan for a three-night stay, and I would like to check in now.
+[2024-12-10T09:41:27.225Z] PLAYER - AUDIO STARTED - 4
+[2024-12-10T09:41:27.225Z] Bot - speechLoadingEnd
+[2024-12-10T09:41:27.225Z] Bot - startedSpeaking
+[2024-12-10T09:41:27.457Z] synthesis finished
+[2024-12-10T09:41:27.457Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"9092944210234C0A9B6A76213092F1A7","privReason":10,"privAudioData":{},"privAudioDuration":74500000}}}
+[2024-12-10T09:41:30.241Z] Audio uploaded successfully
+[2024-12-10T09:41:34.728Z] No speech could be recognized.
+[2024-12-10T09:41:34.733Z] No speech could be recognized.
+[2024-12-10T09:41:34.737Z] Audio completed
+[2024-12-10T09:41:34.737Z] TURN : ****LISTENING****
+[2024-12-10T09:41:34.737Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-10T09:41:34.737Z] Bot - finishedSpeaking
+[2024-12-10T09:41:35.023Z] Audio uploaded successfully
+[2024-12-10T09:41:39.738Z] TURN : ****SPEAKING****
+[2024-12-10T09:41:39.738Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"Yes, I have a reservation under the name Alex Morgan for a three-night stay, and I would like to check in now.","response":"","question_type":"main_question","current_state":"conversational.1.question.3","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-10T09:41:39.738Z] question Number : 1, stageIndexRef: 2 
+[2024-12-10T09:41:39.933Z] EXITING INTERVIEW
+[2024-12-10T09:41:39.933Z] Bot - stopSpeaking
+[2024-12-10T09:41:39.934Z] System - {'prevTTSTime': 25.874667}
+[2024-12-10T09:41:39.934Z] System - {'currentTTSTime': 25.874667, "botSpeechTime": null, "currentDuration": 0}
+[2024-12-10T09:41:39.935Z] Bot - stopSpeaking
+[2024-12-10T09:41:39.936Z] System - {'prevTTSTime': 0}
+[2024-12-10T09:41:39.936Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-10T09:41:39.937Z] Asked to Stop Recording
+[2024-12-10T09:41:40.209Z] No speech could be recognized.
+[2024-12-10T09:41:40.210Z] No speech could be recognized.
+[2024-12-10T09:41:40.245Z] Audio uploaded successfully
+[2024-12-10T09:41:41.059Z] Audio uploaded successfully
+[2024-12-10T09:41:41.426Z] api response is : {"output":"Yes, I have a reservation under the name Alex Morgan for a three-night stay, and I would like to check in now.","final_status":"valid","time_taken":0.8638300895690918}
+[2024-12-10T09:41:41.427Z] BOT - SPOKE2 - MSG -  Yes, I have a reservation under the name Alex Morgan for a three-night stay, and I would like to check in now.
+[2024-12-10T09:41:41.427Z] ERROR: Error: the object is already disposed
+[2024-12-10T09:41:41.428Z] {
+  "stack": "Error: the object is already disposed\n    at Contracts.throwIfDisposed (webpack-internal:///(app-pages-browser)/./node_modules/microsoft-cognitiveservices-speech-sdk/distrib/lib/src/sdk/Contracts.js:41:19)\n    at SpeechSynthesizer.close (webpack-internal:///(app-pages-browser)/./node_modules/microsoft-cognitiveservices-speech-sdk/distrib/lib/src/sdk/SpeechSynthesizer.js:99:34)\n    at AzureSpeechSynthesis.onError (webpack-internal:///(app-pages-browser)/./src/app/components/ques_ans_conv/conv/page.tsx:270:36)\n    at SpeechSynthesizer.speakImpl (webpack-internal:///(app-pages-browser)/./node_modules/microsoft-cognitiveservices-speech-sdk/distrib/lib/src/sdk/SpeechSynthesizer.js:169:21)\n    at SpeechSynthesizer.speakTextAsync (webpack-internal:///(app-pages-browser)/./node_modules/microsoft-cognitiveservices-speech-sdk/distrib/lib/src/sdk/SpeechSynthesizer.js:63:14)\n    at AzureSpeechSynthesis.speakText (webpack-internal:///(app-pages-browser)/./src/app/components/ques_ans_conv/conv/page.tsx:140:46)\n    at playAudio (webpack-internal:///(app-pages-browser)/./src/app/components/ques_ans_conv/conv/page.tsx:411:182)\n    at turnChange_to_speaking (webpack-internal:///(app-pages-browser)/./src/app/components/ques_ans_conv/conv/page.tsx:653:21)",
+  "message": "the object is already disposed"
+}

@@ -24,7 +24,7 @@ export default function Instructions({ sectionString, next_part, set_next_part, 
 
   return (
     <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
-      <div className=" w-[100%] lg:w-[60%]  h-full bg-white rounded-lg shadow-lg p-4 flex flex-col justify-between items-center">
+      <div className=" w-[100%] lg:w-[60%] h-full bg-white rounded-lg shadow-lg p-4 flex flex-col justify-between items-center">
         <div className='w-full'>
           <h2 className="text-2xl font-bold  text-left mb-1">{sectionString}</h2>
           <hr className='mb-2'></hr>

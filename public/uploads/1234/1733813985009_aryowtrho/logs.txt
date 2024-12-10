@@ -1,0 +1,27 @@
+[2024-12-10T06:59:46.857Z] Interview started for sessionId : 1733813985009_aryowtrho
+[2024-12-10T06:59:46.860Z] TURN : ****SPEAKING****
+[2024-12-10T06:59:46.860Z] FIRST QUESTION
+[2024-12-10T06:59:46.860Z] BOT - SPOKE2 - MSG -  You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.
+[2024-12-10T06:59:48.410Z] STARTED RECORDING
+[2024-12-10T06:59:48.497Z] PLAYER - AUDIO STARTED - 4
+[2024-12-10T06:59:48.497Z] Bot - speechLoadingEnd
+[2024-12-10T06:59:48.497Z] Bot - startedSpeaking
+[2024-12-10T06:59:48.841Z] synthesis finished
+[2024-12-10T06:59:48.841Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"AEFEC3DCFB7B41D3969F657825D64901","privReason":10,"privAudioData":{},"privAudioDuration":123250000}}}
+[2024-12-10T06:59:54.015Z] Audio uploaded successfully
+[2024-12-10T06:59:59.262Z] Audio uploaded successfully
+[2024-12-10T07:00:01.159Z] Audio completed
+[2024-12-10T07:00:01.160Z] TURN : ****THINKING****
+[2024-12-10T07:00:01.160Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-10T07:00:01.160Z] Bot - finishedSpeaking
+[2024-12-10T07:00:02.169Z] Recognized: BJP.
+[2024-12-10T07:00:02.456Z] EXITING INTERVIEW
+[2024-12-10T07:00:02.456Z] Bot - stopSpeaking
+[2024-12-10T07:00:02.456Z] System - {'prevTTSTime': 0}
+[2024-12-10T07:00:02.456Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-10T07:00:02.458Z] Bot - stopSpeaking
+[2024-12-10T07:00:02.459Z] System - {'prevTTSTime': 0}
+[2024-12-10T07:00:02.459Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-10T07:00:02.460Z] Asked to Stop Recording
+[2024-12-10T07:00:02.706Z] No speech could be recognized.
+[2024-12-10T07:00:03.543Z] Audio uploaded successfully

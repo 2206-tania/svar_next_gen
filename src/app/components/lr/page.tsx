@@ -52,6 +52,7 @@ export default function Component({setSection,  session_id }) {
     setIsNextDisabled(true);
     setFilled(0);
     setTimeLeft(10);
+    audioRef.current?.pause();
     if (questionArray[questionNo]["type"] == "ans") {
       stopRecording();
     }
@@ -204,7 +205,7 @@ export default function Component({setSection,  session_id }) {
           <p className=" text-center text-lg font-semibold ">{questionArray[questionNo]["type"] == "ques" ? InstructionsText() : SpeakNowText()}</p>
 
           {questionArray[questionNo]["type"] == "ques" ?
-            <div className="flex items-center justify-center space-x-4 w-[90%] mx-auto bg-white rounded-lg shadow-sm p-4 ">
+            <div className="flex items-center justify-center space-x-4 mx-auto bg-white rounded-lg shadow-sm p-4 ">
               {<button
                 // className="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded-full "
                 className={`bg-blue-500 text-white p-2 rounded-full ${isAudioPlayed ? 'opacity-50 cursor-not-allowed hover:bg-blue-500' : 'hover:bg-blue-600'
@@ -244,10 +245,10 @@ export default function Component({setSection,  session_id }) {
       </div>
       {/* <button className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4" onClick={updateQuestion}> */}
       <button
-        className={`bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4 ${((isNextDisabled && questionArray[questionNo]["type"] == "ques")) ? 'opacity-50 cursor-not-allowed' : 'hover:bg-blue-600'
+        className={`bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4 ${((isNextDisabled && questionArray[questionNo]["type"] == "ques" && questionNo >0 )) ? 'opacity-50 cursor-not-allowed' : 'hover:bg-blue-600'
           }`}
         onClick={updateQuestion}
-        disabled={isNextDisabled && questionArray[questionNo]["type"] == "ques"}
+        disabled={isNextDisabled && questionArray[questionNo]["type"] == "ques" && questionNo>0 }
       >
         {questionNo == 0 ? "Start Assessment" : "Submit"}
       </button>

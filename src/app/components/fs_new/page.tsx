@@ -36,11 +36,11 @@ export default function FS_Instructions({ selectedTopic, setSelectedTopic, set_f
       const len = topics.length;
 
       const randomIndex = Math.floor(Math.random() * (len - 1) + 1);
-      set_main_question_arr([{ "question_text": topics[randomIndex]["question_text"], "sID": topics[randomIndex]["sID"] }]);
+      set_main_question_arr([{ "question_text": topics[1]["question_text"], "sID": topics[1]["sID"] },{ "question_text": topics[2]["question_text"], "sID": topics[2]["sID"] }]);
       console.log([{ "question_text": topics[randomIndex]["question_text"], "sID": topics[randomIndex]["sID"] }])
     }
     else {
-      set_main_question_arr([{ "question_text": topics[selectedTopic]["question_text"], "sID": topics[selectedTopic]["sID"] }]);
+      set_main_question_arr([{ "question_text": topics[selectedTopic]["question_text"], "sID": topics[selectedTopic]["sID"] }, { "question_text": topics[selectedTopic]["question_text"], "sID": topics[selectedTopic]["sID"] }]);
       console.log([{ "question_text": topics[selectedTopic]["question_text"], "sID": topics[selectedTopic]["sID"] }])
     }
   }, [selectedTopic])
@@ -49,8 +49,8 @@ export default function FS_Instructions({ selectedTopic, setSelectedTopic, set_f
     set_fs_part(next_part);
   }
   return (
-    <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
-      <div className=" w-[100%] lg:w-[60%] p-4 bg-white rounded-lg shadow-lg  flex flex-col justify-between items-center">
+    <main className="flex flex-grow  h-full flex-col justify-center items-center p-4">
+      <div className=" w-[100%] lg:w-[60%] h-full p-4 bg-white rounded-lg shadow-lg  flex flex-col justify-between items-center">
         {/* <div className='w-full'> */}
         <div className='w-full'>
           <h2 className="text-2xl font-bold  text-left mb-1">{sectionString}</h2>

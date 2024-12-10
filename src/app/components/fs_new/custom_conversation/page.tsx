@@ -28,7 +28,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
     const isbargein_enabled = useRef<boolean>(false);
 
     const questionNumberRef = useRef<number>(1);
-    const maxQuestionRef = useRef<number>(1);
+    const maxQuestionRef = useRef<number>(2);
     const stageIndexRef = useRef<number>(0);
     const numberOfTurns = useRef<number>(1);
     const max_turn_config = useRef({ "main_question": 3, "followup_question": 2 });
@@ -235,7 +235,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
                 const thinking_timer = configRef.current['thinking_time'][flowArr.current[stageIndexRef.current]['question_type']];
                 if (isInstructionsTurn.current == true) {
                     console.log("speak now audio ended, now going to turn listening");
-                    isInstructionsTurn.current = true;
+                    isInstructionsTurn.current = false;
                     turnChange_to_listening();
                 }
                 else if (thinking_timer > 0 && numberOfTurns.current == 1) {
@@ -345,12 +345,14 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
 
 
     useEffect(() => {
+        if (azureSpeechSynthesisRef.current == null){
         azureSpeechSynthesisRef.current = new AzureSpeechSynthesis();
         if (has_handle_microphone_called.current == false) { handle_microphone(); has_handle_microphone_called.current = true; }
         window.addEventListener('beforeunload', () => {
             const logBatch = [...allLogsArr.current];
             allLogsArr.current = []; sendLogs(logBatch);
         });
+    }
     }, [])
     useEffect(() => {
 
@@ -609,7 +611,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         if (is_first_quest_Ref.current == true) {
             isbargein_enabled.current = false;
 
-            consoleLog("FIRST QUESTION");
+            console.log("FIRST QUESTION"+ main_question_arr[questionNumberRef.current - 1]);
             // playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "Hello, my name is Emily, and I will be your examiner for this part of the test. Please make sure to follow the given instructions carefully throughout the test. Now, I will ask you the first question.");
             playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "", true);
 

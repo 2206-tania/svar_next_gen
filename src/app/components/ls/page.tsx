@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import AudioVisualizer from '../audio_visualiser/page';
 import TimerVisualizer from '../time_left/page';
 
-export default function LS({ setSection , session_id }) {
-  const moduleId= "1234";
+export default function LS({ setSection, session_id }) {
+  const moduleId = "1234";
   const [questionNo, setQuestionNo] = useState<number>(0);
   const [timeLeft, setTimeLeft] = useState(10);
   const [isRecording, setIsRecording] = useState(false);
@@ -25,9 +25,9 @@ export default function LS({ setSection , session_id }) {
   }, [timeLeft])
 
   const questionArray = [
-    {"type" : "ques" ,  "audioNo": 1 , "heading" : "You wil hear a brief story in this section. Each story will be spoken once. Once story telling is done your screen will automatically move to the next screen. You will have 30 seconds to summarize the story in your own words. You will be notified at the end of the 30 seconds. Click on NEXT button once you completely understand these instructions." , },
-  { "type": "ques", "audioNo": 1 , "heading": "Please listen to the story carefully" },
-  { "type": "ans" , "heading" : "Summarize the story in your own words"},
+    { "type": "ques", "audioNo": 1, "heading": "You wil hear a brief story in this section. Each story will be spoken once. Once story telling is done your screen will automatically move to the next screen. You will have 30 seconds to summarize the story in your own words. You will be notified at the end of the 30 seconds. Click on NEXT button once you completely understand these instructions.", },
+    { "type": "ques", "audioNo": 1, "heading": "Please listen to the story carefully" },
+    { "type": "ans", "heading": "Summarize the story in your own words" },
   ]
 
   const playAudio = () => {
@@ -50,10 +50,11 @@ export default function LS({ setSection , session_id }) {
     setIsNextDisabled(true);
     setFilled(0);
     setTimeLeft(10);
+    audioRef.current?.pause();
     if (questionArray[questionNo]["type"] == "ans") {
       stopRecording();
     }
-    if (questionNo == questionArray.length -1 ) {
+    if (questionNo == questionArray.length - 1) {
       setSection("FS_Main")
     } else {
       setQuestionNo(questionNo + 1);
@@ -62,7 +63,7 @@ export default function LS({ setSection , session_id }) {
   }
 
   useEffect(() => {
-    if (questionNo < questionArray.length ) {
+    if (questionNo < questionArray.length) {
       if (questionArray[questionNo]["type"] == "ans") {
         startRecording();
       }
@@ -116,8 +117,8 @@ export default function LS({ setSection , session_id }) {
 
     formData.append('file', audioBlob);
     formData.append('session_id', session_id.current);
-    formData.append('file_name','_ls' + String(questionNo));
-    formData.append('moduleId', moduleId );
+    formData.append('file_name', '_ls' + String(questionNo));
+    formData.append('moduleId', moduleId);
 
 
     const response = await fetch('http://192.168.48.218:2501/api', {
@@ -139,7 +140,7 @@ export default function LS({ setSection , session_id }) {
 
   function SpeakNowText() {
 
-    if (questionArray[questionNo]["type"]  == "ques"){
+    if (questionArray[questionNo]["type"] == "ques") {
       return "Listen carefully to the story"
     }
 
@@ -150,13 +151,13 @@ export default function LS({ setSection , session_id }) {
       return "Please submit the response and move to the next question"
     }
   }
-//   function InstructionsText(){
-//     if(questionNo ==0){
-//       return "Listen carefully to the instructions below";
-//     }else {
-//       return "Listen carefully";
-//     }
-//   }
+  //   function InstructionsText(){
+  //     if(questionNo ==0){
+  //       return "Listen carefully to the instructions below";
+  //     }else {
+  //       return "Listen carefully";
+  //     }
+  //   }
 
   const stopRecording = () => {
     if (mediaRecorderRef.current && isRecording) {
@@ -188,14 +189,14 @@ export default function LS({ setSection , session_id }) {
   return (
     // <div className="h-full  flex flex-col bg-gray-100">
 
-    <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
-      <div className=" w-[100%] lg:w-[60%] h-full bg-white rounded-lg shadow-lg p-4 flex flex-col justify-between items-center">
+    <main className=" flex flex-grow   h-full flex-col justify-center items-center p-4">
+      <div className=" w-[100%] lg:w-[60%] h-full p-4 bg-white rounded-lg shadow-lg p-4 flex flex-col justify-between items-center">
         <div className='w-full'>
           <h2 className="text-2xl font-bold  text-left mb-1">Section C: Listen and Summarize</h2>
           <hr className='mb-2 '></hr>
           <div className="space-y-6">
             <div className='text-left w-full' >
-              {questionNo != 0 && <h3 className="text-lg font-semibold mb-2 text-blue-500">{questionArray[questionNo]["type"] == "ques" ?  "Please listen carefully to the story." :"Please summarize the story in your own words."}</h3>}
+              {questionNo != 0 && <h3 className="text-lg font-semibold mb-2 text-blue-500">{questionArray[questionNo]["type"] == "ques" ? "Please listen carefully to the story." : "Please summarize the story in your own words."}</h3>}
               <p className="text-gray-700 text-md font-medium leading-relaxed  rounded-lg ">
                 {questionNo == 0 && questionArray[questionNo]["heading"]}
               </p>
@@ -206,10 +207,10 @@ export default function LS({ setSection , session_id }) {
         {/* Audio waveform */}
         <div className="flex-grow"></div>
         <div className="mt-4 mb-4 w-full">
-          <p className=" text-center text-lg font-semibold ">{questionArray[questionNo]["type"] == "ques" && questionNo ==0 ? "Tap on the play icon to listen to the instructions" : SpeakNowText()}</p>
+          <p className=" text-center text-lg font-semibold ">{questionArray[questionNo]["type"] == "ques" && questionNo == 0 ? "Tap on the play icon to listen to the instructions" : SpeakNowText()}</p>
 
           {questionArray[questionNo]["type"] == "ques" ?
-            <div className="flex items-center justify-center space-x-4 w-[90%] mx-auto bg-white rounded-lg shadow-sm p-4 ">
+            <div className="flex items-center justify-center space-x-4  mx-auto bg-white rounded-lg shadow-sm p-4 ">
               {<button
                 // className="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded-full "
                 className={`bg-blue-500 text-white p-2 rounded-full ${isAudioPlayed ? 'opacity-50 cursor-not-allowed hover:bg-blue-500' : 'hover:bg-blue-600'
@@ -219,19 +220,19 @@ export default function LS({ setSection , session_id }) {
               >
                 <Play size={24} />
               </button>}
-              <audio ref={audioRef} src={"./LR/LR_" + questionArray[questionNo]["audioNo"] + ".mp3"} onPlaying={()=>{setAudioProgress(100);}} />
+              <audio ref={audioRef} src={"./LR/LR_" + questionArray[questionNo]["audioNo"] + ".mp3"} onPlaying={() => { setAudioProgress(100); }} />
               <div key={questionNo} className="w-[60%] h-2 bg-gray-200 rounded-full overflow-hidden">
-              <div
-                className="h-full bg-blue-500"
-                style={{
-                  width: `${audioProgress}%`,
-                  transition: `width ${audioRef.current?.duration || 0}s linear`
-                }}
-              ></div>
-            </div>
+                <div
+                  className="h-full bg-blue-500"
+                  style={{
+                    width: `${audioProgress}%`,
+                    transition: `width ${audioRef.current?.duration || 0}s linear`
+                  }}
+                ></div>
+              </div>
             </div>
             :
-            <div  className=' mx-4  bg-white rounded-lg shadow-sm p-6 '>
+            <div className=' mx-4  bg-white rounded-lg shadow-sm p-6 '>
               {/* <div className="flex items-center space-x-1 justify-center"> */}
 
               {/* <Mic size={48} className={timeLeft>0 ?"text-red-500" : "text-blue-500"} /> */}
@@ -243,16 +244,17 @@ export default function LS({ setSection , session_id }) {
                 <TimerVisualizer filled={filled} />
                 <div className='ml-4 text-right'> {timeLeft > 0 && <span className='font-semibold mr-1'> Remaining Time: </span>} <span className='font-semibold'> {formatTime(timeLeft)} </span>  </div>
               </div>
+
             </div>}
         </div>
         <div className='h-[3%]' ></div>
       </div>
       {/* <button className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4" onClick={updateQuestion}> */}
       <button
-        className={`bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4 ${((isNextDisabled && questionArray[questionNo]["type"] == "ques") ) ? 'opacity-50 cursor-not-allowed' : 'hover:bg-blue-600'
+        className={`bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4 ${((isNextDisabled && questionArray[questionNo]["type"] == "ques") && questionNo > 0) ? 'opacity-50 cursor-not-allowed' : 'hover:bg-blue-600'
           }`}
         onClick={updateQuestion}
-        disabled={(isNextDisabled && questionArray[questionNo]["type"] == "ques")  }
+        disabled={(isNextDisabled && questionArray[questionNo]["type"] == "ques" && questionNo > 0)}
       >
         {questionNo == 0 ? "Start Assessment" : "Submit"}
       </button>

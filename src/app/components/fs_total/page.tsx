@@ -8,7 +8,7 @@ import Instructions from "../instructions/page";
 export default function FS_Main({  session_id , setSection}) {
 
     const [selectedTopic, setSelectedTopic] = useState<number>(0);
-    const [fs_part , set_fs_part] = useState("FS_Instructions");
+    const [fs_part , set_fs_part] = useState("first_instructions");
     const [main_question_arr , set_main_question_arr] = useState();
     
     if (fs_part == "first_instructions"){

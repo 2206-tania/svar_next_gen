@@ -13,11 +13,12 @@ import FS_Main from "./components/fs_total/page";
 import QuesAnsConversational from "./components/ques_ans_conv/page";
 import Login from "./components/login/page";
 import SystemRequirements from "./components/sysReq/page";
+import PostInterview from "./components/post_interview/page";
 
 
 
 export default function Home() {
-  const [section, setSection] = useState("QuesAnsConversational");
+  const [section, setSection] = useState("FS_Main");
   const [total_time, set_total_time] = useState(60);
   const mainTimerIntervalId = useRef();
   const formatTime = (seconds: number) => {
@@ -58,6 +59,7 @@ export default function Home() {
           {section == "FS_Main" && <FS_Main session_id={session_id} setSection={setSection} />}
 
           {section == "QuesAnsConversational" && <QuesAnsConversational session_id={session_id} setSection={setSection} />}
+          {section == "PostInterview" && <PostInterview /> }
         </div>
       </div>
     </>

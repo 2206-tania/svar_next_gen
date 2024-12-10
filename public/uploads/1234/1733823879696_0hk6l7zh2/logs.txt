@@ -1,0 +1,231 @@
+[2024-12-10T09:44:42.095Z] Interview started for sessionId : 1733823879696_0hk6l7zh2
+[2024-12-10T09:44:42.098Z] TURN : ****SPEAKING****
+[2024-12-10T09:44:42.099Z] FIRST QUESTION
+[2024-12-10T09:44:42.099Z] BOT - SPOKE2 - MSG -  You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.
+[2024-12-10T09:44:43.394Z] STARTED RECORDING
+[2024-12-10T09:44:44.019Z] PLAYER - AUDIO STARTED - 4
+[2024-12-10T09:44:44.019Z] Bot - speechLoadingEnd
+[2024-12-10T09:44:44.019Z] Bot - startedSpeaking
+[2024-12-10T09:44:44.354Z] synthesis finished
+[2024-12-10T09:44:44.355Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"F08F20FA7B9D4C3B8E184AE9997E2DBE","privReason":10,"privAudioData":{},"privAudioDuration":123250000}}}
+[2024-12-10T09:44:48.981Z] Audio uploaded successfully
+[2024-12-10T09:44:54.115Z] Audio uploaded successfully
+[2024-12-10T09:44:56.351Z] Audio completed
+[2024-12-10T09:44:56.351Z] TURN : ****THINKING****
+[2024-12-10T09:44:56.351Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-10T09:44:56.351Z] Bot - finishedSpeaking
+[2024-12-10T09:44:59.317Z] Audio uploaded successfully
+[2024-12-10T09:44:59.703Z] No speech could be recognized.
+[2024-12-10T09:44:59.707Z] No speech could be recognized.
+[2024-12-10T09:45:01.352Z] BOT - SPOKE2 - MSG - You can start the conversation now
+[2024-12-10T09:45:01.630Z] PLAYER - AUDIO STARTED - 4
+[2024-12-10T09:45:01.631Z] Bot - speechLoadingEnd
+[2024-12-10T09:45:01.632Z] Bot - startedSpeaking
+[2024-12-10T09:45:01.862Z] synthesis finished
+[2024-12-10T09:45:01.862Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"1FA310CC645449E19897069C33842563","privReason":10,"privAudioData":{},"privAudioDuration":29750000}}}
+[2024-12-10T09:45:04.144Z] Audio uploaded successfully
+[2024-12-10T09:45:04.652Z] Audio completed
+[2024-12-10T09:45:04.653Z] TURN : ****LISTENING****
+[2024-12-10T09:45:04.655Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-10T09:45:04.655Z] Bot - finishedSpeaking
+[2024-12-10T09:45:08.289Z] Recognizing: hello
+[2024-12-10T09:45:08.689Z] Recognizing: hello hey can
+[2024-12-10T09:45:08.992Z] Recognizing: hello hey can you please
+[2024-12-10T09:45:09.332Z] Audio uploaded successfully
+[2024-12-10T09:45:09.390Z] Recognizing: hello hey can you please tell me
+[2024-12-10T09:45:09.592Z] Recognizing: hello hey can you please tell me your name
+[2024-12-10T09:45:10.435Z] Recognized: Hello. Hey, can you please tell me your name?
+[2024-12-10T09:45:10.592Z] TURN : ****SPEAKING****
+[2024-12-10T09:45:10.594Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.","response":" Hello. Hey, can you please tell me your name?","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-10T09:45:10.595Z] question Number : 1, stageIndexRef: 0 
+[2024-12-10T09:45:12.563Z] api response is : {"output":"My name is Alex Morgan.","final_status":"valid","time_taken":0.8085606098175049}
+[2024-12-10T09:45:12.563Z] BOT - SPOKE2 - MSG -  My name is Alex Morgan.
+[2024-12-10T09:45:12.861Z] PLAYER - AUDIO STARTED - 4
+[2024-12-10T09:45:12.861Z] Bot - speechLoadingEnd
+[2024-12-10T09:45:12.863Z] Bot - startedSpeaking
+[2024-12-10T09:45:13.076Z] synthesis finished
+[2024-12-10T09:45:13.076Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"F094AAE00CB643C0B88E33A43C38090A","privReason":10,"privAudioData":{},"privAudioDuration":26250000}}}
+[2024-12-10T09:45:14.149Z] Audio uploaded successfully
+[2024-12-10T09:45:15.551Z] Audio completed
+[2024-12-10T09:45:15.551Z] TURN : ****LISTENING****
+[2024-12-10T09:45:15.552Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-10T09:45:15.552Z] Bot - finishedSpeaking
+[2024-12-10T09:45:19.322Z] Audio uploaded successfully
+[2024-12-10T09:45:20.559Z] TURN : ****SPEAKING****
+[2024-12-10T09:45:20.560Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"My name is Alex Morgan.","response":"","question_type":"main_question","current_state":"conversational.1.question.2","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-10T09:45:20.566Z] question Number : 1, stageIndexRef: 1 
+[2024-12-10T09:45:22.041Z] api response is : {"output":"Yes, I have a reservation under the name Alex Morgan for a three-night stay, and I would like to check in now.","final_status":"valid","time_taken":0.8510363101959229}
+[2024-12-10T09:45:22.042Z] BOT - SPOKE2 - MSG -  Yes, I have a reservation under the name Alex Morgan for a three-night stay, and I would like to check in now.
+[2024-12-10T09:45:22.434Z] Recognizing: OK
+[2024-12-10T09:45:22.435Z] ****USER BARGED IN****
+[2024-12-10T09:45:22.435Z] TURN : ****LISTENING****
+[2024-12-10T09:45:22.436Z] Bot - stopSpeaking
+[2024-12-10T09:45:22.436Z] System - {'prevTTSTime': 18.066667}
+[2024-12-10T09:45:22.436Z] System - {'currentTTSTime': 18.066667, "botSpeechTime": null, "currentDuration": 0}
+[2024-12-10T09:45:23.135Z] Recognizing: OK so
+[2024-12-10T09:45:23.748Z] Recognizing: OK so i
+[2024-12-10T09:45:24.137Z] Recognizing: OK so i just
+[2024-12-10T09:45:24.156Z] Audio uploaded successfully
+[2024-12-10T09:45:24.736Z] Recognizing: OK so i just wants
+[2024-12-10T09:45:25.034Z] Recognizing: OK so i just wants to can you
+[2024-12-10T09:45:25.436Z] Recognizing: OK so i just wants to can you tell me
+[2024-12-10T09:45:25.638Z] Recognizing: OK so i just wants to can you tell me about
+[2024-12-10T09:45:26.638Z] Recognizing: OK so i just wants to can you tell me about about
+[2024-12-10T09:45:27.642Z] TURN : ****SPEAKING****
+[2024-12-10T09:45:27.643Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"My name is Alex Morgan.","response":" OK so i just wants to can you tell me about about","question_type":"main_question","current_state":"conversational.1.question.2","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-10T09:45:27.643Z] question Number : 1, stageIndexRef: 1 
+[2024-12-10T09:45:27.937Z] Recognizing: OK so i just wants to can you tell me about about to about
+[2024-12-10T09:45:27.938Z] ****USER BARGED IN****
+[2024-12-10T09:45:27.939Z] TURN : ****LISTENING****
+[2024-12-10T09:45:27.940Z] Bot - stopSpeaking
+[2024-12-10T09:45:27.941Z] System - {'prevTTSTime': 0}
+[2024-12-10T09:45:27.941Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-10T09:45:28.235Z] Recognizing: OK so i just wants to can you tell me about about to about new
+[2024-12-10T09:45:28.739Z] Recognizing: OK so i just wants to can you tell me about about to about new things
+[2024-12-10T09:45:29.164Z] Audio uploaded successfully
+[2024-12-10T09:45:29.507Z] Recognized: OK. So I just want to can you tell me about about to about new things?
+[2024-12-10T09:45:29.740Z] TURN : ****SPEAKING****
+[2024-12-10T09:45:29.740Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"My name is Alex Morgan.","response":" OK so i just wants to can you tell me about about OK. So I just want to can you tell me about about to about new things?","question_type":"main_question","current_state":"conversational.1.question.2","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-10T09:45:29.741Z] question Number : 1, stageIndexRef: 1 
+[2024-12-10T09:45:34.332Z] Audio uploaded successfully
+[2024-12-10T09:45:34.824Z] api response is : {"output":"I am sorry, but I could not understand your question. Do you have anything else to ask.","final_status":"invalid","time_taken":6.573132514953613}
+[2024-12-10T09:45:34.825Z] BOT - SPOKE2 - MSG -  I am sorry, but I could not understand your question. Do you have anything else to ask.
+[2024-12-10T09:45:35.643Z] api response is : {"output":"I am sorry, but I could not understand your question. Do you have anything else to ask.","final_status":"invalid","time_taken":0.8052487373352051}
+[2024-12-10T09:45:36.316Z] PLAYER - AUDIO STARTED - 4
+[2024-12-10T09:45:36.316Z] Bot - speechLoadingEnd
+[2024-12-10T09:45:36.316Z] Bot - startedSpeaking
+[2024-12-10T09:45:36.637Z] synthesis finished
+[2024-12-10T09:45:36.637Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"83E46ABF88E84305AF1EE209D553FB32","privReason":10,"privAudioData":{},"privAudioDuration":70500000}}}
+[2024-12-10T09:45:39.395Z] Audio uploaded successfully
+[2024-12-10T09:45:43.341Z] Audio completed
+[2024-12-10T09:45:43.342Z] TURN : ****LISTENING****
+[2024-12-10T09:45:43.344Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-10T09:45:43.345Z] Bot - finishedSpeaking
+[2024-12-10T09:45:44.306Z] Audio uploaded successfully
+[2024-12-10T09:45:46.800Z] Recognizing: what
+[2024-12-10T09:45:47.100Z] Recognizing: what amenities
+[2024-12-10T09:45:47.397Z] Recognizing: what amenities do
+[2024-12-10T09:45:47.704Z] Recognizing: what amenities do you provide
+[2024-12-10T09:45:48.654Z] Recognized: What amenities do you provide?
+[2024-12-10T09:45:48.709Z] TURN : ****SPEAKING****
+[2024-12-10T09:45:48.713Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"I am sorry, but I could not understand your question. Do you have anything else to ask.I am sorry, but I could not understand your question. Do you have anything else to ask.","response":" What amenities do you provide?","question_type":"main_question","current_state":"conversational.1.question.2","is_last":"false","turn":3,"test_form":"conversational"}
+[2024-12-10T09:45:48.713Z] question Number : 1, stageIndexRef: 1 
+[2024-12-10T09:45:49.389Z] Audio uploaded successfully
+[2024-12-10T09:45:50.619Z] api response is : {"output":"I would like to know about the hotel's gym, restaurant, and other amenities available to guests.","final_status":"valid","time_taken":0.8852989673614502}
+[2024-12-10T09:45:50.619Z] BOT - SPOKE2 - MSG -  I would like to know about the hotel's gym, restaurant, and other amenities available to guests.
+[2024-12-10T09:45:50.975Z] PLAYER - AUDIO STARTED - 4
+[2024-12-10T09:45:50.975Z] Bot - speechLoadingEnd
+[2024-12-10T09:45:50.975Z] Bot - startedSpeaking
+[2024-12-10T09:45:51.267Z] Recognizing: hey
+[2024-12-10T09:45:51.268Z] ****USER BARGED IN****
+[2024-12-10T09:45:51.268Z] TURN : ****LISTENING****
+[2024-12-10T09:45:51.274Z] Bot - stopSpeaking
+[2024-12-10T09:45:51.274Z] System - {'prevTTSTime': 7.299686}
+[2024-12-10T09:45:51.277Z] System - {'currentTTSTime': 7.299686, "botSpeechTime": 7.058667, "currentDuration": 0}
+[2024-12-10T09:45:51.416Z] Recognizing: hey what
+[2024-12-10T09:45:51.718Z] Recognizing: hey what amenities
+[2024-12-10T09:45:52.118Z] Recognizing: hey what amenities do
+[2024-12-10T09:45:52.318Z] Recognizing: hey what amenities do you provide
+[2024-12-10T09:45:53.134Z] Recognized: Hey, what amenities do you provide?
+[2024-12-10T09:45:53.321Z] TURN : ****SPEAKING****
+[2024-12-10T09:45:53.322Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"I am sorry, but I could not understand your question. Do you have anything else to ask.I am sorry, but I could not understand your question. Do you have anything else to ask.","response":" What amenities do you provide? Hey, what amenities do you provide?","question_type":"main_question","current_state":"conversational.1.question.2","is_last":"false","turn":3,"test_form":"conversational"}
+[2024-12-10T09:45:53.322Z] question Number : 1, stageIndexRef: 1 
+[2024-12-10T09:45:54.322Z] Audio uploaded successfully
+[2024-12-10T09:45:54.605Z] api response is : {"output":"I would like to know about the hotel's gym, restaurant, and other amenities available to guests. It seems this question has already been addressed. Is there anything else you would like to ask?","final_status":"valid","time_taken":0.9139218330383301}
+[2024-12-10T09:45:54.606Z] BOT - SPOKE2 - MSG -  I would like to know about the hotel's gym, restaurant, and other amenities available to guests. It seems this question has already been addressed. Is there anything else you would like to ask?
+[2024-12-10T09:45:56.275Z] PLAYER - AUDIO STARTED - 4
+[2024-12-10T09:45:56.275Z] Bot - speechLoadingEnd
+[2024-12-10T09:45:56.277Z] Bot - startedSpeaking
+[2024-12-10T09:45:56.800Z] synthesis finished
+[2024-12-10T09:45:56.800Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"5B0141BC195A4A219F8B95351B054C74","privReason":10,"privAudioData":{},"privAudioDuration":141000000}}}
+[2024-12-10T09:45:59.391Z] Audio uploaded successfully
+[2024-12-10T09:46:04.314Z] Audio uploaded successfully
+[2024-12-10T09:46:09.403Z] Audio uploaded successfully
+[2024-12-10T09:46:10.401Z] Audio completed
+[2024-12-10T09:46:10.402Z] TURN : ****LISTENING****
+[2024-12-10T09:46:10.404Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-10T09:46:10.404Z] Bot - finishedSpeaking
+[2024-12-10T09:46:14.273Z] No speech could be recognized.
+[2024-12-10T09:46:14.279Z] No speech could be recognized.
+[2024-12-10T09:46:14.477Z] Audio uploaded successfully
+[2024-12-10T09:46:15.409Z] TURN : ****SPEAKING****
+[2024-12-10T09:46:15.410Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"I would like to know about the hotel's gym, restaurant, and other amenities available to guests. It seems this question has already been addressed. Is there anything else you would like to ask?","response":"","question_type":"main_question","current_state":"conversational.1.question.3","is_last":"false","turn":3,"test_form":"conversational"}
+[2024-12-10T09:46:15.410Z] question Number : 1, stageIndexRef: 2 
+[2024-12-10T09:46:16.934Z] api response is : {"output":"Yes, I have a reservation under the name Alex Morgan for a three-night stay. It seems this question has already been addressed. Is there anything else you would like to ask?","final_status":"valid","time_taken":0.9185302257537842}
+[2024-12-10T09:46:16.936Z] BOT - SPOKE2 - MSG -  Yes, I have a reservation under the name Alex Morgan for a three-night stay. It seems this question has already been addressed. Is there anything else you would like to ask?
+[2024-12-10T09:46:17.338Z] PLAYER - AUDIO STARTED - 4
+[2024-12-10T09:46:17.338Z] Bot - speechLoadingEnd
+[2024-12-10T09:46:17.338Z] Bot - startedSpeaking
+[2024-12-10T09:46:17.885Z] synthesis finished
+[2024-12-10T09:46:17.885Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"48A82E274756463F9E6CE79E443AE80F","privReason":10,"privAudioData":{},"privAudioDuration":129000000}}}
+[2024-12-10T09:46:19.350Z] Audio uploaded successfully
+[2024-12-10T09:46:24.440Z] Audio uploaded successfully
+[2024-12-10T09:46:29.394Z] Audio uploaded successfully
+[2024-12-10T09:46:30.301Z] Audio completed
+[2024-12-10T09:46:30.301Z] TURN : ****LISTENING****
+[2024-12-10T09:46:30.304Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-10T09:46:30.304Z] Bot - finishedSpeaking
+[2024-12-10T09:46:31.319Z] No speech could be recognized.
+[2024-12-10T09:46:31.326Z] No speech could be recognized.
+[2024-12-10T09:46:34.328Z] Audio uploaded successfully
+[2024-12-10T09:46:35.309Z] TURN : ****SPEAKING****
+[2024-12-10T09:46:35.310Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"Yes, I have a reservation under the name Alex Morgan for a three-night stay. It seems this question has already been addressed. Is there anything else you would like to ask?","response":"","question_type":"main_question","current_state":"conversational.1.question.4","is_last":"false","turn":3,"test_form":"conversational"}
+[2024-12-10T09:46:35.310Z] question Number : 1, stageIndexRef: 3 
+[2024-12-10T09:46:36.892Z] api response is : {"output":"Yes, I have a reservation under the name Alex Morgan for a three-night stay, and I would like to check in now. It seems this question has already been addressed. Is there anything else you would like to ask?","final_status":"valid","time_taken":0.9752659797668457}
+[2024-12-10T09:46:36.892Z] BOT - SPOKE2 - MSG -  Yes, I have a reservation under the name Alex Morgan for a three-night stay, and I would like to check in now. It seems this question has already been addressed. Is there anything else you would like to ask?
+[2024-12-10T09:46:37.256Z] PLAYER - AUDIO STARTED - 4
+[2024-12-10T09:46:37.258Z] Bot - speechLoadingEnd
+[2024-12-10T09:46:37.258Z] Bot - startedSpeaking
+[2024-12-10T09:46:37.848Z] synthesis finished
+[2024-12-10T09:46:37.848Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"A183C6E29E884A95A2F8BAE89830FAF8","privReason":10,"privAudioData":{},"privAudioDuration":147000000}}}
+[2024-12-10T09:46:38.079Z] Recognized: Play.
+[2024-12-10T09:46:39.386Z] Audio uploaded successfully
+[2024-12-10T09:46:44.409Z] Audio uploaded successfully
+[2024-12-10T09:46:49.403Z] Audio uploaded successfully
+[2024-12-10T09:46:52.020Z] Audio completed
+[2024-12-10T09:46:52.021Z] TURN : ****LISTENING****
+[2024-12-10T09:46:52.022Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-10T09:46:52.023Z] Bot - finishedSpeaking
+[2024-12-10T09:46:54.405Z] Audio uploaded successfully
+[2024-12-10T09:46:57.029Z] TURN : ****SPEAKING****
+[2024-12-10T09:46:57.029Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"Yes, I have a reservation under the name Alex Morgan for a three-night stay, and I would like to check in now. It seems this question has already been addressed. Is there anything else you would like to ask?","response":"","question_type":"main_question","current_state":"conversational.1.question.5","is_last":"false","turn":3,"test_form":"conversational"}
+[2024-12-10T09:46:57.029Z] question Number : 1, stageIndexRef: 4 
+[2024-12-10T09:46:58.572Z] api response is : {"output":"Yes, I have a reservation under the name Alex Morgan for a three-night stay, and I would like to check in now.","final_status":"valid","time_taken":0.9110941886901855}
+[2024-12-10T09:46:58.572Z] BOT - SPOKE2 - MSG -  Yes, I have a reservation under the name Alex Morgan for a three-night stay, and I would like to check in now.
+[2024-12-10T09:46:59.117Z] PLAYER - AUDIO STARTED - 4
+[2024-12-10T09:46:59.118Z] Bot - speechLoadingEnd
+[2024-12-10T09:46:59.118Z] Bot - startedSpeaking
+[2024-12-10T09:46:59.402Z] synthesis finished
+[2024-12-10T09:46:59.403Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"7A70A9AF234D420397A6B91285D3F32A","privReason":10,"privAudioData":{},"privAudioDuration":74500000}}}
+[2024-12-10T09:46:59.472Z] Audio uploaded successfully
+[2024-12-10T09:47:00.924Z] No speech could be recognized.
+[2024-12-10T09:47:00.926Z] No speech could be recognized.
+[2024-12-10T09:47:04.560Z] Audio uploaded successfully
+[2024-12-10T09:47:06.621Z] Audio completed
+[2024-12-10T09:47:06.622Z] TURN : ****LISTENING****
+[2024-12-10T09:47:06.622Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-10T09:47:06.622Z] Bot - finishedSpeaking
+[2024-12-10T09:47:09.475Z] Audio uploaded successfully
+[2024-12-10T09:47:11.627Z] TURN : ****SPEAKING****
+[2024-12-10T09:47:11.629Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"Yes, I have a reservation under the name Alex Morgan for a three-night stay, and I would like to check in now.","response":"","question_type":"main_question","current_state":"conversational.1.question.6","is_last":"false","turn":3,"test_form":"conversational"}
+[2024-12-10T09:47:11.629Z] question Number : 1, stageIndexRef: 5 
+[2024-12-10T09:47:13.130Z] api response is : {"output":"Yes, I have a reservation under the name Alex Morgan for a three-night stay, and I would like to check in now.","final_status":"valid","time_taken":0.8807339668273926}
+[2024-12-10T09:47:13.130Z] BOT - SPOKE2 - MSG -  Yes, I have a reservation under the name Alex Morgan for a three-night stay, and I would like to check in now.
+[2024-12-10T09:47:13.677Z] PLAYER - AUDIO STARTED - 4
+[2024-12-10T09:47:13.677Z] Bot - speechLoadingEnd
+[2024-12-10T09:47:13.677Z] Bot - startedSpeaking
+[2024-12-10T09:47:13.862Z] synthesis finished
+[2024-12-10T09:47:13.862Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"B38374DBE4BF4B9188D9E55A37798B10","privReason":10,"privAudioData":{},"privAudioDuration":74500000}}}
+[2024-12-10T09:47:14.517Z] Audio uploaded successfully
+[2024-12-10T09:47:18.187Z] No speech could be recognized.
+[2024-12-10T09:47:18.188Z] No speech could be recognized.
+[2024-12-10T09:47:19.729Z] Audio uploaded successfully
+[2024-12-10T09:47:21.180Z] Audio completed
+[2024-12-10T09:47:21.180Z] TURN : ****LISTENING****
+[2024-12-10T09:47:21.180Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-10T09:47:21.181Z] Bot - finishedSpeaking
+[2024-12-10T09:47:24.508Z] Audio uploaded successfully
+[2024-12-10T09:47:26.181Z] TURN : ****SPEAKING****
+[2024-12-10T09:47:26.182Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"Yes, I have a reservation under the name Alex Morgan for a three-night stay, and I would like to check in now.","response":"","question_type":"main_question","current_state":"conversational.1.question.7","is_last":"false","turn":3,"test_form":"conversational"}
+[2024-12-10T09:47:26.182Z] question Number : 1, stageIndexRef: 6 
+[2024-12-10T09:47:27.731Z] api response is : {"output":"Yes, I have a reservation under the name Alex Morgan for a three-night stay, and I would like to check in now.","final_status":"valid","time_taken":0.8856344223022461}

@@ -1,0 +1,22 @@
+[2024-12-10T10:27:10.860Z] Interview started for sessionId : 1733826419730_bos5o6856
+[2024-12-10T10:27:10.863Z] TURN : ****SPEAKING****
+[2024-12-10T10:27:10.863Z] FIRST QUESTION
+[2024-12-10T10:27:10.863Z] BOT - SPOKE2 - MSG -  
+[2024-12-10T10:27:14.352Z] synthesis finished
+[2024-12-10T10:27:14.352Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"4D22805FA9EA43E4ABEE479B44620839","privReason":10,"privAudioData":{},"privAudioDuration":0}}}
+[2024-12-10T10:27:15.697Z] STARTED RECORDING
+[2024-12-10T10:27:21.571Z] Audio uploaded successfully
+[2024-12-10T10:27:26.555Z] Audio uploaded successfully
+[2024-12-10T10:27:31.625Z] Audio uploaded successfully
+[2024-12-10T10:27:36.372Z] Audio uploaded successfully
+[2024-12-10T10:27:36.779Z] No speech could be recognized.
+[2024-12-10T10:27:36.782Z] No speech could be recognized.
+[2024-12-10T10:27:39.687Z] Recognizing: kabhi
+[2024-12-10T10:27:41.621Z] Audio uploaded successfully
+[2024-12-10T10:27:46.561Z] Audio uploaded successfully
+[2024-12-10T10:27:49.588Z] Recognizing: kabhi kabhi
+[2024-12-10T10:27:49.889Z] Recognizing: kabhi kabhi bhool
+[2024-12-10T10:27:50.088Z] Recognizing: kabhi kabhi bhool dr
+[2024-12-10T10:27:50.932Z] Recognized: Kabhi Kabhi Bhool Dr.
+[2024-12-10T10:27:51.513Z] Audio uploaded successfully
+[2024-12-10T10:27:56.529Z] Audio uploaded successfully
