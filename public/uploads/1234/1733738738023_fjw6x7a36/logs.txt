@@ -1,0 +1,37 @@
+[2024-12-09T10:05:39.852Z] Interview started for sessionId : 1733738738023_fjw6x7a36
+[2024-12-09T10:05:39.856Z] TURN : ****SPEAKING****
+[2024-12-09T10:05:39.856Z] FIRST QUESTION
+[2024-12-09T10:05:39.856Z] BOT - SPOKE2 - MSG -  What is your favorite way to spend a weekend?
+[2024-12-09T10:05:40.874Z] STARTED RECORDING
+[2024-12-09T10:05:41.627Z] PLAYER - AUDIO STARTED - 4
+[2024-12-09T10:05:41.627Z] Bot - speechLoadingEnd
+[2024-12-09T10:05:41.627Z] Bot - startedSpeaking
+[2024-12-09T10:05:41.752Z] synthesis finished
+[2024-12-09T10:05:41.752Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"508FEE4575274CAEA0CA8A1720E8EDFD","privReason":10,"privAudioData":{},"privAudioDuration":33250000}}}
+[2024-12-09T10:05:44.954Z] Audio completed
+[2024-12-09T10:05:44.955Z] TURN : ****THINKING****
+[2024-12-09T10:05:44.956Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-09T10:05:44.956Z] Bot - finishedSpeaking
+[2024-12-09T10:05:46.370Z] Audio uploaded successfully
+[2024-12-09T10:05:49.961Z] BOT - SPOKE2 - MSG - You can start the conversation now
+[2024-12-09T10:05:51.520Z] PLAYER - AUDIO STARTED - 4
+[2024-12-09T10:05:51.520Z] Bot - speechLoadingEnd
+[2024-12-09T10:05:51.520Z] Bot - startedSpeaking
+[2024-12-09T10:05:51.546Z] synthesis finished
+[2024-12-09T10:05:51.546Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"3F4837EBADAF4D42867F5319EDF64256","privReason":10,"privAudioData":{},"privAudioDuration":29750000}}}
+[2024-12-09T10:05:51.636Z] Audio uploaded successfully
+[2024-12-09T10:05:54.515Z] Audio completed
+[2024-12-09T10:05:54.517Z] TURN : ****LISTENING****
+[2024-12-09T10:05:54.518Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-09T10:05:54.519Z] Bot - finishedSpeaking
+[2024-12-09T10:05:54.623Z] EXITING INTERVIEW
+[2024-12-09T10:05:54.624Z] Bot - stopSpeaking
+[2024-12-09T10:05:54.624Z] System - {'prevTTSTime': 2.984}
+[2024-12-09T10:05:54.624Z] System - {'currentTTSTime': 2.984, "botSpeechTime": null, "currentDuration": 0}
+[2024-12-09T10:05:54.625Z] Bot - stopSpeaking
+[2024-12-09T10:05:54.625Z] System - {'prevTTSTime': 0}
+[2024-12-09T10:05:54.625Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-09T10:05:54.627Z] Asked to Stop Recording
+[2024-12-09T10:05:54.905Z] No speech could be recognized.
+[2024-12-09T10:05:54.906Z] No speech could be recognized.
+[2024-12-09T10:05:55.709Z] Audio uploaded successfully

@@ -5,10 +5,10 @@ import FS_Instructions from "../fs_new/page";
 // import FS_SysReq from "./systemReq/page";
 import Instructions from "../instructions/page";
 
-export default function FS_Main({  session_id }) {
+export default function FS_Main({  session_id , setSection}) {
 
     const [selectedTopic, setSelectedTopic] = useState<number>(0);
-    const [fs_part , set_fs_part] = useState("first_instructions");
+    const [fs_part , set_fs_part] = useState("FS_Instructions");
     const [main_question_arr , set_main_question_arr] = useState();
     
     if (fs_part == "first_instructions"){
@@ -38,10 +38,10 @@ You may contact the recruiter if you have any questions about the assessment.`
             {'value':2, "Text" :"Recent Meal", "sID":2, "question_text":"Describe a memorable meal you had recently?" },
             {'value':3, "Text" :"Favourite Season", "sID":5, "question_text":"What is your favorite season?" },
           ]
-        return <FS_Instructions instructions={fsInstructions} selectedTopic={selectedTopic} setSelectedTopic={setSelectedTopic} set_fs_part={set_fs_part} set_main_question_arr={set_main_question_arr} next_part="Custom_Conversation" topics={topics} sectionString="Section D: Free Speech"   />
+        return <FS_Instructions instructions={fsInstructions} selectedTopic={selectedTopic} setSelectedTopic={setSelectedTopic} set_fs_part={set_fs_part} set_main_question_arr={set_main_question_arr} next_part="Custom_Conversation" topics={topics} sectionString="Section D: Free Speech" audioPath="./LR/LR_1.mp3"   />
     }
     else if(fs_part == "Custom_Conversation"){
-        return  <Custom_Conversation  session_id ={session_id}  main_question_arr={main_question_arr} /> 
+        return  <Custom_Conversation  session_id ={session_id}  main_question_arr={main_question_arr} setSection={setSection} /> 
     }
     
 }

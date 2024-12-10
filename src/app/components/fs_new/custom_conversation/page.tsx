@@ -8,12 +8,12 @@ import { ToastContainer } from "react-toastify";
 // import {toast} from "react-toastify"
 import 'react-toastify/dist/ReactToastify.css';
 
-export default function Custom_Conversation({  session_id, main_question_arr }  ) {
+export default function Custom_Conversation({ session_id, main_question_arr, setSection }) {
     const moduleId = "1234";
     const [timeLeft, setTimeLeft] = useState(-10);
     const [current_state, set_current_state] = useState<string>("");
     const timerIntervalId = useRef<number>();
-    const turn_timeout_id = useRef<number |null >(null);
+    const turn_timeout_id = useRef<number | null>(null);
     const bargein_timeout_id = useRef(null);
     const silence_timeout_id = useRef(null);
     const conversationRef = useRef([]);
@@ -44,10 +44,12 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
 
     const allLogsArr = useRef<string[]>([]);
     const maxLogsLimit = 10;
-    const max_retries_limit = { 
-        "conversational_response" :3 , 
+    const max_retries_limit = {
+        "conversational_response": 3,
     }
 
+    const thinking_ended_speech_text = "You can start the conversation now"
+    const isInstructionsTurn = useRef<boolean>(false);
 
 
     const { isOpen, onOpenChange } = useDisclosure();
@@ -78,7 +80,7 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
             "followup": 30000,
         },
         "thinking_time": {
-            "main": 0,
+            "main": 5000,
             "followup": 0,
         },
         "silence_threshold": {
@@ -229,9 +231,14 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
 
             }
             else {
+
                 const thinking_timer = configRef.current['thinking_time'][flowArr.current[stageIndexRef.current]['question_type']];
-                
-                if (thinking_timer > 0 && numberOfTurns.current ==1 ) {
+                if (isInstructionsTurn.current == true) {
+                    console.log("speak now audio ended, now going to turn listening");
+                    isInstructionsTurn.current = true;
+                    turnChange_to_listening();
+                }
+                else if (thinking_timer > 0 && numberOfTurns.current == 1) {
                     turnChange_to_user_thinking(thinking_timer);
                 }
                 else {
@@ -342,7 +349,7 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
         if (has_handle_microphone_called.current == false) { handle_microphone(); has_handle_microphone_called.current = true; }
         window.addEventListener('beforeunload', () => {
             const logBatch = [...allLogsArr.current];
-            allLogsArr.current = []; sendLogs(logBatch); 
+            allLogsArr.current = []; sendLogs(logBatch);
         });
     }, [])
     useEffect(() => {
@@ -355,39 +362,39 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
         const file_name = "fs_1"
         const formData = new FormData();
         // const tempChunks = [...audio_chunks.current];
-        
+
         const audioBlob = new Blob(audio_chunks.current, { type: 'audio/wav' });
         if (audio_chunks.current.length == 0) {
             return;
         }
         // audio_chunks.current = [];
-        
+
         formData.append('file', audioBlob);
         formData.append('session_id', session_id.current);
         formData.append('file_name', file_name)
         formData.append('moduleId', moduleId)
         try {
-            isAudioAPI_Free.current = false ; 
-        const response = await fetch('http://192.168.48.218:2501/api/save_fs_audio', {
-            mode: 'no-cors',
+            isAudioAPI_Free.current = false;
+            const response = await fetch('http://192.168.48.218:2501/api/save_fs_audio', {
+                mode: 'no-cors',
 
-            method: 'POST',
-            body: formData,
+                method: 'POST',
+                body: formData,
 
-            credentials: 'include',
-        });
+                credentials: 'include',
+            });
 
-        isAudioAPI_Free.current = true ; 
-        if (response.ok) {
-            consoleLog('Audio uploaded successfully');
-        } else {
-            consoleLog('Failed to upload audio');
+            isAudioAPI_Free.current = true;
+            if (response.ok) {
+                consoleLog('Audio uploaded successfully');
+            } else {
+                consoleLog('Failed to upload audio');
+            }
         }
-    }
-    catch{
-        isAudioAPI_Free.current = true ; 
-        consoleLog("unable to save audio chunk")
-    }
+        catch {
+            isAudioAPI_Free.current = true;
+            consoleLog("unable to save audio chunk")
+        }
     }
 
 
@@ -556,7 +563,7 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
 
         setTimeLeft(() => (speaking_timer / 1000));
         clearInterval(timerIntervalId.current);
-        timerIntervalId.current = setInterval(() => { setTimeLeft((a) => { last_response_remaining_time.current = (a-1)*1000; return (a - 1); }); }, 1000)
+        timerIntervalId.current = setInterval(() => { setTimeLeft((a) => { last_response_remaining_time.current = (a - 1) * 1000; return (a - 1); }); }, 1000)
 
 
         // startRecording()
@@ -566,7 +573,7 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
         clearTimeout(silence_timeout_id.current);
         set_current_state("THINKING");
         clearTimeout(turn_timeout_id.current);
-        turn_timeout_id.current = setTimeout(turnChange_to_listening, timer);
+        turn_timeout_id.current = setTimeout(() => { isInstructionsTurn.current = true; azureSpeechSynthesisRef.current?.speakText(thinking_ended_speech_text); }, timer);
 
         setTimeLeft(() => (timer / 1000))
         clearInterval(timerIntervalId.current);
@@ -583,12 +590,6 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
         clearTimeout(turn_timeout_id.current);
         clearInterval(timerIntervalId.current);
         clearTimeout(silence_timeout_id.current);
-
-        // setTimeLeft((a) => { last_response_remaining_time.current = a * 1000; return a; });
-        // console.log("time left when went into speaking state : ", timeLeft , last_response_remaining_time.current);
-        // setTimeLeft((a)=>{last_response_remaining_time.current  = a*1000; return a;});
-        
-        // console.log("time left when went into speaking state after : ", timeLeft , last_response_remaining_time.current)
 
 
 
@@ -665,17 +666,17 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
             };
 
             audioPlayerQueue.current = [];
-           
-            consoleLog("last_response_remaining_time" +  last_response_remaining_time.current );
-            if (last_response_remaining_time.current <= 2000 ){
+
+            consoleLog("last_response_remaining_time" + last_response_remaining_time.current);
+            if (last_response_remaining_time.current <= 2000) {
                 playAudio("", "Alright, your time to speak is up.", false);
             }
             else if (question_typeee == "main_question" && last_response_remaining_time.current < 20000) {
-                
+
                 const partial_options = ['All right! Thank you for responding.', 'Okay, Thank you for reply.', "All right!! I appreciate your response", "All right!! your response is noted"];
                 const randomIndex = Math.floor(Math.random() * 4);
                 playAudio("", partial_options[randomIndex], false);
-                
+
             }
             else if (question_typeee == "followup_question" && last_response_remaining_time.current < 13000) {
                 const partial_options = ['All right! Thank you for responding.', 'Okay, Thank you for reply.', "All right!! I appreciate your response", "All right!! your response is noted"];
@@ -693,33 +694,33 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
 
 
             consoleLog("api request sent: " + JSON.stringify(inputData))
-            consoleLog(`question Number : ${questionNumberRef.current}, stageIndexRef: ${stageIndexRef.current} ` )
+            consoleLog(`question Number : ${questionNumberRef.current}, stageIndexRef: ${stageIndexRef.current} `)
             let responseTemp = null;
             let retries_count = 0;
-            while(retries_count < max_retries_limit["conversational_response"]){
-                consoleLog("Api request count: "+ retries_count)
-            try{
-            responseTemp = await fetch('http://192.168.48.218:2502/run_pipeline/', {
-                method: 'POST',
-                body: JSON.stringify(inputData),
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            });
-            break;
-            }
-            catch{
-                consoleLog("unable to get api response retry count: "+ retries_count);
-                retries_count += 1;
+            while (retries_count < max_retries_limit["conversational_response"]) {
+                consoleLog("Api request count: " + retries_count)
+                try {
+                    responseTemp = await fetch('http://192.168.48.218:2502/run_pipeline/', {
+                        method: 'POST',
+                        body: JSON.stringify(inputData),
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                    });
+                    break;
+                }
+                catch {
+                    consoleLog("unable to get api response retry count: " + retries_count);
+                    retries_count += 1;
+                }
+
             }
 
-        }
-
-        if (responseTemp == null){
-            // Return to ERROR SCREEN
-            // exit_interview();
-            return ; 
-        }
+            if (responseTemp == null) {
+                // Return to ERROR SCREEN
+                // exit_interview();
+                return;
+            }
             const response = await responseTemp.json();
 
             consoleLog("api response is : " + JSON.stringify(response))
@@ -830,10 +831,15 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
 
         stopRecording();
 
-        
+
     }
 
     function handle_microphone() {
+
+        if (isTestEnded.current == true) {
+            setSection("RS");
+            return;
+        }
 
         if (microphone_state == false) {
             consoleLog("Interview started for sessionId : " + session_id.current)
@@ -917,6 +923,22 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
     //     return words.length;
     // }
 
+    const stateMappingFunction = ()=>{
+        if (!current_state || current_state == ""){
+            return "Waiting to Start..."
+        }
+        if (current_state == "SPEAKING"){
+            return "SYSTEM SPEAKING"
+        }
+        else if (current_state == "THINKING"){
+            return "USER THINKING"
+        }
+        else if (current_state == "LISTENING"){
+            return "USER SPEAKING"
+        }
+        return current_state
+    }
+
     return (
         <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
             <div className=" w-[100%] lg:w-[60%] h-full bg-white rounded-lg shadow-lg p-4 flex flex-col justify-between items-center">
@@ -924,6 +946,10 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
                     {formatTime(timeLeft)}
                 </div>
 
+                <div className="text-lg font-bold text-gray-700 mb-4">
+                    {stateMappingFunction()}
+                </div>
+                
                 {/* <ToastContainer
                     position="top-center"
                     pauseOnHover
@@ -936,18 +962,16 @@ export default function Custom_Conversation({  session_id, main_question_arr }  
 
                 {/* <Speaking_Circle current_state={current_state} /> */}
 
-                <div className="text-lg font-bold text-gray-700 mb-4">
-                    {current_state || "Waiting to start..."}
-                </div>
+                
 
                 <div className="flex gap-4 mt-8">
                     <button
                         onClick={handle_microphone}
                         // onClick = {onOpen}
-                        disabled={isTestEnded.current}
+                        // disabled={isTestEnded.current}
                         className="px-6 py-2 bg-red-400 text-white rounded-lg hover:bg-red-600 transition-colors"
                     >
-                        {microphone_state ? "Exit Assessment" : "Test has been ended"}
+                        {microphone_state ? "Exit Conversation" : "Next"}
                     </button>
 
                     <>

@@ -50,7 +50,7 @@ export default function FS_Instructions({ selectedTopic, setSelectedTopic, set_f
   }
   return (
     <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
-      <div className=" w-[100%] lg:w-[60%]  h-full bg-white rounded-lg shadow-lg p-4 flex flex-col justify-between items-center">
+      <div className=" w-[100%] lg:w-[60%] p-4 bg-white rounded-lg shadow-lg  flex flex-col justify-between items-center">
         {/* <div className='w-full'> */}
         <div className='w-full'>
           <h2 className="text-2xl font-bold  text-left mb-1">{sectionString}</h2>
@@ -61,12 +61,12 @@ export default function FS_Instructions({ selectedTopic, setSelectedTopic, set_f
         {/* </div> */}
 
 
-        <div className="w-full flex items-center">
-          <h3 className="text-lg font-semibold mb-2 text-gray-700 mr-4">Please select a topic</h3>
+        <div className="w-full flex items-center mb-2">
+          <h3 className="text-lg text-gray-700 font-semibold mb-2 mr-4">Please select a topic</h3>
           <select
             value={selectedTopic}
             onChange={(e) => setSelectedTopic(e.target.value)}
-            className="w-[40%]  p-2 border border-gray-300 rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500"
+            className="w-[40%] p-0.5 border border-gray-300 rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500"
           >
             {topics.map((item) => { return (<option key={item['value']} value={item['value']}>{item['Text']}</option>) })}
           </select>
@@ -79,7 +79,7 @@ export default function FS_Instructions({ selectedTopic, setSelectedTopic, set_f
         <div className="w-full overflow-y-auto  ">
           <div className='text-left w-full ' >
             {/* {questionNo != 0 && <h3 className="text-lg font-semibold mb-2 text-blue-500">Read out loud the given sentence.</h3>} */}
-            <p className="text-gray-700 text-lg font-medium leading-normal  rounded-lg text-justify ">
+            <p className="text-gray-700 text-md font-medium leading-normal  rounded-lg text-justify ">
               {instructions}
             </p>
           </div>
@@ -90,7 +90,7 @@ export default function FS_Instructions({ selectedTopic, setSelectedTopic, set_f
         <div className="mt-4 mb-4 w-full">
           <p className=" text-center text-lg font-semibold ">Tap on the play icon to listen to the instructions</p>
 
-          {<div className="flex items-center justify-center space-x-4 mx-auto bg-white rounded-lg shadow-md p-4 ">
+          {<div className="flex items-center justify-center space-x-4 mx-auto bg-white rounded-lg shadow-sm p-4 ">
             {<button
               // className="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded-full "
               className={`bg-blue-500 text-white p-2 rounded-full ${'hover:bg-blue-600'
@@ -117,7 +117,7 @@ export default function FS_Instructions({ selectedTopic, setSelectedTopic, set_f
 
       </div>
       <button
-        className={`bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105 mt-4  hover:bg-blue-600`}
+        className={`bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4  hover:bg-blue-600`}
         onClick={updateQuestion}
       >
         Start Assessment

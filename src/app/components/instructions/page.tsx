@@ -31,7 +31,7 @@ export default function Instructions({ sectionString, next_part, set_next_part, 
           <div className="space-y-6">
             <div className='text-left w-full' >
               {/* {questionNo != 0 && <h3 className="text-lg font-semibold mb-2 text-blue-500">Read out loud the given sentence.</h3>} */}
-              <p className="text-gray-700 text-lg font-medium leading-relaxed  rounded-lg ">
+              <p className="text-gray-700 text-md font-medium leading-relaxed  rounded-lg ">
                 {instructions}
               </p>
             </div>
@@ -41,7 +41,7 @@ export default function Instructions({ sectionString, next_part, set_next_part, 
         <div className="mt-4 mb-4 w-full">
           <p className=" text-center text-lg font-semibold ">Tap on the play icon to listen to the instructions</p>
 
-          {<div className="flex items-center justify-center space-x-4 mx-auto bg-white rounded-lg shadow-md p-4 ">
+          {<div className="flex items-center justify-center space-x-4 mx-auto bg-white rounded-lg shadow-sm p-4 ">
             {<button
               // className="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded-full "
               className={`bg-blue-500 text-white p-2 rounded-full ${'hover:bg-blue-600'
@@ -65,10 +65,10 @@ export default function Instructions({ sectionString, next_part, set_next_part, 
           </div>
           }
         </div>
-        <div className='h-[5%]' ></div>
+        <div className='h-[3%]' ></div>
       </div>
       <button
-        className={`bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105 mt-4 ${'hover:bg-blue-600'
+        className={`bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4 ${'hover:bg-blue-600'
           }`}
         onClick={updateQuestion}
       >

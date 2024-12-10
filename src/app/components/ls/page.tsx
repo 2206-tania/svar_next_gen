@@ -196,7 +196,7 @@ export default function LS({ setSection , session_id }) {
           <div className="space-y-6">
             <div className='text-left w-full' >
               {questionNo != 0 && <h3 className="text-lg font-semibold mb-2 text-blue-500">{questionArray[questionNo]["type"] == "ques" ?  "Please listen carefully to the story." :"Please summarize the story in your own words."}</h3>}
-              <p className="text-gray-700 text-lg font-medium leading-relaxed  rounded-lg ">
+              <p className="text-gray-700 text-md font-medium leading-relaxed  rounded-lg ">
                 {questionNo == 0 && questionArray[questionNo]["heading"]}
               </p>
             </div>
@@ -209,7 +209,7 @@ export default function LS({ setSection , session_id }) {
           <p className=" text-center text-lg font-semibold ">{questionArray[questionNo]["type"] == "ques" && questionNo ==0 ? "Tap on the play icon to listen to the instructions" : SpeakNowText()}</p>
 
           {questionArray[questionNo]["type"] == "ques" ?
-            <div className="flex items-center justify-center space-x-4 w-[90%] mx-auto bg-white rounded-lg shadow-md p-4 ">
+            <div className="flex items-center justify-center space-x-4 w-[90%] mx-auto bg-white rounded-lg shadow-sm p-4 ">
               {<button
                 // className="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded-full "
                 className={`bg-blue-500 text-white p-2 rounded-full ${isAudioPlayed ? 'opacity-50 cursor-not-allowed hover:bg-blue-500' : 'hover:bg-blue-600'
@@ -231,7 +231,7 @@ export default function LS({ setSection , session_id }) {
             </div>
             </div>
             :
-            <div  className=' mx-4  bg-white rounded-lg shadow-md p-6 '>
+            <div  className=' mx-4  bg-white rounded-lg shadow-sm p-6 '>
               {/* <div className="flex items-center space-x-1 justify-center"> */}
 
               {/* <Mic size={48} className={timeLeft>0 ?"text-red-500" : "text-blue-500"} /> */}
@@ -245,14 +245,14 @@ export default function LS({ setSection , session_id }) {
               </div>
             </div>}
         </div>
-        <div className='h-[5%]' ></div>
+        <div className='h-[3%]' ></div>
       </div>
-      {/* <button className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105 mt-4" onClick={updateQuestion}> */}
+      {/* <button className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4" onClick={updateQuestion}> */}
       <button
-        className={`bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105 mt-4 ${((isNextDisabled && questionArray[questionNo]["type"] == "ques")) ? 'opacity-50 cursor-not-allowed' : 'hover:bg-blue-600'
+        className={`bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4 ${((isNextDisabled && questionArray[questionNo]["type"] == "ques") ) ? 'opacity-50 cursor-not-allowed' : 'hover:bg-blue-600'
           }`}
         onClick={updateQuestion}
-        disabled={isNextDisabled && questionArray[questionNo]["type"] == "ques"}
+        disabled={(isNextDisabled && questionArray[questionNo]["type"] == "ques")  }
       >
         {questionNo == 0 ? "Start Assessment" : "Submit"}
       </button>

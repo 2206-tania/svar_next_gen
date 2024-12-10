@@ -17,7 +17,7 @@ import SystemRequirements from "./components/sysReq/page";
 
 
 export default function Home() {
-  const [section, setSection] = useState("SystemRequirements");
+  const [section, setSection] = useState("QuesAnsConversational");
   const [total_time, set_total_time] = useState(60);
   const mainTimerIntervalId = useRef();
   const formatTime = (seconds: number) => {
@@ -41,7 +41,7 @@ export default function Home() {
         <img src="/SHL-LOGO-1.png" alt="SHL" className="h-6" />
         <span className="text-gray-700">{formatTime(total_time)}</span>
       </div>
-      <div className="flex-1 w-full bg-gray-100 ">
+      <div className=" w-full h-[93%] bg-gray-100  ">
         <div className="h-full w-full">
           {section == "Login" && <Login setSection={setSection} />}
           {section == "SystemRequirements" && <SystemRequirements setSection={setSection} />}
@@ -55,9 +55,9 @@ export default function Home() {
           {/* Retell */}
           {/* {section == "FS_Conversation" && <FS_Conversation  section={section} setSection={setSection}  /> } */}
           {/* {section == "Custom_Conversation" && <Custom_Conversation  section={section} setSection={setSection} session_id ={session_id} /> } */}
-          {section == "FS_Main" && <FS_Main session_id={session_id} />}
+          {section == "FS_Main" && <FS_Main session_id={session_id} setSection={setSection} />}
 
-          {section == "QuesAnsConversational" && <QuesAnsConversational session_id={session_id} />}
+          {section == "QuesAnsConversational" && <QuesAnsConversational session_id={session_id} setSection={setSection} />}
         </div>
       </div>
     </>

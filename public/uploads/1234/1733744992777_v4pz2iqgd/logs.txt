@@ -1,0 +1,130 @@
+[2024-12-09T11:49:58.192Z] Interview started for sessionId : 1733744992777_v4pz2iqgd
+[2024-12-09T11:49:58.195Z] TURN : ****SPEAKING****
+[2024-12-09T11:49:58.195Z] FIRST QUESTION
+[2024-12-09T11:49:58.196Z] BOT - SPOKE2 - MSG -  You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.
+[2024-12-09T11:49:59.583Z] STARTED RECORDING
+[2024-12-09T11:49:59.897Z] PLAYER - AUDIO STARTED - 4
+[2024-12-09T11:49:59.897Z] Bot - speechLoadingEnd
+[2024-12-09T11:49:59.897Z] Bot - startedSpeaking
+[2024-12-09T11:50:00.185Z] synthesis finished
+[2024-12-09T11:50:00.185Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"6F14E96CCF5641AC8C8C67E749E458F0","privReason":10,"privAudioData":{},"privAudioDuration":123250000}}}
+[2024-12-09T11:50:02.680Z] Recognizing: a fortran
+[2024-12-09T11:50:03.096Z] Recognizing: a fortran azerbaijan
+[2024-12-09T11:50:03.391Z] Recognizing: a fortran azhar ki
+[2024-12-09T11:50:03.679Z] Recognizing: a fortran azhar ki AAP
+[2024-12-09T11:50:04.360Z] Recognized: A Fortran Azhar Ki AAP.
+[2024-12-09T11:50:05.186Z] Audio uploaded successfully
+[2024-12-09T11:50:10.316Z] Audio uploaded successfully
+[2024-12-09T11:50:12.393Z] Audio completed
+[2024-12-09T11:50:12.393Z] TURN : ****THINKING****
+[2024-12-09T11:50:12.394Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-09T11:50:12.394Z] Bot - finishedSpeaking
+[2024-12-09T11:50:15.348Z] Audio uploaded successfully
+[2024-12-09T11:50:17.397Z] BOT - SPOKE2 - MSG - You can start the conversation now
+[2024-12-09T11:50:18.896Z] PLAYER - AUDIO STARTED - 4
+[2024-12-09T11:50:18.896Z] Bot - speechLoadingEnd
+[2024-12-09T11:50:18.896Z] Bot - startedSpeaking
+[2024-12-09T11:50:19.019Z] synthesis finished
+[2024-12-09T11:50:19.019Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"3DA44764C5B14B24A5E96601F84D274B","privReason":10,"privAudioData":{},"privAudioDuration":29750000}}}
+[2024-12-09T11:50:19.078Z] Recognizing: you can speak
+[2024-12-09T11:50:19.704Z] Recognizing: you can speak now
+[2024-12-09T11:50:20.377Z] Audio uploaded successfully
+[2024-12-09T11:50:21.216Z] Recognized: You can speak now.
+[2024-12-09T11:50:21.893Z] Audio completed
+[2024-12-09T11:50:21.896Z] TURN : ****LISTENING****
+[2024-12-09T11:50:21.896Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-09T11:50:21.897Z] Bot - finishedSpeaking
+[2024-12-09T11:50:23.583Z] Recognizing: you can speak
+[2024-12-09T11:50:24.603Z] TURN : ****SPEAKING****
+[2024-12-09T11:50:24.603Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.","response":" you can speak","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-09T11:50:24.603Z] question Number : 1, stageIndexRef: 0 
+[2024-12-09T11:50:25.383Z] Recognizing: you can speak uh
+[2024-12-09T11:50:25.383Z] ****USER BARGED IN****
+[2024-12-09T11:50:25.383Z] TURN : ****LISTENING****
+[2024-12-09T11:50:25.384Z] Bot - stopSpeaking
+[2024-12-09T11:50:25.384Z] System - {'prevTTSTime': 2.984}
+[2024-12-09T11:50:25.384Z] System - {'currentTTSTime': 2.984, "botSpeechTime": null, "currentDuration": 0}
+[2024-12-09T11:50:25.405Z] Audio uploaded successfully
+[2024-12-09T11:50:25.489Z] Recognizing: you can speak uh hi what
+[2024-12-09T11:50:25.784Z] Recognizing: you can speak uh hi what is
+[2024-12-09T11:50:26.127Z] Recognizing: you can speak uh hi what is your name
+[2024-12-09T11:50:26.128Z] api response is : {"output":"I am here to check in for my reservation under the name Alex Morgan.","final_status":"valid","time_taken":0.6205775737762451}
+[2024-12-09T11:50:26.128Z] IGNORING API RESPONSE BECAUSE OF BARGEIN
+[2024-12-09T11:50:27.128Z] TURN : ****SPEAKING****
+[2024-12-09T11:50:27.128Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.","response":" you can speak you can speak uh hi what is your name","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-09T11:50:27.128Z] question Number : 1, stageIndexRef: 0 
+[2024-12-09T11:50:27.205Z] Recognized: You can speak, uh, hi, what is your name?
+[2024-12-09T11:50:27.939Z] api response is : {"output":"My name is Alex Morgan.","final_status":"valid","time_taken":0.42479777336120605}
+[2024-12-09T11:50:27.940Z] BOT - SPOKE2 - MSG -  My name is Alex Morgan.
+[2024-12-09T11:50:29.458Z] PLAYER - AUDIO STARTED - 4
+[2024-12-09T11:50:29.458Z] Bot - speechLoadingEnd
+[2024-12-09T11:50:29.458Z] Bot - startedSpeaking
+[2024-12-09T11:50:29.578Z] synthesis finished
+[2024-12-09T11:50:29.578Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"37CB0067721043B6BE2F8A5F74FDDC7B","privReason":10,"privAudioData":{},"privAudioDuration":26250000}}}
+[2024-12-09T11:50:30.337Z] Audio uploaded successfully
+[2024-12-09T11:50:32.111Z] Audio completed
+[2024-12-09T11:50:32.111Z] TURN : ****LISTENING****
+[2024-12-09T11:50:32.112Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-09T11:50:32.112Z] Bot - finishedSpeaking
+[2024-12-09T11:50:33.690Z] Recognizing: hi
+[2024-12-09T11:50:34.090Z] Recognizing: hi can you tell
+[2024-12-09T11:50:34.298Z] Recognizing: hi can you tell me about
+[2024-12-09T11:50:34.992Z] Recognizing: hi can you tell me about vikas
+[2024-12-09T11:50:35.371Z] Audio uploaded successfully
+[2024-12-09T11:50:35.398Z] Recognizing: hi can you tell me about vikas singh
+[2024-12-09T11:50:36.230Z] Recognized: Hi, can you tell me about Vikas Singh?
+[2024-12-09T11:50:36.402Z] TURN : ****SPEAKING****
+[2024-12-09T11:50:36.403Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"My name is Alex Morgan.","response":" Hi, can you tell me about Vikas Singh?","question_type":"main_question","current_state":"conversational.1.question.2","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-09T11:50:36.405Z] question Number : 1, stageIndexRef: 1 
+[2024-12-09T11:50:37.743Z] api response is : {"output":"I am sorry, but I could not understand your question. Do you have anything else to ask.","final_status":"invalid","time_taken":0.6948690414428711}
+[2024-12-09T11:50:37.743Z] BOT - SPOKE2 - MSG -  I am sorry, but I could not understand your question. Do you have anything else to ask.
+[2024-12-09T11:50:38.058Z] PLAYER - AUDIO STARTED - 4
+[2024-12-09T11:50:38.058Z] Bot - speechLoadingEnd
+[2024-12-09T11:50:38.058Z] Bot - startedSpeaking
+[2024-12-09T11:50:38.506Z] synthesis finished
+[2024-12-09T11:50:38.506Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"3841BBBCF97D45BE9BF2EC4786250C8A","privReason":10,"privAudioData":{},"privAudioDuration":70500000}}}
+[2024-12-09T11:50:40.344Z] Audio uploaded successfully
+[2024-12-09T11:50:40.622Z] Recognized: 2018.
+[2024-12-09T11:50:44.086Z] Recognizing: hi
+[2024-12-09T11:50:44.941Z] Recognized: Hi you check.
+[2024-12-09T11:50:45.171Z] Audio completed
+[2024-12-09T11:50:45.171Z] TURN : ****LISTENING****
+[2024-12-09T11:50:45.172Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-09T11:50:45.172Z] Bot - finishedSpeaking
+[2024-12-09T11:50:45.642Z] Audio uploaded successfully
+[2024-12-09T11:50:46.594Z] Recognizing: uh i think
+[2024-12-09T11:50:46.892Z] Recognizing: i think
+[2024-12-09T11:50:47.192Z] Recognizing: i think your
+[2024-12-09T11:50:47.316Z] Recognizing: i think your check in is
+[2024-12-09T11:50:47.901Z] Recognizing: i think your check in is complete now
+[2024-12-09T11:50:48.295Z] Recognizing: i think your check in is complete now i'll
+[2024-12-09T11:50:48.506Z] Recognizing: i think your check in is complete now i'll show you the
+[2024-12-09T11:50:48.922Z] Recognizing: i think your check in is complete now i'll show you the room
+[2024-12-09T11:50:49.200Z] Recognizing: i think your check in is complete now i'll show you the room so
+[2024-12-09T11:50:49.795Z] Recognizing: i think your check in is complete now i'll show you the room so never
+[2024-12-09T11:50:50.203Z] Recognizing: i think your check in is complete now i'll show you the room so never come to
+[2024-12-09T11:50:50.391Z] Audio uploaded successfully
+[2024-12-09T11:50:50.499Z] Recognizing: i think your check in is complete now i'll show you the room so never come to this hotel
+[2024-12-09T11:50:50.941Z] Recognizing: i think your check in is complete now i'll show you the room so never come to this hotel again
+[2024-12-09T11:50:51.899Z] Recognized: I think your check in is complete now I'll show you the room. So never come to this hotel again.
+[2024-12-09T11:50:51.942Z] TURN : ****SPEAKING****
+[2024-12-09T11:50:51.944Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"I am sorry, but I could not understand your question. Do you have anything else to ask.","response":" I think your check in is complete now I'll show you the room. So never come to this hotel again.","question_type":"main_question","current_state":"conversational.1.question.2","is_last":"false","turn":2,"test_form":"conversational"}
+[2024-12-09T11:50:51.944Z] question Number : 1, stageIndexRef: 1 
+[2024-12-09T11:50:53.091Z] api response is : {"output":"Thank you for your assistance; I look forward to my stay.","final_status":"conclusive","time_taken":0.5549373626708984}
+[2024-12-09T11:50:53.091Z] BOT - SPOKE2 - MSG -  Thank you for your assistance; I look forward to my stay.
+[2024-12-09T11:50:53.455Z] PLAYER - AUDIO STARTED - 4
+[2024-12-09T11:50:53.455Z] Bot - speechLoadingEnd
+[2024-12-09T11:50:53.455Z] Bot - startedSpeaking
+[2024-12-09T11:50:53.768Z] synthesis finished
+[2024-12-09T11:50:53.768Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"F64595F9D8E24D41AA19BBA24E9897AF","privReason":10,"privAudioData":{},"privAudioDuration":45000000}}}
+[2024-12-09T11:50:55.407Z] Audio uploaded successfully
+[2024-12-09T11:50:58.031Z] Audio completed
+[2024-12-09T11:50:58.033Z] Bot - stopSpeaking
+[2024-12-09T11:50:58.033Z] System - {'prevTTSTime': 14.256425}
+[2024-12-09T11:50:58.033Z] System - TimeUpdated
+[2024-12-09T11:50:58.033Z] System - {'currentTTSTime': 14.246667, "botSpeechTime": 9.746667, "currentDuration": 4.5}
+[2024-12-09T11:50:58.033Z] Asked to Stop Recording
+[2024-12-09T11:50:58.033Z] PLAYER - AUDIO COMPLETE - 1
+[2024-12-09T11:50:58.034Z] Bot - finishedSpeaking
+[2024-12-09T11:50:58.367Z] No speech could be recognized.
+[2024-12-09T11:50:59.095Z] Audio uploaded successfully

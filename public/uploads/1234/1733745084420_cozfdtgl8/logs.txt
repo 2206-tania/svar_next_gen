@@ -1,0 +1,185 @@
+[2024-12-09T11:51:27.704Z] Interview started for sessionId : 1733745084420_cozfdtgl8
+[2024-12-09T11:51:27.706Z] TURN : ****SPEAKING****
+[2024-12-09T11:51:27.707Z] FIRST QUESTION
+[2024-12-09T11:51:27.707Z] BOT - SPOKE2 - MSG -  You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.
+[2024-12-09T11:51:29.023Z] STARTED RECORDING
+[2024-12-09T11:51:29.360Z] PLAYER - AUDIO STARTED - 4
+[2024-12-09T11:51:29.360Z] Bot - speechLoadingEnd
+[2024-12-09T11:51:29.360Z] Bot - startedSpeaking
+[2024-12-09T11:51:29.711Z] synthesis finished
+[2024-12-09T11:51:29.711Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"A49F9825192E4CD3A6B4B8B81B43128A","privReason":10,"privAudioData":{},"privAudioDuration":123250000}}}
+[2024-12-09T11:51:32.446Z] Recognizing: run
+[2024-12-09T11:51:32.853Z] Recognizing: run siddhartha
+[2024-12-09T11:51:33.037Z] Recognizing: run siddhartha irukkum
+[2024-12-09T11:51:33.737Z] Recognizing: run siddhartha irukku
+[2024-12-09T11:51:34.568Z] Audio uploaded successfully
+[2024-12-09T11:51:34.899Z] Recognized: Run Siddharth.
+[2024-12-09T11:51:36.639Z] Recognizing: US
+[2024-12-09T11:51:37.542Z] Recognizing: US president
+[2024-12-09T11:51:39.778Z] Audio uploaded successfully
+[2024-12-09T11:51:41.871Z] Audio completed
+[2024-12-09T11:51:41.872Z] TURN : ****THINKING****
+[2024-12-09T11:51:41.872Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-09T11:51:41.872Z] Bot - finishedSpeaking
+[2024-12-09T11:51:44.835Z] Audio uploaded successfully
+[2024-12-09T11:51:46.138Z] Recognizing: hi
+[2024-12-09T11:51:46.537Z] Recognizing: hi what
+[2024-12-09T11:51:46.737Z] Recognizing: hi what is your name
+[2024-12-09T11:51:46.879Z] BOT - SPOKE2 - MSG - You can start the conversation now
+[2024-12-09T11:51:47.966Z] Recognized: Hi, what is your name?
+[2024-12-09T11:51:48.325Z] PLAYER - AUDIO STARTED - 4
+[2024-12-09T11:51:48.325Z] Bot - speechLoadingEnd
+[2024-12-09T11:51:48.325Z] Bot - startedSpeaking
+[2024-12-09T11:51:48.457Z] synthesis finished
+[2024-12-09T11:51:48.457Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"FE717A1F2FAD43539F0B15AD50BADCC8","privReason":10,"privAudioData":{},"privAudioDuration":29750000}}}
+[2024-12-09T11:51:49.384Z] Recognizing: old towns are
+[2024-12-09T11:51:49.675Z] Recognizing: old towns are in the
+[2024-12-09T11:51:49.839Z] Audio uploaded successfully
+[2024-12-09T11:51:49.873Z] Recognizing: old towns are in the conway
+[2024-12-09T11:51:50.575Z] Recognizing: old towns are in the conway neighbourhood
+[2024-12-09T11:51:51.176Z] Recognizing: old towns are in the conway neighbourhood now with
+[2024-12-09T11:51:51.312Z] Audio completed
+[2024-12-09T11:51:51.313Z] TURN : ****LISTENING****
+[2024-12-09T11:51:51.314Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-09T11:51:51.314Z] Bot - finishedSpeaking
+[2024-12-09T11:51:51.577Z] Recognizing: old towns are in the conway neighbourhood now with JK
+[2024-12-09T11:51:51.910Z] Recognizing: old towns are in the conway neighbourhood now with JK jones
+[2024-12-09T11:51:52.911Z] TURN : ****SPEAKING****
+[2024-12-09T11:51:52.911Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.","response":" old towns are in the conway neighbourhood now with JK jones","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-09T11:51:52.911Z] question Number : 1, stageIndexRef: 0 
+[2024-12-09T11:51:53.482Z] Recognizing: old towns are in the conway neighbourhood now with JK jones hi what
+[2024-12-09T11:51:53.482Z] ****USER BARGED IN****
+[2024-12-09T11:51:53.482Z] TURN : ****LISTENING****
+[2024-12-09T11:51:53.483Z] Bot - stopSpeaking
+[2024-12-09T11:51:53.483Z] System - {'prevTTSTime': 2.984}
+[2024-12-09T11:51:53.483Z] System - {'currentTTSTime': 2.984, "botSpeechTime": null, "currentDuration": 0}
+[2024-12-09T11:51:53.782Z] Recognizing: old towns are in the conway neighbourhood now with JK jones hi what is your name
+[2024-12-09T11:51:54.034Z] api response is : {"output":"I am sorry, but I could not understand your question. Do you have anything else to ask.","final_status":"invalid","time_taken":0.5256755352020264}
+[2024-12-09T11:51:54.034Z] IGNORING API RESPONSE BECAUSE OF BARGEIN
+[2024-12-09T11:51:54.408Z] Recognized: Old towns are in the Conway neighbourhood now with JK Jones. Hi, what is your name?
+[2024-12-09T11:51:54.783Z] TURN : ****SPEAKING****
+[2024-12-09T11:51:54.783Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.","response":" old towns are in the conway neighbourhood now with JK jones Old towns are in the Conway neighbourhood now with JK Jones. Hi, what is your name?","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-09T11:51:54.783Z] question Number : 1, stageIndexRef: 0 
+[2024-12-09T11:51:54.849Z] Audio uploaded successfully
+[2024-12-09T11:51:56.309Z] api response is : {"output":"I am sorry, but I could not understand your question. Do you have anything else to ask.","final_status":"invalid","time_taken":1.156351089477539}
+[2024-12-09T11:51:56.309Z] BOT - SPOKE2 - MSG -  I am sorry, but I could not understand your question. Do you have anything else to ask.
+[2024-12-09T11:51:57.793Z] PLAYER - AUDIO STARTED - 4
+[2024-12-09T11:51:57.793Z] Bot - speechLoadingEnd
+[2024-12-09T11:51:57.793Z] Bot - startedSpeaking
+[2024-12-09T11:51:58.141Z] synthesis finished
+[2024-12-09T11:51:58.141Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"820B08A103AB4F49A39D1244437EBB70","privReason":10,"privAudioData":{},"privAudioDuration":70500000}}}
+[2024-12-09T11:51:59.855Z] Audio uploaded successfully
+[2024-12-09T11:52:04.851Z] Audio completed
+[2024-12-09T11:52:04.851Z] TURN : ****LISTENING****
+[2024-12-09T11:52:04.851Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-09T11:52:04.851Z] Bot - finishedSpeaking
+[2024-12-09T11:52:04.939Z] Audio uploaded successfully
+[2024-12-09T11:52:06.744Z] Recognizing: yes can you
+[2024-12-09T11:52:07.150Z] Recognizing: yes can you please tell
+[2024-12-09T11:52:07.343Z] Recognizing: yes can you please tell me your name
+[2024-12-09T11:52:07.969Z] Recognized: Yes. Can you please tell me your name?
+[2024-12-09T11:52:08.343Z] TURN : ****SPEAKING****
+[2024-12-09T11:52:08.343Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"I am sorry, but I could not understand your question. Do you have anything else to ask.","response":" Yes. Can you please tell me your name?","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":2,"test_form":"conversational"}
+[2024-12-09T11:52:08.343Z] question Number : 1, stageIndexRef: 0 
+[2024-12-09T11:52:09.440Z] api response is : {"output":"My name is Alex Morgan.","final_status":"valid","time_taken":0.4853031635284424}
+[2024-12-09T11:52:09.440Z] BOT - SPOKE2 - MSG -  My name is Alex Morgan.
+[2024-12-09T11:52:09.744Z] PLAYER - AUDIO STARTED - 4
+[2024-12-09T11:52:09.744Z] Bot - speechLoadingEnd
+[2024-12-09T11:52:09.744Z] Bot - startedSpeaking
+[2024-12-09T11:52:09.843Z] Audio uploaded successfully
+[2024-12-09T11:52:09.963Z] synthesis finished
+[2024-12-09T11:52:09.963Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"7965CAECC1084306B4DA1109AA0D8D32","privReason":10,"privAudioData":{},"privAudioDuration":26250000}}}
+[2024-12-09T11:52:12.433Z] Audio completed
+[2024-12-09T11:52:12.433Z] TURN : ****LISTENING****
+[2024-12-09T11:52:12.434Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-09T11:52:12.434Z] Bot - finishedSpeaking
+[2024-12-09T11:52:14.908Z] Audio uploaded successfully
+[2024-12-09T11:52:17.434Z] TURN : ****SPEAKING****
+[2024-12-09T11:52:17.434Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"My name is Alex Morgan.","response":"","question_type":"main_question","current_state":"conversational.1.question.2","is_last":"false","turn":2,"test_form":"conversational"}
+[2024-12-09T11:52:17.434Z] question Number : 1, stageIndexRef: 1 
+[2024-12-09T11:52:18.858Z] api response is : {"output":"This question seems unrelated to our current discussion. Could you please ask something more relevant to the conversation at hand.","final_status":"invalid","time_taken":0.8176484107971191}
+[2024-12-09T11:52:18.858Z] BOT - SPOKE2 - MSG -  This question seems unrelated to our current discussion. Could you please ask something more relevant to the conversation at hand.
+[2024-12-09T11:52:19.205Z] PLAYER - AUDIO STARTED - 4
+[2024-12-09T11:52:19.205Z] Bot - speechLoadingEnd
+[2024-12-09T11:52:19.205Z] Bot - startedSpeaking
+[2024-12-09T11:52:19.602Z] synthesis finished
+[2024-12-09T11:52:19.602Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"35533DE22F274EB88D8A8E4B1F33D245","privReason":10,"privAudioData":{},"privAudioDuration":91125000}}}
+[2024-12-09T11:52:19.768Z] Audio uploaded successfully
+[2024-12-09T11:52:20.863Z] Recognizing: vote ID
+[2024-12-09T11:52:20.864Z] ****USER BARGED IN****
+[2024-12-09T11:52:20.864Z] TURN : ****LISTENING****
+[2024-12-09T11:52:20.868Z] Bot - stopSpeaking
+[2024-12-09T11:52:20.868Z] System - {'prevTTSTime': 11.351531}
+[2024-12-09T11:52:20.868Z] System - TimeUpdated
+[2024-12-09T11:52:20.868Z] System - {'currentTTSTime': 18.859167, "botSpeechTime": 9.746667, "currentDuration": 9.1125}
+[2024-12-09T11:52:22.313Z] Recognized: Vote ID.
+[2024-12-09T11:52:23.310Z] Recognizing: what
+[2024-12-09T11:52:23.657Z] Recognizing: what ID you are
+[2024-12-09T11:52:23.808Z] Recognizing: what ID you are carrying
+[2024-12-09T11:52:24.208Z] Recognizing: what ID you are carrying with
+[2024-12-09T11:52:24.611Z] Recognizing: what ID you are carrying with yourself
+[2024-12-09T11:52:24.980Z] Audio uploaded successfully
+[2024-12-09T11:52:25.509Z] Recognizing: what ID you are carrying with yourself for the
+[2024-12-09T11:52:25.811Z] Recognizing: what ID you are carrying with yourself for the verification
+[2024-12-09T11:52:26.812Z] TURN : ****SPEAKING****
+[2024-12-09T11:52:26.812Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"My name is Alex Morgan.","response":" Vote ID. what ID you are carrying with yourself for the verification","question_type":"main_question","current_state":"conversational.1.question.2","is_last":"false","turn":2,"test_form":"conversational"}
+[2024-12-09T11:52:26.812Z] question Number : 1, stageIndexRef: 1 
+[2024-12-09T11:52:27.500Z] Recognized: What ID you are carrying with yourself for the verification?
+[2024-12-09T11:52:27.870Z] api response is : {"output":"I am carrying my passport ID for verification.","final_status":"valid","time_taken":0.47211146354675293}
+[2024-12-09T11:52:27.871Z] BOT - SPOKE2 - MSG -  I am carrying my passport ID for verification.
+[2024-12-09T11:52:29.340Z] PLAYER - AUDIO STARTED - 4
+[2024-12-09T11:52:29.340Z] Bot - speechLoadingEnd
+[2024-12-09T11:52:29.340Z] Bot - startedSpeaking
+[2024-12-09T11:52:29.501Z] synthesis finished
+[2024-12-09T11:52:29.501Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"FF86A7256BAB411E839AEAD4A6B82F8C","privReason":10,"privAudioData":{},"privAudioDuration":40625000}}}
+[2024-12-09T11:52:29.865Z] Audio uploaded successfully
+[2024-12-09T11:52:33.432Z] Audio completed
+[2024-12-09T11:52:33.432Z] TURN : ****LISTENING****
+[2024-12-09T11:52:33.432Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-09T11:52:33.432Z] Bot - finishedSpeaking
+[2024-12-09T11:52:34.936Z] Audio uploaded successfully
+[2024-12-09T11:52:38.433Z] TURN : ****SPEAKING****
+[2024-12-09T11:52:38.433Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"I am carrying my passport ID for verification.","response":"","question_type":"main_question","current_state":"conversational.1.question.3","is_last":"false","turn":2,"test_form":"conversational"}
+[2024-12-09T11:52:38.433Z] question Number : 1, stageIndexRef: 2 
+[2024-12-09T11:52:39.870Z] Audio uploaded successfully
+[2024-12-09T11:52:40.385Z] api response is : {"output":"This question seems unrelated to our current discussion. Could you please ask something more relevant to the conversation at hand.","final_status":"invalid","time_taken":1.3660433292388916}
+[2024-12-09T11:52:40.385Z] BOT - SPOKE2 - MSG -  This question seems unrelated to our current discussion. Could you please ask something more relevant to the conversation at hand.
+[2024-12-09T11:52:40.720Z] PLAYER - AUDIO STARTED - 4
+[2024-12-09T11:52:40.720Z] Bot - speechLoadingEnd
+[2024-12-09T11:52:40.720Z] Bot - startedSpeaking
+[2024-12-09T11:52:41.174Z] synthesis finished
+[2024-12-09T11:52:41.174Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"D823B20AAAE145FB834667658BBBF73C","privReason":10,"privAudioData":{},"privAudioDuration":91125000}}}
+[2024-12-09T11:52:44.862Z] Audio uploaded successfully
+[2024-12-09T11:52:47.471Z] No speech could be recognized.
+[2024-12-09T11:52:47.471Z] No speech could be recognized.
+[2024-12-09T11:52:49.877Z] Audio uploaded successfully
+[2024-12-09T11:52:49.890Z] Audio completed
+[2024-12-09T11:52:49.891Z] TURN : ****LISTENING****
+[2024-12-09T11:52:49.891Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-09T11:52:49.891Z] Bot - finishedSpeaking
+[2024-12-09T11:52:54.891Z] TURN : ****SPEAKING****
+[2024-12-09T11:52:54.891Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"This question seems unrelated to our current discussion. Could you please ask something more relevant to the conversation at hand.","response":"","question_type":"main_question","current_state":"conversational.1.question.3","is_last":"false","turn":3,"test_form":"conversational"}
+[2024-12-09T11:52:54.891Z] question Number : 1, stageIndexRef: 2 
+[2024-12-09T11:52:54.933Z] Audio uploaded successfully
+[2024-12-09T11:52:55.995Z] api response is : {"output":"This question appears to be unrelated. We will now conclude this session, Thank you for participating in the assessment.","final_status":"invalid","time_taken":0.5123734474182129}
+[2024-12-09T11:52:55.996Z] BOT - SPOKE2 - MSG -  This question appears to be unrelated. We will now conclude this session, Thank you for participating in the assessment.
+[2024-12-09T11:52:56.346Z] PLAYER - AUDIO STARTED - 4
+[2024-12-09T11:52:56.346Z] Bot - speechLoadingEnd
+[2024-12-09T11:52:56.346Z] Bot - startedSpeaking
+[2024-12-09T11:52:56.807Z] synthesis finished
+[2024-12-09T11:52:56.807Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"529F095DE9D24476A23D1C5A8AED3956","privReason":10,"privAudioData":{},"privAudioDuration":90875000}}}
+[2024-12-09T11:52:59.916Z] Audio uploaded successfully
+[2024-12-09T11:53:02.499Z] No speech could be recognized.
+[2024-12-09T11:53:02.500Z] No speech could be recognized.
+[2024-12-09T11:53:04.891Z] Audio uploaded successfully
+[2024-12-09T11:53:05.471Z] Audio completed
+[2024-12-09T11:53:05.471Z] Bot - stopSpeaking
+[2024-12-09T11:53:05.472Z] System - {'prevTTSTime': 22.335746}
+[2024-12-09T11:53:05.472Z] System - TimeUpdated
+[2024-12-09T11:53:05.472Z] System - {'currentTTSTime': 22.354167, "botSpeechTime": 13.266667, "currentDuration": 9.0875}
+[2024-12-09T11:53:05.472Z] Asked to Stop Recording
+[2024-12-09T11:53:05.472Z] PLAYER - AUDIO COMPLETE - 1
+[2024-12-09T11:53:05.472Z] Bot - finishedSpeaking
+[2024-12-09T11:53:05.768Z] No speech could be recognized.
+[2024-12-09T11:53:05.768Z] No speech could be recognized.
+[2024-12-09T11:53:06.654Z] Audio uploaded successfully

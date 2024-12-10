@@ -6,22 +6,22 @@ import { toast } from "react-toastify"
 import 'react-toastify/dist/ReactToastify.css';
 
 
-export default function Login({ setSection}) {
+export default function Login({ setSection }) {
     const [userName, setUserName] = useState('');
     const [email, setEmail] = useState('')
     const handleSubmit = () => {
         if (userName.trim() == "") {
-            console.log("ad",userName)
+            console.log("ad", userName)
             // alert("Invalid username");
             toast("Invalid Username");
             return;
         }
-        else if (email.trim() == "" || email.split("@").length < 2 || email.split("@")[0].trim() == "" || email.split("@")[1].trim() == "" ){
+        else if (email.trim() == "" || email.split("@").length < 2 || email.split("@")[0].trim() == "" || email.split("@")[1].trim() == "") {
             toast("Invalid Email");
             return;
         }
 
-        setSection("RS")
+        setSection("SystemRequirements")
     }
 
 
@@ -33,33 +33,35 @@ export default function Login({ setSection}) {
                     <hr className='mb-2'></hr>
 
                 </div>
-                <div className='w-full flex justify-center mt-4'>
-                    <h3 className="text-lg font-semibold mb-2 text-gray-700 mr-4">Name</h3>
-                    <input
-                        type="text"
-                        placeholder="XYZ"
-                        className="border rounded-lg p-2 w-[90%] lg:w-[50%] "
-                        value={userName}
-                        onChange={(e) => setUserName(e.target.value)}
-                    />
-                </div>
-                <div className='w-full flex justify-center mt-4'>
-                    <h3 className="text-lg font-semibold mb-2 text-gray-700 mr-4">Email</h3>
-                    <input
-                        type="email"
-                        placeholder="example@gmail.com"
-                        value={email}
-                        onChange={(e) => { setEmail(e.target.value) }}
-                        className="border rounded-lg p-2 w-[90%] lg:w-[50%] "
-                    />
+                <div className="w-full flex-col items-center  ">
+                    <div className=' flex-col  w-[90%] lg:w-[50%]  mt-4 mx-auto'>
+                        <h3 className="text-lg font-semibold mb-2 text-gray-700  w-[90%] lg:w-[50%] ">Name</h3>
+                        <input
+                            type="text"
+                            placeholder="XYZ"
+                            className="border rounded-lg p-2 w-[90%] "
+                            value={userName}
+                            onChange={(e) => setUserName(e.target.value)}
+                        />
+                    </div>
+                    <div className=' flex-col justify-center mt-4 w-[90%] lg:w-[50%] mx-auto'>
+                        <h3 className="text-lg font-semibold mb-2 text-gray-700  w-[90%] lg:w-[50%]">Email</h3>
+                        <input
+                            type="email"
+                            placeholder="example@gmail.com"
+                            value={email}
+                            onChange={(e) => { setEmail(e.target.value) }}
+                            className="border rounded-lg p-2 w-[90%] "
+                        />
+                    </div>
                 </div>
                 <div className="flex-grow"></div>
-                
+
                 <ToastContainer />
-                <div className='h-[5%]' ></div>
+                <div className='h-[3%]' ></div>
             </div>
             <button
-                className={`bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105 mt-4 ${'hover:bg-blue-600'
+                className={`bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4 ${'hover:bg-blue-600'
                     }`}
                 onClick={handleSubmit}
             >

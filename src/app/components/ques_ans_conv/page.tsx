@@ -6,7 +6,7 @@ import Instructions from "../instructions/page";
 import ConversationQuesAns from "./conv/page";
 import FS_Instructions from "../fs_new/page";
 
-export default function QuesAnsConversational({  session_id }) {
+export default function QuesAnsConversational({  session_id , setSection }) {
 
     const [selectedTopic, setSelectedTopic] = useState<number>(0);
     const [fs_part , set_fs_part] = useState("first_instructions");
@@ -30,7 +30,7 @@ export default function QuesAnsConversational({  session_id }) {
         return <FS_Instructions instructions={fsInstructions} selectedTopic={selectedTopic} setSelectedTopic={setSelectedTopic} set_fs_part={set_fs_part} set_main_question_arr={set_main_question_arr} next_part="ConversationQuesAns" topics={topics} sectionString={sectionString} audioPath="./LR/LR_1.mp3"   />
     }
     else if(fs_part == "ConversationQuesAns"){
-        return  <ConversationQuesAns  session_id ={session_id}  main_question_arr={main_question_arr} /> 
+        return  <ConversationQuesAns  session_id ={session_id}  main_question_arr={main_question_arr} setSection={setSection} /> 
     }
     
 }

@@ -10,7 +10,7 @@ import 'react-toastify/dist/ReactToastify.css';
 
 
 
-export default function ConversationQuesAns({ session_id, main_question_arr }) {
+export default function ConversationQuesAns({ session_id, main_question_arr , setSection }) {
     const moduleId = "1234"
     const [timeLeft, setTimeLeft] = useState(-10);
     const [current_state, set_current_state] = useState<string>("");
@@ -49,6 +49,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr }) {
         "conversational_response": 3,
     }
 
+    const thinking_ended_speech_text = "You can start the conversation now";
+    const isInstructionsTurn = useRef<boolean>(false);
    
 
     const { isOpen, onOpenChange } = useDisclosure();
@@ -186,7 +188,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr }) {
             if (this.player.internalAudio.readyState != 2) return;
             // if (this.player.currentTime < this.botSpeechTime + this.currentDuration - 0.6) return;
 
-            consoleLog("Audio completed")
+            consoleLog("Audio completed");
 
             if (audioPlayerQueue.current.length > 0) {
                 let firstElement = ""
@@ -208,21 +210,23 @@ export default function ConversationQuesAns({ session_id, main_question_arr }) {
 
 
             if (isTestEnded.current == true) {
+                console.log("Test ended and audio completed")
                 recognizer.current.stopContinuousRecognitionAsync();
                 set_microphone_state(false);
                 pauseAudio();
                 clearTimeout(turn_timeout_id.current);
                 set_current_state("Test Ended");
                 stopRecording();
-
-
-
             }
             else {
 
                 const thinking_timer = configRef.current['thinking_time'];
-
-                if (thinking_timer > 0 && numberOfTurns.current > 0 && stageIndexRef.current ==0  ){
+                if (isInstructionsTurn.current == true ){
+                    console.log("speak now audio ended, now going to turn listening");
+                    isInstructionsTurn.current = true;
+                    turnChange_to_listening();
+                }
+                else if (thinking_timer > 0 && numberOfTurns.current == 1 && stageIndexRef.current ==0  ){
                     turnChange_to_user_thinking(thinking_timer);
                 }
                 else {
@@ -519,6 +523,13 @@ export default function ConversationQuesAns({ session_id, main_question_arr }) {
         create_new_tts_object();
     }
 
+    function noSpeechWarning(){
+        isInstructionsTurn.current = true ; 
+        const warningText = "You can speak now" 
+        azureSpeechSynthesisRef.current?.speakText(warningText);
+
+    }
+
     function turnChange_to_listening() {
 
         consoleLog("TURN : ****LISTENING****");
@@ -547,7 +558,11 @@ export default function ConversationQuesAns({ session_id, main_question_arr }) {
         // turn_timeout_id.current = setTimeout(() => { disable_bargein(); turnChange_to_speaking(); }, speaking_timer);
 
         clearTimeout(silence_timeout_id.current);
+
+         
         silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['no_speech_threshold'])
+        // silence_timeout_id.current = setTimeout(noSpeechWarning, configRef.current['no_speech_threshold']);
+
 
         // setTimeLeft(() => (speaking_timer / 1000));
         clearInterval(timerIntervalId.current);
@@ -561,7 +576,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr }) {
         clearTimeout(silence_timeout_id.current);
         set_current_state("THINKING");
         clearTimeout(turn_timeout_id.current);
-        turn_timeout_id.current = setTimeout(turnChange_to_listening, timer);
+        turn_timeout_id.current = setTimeout(()=> {isInstructionsTurn.current = true ;  azureSpeechSynthesisRef.current?.speakText(thinking_ended_speech_text);}, timer);
 
         setTimeLeft(() => (timer / 1000))
         clearInterval(timerIntervalId.current);
@@ -726,8 +741,12 @@ export default function ConversationQuesAns({ session_id, main_question_arr }) {
             }
 
 
-
-            if (response["final_status"] == "valid") {
+            if (response["final_status"] == "conclusive"){
+                // playAudio("", "This concludes this section of the test. Thank you for your responses.", true);
+                playAudio(main_response, "", true);
+                isTestEnded.current = true;
+            }
+            else if (response["final_status"] == "valid") {
                 // move to the next stage or move to the next question and reset the stage or end the test
                 // move to the next question or end the test 
                 
@@ -748,11 +767,11 @@ export default function ConversationQuesAns({ session_id, main_question_arr }) {
                 //     stageIndexRef.current = 0;
                 // }
                 else {
-                    playAudio(response["output"], partial_response, true);
+                    playAudio(response["output"], "", true);
                     stageIndexRef.current += 1;
                 }
             }
-            else {
+            else if (response["final_status"] == "invalid") {
 
                 const main_response = response["output"]
                 let partial_res = ""
@@ -763,8 +782,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr }) {
                     partial_res = ""
                 }
 
+
                 if (numberOfTurns.current < maxInvalidAttempts) {
-                    playAudio(main_response, partial_res, true);
+                    playAudio(main_response, "", true);
                     numberOfTurns.current = numberOfTurns.current + 1;
                 }
                 // else {
@@ -787,7 +807,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr }) {
                 //     }
                 // }
                 else {
-                    playAudio("", main_response, true);
+                    playAudio( main_response,"", true);
                     isTestEnded.current = true;
                 }
             }
@@ -818,6 +838,11 @@ export default function ConversationQuesAns({ session_id, main_question_arr }) {
     }
 
     function handle_microphone() {
+
+        if(isTestEnded.current == true ){
+            setSection("FS_Main");
+            return;
+        }
 
         if (microphone_state == false) {
             consoleLog("Interview started for sessionId : " + session_id.current)
@@ -905,12 +930,33 @@ export default function ConversationQuesAns({ session_id, main_question_arr }) {
     //     return words.length;
     // }
 
+    const stateMappingFunction = ()=>{
+        if (!current_state || current_state == ""){
+            return "Waiting to Start..."
+        }
+        if (current_state == "SPEAKING"){
+            return "SYSTEM SPEAKING"
+        }
+        else if (current_state == "THINKING"){
+            return "USER THINKING"
+        }
+        else if (current_state == "LISTENING"){
+            return "USER SPEAKING"
+        }
+        return current_state
+    }
+
     return (
         <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
             <div className=" w-[100%] lg:w-[60%] h-full bg-white rounded-lg shadow-lg p-4 flex flex-col justify-between items-center">
                 
                 <div className="text-2xl font-bold mb-4 h-[5%]  ">
                     {formatTime(timeLeft)}
+                </div>
+
+                <div className="text-lg font-bold text-gray-700 mb-4">
+                    {/* {current_state || "Waiting to start..."} */}
+                    {stateMappingFunction()}
                 </div>
 
                 <ToastContainer
@@ -925,18 +971,16 @@ export default function ConversationQuesAns({ session_id, main_question_arr }) {
 
                 {/* <Speaking_Circle current_state={current_state} /> */}
 
-                <div className="text-lg font-bold text-gray-700 mb-4">
-                    {current_state || "Waiting to start..."}
-                </div>
+                
 
                 <div className="flex gap-4 mt-8">
                     <button
                         onClick={handle_microphone}
                         // onClick = {onOpen}
-                        disabled={isTestEnded.current}
-                        className="px-6 py-2 bg-red-400 text-white rounded-lg hover:bg-red-600 transition-colors"
+                        // disabled={isTestEnded.current}
+                        className="px-6 py-2 bg-red-400 hover:bg-red-600  text-white rounded-lg transition-colors "
                     >
-                        {microphone_state ? "Exit Assessment" : "Test has been ended"}
+                        {microphone_state ? "Exit Conversation" : "Next"}
                     </button>
 
                     <>

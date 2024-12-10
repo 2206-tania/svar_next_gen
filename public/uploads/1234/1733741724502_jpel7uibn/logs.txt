@@ -1,0 +1,153 @@
+[2024-12-09T10:59:12.613Z] Interview started for sessionId : 1733741724502_jpel7uibn
+[2024-12-09T10:59:12.617Z] TURN : ****SPEAKING****
+[2024-12-09T10:59:12.618Z] FIRST QUESTION
+[2024-12-09T10:59:12.618Z] BOT - SPOKE2 - MSG -  You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.
+[2024-12-09T10:59:14.382Z] STARTED RECORDING
+[2024-12-09T10:59:14.797Z] PLAYER - AUDIO STARTED - 4
+[2024-12-09T10:59:14.798Z] Bot - speechLoadingEnd
+[2024-12-09T10:59:14.798Z] Bot - startedSpeaking
+[2024-12-09T10:59:15.108Z] synthesis finished
+[2024-12-09T10:59:15.108Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"F2E3F575463E4ADD993BD7EEB84BEF13","privReason":10,"privAudioData":{},"privAudioDuration":123250000}}}
+[2024-12-09T10:59:20.722Z] Audio uploaded successfully
+[2024-12-09T10:59:25.047Z] Recognizing: go through
+[2024-12-09T10:59:25.154Z] Audio uploaded successfully
+[2024-12-09T10:59:25.253Z] Recognizing: go through UI
+[2024-12-09T10:59:25.544Z] Recognizing: go through UI back
+[2024-12-09T10:59:27.334Z] Audio completed
+[2024-12-09T10:59:27.334Z] TURN : ****THINKING****
+[2024-12-09T10:59:27.335Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-09T10:59:27.335Z] Bot - finishedSpeaking
+[2024-12-09T10:59:27.433Z] Recognized: Go through UI back.
+[2024-12-09T10:59:30.188Z] Audio uploaded successfully
+[2024-12-09T10:59:32.336Z] BOT - SPOKE2 - MSG - You can start the conversation now
+[2024-12-09T10:59:33.623Z] Recognizing: user thinking
+[2024-12-09T10:59:33.844Z] PLAYER - AUDIO STARTED - 4
+[2024-12-09T10:59:33.844Z] Bot - speechLoadingEnd
+[2024-12-09T10:59:33.844Z] Bot - startedSpeaking
+[2024-12-09T10:59:33.884Z] synthesis finished
+[2024-12-09T10:59:33.884Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"00E1776F8CD341A1892142656D715955","privReason":10,"privAudioData":{},"privAudioDuration":29750000}}}
+[2024-12-09T10:59:35.047Z] Audio uploaded successfully
+[2024-12-09T10:59:36.833Z] Audio completed
+[2024-12-09T10:59:36.834Z] TURN : ****LISTENING****
+[2024-12-09T10:59:36.835Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-09T10:59:36.835Z] Bot - finishedSpeaking
+[2024-12-09T10:59:40.197Z] Audio uploaded successfully
+[2024-12-09T10:59:41.835Z] TURN : ****SPEAKING****
+[2024-12-09T10:59:41.836Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.","response":"","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-09T10:59:41.836Z] question Number : 1, stageIndexRef: 0 
+[2024-12-09T10:59:43.438Z] Recognized: Log.
+[2024-12-09T10:59:44.207Z] api response is : {"output":"I am sorry, but I could not understand your question. Do you have anything else to ask.","final_status":"invalid","time_taken":1.2855727672576904}
+[2024-12-09T10:59:44.208Z] BOT - SPOKE2 - MSG -  I am sorry, but I could not understand your question. Do you have anything else to ask.
+[2024-12-09T10:59:44.534Z] PLAYER - AUDIO STARTED - 4
+[2024-12-09T10:59:44.534Z] Bot - speechLoadingEnd
+[2024-12-09T10:59:44.534Z] Bot - startedSpeaking
+[2024-12-09T10:59:44.974Z] synthesis finished
+[2024-12-09T10:59:44.976Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"AA7948BB0D7540968181CBCCC2EDF168","privReason":10,"privAudioData":{},"privAudioDuration":70500000}}}
+[2024-12-09T10:59:45.126Z] Audio uploaded successfully
+[2024-12-09T10:59:50.263Z] Audio uploaded successfully
+[2024-12-09T10:59:51.653Z] Audio completed
+[2024-12-09T10:59:51.653Z] TURN : ****LISTENING****
+[2024-12-09T10:59:51.654Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-09T10:59:51.654Z] Bot - finishedSpeaking
+[2024-12-09T10:59:52.005Z] Recognizing: hey can you please
+[2024-12-09T10:59:52.540Z] Recognizing: hey can you please hello hello
+[2024-12-09T10:59:53.540Z] TURN : ****SPEAKING****
+[2024-12-09T10:59:53.541Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"I am sorry, but I could not understand your question. Do you have anything else to ask.","response":" hey can you please hello hello","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":2,"test_form":"conversational"}
+[2024-12-09T10:59:53.541Z] question Number : 1, stageIndexRef: 0 
+[2024-12-09T10:59:53.543Z] Recognizing: hey can you please hello hello hello
+[2024-12-09T10:59:53.843Z] Recognizing: hey can you please hello hello hello hello
+[2024-12-09T10:59:53.843Z] ****USER BARGED IN****
+[2024-12-09T10:59:53.844Z] TURN : ****LISTENING****
+[2024-12-09T10:59:53.845Z] Bot - stopSpeaking
+[2024-12-09T10:59:53.845Z] System - {'prevTTSTime': 10.088}
+[2024-12-09T10:59:53.845Z] System - {'currentTTSTime': 10.088, "botSpeechTime": null, "currentDuration": 0}
+[2024-12-09T10:59:54.139Z] Recognizing: hey can you please hello hello hello hello hello
+[2024-12-09T10:59:55.140Z] TURN : ****SPEAKING****
+[2024-12-09T10:59:55.140Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"I am sorry, but I could not understand your question. Do you have anything else to ask.","response":" hey can you please hello hello hey can you please hello hello hello hello hello","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":2,"test_form":"conversational"}
+[2024-12-09T10:59:55.141Z] question Number : 1, stageIndexRef: 0 
+[2024-12-09T10:59:55.148Z] api response is : {"output":"This question seems unrelated to our current discussion. Could you please ask something more relevant to the conversation at hand.","final_status":"invalid","time_taken":1.0024306774139404}
+[2024-12-09T10:59:55.148Z] BOT - SPOKE2 - MSG -  This question seems unrelated to our current discussion. Could you please ask something more relevant to the conversation at hand.
+[2024-12-09T10:59:55.188Z] Audio uploaded successfully
+[2024-12-09T10:59:56.002Z] Recognized: Hey, can you please Hello, hello, hello, hello, hello.
+[2024-12-09T10:59:56.609Z] PLAYER - AUDIO STARTED - 4
+[2024-12-09T10:59:56.610Z] Bot - speechLoadingEnd
+[2024-12-09T10:59:56.610Z] Bot - startedSpeaking
+[2024-12-09T10:59:57.015Z] synthesis finished
+[2024-12-09T10:59:57.015Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"22975BC3856A496EA3A868A2DE92088B","privReason":10,"privAudioData":{},"privAudioDuration":91125000}}}
+[2024-12-09T10:59:57.374Z] api response is : {"output":"This question seems unrelated to our current discussion. Could you please ask something more relevant to the conversation at hand.","final_status":"invalid","time_taken":1.864394187927246}
+[2024-12-09T10:59:57.779Z] Recognizing: movement
+[2024-12-09T10:59:57.779Z] ****USER BARGED IN****
+[2024-12-09T10:59:57.779Z] TURN : ****LISTENING****
+[2024-12-09T10:59:57.779Z] Bot - stopSpeaking
+[2024-12-09T10:59:57.779Z] System - {'prevTTSTime': 1.116023}
+[2024-12-09T10:59:57.779Z] System - TimeUpdated
+[2024-12-09T10:59:57.780Z] System - {'currentTTSTime': 9.1125, "botSpeechTime": 0, "currentDuration": 9.1125}
+[2024-12-09T11:00:00.266Z] Audio uploaded successfully
+[2024-12-09T11:00:02.785Z] TURN : ****SPEAKING****
+[2024-12-09T11:00:02.785Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"I am sorry, but I could not understand your question. Do you have anything else to ask.","response":" hey can you please hello hello hey can you please hello hello hello hello hello","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":2,"test_form":"conversational"}
+[2024-12-09T11:00:02.785Z] question Number : 1, stageIndexRef: 0 
+[2024-12-09T11:00:04.122Z] api response is : {"output":"This question seems unrelated to our current discussion. Could you please ask something more relevant to the conversation at hand.","final_status":"invalid","time_taken":0.7196452617645264}
+[2024-12-09T11:00:04.122Z] BOT - SPOKE2 - MSG -  This question seems unrelated to our current discussion. Could you please ask something more relevant to the conversation at hand.
+[2024-12-09T11:00:05.143Z] Audio uploaded successfully
+[2024-12-09T11:00:05.485Z] Recognizing: radio link
+[2024-12-09T11:00:05.517Z] PLAYER - AUDIO STARTED - 4
+[2024-12-09T11:00:05.517Z] Bot - speechLoadingEnd
+[2024-12-09T11:00:05.517Z] Bot - startedSpeaking
+[2024-12-09T11:00:05.925Z] synthesis finished
+[2024-12-09T11:00:05.925Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"4E47A4E1FC3C4310AE16986C4B1260E8","privReason":10,"privAudioData":{},"privAudioDuration":91125000}}}
+[2024-12-09T11:00:06.486Z] TURN : ****SPEAKING****
+[2024-12-09T11:00:06.486Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","response":"undefined radio link","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":3,"test_form":"conversational"}
+[2024-12-09T11:00:06.486Z] question Number : 1, stageIndexRef: 0 
+[2024-12-09T11:00:06.863Z] api response is : {"detail":[{"type":"missing","loc":["body","question"],"msg":"Field required","input":{"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","response":"undefined radio link","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":3,"test_form":"conversational"}}]}
+[2024-12-09T11:00:06.864Z] BOT - SPOKE2 - MSG -  
+[2024-12-09T11:00:06.978Z] Recognizing: SS
+[2024-12-09T11:00:07.260Z] synthesis finished
+[2024-12-09T11:00:07.260Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"181105BA50754EE593B1BAABF0FAA2F0","privReason":10,"privAudioData":{},"privAudioDuration":0}}}
+[2024-12-09T11:00:07.980Z] TURN : ****SPEAKING****
+[2024-12-09T11:00:07.981Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","response":"undefined radio link SS","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":3,"test_form":"conversational"}
+[2024-12-09T11:00:07.981Z] question Number : 1, stageIndexRef: 0 
+[2024-12-09T11:00:08.349Z] api response is : {"detail":[{"type":"missing","loc":["body","question"],"msg":"Field required","input":{"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","response":"undefined radio link SS","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":3,"test_form":"conversational"}}]}
+[2024-12-09T11:00:08.349Z] BOT - SPOKE2 - MSG -  
+[2024-12-09T11:00:08.696Z] synthesis finished
+[2024-12-09T11:00:08.696Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"480A3211B6554DEB9FB7E114C40F37E8","privReason":10,"privAudioData":{},"privAudioDuration":0}}}
+[2024-12-09T11:00:09.284Z] Recognizing: rad
+[2024-12-09T11:00:09.581Z] Recognizing: radial
+[2024-12-09T11:00:10.208Z] Audio uploaded successfully
+[2024-12-09T11:00:10.580Z] Recognizing: radial koech
+[2024-12-09T11:00:10.784Z] Recognizing: radial poeche colour
+[2024-12-09T11:00:11.181Z] Recognizing: radial koek
+[2024-12-09T11:00:11.880Z] Recognizing: radial koechler
+[2024-12-09T11:00:12.079Z] Recognizing: radial koechler silence
+[2024-12-09T11:00:12.781Z] Recognizing: radial koechler silence with
+[2024-12-09T11:00:13.082Z] Recognizing: radial koechler silence with a
+[2024-12-09T11:00:13.387Z] Recognizing: radial koechler silence with a colorful
+[2024-12-09T11:00:14.402Z] TURN : ****SPEAKING****
+[2024-12-09T11:00:14.402Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","response":"undefined radio link SS radial koechler silence with a colorful","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":3,"test_form":"conversational"}
+[2024-12-09T11:00:14.402Z] question Number : 1, stageIndexRef: 0 
+[2024-12-09T11:00:14.652Z] Audio completed
+[2024-12-09T11:00:14.653Z] Bot - stopSpeaking
+[2024-12-09T11:00:14.653Z] System - {'prevTTSTime': 9.069269}
+[2024-12-09T11:00:14.653Z] System - TimeUpdated
+[2024-12-09T11:00:14.653Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-09T11:00:14.653Z] Asked to Stop Recording
+[2024-12-09T11:00:14.654Z] PLAYER - AUDIO COMPLETE - 1
+[2024-12-09T11:00:14.654Z] Bot - finishedSpeaking
+[2024-12-09T11:00:14.982Z] Recognizing: radial koechler silence with a colorful mossad
+[2024-12-09T11:00:15.018Z] api response is : {"detail":[{"type":"missing","loc":["body","question"],"msg":"Field required","input":{"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","response":"undefined radio link SS radial koechler silence with a colorful","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":3,"test_form":"conversational"}}]}
+[2024-12-09T11:00:15.018Z] BOT - SPOKE2 - MSG -  
+[2024-12-09T11:00:15.045Z] Recognized: Radial Koechler Silence with a colorful Mossad.
+[2024-12-09T11:00:15.046Z] No speech could be recognized.
+[2024-12-09T11:00:15.222Z] Audio uploaded successfully
+[2024-12-09T11:00:15.332Z] synthesis finished
+[2024-12-09T11:00:15.332Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"13CB3EA4573D4A14985AD0E1022748F7","privReason":10,"privAudioData":{},"privAudioDuration":0}}}
+[2024-12-09T11:00:15.332Z] PLAYER - AUDIO STARTED - 4
+[2024-12-09T11:00:15.333Z] Bot - speechLoadingEnd
+[2024-12-09T11:00:15.333Z] Bot - startedSpeaking
+[2024-12-09T11:00:15.757Z] Audio uploaded successfully
+[2024-12-09T11:00:15.986Z] TURN : ****SPEAKING****
+[2024-12-09T11:00:15.986Z] api request sent: {"CandidateID":"42003","moduleID":"1234","sID":1,"section":"conversational.1","question":"This question seems unrelated to our current discussion. Could you please ask something more relevant to the conversation at hand.","response":" Radial Koechler Silence with a colorful Mossad.","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":3,"test_form":"conversational"}
+[2024-12-09T11:00:15.986Z] question Number : 1, stageIndexRef: 0 
+[2024-12-09T11:00:21.900Z] api response is : {"output":"This question appears to be unrelated. We will now conclude this session, Thank you for participating in the assessment.","final_status":"invalid","time_taken":5.550689697265625}
+[2024-12-09T11:00:21.900Z] BOT - SPOKE2 - MSG - This question appears to be unrelated. We will now conclude this session, Thank you for participating in the assessment. 
+[2024-12-09T11:00:22.771Z] synthesis finished
+[2024-12-09T11:00:22.771Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"8F1A52896F1542A7A74512B00D442927","privReason":10,"privAudioData":{},"privAudioDuration":90875000}}}
