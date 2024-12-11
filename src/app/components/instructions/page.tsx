@@ -72,7 +72,7 @@ export default function Instructions({ sectionString, next_part, set_next_part, 
           }`}
         onClick={updateQuestion}
       >
-        Start Assessment
+        Next
       </button>
     </main>
   )

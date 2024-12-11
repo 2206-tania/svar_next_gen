@@ -650,7 +650,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             }
 
             const inputData = {
-                CandidateID: "42003",
+                CandidateID: session_id.current,
                 moduleID: moduleId,
                 sID: main_question_arr[questionNumberRef.current - 1]["sID"],
                 section: section,

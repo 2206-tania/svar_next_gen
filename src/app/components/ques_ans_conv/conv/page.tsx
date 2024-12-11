@@ -656,7 +656,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr , se
             }
 
             const inputData = {
-                CandidateID: "42003",
+                CandidateID: session_id.current,
                 moduleID: moduleId,
                 sID: 1,
                 section: section,
