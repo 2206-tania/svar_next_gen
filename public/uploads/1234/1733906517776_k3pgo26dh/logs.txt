@@ -1,0 +1,11 @@
+[2024-12-11T08:42:04.437Z] Interview started for sessionId : 1733906517776_k3pgo26dh
+[2024-12-11T08:42:04.440Z] TURN : ****SPEAKING****
+[2024-12-11T08:42:04.440Z] BOT - SPOKE2 - MSG -  What is your favorite way to spend a weekend?
+[2024-12-11T08:42:06.188Z] STARTED RECORDING
+[2024-12-11T08:42:06.481Z] synthesis finished
+[2024-12-11T08:42:06.481Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"488F502F2F1A493DBC731981AE73CD4B","privReason":10,"privAudioData":{},"privAudioDuration":33250000}}}
+[2024-12-11T08:42:06.547Z] PLAYER - AUDIO STARTED - 4
+[2024-12-11T08:42:06.547Z] Bot - speechLoadingEnd
+[2024-12-11T08:42:06.548Z] Bot - startedSpeaking
+[2024-12-11T08:42:10.035Z] Audio completed
+[2024-12-11T08:42:10.035Z] TURN : ****THINKING****

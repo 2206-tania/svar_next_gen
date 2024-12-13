@@ -1,0 +1,38 @@
+[2024-12-11T11:26:07.227Z] Interview started for sessionId : 1733916358802_3mpykd5l9
+[2024-12-11T11:26:07.229Z] TURN : ****SPEAKING****
+[2024-12-11T11:26:07.230Z] BOT - SPOKE2 - MSG -  What is your favorite way to spend a weekend?
+[2024-12-11T11:26:08.290Z] STARTED RECORDING
+[2024-12-11T11:26:08.886Z] PLAYER - AUDIO STARTED - 4
+[2024-12-11T11:26:08.886Z] Bot - speechLoadingEnd
+[2024-12-11T11:26:08.886Z] Bot - startedSpeaking
+[2024-12-11T11:26:09.056Z] synthesis finished
+[2024-12-11T11:26:09.056Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"2DB0A84CC339422A9BB5AEA30C428484","privReason":10,"privAudioData":{},"privAudioDuration":33250000}}}
+[2024-12-11T11:26:12.213Z] Audio completed
+[2024-12-11T11:26:12.213Z] TURN : ****THINKING****
+[2024-12-11T11:26:12.215Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-11T11:26:12.215Z] Bot - finishedSpeaking
+[2024-12-11T11:26:13.939Z] Audio uploaded successfully
+[2024-12-11T11:26:17.217Z] BOT - SPOKE2 - MSG - You can start the conversation now
+[2024-12-11T11:26:17.540Z] PLAYER - AUDIO STARTED - 4
+[2024-12-11T11:26:17.540Z] Bot - speechLoadingEnd
+[2024-12-11T11:26:17.540Z] Bot - startedSpeaking
+[2024-12-11T11:26:17.763Z] synthesis finished
+[2024-12-11T11:26:17.764Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"BB40F1832BBB4D70ADA2696643B046B5","privReason":10,"privAudioData":{},"privAudioDuration":29750000}}}
+[2024-12-11T11:26:19.127Z] Audio uploaded successfully
+[2024-12-11T11:26:20.574Z] Audio completed
+[2024-12-11T11:26:20.576Z] TURN : ****LISTENING****
+[2024-12-11T11:26:20.577Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-11T11:26:20.577Z] Bot - finishedSpeaking
+[2024-12-11T11:26:23.237Z] Recognized: Play.
+[2024-12-11T11:26:24.162Z] Audio uploaded successfully
+[2024-12-11T11:26:25.585Z] TURN : ****SPEAKING****
+[2024-12-11T11:26:25.585Z] last_response_remaining_time26000
+[2024-12-11T11:26:25.585Z] api request sent: {"CandidateID":"1733916358802_3mpykd5l9","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"What is your favorite way to spend a weekend?","response":" Play.","question_type":"main_question","current_state":"freeSpeech.1.question.1","is_last":"false","turn":1,"test_form":"free_speech"}
+[2024-12-11T11:26:25.585Z] question Number : 1, stageIndexRef: 0 
+[2024-12-11T11:26:25.585Z] Api request count: 0
+[2024-12-11T11:26:25.852Z] unable to get api response retry count: 0
+[2024-12-11T11:26:25.854Z] Api request count: 1
+[2024-12-11T11:26:25.931Z] unable to get api response retry count: 1
+[2024-12-11T11:26:25.931Z] Api request count: 2
+[2024-12-11T11:26:26.033Z] unable to get api response retry count: 2
+[2024-12-11T11:26:29.252Z] Audio uploaded successfully

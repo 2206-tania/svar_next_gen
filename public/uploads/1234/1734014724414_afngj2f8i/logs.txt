@@ -1,0 +1,13 @@
+[2024-12-12T14:45:30.926Z] Interview started for sessionId : 1734014724414_afngj2f8i
+[2024-12-12T14:45:30.929Z] TURN : ****SPEAKING****
+[2024-12-12T14:45:30.929Z] FIRST QUESTION
+[2024-12-12T14:45:30.929Z] BOT - SPOKE2 - MSG -  Assessment has been started
+[2024-12-12T14:45:31.582Z] EXITING INTERVIEW
+[2024-12-12T14:45:31.582Z] Bot - stopSpeaking
+[2024-12-12T14:45:31.582Z] System - {'prevTTSTime': 0}
+[2024-12-12T14:45:31.582Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-12T14:45:31.583Z] Bot - stopSpeaking
+[2024-12-12T14:45:31.583Z] System - {'prevTTSTime': 0}
+[2024-12-12T14:45:31.583Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-12T14:45:31.584Z] Asked to Stop Recording
+[2024-12-12T14:45:33.222Z] STARTED RECORDING

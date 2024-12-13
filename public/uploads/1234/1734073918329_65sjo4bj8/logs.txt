@@ -1,0 +1,22 @@
+[2024-12-13T07:12:31.963Z] Interview started for sessionId : 1734073918329_65sjo4bj8
+[2024-12-13T07:12:31.969Z] TURN : ****SPEAKING****
+[2024-12-13T07:12:31.970Z] FIRST QUESTION
+[2024-12-13T07:12:31.970Z] BOT - SPOKE2 - MSG -  Assessment has been started
+[2024-12-13T07:12:32.422Z] STARTED RECORDING
+[2024-12-13T07:12:34.301Z] synthesis finished
+[2024-12-13T07:12:34.301Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"19EF193F73CB41B58ED8B4A90A65BEC8","privReason":10,"privAudioData":{},"privAudioDuration":25875000}}}
+[2024-12-13T07:12:34.374Z] PLAYER - AUDIO STARTED - 4
+[2024-12-13T07:12:34.375Z] Bot - speechLoadingEnd
+[2024-12-13T07:12:34.375Z] Bot - startedSpeaking
+[2024-12-13T07:12:36.983Z] Audio completed
+[2024-12-13T07:12:36.985Z] TURN : ****THINKING****
+[2024-12-13T07:12:36.985Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-13T07:12:36.986Z] Bot - finishedSpeaking
+[2024-12-13T07:12:38.459Z] Audio uploaded successfully
+[2024-12-13T07:12:41.989Z] BOT - SPOKE2 - MSG - You can start the conversation now
+[2024-12-13T07:12:42.408Z] PLAYER - AUDIO STARTED - 4
+[2024-12-13T07:12:42.408Z] Bot - speechLoadingEnd
+[2024-12-13T07:12:42.408Z] Bot - startedSpeaking
+[2024-12-13T07:12:42.657Z] synthesis finished
+[2024-12-13T07:12:42.657Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"2867E3BEE81D409DA04D983A608EE45B","privReason":10,"privAudioData":{},"privAudioDuration":29750000}}}
+[2024-12-13T07:12:43.194Z] Recognizing: ni ye lion

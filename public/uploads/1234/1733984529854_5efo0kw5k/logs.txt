@@ -1,0 +1,33 @@
+[2024-12-12T06:22:12.518Z] Interview started for sessionId : 1733984529854_5efo0kw5k
+[2024-12-12T06:22:12.520Z] TURN : ****SPEAKING****
+[2024-12-12T06:22:12.521Z] FIRST QUESTION
+[2024-12-12T06:22:12.521Z] BOT - SPOKE2 - MSG -  You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.
+[2024-12-12T06:22:14.483Z] STARTED RECORDING
+[2024-12-12T06:22:20.752Z] Audio uploaded successfully
+[2024-12-12T06:22:25.291Z] Audio uploaded successfully
+[2024-12-12T06:22:25.662Z] PLAYER - AUDIO STARTED - 4
+[2024-12-12T06:22:25.662Z] Bot - speechLoadingEnd
+[2024-12-12T06:22:25.662Z] Bot - startedSpeaking
+[2024-12-12T06:22:26.063Z] synthesis finished
+[2024-12-12T06:22:26.063Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"E1F420A87FCA436FA962761FFCFA1B76","privReason":10,"privAudioData":{},"privAudioDuration":123250000}}}
+[2024-12-12T06:22:30.557Z] Audio uploaded successfully
+[2024-12-12T06:22:32.254Z] No speech could be recognized.
+[2024-12-12T06:22:32.254Z] No speech could be recognized.
+[2024-12-12T06:22:35.890Z] Audio uploaded successfully
+[2024-12-12T06:22:37.993Z] Audio completed
+[2024-12-12T06:22:37.993Z] TURN : ****THINKING****
+[2024-12-12T06:22:37.994Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-12T06:22:37.994Z] Bot - finishedSpeaking
+[2024-12-12T06:22:41.857Z] Audio uploaded successfully
+[2024-12-12T06:22:42.994Z] BOT - SPOKE2 - MSG - You can start the conversation now
+[2024-12-12T06:22:43.307Z] PLAYER - AUDIO STARTED - 4
+[2024-12-12T06:22:43.307Z] Bot - speechLoadingEnd
+[2024-12-12T06:22:43.307Z] Bot - startedSpeaking
+[2024-12-12T06:22:43.545Z] synthesis finished
+[2024-12-12T06:22:43.546Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"59689DD5D415484195747BE6792101AD","privReason":10,"privAudioData":{},"privAudioDuration":29750000}}}
+[2024-12-12T06:22:46.333Z] Audio completed
+[2024-12-12T06:22:46.333Z] TURN : ****LISTENING****
+[2024-12-12T06:22:46.334Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-12T06:22:46.334Z] Bot - finishedSpeaking
+[2024-12-12T06:22:46.358Z] Audio uploaded successfully
+[2024-12-12T06:22:46.962Z] No speech could be recognized.

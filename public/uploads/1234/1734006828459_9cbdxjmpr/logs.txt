@@ -1,0 +1,88 @@
+[2024-12-12T12:33:49.865Z] Interview started for sessionId : 1734006828459_9cbdxjmpr
+[2024-12-12T12:33:49.871Z] TURN : ****SPEAKING****
+[2024-12-12T12:33:49.872Z] FIRST QUESTION
+[2024-12-12T12:33:49.873Z] BOT - SPOKE2 - MSG -  Assessment has been started
+[2024-12-12T12:33:51.765Z] synthesis finished
+[2024-12-12T12:33:51.765Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"62CF63C08E3D48848EC475E7DC39F2AB","privReason":10,"privAudioData":{},"privAudioDuration":25875000}}}
+[2024-12-12T12:33:51.829Z] STARTED RECORDING
+[2024-12-12T12:33:51.918Z] PLAYER - AUDIO STARTED - 4
+[2024-12-12T12:33:51.919Z] Bot - speechLoadingEnd
+[2024-12-12T12:33:51.919Z] Bot - startedSpeaking
+[2024-12-12T12:33:54.917Z] Audio completed
+[2024-12-12T12:33:54.918Z] TURN : ****THINKING****
+[2024-12-12T12:33:54.919Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-12T12:33:54.919Z] Bot - finishedSpeaking
+[2024-12-12T12:33:57.379Z] Recognizing: dekhabi
+[2024-12-12T12:33:57.444Z] Audio uploaded successfully
+[2024-12-12T12:33:57.672Z] Recognizing: dekhabiya saath
+[2024-12-12T12:33:57.871Z] Recognizing: dehab
+[2024-12-12T12:33:59.016Z] Recognized: Dehab.
+[2024-12-12T12:33:59.920Z] BOT - SPOKE2 - MSG - You can start the conversation now
+[2024-12-12T12:34:00.197Z] PLAYER - AUDIO STARTED - 4
+[2024-12-12T12:34:00.197Z] Bot - speechLoadingEnd
+[2024-12-12T12:34:00.198Z] Bot - startedSpeaking
+[2024-12-12T12:34:00.404Z] synthesis finished
+[2024-12-12T12:34:00.404Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"0D646FA3EB674963ADA85FAD924CE215","privReason":10,"privAudioData":{},"privAudioDuration":29750000}}}
+[2024-12-12T12:34:01.364Z] Recognizing: yuvraj
+[2024-12-12T12:34:01.561Z] Recognizing: yuvraj kum
+[2024-12-12T12:34:01.862Z] Recognizing: yuvraj kumar
+[2024-12-12T12:34:02.673Z] Audio uploaded successfully
+[2024-12-12T12:34:02.791Z] Recognized: Suresh Kumar.
+[2024-12-12T12:34:03.237Z] Audio completed
+[2024-12-12T12:34:03.238Z] TURN : ****LISTENING****
+[2024-12-12T12:34:03.240Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-12T12:34:03.243Z] Bot - finishedSpeaking
+[2024-12-12T12:34:06.062Z] Recognizing: her
+[2024-12-12T12:34:06.465Z] Recognizing: her chalti gaz
+[2024-12-12T12:34:06.664Z] Recognizing: her chalti gazeko tod
+[2024-12-12T12:34:07.066Z] Recognizing: her chalti gazeko toda bada
+[2024-12-12T12:34:07.266Z] Recognizing: her chalti gazeko toda bada kar
+[2024-12-12T12:34:07.364Z] Recognizing: her chalti gazeko toda bada karlet
+[2024-12-12T12:34:07.664Z] Recognizing: her chalti gazeko toda bada karletown
+[2024-12-12T12:34:07.777Z] Audio uploaded successfully
+[2024-12-12T12:34:07.964Z] Recognizing: her chalti gazeko toda bada karletta
+[2024-12-12T12:34:08.698Z] Recognized: Air chalti gazeko toda bada karletown.
+[2024-12-12T12:34:08.966Z] TURN : ****SPEAKING****
+[2024-12-12T12:34:08.966Z] api request sent: {"CandidateID":"1734006828459_9cbdxjmpr","moduleID":"1234","sID":1,"section":"conversational.1","question":"Assessment has been started","response":" Air chalti gazeko toda bada karletown.","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-12T12:34:08.966Z] question Number : 1, stageIndexRef: 0 
+[2024-12-12T12:34:09.009Z] unable to get api response retry count: 0
+[2024-12-12T12:34:09.026Z] unable to get api response retry count: 1
+[2024-12-12T12:34:09.059Z] unable to get api response retry count: 2
+[2024-12-12T12:34:12.063Z] Recognizing: dekle
+[2024-12-12T12:34:12.063Z] ****USER BARGED IN****
+[2024-12-12T12:34:12.063Z] TURN : ****LISTENING****
+[2024-12-12T12:34:12.064Z] Bot - stopSpeaking
+[2024-12-12T12:34:12.064Z] System - {'prevTTSTime': 5.629333}
+[2024-12-12T12:34:12.065Z] System - {'currentTTSTime': 5.629333, "botSpeechTime": null, "currentDuration": 0}
+[2024-12-12T12:34:12.323Z] Recognizing: dekle mo
+[2024-12-12T12:34:12.582Z] Audio uploaded successfully
+[2024-12-12T12:34:12.769Z] Recognizing: dekle mohali sabse
+[2024-12-12T12:34:12.967Z] Recognizing: dekle mohali sabse kaisa
+[2024-12-12T12:34:13.373Z] Recognizing: dekle mohali sabse kaisa bola
+[2024-12-12T12:34:14.373Z] TURN : ****SPEAKING****
+[2024-12-12T12:34:14.373Z] api request sent: {"CandidateID":"1734006828459_9cbdxjmpr","moduleID":"1234","sID":1,"section":"conversational.1","question":"Assessment has been started","response":" Air chalti gazeko toda bada karletown. dekle mohali sabse kaisa bola","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-12T12:34:14.373Z] question Number : 1, stageIndexRef: 0 
+[2024-12-12T12:34:14.392Z] unable to get api response retry count: 0
+[2024-12-12T12:34:14.410Z] unable to get api response retry count: 1
+[2024-12-12T12:34:14.429Z] unable to get api response retry count: 2
+[2024-12-12T12:34:14.864Z] Recognizing: dekle mohali sabse kaisa bhola movie
+[2024-12-12T12:34:14.864Z] ****USER BARGED IN****
+[2024-12-12T12:34:14.864Z] TURN : ****LISTENING****
+[2024-12-12T12:34:14.864Z] Bot - stopSpeaking
+[2024-12-12T12:34:14.864Z] System - {'prevTTSTime': 0}
+[2024-12-12T12:34:14.864Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-12T12:34:16.796Z] Recognized: Dekle Mohali sabse kaisa bhola movie.
+[2024-12-12T12:34:17.596Z] Audio uploaded successfully
+[2024-12-12T12:34:19.866Z] TURN : ****SPEAKING****
+[2024-12-12T12:34:19.867Z] api request sent: {"CandidateID":"1734006828459_9cbdxjmpr","moduleID":"1234","sID":1,"section":"conversational.1","question":"Assessment has been started","response":" Air chalti gazeko toda bada karletown. dekle mohali sabse kaisa bola Dekle Mohali sabse kaisa bhola movie.","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-12T12:34:19.868Z] question Number : 1, stageIndexRef: 0 
+[2024-12-12T12:34:19.887Z] unable to get api response retry count: 0
+[2024-12-12T12:34:19.907Z] unable to get api response retry count: 1
+[2024-12-12T12:34:19.925Z] unable to get api response retry count: 2
+[2024-12-12T12:34:22.581Z] Audio uploaded successfully
+[2024-12-12T12:34:27.775Z] Audio uploaded successfully
+[2024-12-12T12:34:32.773Z] Audio uploaded successfully
+[2024-12-12T12:34:36.997Z] No speech could be recognized.
+[2024-12-12T12:34:36.997Z] No speech could be recognized.
+[2024-12-12T12:34:37.719Z] Audio uploaded successfully
+[2024-12-12T12:34:41.573Z] Recognizing: call demo den

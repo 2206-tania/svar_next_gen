@@ -1,13 +1,45 @@
 "use client"
+import { Select, SelectItem } from '@nextui-org/react';
 import { Play } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import {Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, Button} from "@nextui-org/react";
+import { useEffect, useRef, useState } from 'react';
+import { ToastContainer , toast } from 'react-toastify';
 
+const TopicsSelection = ({ selectedTopics, setSelectedTopics, topics }) => {
+  const maxSelectionLimit = 2;
 
+  return (
 
-export default function FS_Instructions({ selectedTopic, setSelectedTopic, set_fs_part, set_main_question_arr, next_part, instructions, topics, sectionString , audioPath }) {
- 
- 
+    <div className="flex w-full flex-wrap flex-grow gap-4 ">
+      <Select
+        size='lg'
+        className=""
+        variant='faded'
+        radius='sm'
+        scrollShadowProps={{
+          isEnabled: true,
+        }}
+        // label="Topics"
+        classNames={{base:"flex",trigger:"py-1",selectorIcon:"hidden" , listbox:"max-h-48", }}
+        labelPlacement="outside-left"
+        placeholder="Select 2 topics"
+        selectedKeys={selectedTopics}
+        selectionMode="multiple"
+        onSelectionChange={(e) => { console.log("selected topics are: ", selectedTopics); if (Array.from(e).length > maxSelectionLimit) { return; } setSelectedTopics(e); }}
+      >
+        {topics.map((topic) => (
+          <SelectItem key={topic.sID} color='default' classNames={{}}  >{topic.question_text}</SelectItem>
+        ))}
+      </Select>
+
+      {/* <p className="text-small text-default-500">Selected: {Array.from(selectedTopics).join(", ")}</p> */}
+    </div>
+  );
+}
+
+export default function FS_Instructions({ section, set_fs_part, set_main_question_arr, next_part, instructions, topics, sectionString, audioPath }) {
+
+  const [selectedTopics, setSelectedTopics] = useState([]);
+  const [selectedTopic, setSelectedTopic] = useState<number>(0);
 
   const audioRef = useRef<HTMLAudioElement>(null);
   const [audioProgress, setAudioProgress] = useState(0);
@@ -21,21 +53,46 @@ export default function FS_Instructions({ selectedTopic, setSelectedTopic, set_f
   };
 
   useEffect(() => {
-
-    if (selectedTopic == 0) {
-      const len = topics.length;
-
-      const randomIndex = Math.floor(Math.random() * (len - 1) + 1);
-      set_main_question_arr([{ "question_text": topics[1]["question_text"], "sID": topics[1]["sID"] },{ "question_text": topics[2]["question_text"], "sID": topics[2]["sID"] }]);
-      console.log([{ "question_text": topics[randomIndex]["question_text"], "sID": topics[randomIndex]["sID"] }])
-    }
-    else {
-      set_main_question_arr([{ "question_text": topics[selectedTopic]["question_text"], "sID": topics[selectedTopic]["sID"] }, { "question_text": topics[selectedTopic]["question_text"], "sID": topics[selectedTopic]["sID"] }]);
-      console.log([{ "question_text": topics[selectedTopic]["question_text"], "sID": topics[selectedTopic]["sID"] }])
+    if (section == "QuesAnsConversational") {
+      set_main_question_arr([topics[selectedTopic]]);
     }
   }, [selectedTopic])
 
+  // useEffect(() => {
+
+  //   if (selectedTopic == 0) {
+  //     const len = topics.length;
+
+  //     const randomIndex = Math.floor(Math.random() * (len - 1) + 1);
+  //     set_main_question_arr([{ "question_text": topics[1]["question_text"], "sID": topics[1]["sID"] },{ "question_text": topics[2]["question_text"], "sID": topics[2]["sID"] }]);
+  //     console.log([{ "question_text": topics[randomIndex]["question_text"], "sID": topics[randomIndex]["sID"] }])
+  //   }
+  //   else {
+  //     set_main_question_arr([{ "question_text": topics[selectedTopic]["question_text"], "sID": topics[selectedTopic]["sID"] }, { "question_text": topics[selectedTopic]["question_text"], "sID": topics[selectedTopic]["sID"] }]);
+  //     console.log([{ "question_text": topics[selectedTopic]["question_text"], "sID": topics[selectedTopic]["sID"] }])
+  //   }
+  // }, [selectedTopic])
+
+  useEffect(() => {
+    if (section == "FS_Main") {
+      console.log("selected topics are :", typeof (selectedTopics), Array.from(selectedTopics));
+      console.log("topicss", topics)
+      set_main_question_arr(Array.from(selectedTopics).map((sID) => {
+        for (const item in topics) {
+          console.log("sidss", topics[item], Number(sID))
+          if (topics[item]["sID"] == Number(sID)) {
+            return { "question_text": topics[item]["question_text"], "sID": topics[item]["sID"] };
+          }
+        }
+      }))
+    }
+  }, [selectedTopics])
+
   const updateQuestion = () => {
+    if (section =="FS_Main" && Array.from(selectedTopics).length < 2){
+      toast("Please choose 2 topics");
+      return ;
+    }
     set_fs_part(next_part);
   }
   return (
@@ -52,14 +109,24 @@ export default function FS_Instructions({ selectedTopic, setSelectedTopic, set_f
 
 
         <div className="w-full flex items-center mb-2">
-          <h3 className="text-lg text-gray-700 font-semibold mb-2 mr-4">Please select a topic</h3>
-          <select
-            value={selectedTopic}
-            onChange={(e) => setSelectedTopic(e.target.value)}
-            className="w-[40%] p-0.5 border border-gray-300 rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500"
-          >
-            {topics.map((item) => { return (<option key={item['value']} value={item['value']}>{item['Text']}</option>) })}
-          </select>
+
+          {section == "QuesAnsConversational" ?
+            <>
+              <h3 className="text-md text-gray-700 font-semibold mb-2 mr-4"> Please select a topic</h3>
+              <select
+                value={selectedTopic}
+                onChange={(e) => setSelectedTopic(e.target.value)}
+                className="w-[40%] p-0.5 border border-gray-300 rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500"
+              >
+                {topics.map((item) => { return (<option key={item['value']} value={item['value']}>{item['Text']}</option>) })}
+              </select>
+            </>
+            :
+            <>
+              <h3 className="text-md text-gray-700 font-semibold mb-2 mr-4 "> Please select 2 topics</h3>
+              <TopicsSelection selectedTopics={selectedTopics} setSelectedTopics={setSelectedTopics} topics={topics} />
+            </>
+          }
         </div>
 
 
@@ -104,13 +171,14 @@ export default function FS_Instructions({ selectedTopic, setSelectedTopic, set_f
           </div>
           }
         </div>
-
+        <ToastContainer />
       </div>
       <button
         className={`bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4  hover:bg-blue-600`}
         onClick={updateQuestion}
+        // disabled = { section == "FS_Main" && Array.from(selectedTopics).length < 2}
       >
-        Start Assessment
+        Next
       </button>
     </main>
   )

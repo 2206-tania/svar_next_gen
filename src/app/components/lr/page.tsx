@@ -23,7 +23,7 @@ export default function Component({setSection,  session_id }) {
     setFilled(100 - (timeLeft * 100) / maxTime)
   }, [timeLeft])
 
-  const questionArray = [{ "type": "ques", "audioNo": 1, "ques": "In this section, listen and repeat the sentence that you hear. Each sentence will be played one time only. Make sure you repeat the sentence out loud only once. Click on SUBMIT to move to the next question." },
+  const questionArray = [{ "type": "ques", "audioNo": 0, "ques": "In this section, listen and repeat the sentence that you hear. Each sentence will be played one time only. Make sure you repeat the sentence out loud only once. Click on SUBMIT to move to the next question." },
   { "type": "ques", "audioNo": 1 },
   { "type": "ans" },
   { "type": "ques", "audioNo": 2 },
@@ -181,13 +181,25 @@ export default function Component({setSection,  session_id }) {
 
   }, [isRecording, timeLeft]);
 
+  const nextButtonText = ()=>{
+    if (questionNo == 0){
+      return "Start Assessment";
+    }
+    if (questionArray[questionNo]["type"] == "ques" && questionNo>0 ){
+      return "Next";
+    }
+    else {
+      return "Submit"
+    }
+  }
+
   return (
     // <div className="h-full  flex flex-col bg-gray-100">
 
     <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
       <div className=" w-[100%] lg:w-[60%] h-full bg-white rounded-lg shadow-lg p-4 flex flex-col justify-between items-center">
         <div className='w-full'>
-          <h2 className="text-2xl font-bold  text-left mb-1">Section B: Listen and Repeat</h2>
+          <h2 className="text-2xl font-bold  text-left mb-1">Section D: Listen and Repeat</h2>
           <hr className='mb-2 '></hr>
           <div className="space-y-6">
             <div className='text-left w-full' >
@@ -241,7 +253,7 @@ export default function Component({setSection,  session_id }) {
               </div>
             </div>}
         </div>
-        <div className='h-[3%]' ></div>
+        {/* <div className='h-[3%]' ></div> */}
       </div>
       {/* <button className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4" onClick={updateQuestion}> */}
       <button
@@ -250,7 +262,8 @@ export default function Component({setSection,  session_id }) {
         onClick={updateQuestion}
         disabled={isNextDisabled && questionArray[questionNo]["type"] == "ques" && questionNo>0 }
       >
-        {questionNo == 0 ? "Start Assessment" : "Submit"}
+        {/* {questionNo == 0 ? "Start Assessment" : "Submit"} */}
+        {nextButtonText()}
       </button>
     </main>
   )

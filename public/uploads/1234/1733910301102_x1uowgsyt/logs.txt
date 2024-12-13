@@ -1,0 +1,88 @@
+[2024-12-11T09:45:18.271Z] Interview started for sessionId : 1733910301102_x1uowgsyt
+[2024-12-11T09:45:18.276Z] TURN : ****SPEAKING****
+[2024-12-11T09:45:18.276Z] FIRST QUESTION
+[2024-12-11T09:45:18.276Z] BOT - SPOKE2 - MSG -  You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.
+[2024-12-11T09:45:19.438Z] STARTED RECORDING
+[2024-12-11T09:45:20.319Z] PLAYER - AUDIO STARTED - 4
+[2024-12-11T09:45:20.319Z] Bot - speechLoadingEnd
+[2024-12-11T09:45:20.319Z] Bot - startedSpeaking
+[2024-12-11T09:45:20.599Z] synthesis finished
+[2024-12-11T09:45:20.599Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"0656BCFF43B24734BD1226F4BCD13A0D","privReason":10,"privAudioData":{},"privAudioDuration":123250000}}}
+[2024-12-11T09:45:24.945Z] Audio uploaded successfully
+[2024-12-11T09:45:29.832Z] Recognizing: i
+[2024-12-11T09:45:30.076Z] Audio uploaded successfully
+[2024-12-11T09:45:30.526Z] Recognizing: i want to
+[2024-12-11T09:45:30.732Z] Recognizing: i want to see
+[2024-12-11T09:45:31.028Z] Recognizing: i want to go to sleep
+[2024-12-11T09:45:31.670Z] Recognized: I want to go to sleep.
+[2024-12-11T09:45:33.652Z] Audio completed
+[2024-12-11T09:45:33.652Z] TURN : ****THINKING****
+[2024-12-11T09:45:33.652Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-11T09:45:33.652Z] Bot - finishedSpeaking
+[2024-12-11T09:45:35.087Z] Audio uploaded successfully
+[2024-12-11T09:45:38.653Z] BOT - SPOKE2 - MSG - You can start the conversation now
+[2024-12-11T09:45:38.993Z] PLAYER - AUDIO STARTED - 4
+[2024-12-11T09:45:38.994Z] Bot - speechLoadingEnd
+[2024-12-11T09:45:38.994Z] Bot - startedSpeaking
+[2024-12-11T09:45:39.228Z] synthesis finished
+[2024-12-11T09:45:39.228Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"8AB5F0B697B54047A051CB2042469F64","privReason":10,"privAudioData":{},"privAudioDuration":29750000}}}
+[2024-12-11T09:45:40.136Z] Audio uploaded successfully
+[2024-12-11T09:45:42.032Z] Audio completed
+[2024-12-11T09:45:42.033Z] TURN : ****LISTENING****
+[2024-12-11T09:45:42.034Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-11T09:45:42.034Z] Bot - finishedSpeaking
+[2024-12-11T09:45:45.093Z] Audio uploaded successfully
+[2024-12-11T09:45:45.837Z] Recognized: BJP.
+[2024-12-11T09:45:47.035Z] TURN : ****SPEAKING****
+[2024-12-11T09:45:47.035Z] api request sent: {"CandidateID":"1733910301102_x1uowgsyt","moduleID":"1234","sID":1,"section":"conversational.1","question":"You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.","response":" BJP.","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-11T09:45:47.035Z] question Number : 1, stageIndexRef: 0 
+[2024-12-11T09:45:47.083Z] unable to get api response retry count: 0
+[2024-12-11T09:45:47.126Z] unable to get api response retry count: 1
+[2024-12-11T09:45:47.225Z] unable to get api response retry count: 2
+[2024-12-11T09:45:50.235Z] Audio uploaded successfully
+[2024-12-11T09:45:55.238Z] Audio uploaded successfully
+[2024-12-11T09:46:00.234Z] Audio uploaded successfully
+[2024-12-11T09:46:05.235Z] Audio uploaded successfully
+[2024-12-11T09:46:05.919Z] No speech could be recognized.
+[2024-12-11T09:46:05.919Z] No speech could be recognized.
+[2024-12-11T09:46:10.226Z] Audio uploaded successfully
+[2024-12-11T09:46:15.602Z] Audio uploaded successfully
+[2024-12-11T09:46:21.011Z] No speech could be recognized.
+[2024-12-11T09:46:21.020Z] No speech could be recognized.
+[2024-12-11T09:46:21.263Z] Audio uploaded successfully
+[2024-12-11T09:46:25.345Z] Audio uploaded successfully
+[2024-12-11T09:46:30.341Z] Audio uploaded successfully
+[2024-12-11T09:46:35.325Z] Audio uploaded successfully
+[2024-12-11T09:46:36.074Z] No speech could be recognized.
+[2024-12-11T09:46:36.077Z] No speech could be recognized.
+[2024-12-11T09:46:40.374Z] Audio uploaded successfully
+[2024-12-11T09:46:45.311Z] Audio uploaded successfully
+[2024-12-11T09:46:50.376Z] Audio uploaded successfully
+[2024-12-11T09:46:51.168Z] No speech could be recognized.
+[2024-12-11T09:46:51.171Z] No speech could be recognized.
+[2024-12-11T09:46:55.352Z] Audio uploaded successfully
+[2024-12-11T09:47:00.374Z] Audio uploaded successfully
+[2024-12-11T09:47:05.403Z] Audio uploaded successfully
+[2024-12-11T09:47:06.235Z] No speech could be recognized.
+[2024-12-11T09:47:06.239Z] No speech could be recognized.
+[2024-12-11T09:47:10.377Z] Audio uploaded successfully
+[2024-12-11T09:47:15.400Z] Audio uploaded successfully
+[2024-12-11T09:47:20.491Z] Audio uploaded successfully
+[2024-12-11T09:47:21.352Z] No speech could be recognized.
+[2024-12-11T09:47:21.354Z] No speech could be recognized.
+[2024-12-11T09:47:25.458Z] Audio uploaded successfully
+[2024-12-11T09:47:30.478Z] Audio uploaded successfully
+[2024-12-11T09:47:35.414Z] Audio uploaded successfully
+[2024-12-11T09:47:36.485Z] No speech could be recognized.
+[2024-12-11T09:47:36.553Z] No speech could be recognized.
+[2024-12-11T09:47:40.939Z] Audio uploaded successfully
+[2024-12-11T09:47:45.904Z] Audio uploaded successfully
+[2024-12-11T09:47:50.960Z] Audio uploaded successfully
+[2024-12-11T09:47:51.517Z] No speech could be recognized.
+[2024-12-11T09:47:51.519Z] No speech could be recognized.
+[2024-12-11T09:47:55.954Z] Audio uploaded successfully
+[2024-12-11T09:48:00.912Z] Audio uploaded successfully
+[2024-12-11T09:48:05.949Z] Audio uploaded successfully
+[2024-12-11T09:48:06.536Z] No speech could be recognized.
+[2024-12-11T09:48:06.538Z] No speech could be recognized.
+[2024-12-11T09:48:10.966Z] Audio uploaded successfully

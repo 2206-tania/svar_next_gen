@@ -1,0 +1,22 @@
+[2024-12-11T11:02:20.858Z] Interview started for sessionId : 1733914937368_0h6j3sx1r
+[2024-12-11T11:02:20.861Z] TURN : ****SPEAKING****
+[2024-12-11T11:02:20.861Z] FIRST QUESTION
+[2024-12-11T11:02:20.861Z] BOT - SPOKE2 - MSG -  You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.
+[2024-12-11T11:02:22.661Z] STARTED RECORDING
+[2024-12-11T11:02:25.139Z] synthesis finished
+[2024-12-11T11:02:25.140Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"B4750506A314466BBE2017A9C0B97DE3","privReason":10,"privAudioData":{},"privAudioDuration":123250000}}}
+[2024-12-11T11:02:25.144Z] PLAYER - AUDIO STARTED - 2
+[2024-12-11T11:02:25.144Z] Bot - speechLoadingEnd
+[2024-12-11T11:02:25.144Z] Bot - startedSpeaking
+[2024-12-11T11:02:25.145Z] Audio completed
+[2024-12-11T11:02:25.146Z] TURN : ****THINKING****
+[2024-12-11T11:02:25.147Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-11T11:02:25.147Z] Bot - finishedSpeaking
+[2024-12-11T11:02:25.171Z] PLAYER - AUDIO STARTED - 4
+[2024-12-11T11:02:25.171Z] Bot - speechLoadingEnd
+[2024-12-11T11:02:25.171Z] Bot - startedSpeaking
+[2024-12-11T11:02:28.375Z] Audio uploaded successfully
+[2024-12-11T11:02:29.214Z] Recognizing: aggregate
+[2024-12-11T11:02:29.618Z] Recognizing: aggregate the
+[2024-12-11T11:02:29.915Z] Recognizing: aggregate the market and
+[2024-12-11T11:02:30.149Z] BOT - SPOKE2 - MSG - You can start the conversation now

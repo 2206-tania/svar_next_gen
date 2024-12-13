@@ -2,7 +2,7 @@ import { Card, Skeleton } from "@nextui-org/react";
  
 export default function Loading() {
   return (
-    <div className="h-full w-full flex flex-col gap-5 py-5 px-5 justify-between items-center">
+    <div className="h-full w-[100%] lg:w-[60%] flex flex-col gap-5 p-4 justify-between items-center">
       <Card
         className="max-w-4xl flex-1 h-full w-full mx-auto py-4 flex gap-5 px-4"
         shadow="md"

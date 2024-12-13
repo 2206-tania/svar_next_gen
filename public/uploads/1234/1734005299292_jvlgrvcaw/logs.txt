@@ -1,0 +1,33 @@
+[2024-12-12T12:18:28.454Z] Interview started for sessionId : 1734005299292_jvlgrvcaw
+[2024-12-12T12:18:28.461Z] TURN : ****SPEAKING****
+[2024-12-12T12:18:28.461Z] FIRST QUESTION
+[2024-12-12T12:18:28.462Z] BOT - SPOKE2 - MSG -  Assessment has been started
+[2024-12-12T12:18:30.537Z] synthesis finished
+[2024-12-12T12:18:30.537Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"4C42C9FE445A4DBA8B59EC9A386E1D84","privReason":10,"privAudioData":{},"privAudioDuration":25875000}}}
+[2024-12-12T12:18:30.888Z] STARTED RECORDING
+[2024-12-12T12:18:30.968Z] PLAYER - AUDIO STARTED - 4
+[2024-12-12T12:18:30.968Z] Bot - speechLoadingEnd
+[2024-12-12T12:18:30.968Z] Bot - startedSpeaking
+[2024-12-12T12:18:33.955Z] Audio completed
+[2024-12-12T12:18:33.956Z] TURN : ****THINKING****
+[2024-12-12T12:18:33.956Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-12T12:18:33.956Z] Bot - finishedSpeaking
+[2024-12-12T12:18:34.134Z] Recognizing: E3
+[2024-12-12T12:18:34.451Z] Recognizing: E3 audio
+[2024-12-12T12:18:34.836Z] Recognizing: E3 audio niyaz
+[2024-12-12T12:18:35.034Z] Recognizing: E3 audio niyazari
+[2024-12-12T12:18:35.437Z] Recognizing: E3 audio niyazari na merri
+[2024-12-12T12:18:36.034Z] Recognizing: E3 audio niyazari na merri dekha
+[2024-12-12T12:18:36.508Z] Audio uploaded successfully
+[2024-12-12T12:18:36.935Z] Recognizing: E3 audio niyazari na merri dekha yaen
+[2024-12-12T12:18:38.036Z] Recognizing: E3 audio niyazari na merri dekha yaen gole
+[2024-12-12T12:18:38.238Z] Recognizing: E3 audio niyazari na merri dekha yaen
+[2024-12-12T12:18:38.956Z] BOT - SPOKE2 - MSG - You can start the conversation now
+[2024-12-12T12:18:39.235Z] Recognizing: E3 audio niyazari na merri dekha yaen context
+[2024-12-12T12:18:39.240Z] PLAYER - AUDIO STARTED - 4
+[2024-12-12T12:18:39.240Z] Bot - speechLoadingEnd
+[2024-12-12T12:18:39.240Z] Bot - startedSpeaking
+[2024-12-12T12:18:39.462Z] synthesis finished
+[2024-12-12T12:18:39.463Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"6DBDF667B7B5459497CBBA779F3A1DEF","privReason":10,"privAudioData":{},"privAudioDuration":29750000}}}
+[2024-12-12T12:18:39.534Z] Recognizing: E3 audio niyazari na merri dekha yaen context dihaya
+[2024-12-12T12:18:39.596Z] Recognized: E3 audio niyazari na merri dekha yaen context dihaya.

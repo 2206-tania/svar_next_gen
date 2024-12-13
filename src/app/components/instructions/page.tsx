@@ -65,14 +65,14 @@ export default function Instructions({ sectionString, next_part, set_next_part, 
           </div>
           }
         </div>
-        <div className='h-[3%]' ></div>
+        {/* <div className='h-[3%]' ></div> */}
       </div>
       <button
         className={`bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4 ${'hover:bg-blue-600'
           }`}
         onClick={updateQuestion}
       >
-        Next
+        Start Assessment
       </button>
     </main>
   )

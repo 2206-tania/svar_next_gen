@@ -1,0 +1,33 @@
+[2024-12-11T11:03:43.836Z] Interview started for sessionId : 1733915022177_vax4vnlyi
+[2024-12-11T11:03:43.839Z] TURN : ****SPEAKING****
+[2024-12-11T11:03:43.839Z] FIRST QUESTION
+[2024-12-11T11:03:43.839Z] BOT - SPOKE2 - MSG -  You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.
+[2024-12-11T11:03:45.463Z] STARTED RECORDING
+[2024-12-11T11:03:46.060Z] PLAYER - AUDIO STARTED - 4
+[2024-12-11T11:03:46.060Z] Bot - speechLoadingEnd
+[2024-12-11T11:03:46.060Z] Bot - startedSpeaking
+[2024-12-11T11:03:46.582Z] synthesis finished
+[2024-12-11T11:03:46.582Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"DBBF7066D02C4389B5002B462880F975","privReason":10,"privAudioData":{},"privAudioDuration":123250000}}}
+[2024-12-11T11:03:48.816Z] Recognizing: medicine
+[2024-12-11T11:03:49.240Z] Recognizing: medicine diagnosis
+[2024-12-11T11:03:49.413Z] Recognizing: medicine diagnosis only
+[2024-12-11T11:03:49.818Z] Recognizing: medicine diagnosis only has been
+[2024-12-11T11:03:50.434Z] Recognizing: medicine diagnosis only as a child
+[2024-12-11T11:03:51.016Z] Recognizing: medicine diagnosis only has been 2010
+[2024-12-11T11:03:51.135Z] Audio uploaded successfully
+[2024-12-11T11:03:51.219Z] Recognizing: medicine diagnosis only has been 2000
+[2024-12-11T11:03:52.018Z] Recognizing: medicine diagnosis only as a child's gender
+[2024-12-11T11:03:52.414Z] Recognizing: medicine diagnosis only as a child's generation
+[2024-12-11T11:03:53.446Z] Recognized: Medicine diagnosis only as a child's gender.
+[2024-12-11T11:03:56.388Z] Audio uploaded successfully
+[2024-12-11T11:03:58.392Z] Audio completed
+[2024-12-11T11:03:58.392Z] TURN : ****THINKING****
+[2024-12-11T11:03:58.393Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-11T11:03:58.393Z] Bot - finishedSpeaking
+[2024-12-11T11:03:58.845Z] EXITING INTERVIEW
+[2024-12-11T11:03:58.845Z] Bot - stopSpeaking
+[2024-12-11T11:03:58.845Z] System - {'prevTTSTime': 12.349333}
+[2024-12-11T11:03:58.845Z] System - {'currentTTSTime': 12.349333, "botSpeechTime": null, "currentDuration": 0}
+[2024-12-11T11:03:58.846Z] Asked to Stop Recording
+[2024-12-11T11:03:59.208Z] No speech could be recognized.
+[2024-12-11T11:03:59.546Z] Audio uploaded successfully

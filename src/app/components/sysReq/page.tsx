@@ -151,7 +151,7 @@ export default function SystemRequirements({ setSection }) {
                     <h3 className="text-lg font-semibold mb-2">Tips</h3>
                     <ul className="list-disc list-inside">
                         <li>Make sure your surrounding are quiet.</li>
-                        <li>If you can't hear the audio after clicking 'Test', check your device settings.</li>
+                        <li>If you can&apos;t hear the audio after clicking &apos;Test&apos;, check your device settings.</li>
                         {/* <li>Please speak to test your mi</li>
                         <li>Use a quiet environment for the best audio quality.</li> */}
                     </ul>

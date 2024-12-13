@@ -18,10 +18,14 @@ import PostInterview from "./components/post_interview/page";
 
 
 export default function Home() {
-  const [section, setSection] = useState("FS_Main");
-  const [total_time, set_total_time] = useState(60);
+  const [section, setSection] = useState("Login");
+  const [fs_part , set_fs_part] = useState("first_instructions");
+  const [total_time, set_total_time] = useState(300);
   const mainTimerIntervalId = useRef();
   const formatTime = (seconds: number) => {
+    if (section != "QuesAnsConversational" || fs_part != "ConversationQuesAns"){
+      return ""
+    }
     if (seconds < 0){
       seconds = 0;
     }
@@ -30,10 +34,14 @@ export default function Home() {
     return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
 };
   const session_id = useRef<string>(`${Date.now()}_${Math.random().toString(36).substr(2, 9)}`);
-  useEffect(() => {
-    console.log("session id is", session_id.current);
-    mainTimerIntervalId.current  = setInterval( ()=>{ if(total_time <=0){ clearInterval(mainTimerIntervalId.current); }else {set_total_time((time)=>(time-1)); } },1000 )
-  }, [])
+
+
+  useEffect(()=>{
+    if (section == "QuesAnsConversational" && fs_part == "ConversationQuesAns"  && ((!mainTimerIntervalId.current) || mainTimerIntervalId.current == null) ){
+      console.log("section is : ", section, " part is : ",fs_part , " intervalId is: ", mainTimerIntervalId.current)
+      mainTimerIntervalId.current  = setInterval( ()=>{ if(total_time <=0){ clearInterval(mainTimerIntervalId.current); }else {set_total_time((time)=>(time-1)); } },1000 )
+    }
+  }, [section, fs_part])
 
   return (
 
@@ -58,7 +66,7 @@ export default function Home() {
           {/* {section == "Custom_Conversation" && <Custom_Conversation  section={section} setSection={setSection} session_id ={session_id} /> } */}
           {section == "FS_Main" && <FS_Main session_id={session_id} setSection={setSection} />}
 
-          {section == "QuesAnsConversational" && <QuesAnsConversational session_id={session_id} setSection={setSection} />}
+          {section == "QuesAnsConversational" && <QuesAnsConversational session_id={session_id} setSection={setSection} fs_part={fs_part} set_fs_part={set_fs_part} total_time={total_time} />}
           {section == "PostInterview" && <PostInterview /> }
         </div>
       </div>

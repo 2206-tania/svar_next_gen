@@ -48,7 +48,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         "conversational_response": 3,
     }
 
-    const thinking_ended_speech_text = "You can start the conversation now"
+    const thinking_ended_speech_text = "You can start speaking now."
     const isInstructionsTurn = useRef<boolean>(false);
 
 
@@ -73,6 +73,10 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
     // useEffect(()=>{
     //     maxQuestionRef.current = main_question_arr.length;
     // },[])
+
+    useEffect(()=>{
+        console.log("main_question_arr is :", main_question_arr)
+    },[])
 
     const configRef = useRef({
         "speaking_time": {
@@ -234,7 +238,6 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
 
                 const thinking_timer = configRef.current['thinking_time'][flowArr.current[stageIndexRef.current]['question_type']];
                 if (isInstructionsTurn.current == true) {
-                    console.log("speak now audio ended, now going to turn listening");
                     isInstructionsTurn.current = false;
                     turnChange_to_listening();
                 }
@@ -612,8 +615,8 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             isbargein_enabled.current = false;
 
             console.log("FIRST QUESTION"+ main_question_arr[questionNumberRef.current - 1]);
-            // playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "Hello, my name is Emily, and I will be your examiner for this part of the test. Please make sure to follow the given instructions carefully throughout the test. Now, I will ask you the first question.");
-            playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "", true);
+            playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "Hello, my name is Emily, and I will be your examiner for this part of the test. Please make sure to follow the given instructions carefully throughout the test." + "Now, I will ask you the first question.");
+            // playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "", true);
 
             is_first_quest_Ref.current = false;
         }

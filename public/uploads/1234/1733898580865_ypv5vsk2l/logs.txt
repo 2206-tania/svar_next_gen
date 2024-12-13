@@ -1,0 +1,103 @@
+[2024-12-11T06:29:44.212Z] Interview started for sessionId : 1733898580865_ypv5vsk2l
+[2024-12-11T06:29:44.214Z] TURN : ****SPEAKING****
+[2024-12-11T06:29:44.214Z] FIRST QUESTION
+[2024-12-11T06:29:44.214Z] BOT - SPOKE2 - MSG -  You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.
+[2024-12-11T06:29:44.665Z] STARTED RECORDING
+[2024-12-11T06:29:46.191Z] PLAYER - AUDIO STARTED - 4
+[2024-12-11T06:29:46.191Z] Bot - speechLoadingEnd
+[2024-12-11T06:29:46.191Z] Bot - startedSpeaking
+[2024-12-11T06:29:46.624Z] synthesis finished
+[2024-12-11T06:29:46.624Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"72C58DC1621C4C7D9B3FC76A643404F7","privReason":10,"privAudioData":{},"privAudioDuration":123250000}}}
+[2024-12-11T06:29:50.156Z] Audio uploaded successfully
+[2024-12-11T06:29:55.255Z] Audio uploaded successfully
+[2024-12-11T06:29:58.517Z] Audio completed
+[2024-12-11T06:29:58.518Z] TURN : ****THINKING****
+[2024-12-11T06:29:58.518Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-11T06:29:58.518Z] Bot - finishedSpeaking
+[2024-12-11T06:30:00.302Z] No speech could be recognized.
+[2024-12-11T06:30:00.303Z] No speech could be recognized.
+[2024-12-11T06:30:00.603Z] Audio uploaded successfully
+[2024-12-11T06:30:03.518Z] BOT - SPOKE2 - MSG - You can start the conversation now
+[2024-12-11T06:30:03.845Z] PLAYER - AUDIO STARTED - 4
+[2024-12-11T06:30:03.845Z] Bot - speechLoadingEnd
+[2024-12-11T06:30:03.845Z] Bot - startedSpeaking
+[2024-12-11T06:30:04.094Z] synthesis finished
+[2024-12-11T06:30:04.094Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"49A55B2E25314422924363A2A085D27A","privReason":10,"privAudioData":{},"privAudioDuration":29750000}}}
+[2024-12-11T06:30:05.686Z] Audio uploaded successfully
+[2024-12-11T06:30:06.887Z] Audio completed
+[2024-12-11T06:30:06.887Z] TURN : ****LISTENING****
+[2024-12-11T06:30:06.887Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-11T06:30:06.887Z] Bot - finishedSpeaking
+[2024-12-11T06:30:08.735Z] Recognizing: hi
+[2024-12-11T06:30:09.137Z] Recognizing: hi what is your name
+[2024-12-11T06:30:09.758Z] Recognized: Hi, what is your name?
+[2024-12-11T06:30:10.137Z] TURN : ****SPEAKING****
+[2024-12-11T06:30:10.137Z] api request sent: {"CandidateID":"1733898580865_ypv5vsk2l","moduleID":"1234","sID":1,"section":"conversational.1","question":"You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.","response":" Hi, what is your name?","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-11T06:30:10.137Z] question Number : 1, stageIndexRef: 0 
+[2024-12-11T06:30:10.740Z] Audio uploaded successfully
+[2024-12-11T06:30:12.534Z] api response is : {"output":"My name is Alex Morgan.","final_status":"valid","time_taken":1.1791977882385254}
+[2024-12-11T06:30:12.534Z] BOT - SPOKE2 - MSG -  My name is Alex Morgan.
+[2024-12-11T06:30:12.869Z] PLAYER - AUDIO STARTED - 4
+[2024-12-11T06:30:12.870Z] Bot - speechLoadingEnd
+[2024-12-11T06:30:12.870Z] Bot - startedSpeaking
+[2024-12-11T06:30:13.102Z] synthesis finished
+[2024-12-11T06:30:13.103Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"36C250E302EF49D8AA0B20535CBB639B","privReason":10,"privAudioData":{},"privAudioDuration":26250000}}}
+[2024-12-11T06:30:15.461Z] Audio uploaded successfully
+[2024-12-11T06:30:15.558Z] Audio completed
+[2024-12-11T06:30:15.558Z] TURN : ****LISTENING****
+[2024-12-11T06:30:15.558Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-11T06:30:15.558Z] Bot - finishedSpeaking
+[2024-12-11T06:30:18.766Z] Recognizing: hi can
+[2024-12-11T06:30:19.169Z] Recognizing: hi can you please
+[2024-12-11T06:30:19.376Z] Recognizing: hi can you please tell
+[2024-12-11T06:30:19.470Z] Recognizing: hi can you please tell me
+[2024-12-11T06:30:20.071Z] Recognizing: hi can you please tell me that
+[2024-12-11T06:30:20.488Z] Recognizing: hi can you please tell me that will you need
+[2024-12-11T06:30:20.671Z] Recognizing: hi can you please tell me that will you need any
+[2024-12-11T06:30:20.771Z] Audio uploaded successfully
+[2024-12-11T06:30:21.071Z] Recognizing: hi can you please tell me that will you need any transport
+[2024-12-11T06:30:21.400Z] Recognizing: hi can you please tell me that will you need any transportation
+[2024-12-11T06:30:21.784Z] Recognizing: hi can you please tell me that will you need any transportation services
+[2024-12-11T06:30:22.376Z] Recognizing: hi can you please tell me that will you need any transportation services or
+[2024-12-11T06:30:22.671Z] Recognizing: hi can you please tell me that will you need any transportation services or cab
+[2024-12-11T06:30:22.971Z] Recognizing: hi can you please tell me that will you need any transportation services or cab services
+[2024-12-11T06:30:23.979Z] TURN : ****SPEAKING****
+[2024-12-11T06:30:23.979Z] api request sent: {"CandidateID":"1733898580865_ypv5vsk2l","moduleID":"1234","sID":1,"section":"conversational.1","question":"My name is Alex Morgan.","response":" hi can you please tell me that will you need any transportation services or cab services","question_type":"main_question","current_state":"conversational.1.question.2","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-11T06:30:23.979Z] question Number : 1, stageIndexRef: 1 
+[2024-12-11T06:30:24.765Z] Recognized: Hi, can you please tell me that will you need any transportation services or cab services?
+[2024-12-11T06:30:25.435Z] Audio uploaded successfully
+[2024-12-11T06:30:25.804Z] api response is : {"output":"I will need to explore transportation options during my free time, but I have not yet made any specific arrangements for cab services.","final_status":"valid","time_taken":1.1646559238433838}
+[2024-12-11T06:30:25.804Z] BOT - SPOKE2 - MSG -  I will need to explore transportation options during my free time, but I have not yet made any specific arrangements for cab services.
+[2024-12-11T06:30:26.353Z] PLAYER - AUDIO STARTED - 4
+[2024-12-11T06:30:26.353Z] Bot - speechLoadingEnd
+[2024-12-11T06:30:26.353Z] Bot - startedSpeaking
+[2024-12-11T06:30:26.731Z] synthesis finished
+[2024-12-11T06:30:26.731Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"555BC5BE01304C51BFD5B2341CA9F129","privReason":10,"privAudioData":{},"privAudioDuration":95500000}}}
+[2024-12-11T06:30:30.769Z] Audio uploaded successfully
+[2024-12-11T06:30:35.780Z] Audio uploaded successfully
+[2024-12-11T06:30:35.957Z] Audio completed
+[2024-12-11T06:30:35.957Z] TURN : ****LISTENING****
+[2024-12-11T06:30:35.957Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-11T06:30:35.957Z] Bot - finishedSpeaking
+[2024-12-11T06:30:37.835Z] Recognizing: will you need
+[2024-12-11T06:30:38.439Z] Recognizing: will you need SUV
+[2024-12-11T06:30:38.836Z] Recognizing: will you need SUV or
+[2024-12-11T06:30:39.043Z] Recognizing: will you need SUV or sedan
+[2024-12-11T06:30:40.044Z] TURN : ****SPEAKING****
+[2024-12-11T06:30:40.044Z] api request sent: {"CandidateID":"1733898580865_ypv5vsk2l","moduleID":"1234","sID":1,"section":"conversational.1","question":"I will need to explore transportation options during my free time, but I have not yet made any specific arrangements for cab services.","response":" will you need SUV or sedan","question_type":"main_question","current_state":"conversational.1.question.3","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-11T06:30:40.044Z] question Number : 1, stageIndexRef: 2 
+[2024-12-11T06:30:40.585Z] Recognized: Will you need SUV or sedan?
+[2024-12-11T06:30:40.772Z] Audio uploaded successfully
+[2024-12-11T06:30:41.549Z] api response is : {"output":"I am sorry, but I could not understand your question. Do you have anything else to ask.","final_status":"invalid","time_taken":0.8646571636199951}
+[2024-12-11T06:30:41.549Z] BOT - SPOKE2 - MSG -  I am sorry, but I could not understand your question. Do you have anything else to ask.
+[2024-12-11T06:30:42.128Z] PLAYER - AUDIO STARTED - 4
+[2024-12-11T06:30:42.128Z] Bot - speechLoadingEnd
+[2024-12-11T06:30:42.128Z] Bot - startedSpeaking
+[2024-12-11T06:30:42.363Z] synthesis finished
+[2024-12-11T06:30:42.363Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"EB419D7E6BEF4DC084AE4B621F2371D0","privReason":10,"privAudioData":{},"privAudioDuration":70500000}}}
+[2024-12-11T06:30:45.537Z] Audio uploaded successfully
+[2024-12-11T06:30:49.247Z] Audio completed
+[2024-12-11T06:30:49.248Z] TURN : ****LISTENING****
+[2024-12-11T06:30:49.249Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-11T06:30:49.249Z] Bot - finishedSpeaking
+[2024-12-11T06:30:50.899Z] Audio uploaded successfully

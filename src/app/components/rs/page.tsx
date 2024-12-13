@@ -23,7 +23,7 @@ export default function Component({ setSection, session_id }) {
   useEffect(() => { audioRef.current?.load() }, [])
 
 
-  const questionArray = ["In this section, speak the sentence displayed on the screen. Make sure you read the sentence out loud only once. Click on the Next button to move ahead in the assessment. ",
+  const questionArray = ["In this section, speak the sentence displayed on the screen. Make sure you read the sentence out loud only once. Click on the Start Assessment button to move ahead in the assessment. ",
     "Let's relax before we start working again.",
     "By what time will you submit the assignment?",
     "Would you like to book the aisle seat?",
@@ -175,7 +175,7 @@ export default function Component({ setSection, session_id }) {
     <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
       <div className=" w-[100%] lg:w-[60%]  h-full bg-white rounded-lg shadow-lg p-4 flex flex-col justify-between items-center">
         <div className='w-full'>
-          <h2 className="text-2xl font-bold  text-left mb-1">Section A: Read and Speak</h2>
+          <h2 className="text-2xl font-bold  text-left mb-1">Section C: Read and Speak</h2>
           <hr className='mb-2'></hr>
           <div className="space-y-6">
             <div className='text-left w-full' >
@@ -203,7 +203,7 @@ export default function Component({ setSection, session_id }) {
             >
               <Play size={24} />
             </button>}
-            <audio ref={audioRef} src="./LR/LR_1.mp3" onPlaying={() => { setAudioProgress(100); }} />
+            <audio ref={audioRef} src="./RS/RS_0.mp3" onPlaying={() => { setAudioProgress(100); }} />
 
             <div className="w-[60%] h-2 bg-gray-200 rounded-full overflow-hidden">
               <div
@@ -227,7 +227,7 @@ export default function Component({ setSection, session_id }) {
               </div>
             </div>}
         </div>
-        <div className='h-[3%]' ></div>
+        {/* <div className='h-[3%]' ></div> */}
       </div>
       <button
         className={`bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4 ${(false) ? 'opacity-50 cursor-not-allowed' : 'hover:bg-blue-600'

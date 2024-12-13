@@ -1,0 +1,33 @@
+[2024-12-11T11:06:11.798Z] Interview started for sessionId : 1733915141283_ftam10x9d
+[2024-12-11T11:06:11.804Z] TURN : ****SPEAKING****
+[2024-12-11T11:06:11.805Z] FIRST QUESTION
+[2024-12-11T11:06:11.807Z] BOT - SPOKE2 - MSG -  You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.
+[2024-12-11T11:06:13.374Z] STARTED RECORDING
+[2024-12-11T11:06:13.693Z] PLAYER - AUDIO STARTED - 4
+[2024-12-11T11:06:13.694Z] Bot - speechLoadingEnd
+[2024-12-11T11:06:13.694Z] Bot - startedSpeaking
+[2024-12-11T11:06:13.886Z] synthesis finished
+[2024-12-11T11:06:13.886Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"E19A95CEA79148DCBEBE94A1BB97B4E1","privReason":10,"privAudioData":{},"privAudioDuration":123250000}}}
+[2024-12-11T11:06:17.229Z] Recognizing: bashati
+[2024-12-11T11:06:17.430Z] Recognizing: bajape
+[2024-12-11T11:06:18.338Z] Recognizing: bajape just
+[2024-12-11T11:06:18.664Z] Recognizing: bashati just take
+[2024-12-11T11:06:19.004Z] Audio uploaded successfully
+[2024-12-11T11:06:19.023Z] Recognizing: bashati just take dominant
+[2024-12-11T11:06:19.219Z] Recognizing: bashati just take dominant ballet
+[2024-12-11T11:06:21.208Z] Recognized: Bashati, just take **********.
+[2024-12-11T11:06:24.159Z] Audio uploaded successfully
+[2024-12-11T11:06:26.194Z] Audio completed
+[2024-12-11T11:06:26.195Z] TURN : ****THINKING****
+[2024-12-11T11:06:26.195Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-11T11:06:26.196Z] Bot - finishedSpeaking
+[2024-12-11T11:06:26.815Z] EXITING INTERVIEW
+[2024-12-11T11:06:26.817Z] Bot - stopSpeaking
+[2024-12-11T11:06:26.818Z] System - {'prevTTSTime': 12.349333}
+[2024-12-11T11:06:26.819Z] System - {'currentTTSTime': 12.349333, "botSpeechTime": null, "currentDuration": 0}
+[2024-12-11T11:06:26.824Z] Asked to Stop Recording
+[2024-12-11T11:06:27.181Z] No speech could be recognized.
+[2024-12-11T11:06:27.817Z] EXITING INTERVIEW
+[2024-12-11T11:06:27.818Z] Bot - stopSpeaking
+[2024-12-11T11:06:27.818Z] System - {'prevTTSTime': 12.349333}
+[2024-12-11T11:06:27.819Z] System - {'currentTTSTime': 12.349333, "botSpeechTime": null, "currentDuration": 0}

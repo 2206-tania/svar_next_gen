@@ -20,4 +20,4 @@ COPY . .
 EXPOSE 2501
 
 # Start the Next.js application
-CMD ["npm", "run","dev", "--host", "0.0.0.0", "-p","2501"]
+CMD ["npm", "run","dev"]

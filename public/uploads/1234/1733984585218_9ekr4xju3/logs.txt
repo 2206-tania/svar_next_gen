@@ -1,0 +1,22 @@
+[2024-12-12T06:23:09.844Z] Interview started for sessionId : 1733984585218_9ekr4xju3
+[2024-12-12T06:23:09.847Z] TURN : ****SPEAKING****
+[2024-12-12T06:23:09.847Z] FIRST QUESTION
+[2024-12-12T06:23:09.847Z] BOT - SPOKE2 - MSG -  You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.
+[2024-12-12T06:23:11.443Z] STARTED RECORDING
+[2024-12-12T06:23:11.769Z] PLAYER - AUDIO STARTED - 4
+[2024-12-12T06:23:11.770Z] Bot - speechLoadingEnd
+[2024-12-12T06:23:11.770Z] Bot - startedSpeaking
+[2024-12-12T06:23:12.062Z] synthesis finished
+[2024-12-12T06:23:12.062Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"7C2B17E9DC11429BAB2EF7CC2111CCF5","privReason":10,"privAudioData":{},"privAudioDuration":123250000}}}
+[2024-12-12T06:23:17.522Z] Audio uploaded successfully
+[2024-12-12T06:23:24.030Z] Audio uploaded successfully
+[2024-12-12T06:23:24.261Z] Audio completed
+[2024-12-12T06:23:24.261Z] TURN : ****THINKING****
+[2024-12-12T06:23:24.261Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-12T06:23:24.261Z] Bot - finishedSpeaking
+[2024-12-12T06:23:27.365Z] Audio uploaded successfully
+[2024-12-12T06:23:27.577Z] No speech could be recognized.
+[2024-12-12T06:23:27.578Z] No speech could be recognized.
+[2024-12-12T06:23:29.261Z] BOT - SPOKE2 - MSG - You can start the conversation now
+[2024-12-12T06:23:29.547Z] PLAYER - AUDIO STARTED - 4
+[2024-12-12T06:23:29.547Z] Bot - speechLoadingEnd

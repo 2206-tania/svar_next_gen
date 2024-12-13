@@ -1,0 +1,44 @@
+[2024-12-12T06:03:48.624Z] Interview started for sessionId : 1733983422108_me06xb01x
+[2024-12-12T06:03:48.627Z] TURN : ****SPEAKING****
+[2024-12-12T06:03:48.627Z] FIRST QUESTION
+[2024-12-12T06:03:48.628Z] BOT - SPOKE2 - MSG -  You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.
+[2024-12-12T06:03:50.177Z] STARTED RECORDING
+[2024-12-12T06:03:55.972Z] Audio uploaded successfully
+[2024-12-12T06:04:01.466Z] Audio uploaded successfully
+[2024-12-12T06:04:01.890Z] PLAYER - AUDIO STARTED - 4
+[2024-12-12T06:04:01.891Z] Bot - speechLoadingEnd
+[2024-12-12T06:04:01.891Z] Bot - startedSpeaking
+[2024-12-12T06:04:02.251Z] synthesis finished
+[2024-12-12T06:04:02.252Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"24C6082D98D04E7C812C8CBD5BA10328","privReason":10,"privAudioData":{},"privAudioDuration":123250000}}}
+[2024-12-12T06:04:06.409Z] Audio uploaded successfully
+[2024-12-12T06:04:08.591Z] No speech could be recognized.
+[2024-12-12T06:04:08.596Z] No speech could be recognized.
+[2024-12-12T06:04:10.572Z] Recognizing: hybrid
+[2024-12-12T06:04:12.348Z] Audio uploaded successfully
+[2024-12-12T06:04:12.968Z] Recognizing: IPL 2018
+[2024-12-12T06:04:13.560Z] Recognizing: we can
+[2024-12-12T06:04:13.667Z] Recognizing: we can do on identity verific
+[2024-12-12T06:04:13.765Z] Recognizing: we can do one identity verification of
+[2024-12-12T06:04:14.217Z] Audio completed
+[2024-12-12T06:04:14.219Z] TURN : ****THINKING****
+[2024-12-12T06:04:14.219Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-12T06:04:14.219Z] Bot - finishedSpeaking
+[2024-12-12T06:04:14.365Z] Recognizing: we can do one identity verification
+[2024-12-12T06:04:14.865Z] Recognizing: we can do one identity verification of
+[2024-12-12T06:04:15.466Z] Recognizing: we can do one identity verification
+[2024-12-12T06:04:18.172Z] Audio uploaded successfully
+[2024-12-12T06:04:18.967Z] Recognizing: we can do one identity verification of the DR verification also
+[2024-12-12T06:04:19.139Z] Recognized: We can do one identity verification of and.
+[2024-12-12T06:04:19.223Z] BOT - SPOKE2 - MSG - You can start the conversation now
+[2024-12-12T06:04:19.556Z] PLAYER - AUDIO STARTED - 4
+[2024-12-12T06:04:19.556Z] Bot - speechLoadingEnd
+[2024-12-12T06:04:19.557Z] Bot - startedSpeaking
+[2024-12-12T06:04:19.613Z] Recognizing: uh-huh
+[2024-12-12T06:04:19.783Z] synthesis finished
+[2024-12-12T06:04:19.783Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"75041B67EED0491AA1425DE7B0909FB6","privReason":10,"privAudioData":{},"privAudioDuration":29750000}}}
+[2024-12-12T06:04:22.576Z] Audio completed
+[2024-12-12T06:04:22.577Z] TURN : ****LISTENING****
+[2024-12-12T06:04:22.578Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-12T06:04:22.579Z] Bot - finishedSpeaking
+[2024-12-12T06:04:22.602Z] Audio uploaded successfully
+[2024-12-12T06:04:22.854Z] Recognized: Uh-huh.

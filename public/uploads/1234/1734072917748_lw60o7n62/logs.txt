@@ -1,0 +1,30 @@
+[2024-12-13T06:56:07.885Z] Interview started for sessionId : 1734072917748_lw60o7n62
+[2024-12-13T06:56:07.887Z] TURN : ****SPEAKING****
+[2024-12-13T06:56:07.887Z] FIRST QUESTION
+[2024-12-13T06:56:07.887Z] BOT - SPOKE2 - MSG -  Assessment has been started
+[2024-12-13T06:56:09.259Z] STARTED RECORDING
+[2024-12-13T06:56:09.684Z] synthesis finished
+[2024-12-13T06:56:09.684Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"0EF5F7ACA86C4B0B854F707C28BF4283","privReason":10,"privAudioData":{},"privAudioDuration":25875000}}}
+[2024-12-13T06:56:09.736Z] PLAYER - AUDIO STARTED - 4
+[2024-12-13T06:56:09.736Z] Bot - speechLoadingEnd
+[2024-12-13T06:56:09.736Z] Bot - startedSpeaking
+[2024-12-13T06:56:12.590Z] Audio completed
+[2024-12-13T06:56:12.592Z] TURN : ****THINKING****
+[2024-12-13T06:56:12.592Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-13T06:56:12.593Z] Bot - finishedSpeaking
+[2024-12-13T06:56:15.072Z] Audio uploaded successfully
+[2024-12-13T06:56:16.134Z] Recognizing: so a
+[2024-12-13T06:56:16.439Z] Recognizing: so a user thinking
+[2024-12-13T06:56:17.601Z] BOT - SPOKE2 - MSG - You can start the conversation now
+[2024-12-13T06:56:17.934Z] PLAYER - AUDIO STARTED - 4
+[2024-12-13T06:56:17.934Z] Bot - speechLoadingEnd
+[2024-12-13T06:56:17.934Z] Bot - startedSpeaking
+[2024-12-13T06:56:18.146Z] synthesis finished
+[2024-12-13T06:56:18.147Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"AA023037945E4CED885CF0DB9EAADDA5","privReason":10,"privAudioData":{},"privAudioDuration":29750000}}}
+[2024-12-13T06:56:18.948Z] Recognized: The user thinking.
+[2024-12-13T06:56:19.850Z] Audio uploaded successfully
+[2024-12-13T06:56:20.970Z] Audio completed
+[2024-12-13T06:56:20.971Z] TURN : ****LISTENING****
+[2024-12-13T06:56:20.971Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-13T06:56:20.971Z] Bot - finishedSpeaking
+[2024-12-13T06:56:23.519Z] Recognized: Of.

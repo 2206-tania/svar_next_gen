@@ -1,0 +1,132 @@
+[2024-12-12T12:19:13.757Z] Interview started for sessionId : 1734005948809_rzoyy3ozf
+[2024-12-12T12:19:13.760Z] TURN : ****SPEAKING****
+[2024-12-12T12:19:13.761Z] FIRST QUESTION
+[2024-12-12T12:19:13.761Z] BOT - SPOKE2 - MSG -  Assessment has been started
+[2024-12-12T12:19:15.586Z] synthesis finished
+[2024-12-12T12:19:15.586Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"86F61EA802794805968F14193993CFCE","privReason":10,"privAudioData":{},"privAudioDuration":25875000}}}
+[2024-12-12T12:19:15.701Z] STARTED RECORDING
+[2024-12-12T12:19:15.791Z] PLAYER - AUDIO STARTED - 4
+[2024-12-12T12:19:15.791Z] Bot - speechLoadingEnd
+[2024-12-12T12:19:15.791Z] Bot - startedSpeaking
+[2024-12-12T12:19:18.795Z] Audio completed
+[2024-12-12T12:19:18.796Z] TURN : ****THINKING****
+[2024-12-12T12:19:18.796Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-12T12:19:18.796Z] Bot - finishedSpeaking
+[2024-12-12T12:19:21.480Z] Audio uploaded successfully
+[2024-12-12T12:19:23.797Z] BOT - SPOKE2 - MSG - You can start the conversation now
+[2024-12-12T12:19:24.056Z] PLAYER - AUDIO STARTED - 4
+[2024-12-12T12:19:24.056Z] Bot - speechLoadingEnd
+[2024-12-12T12:19:24.056Z] Bot - startedSpeaking
+[2024-12-12T12:19:24.279Z] synthesis finished
+[2024-12-12T12:19:24.279Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"2C23B86D97404980806B569B42A9C03E","privReason":10,"privAudioData":{},"privAudioDuration":29750000}}}
+[2024-12-12T12:19:26.576Z] Audio uploaded successfully
+[2024-12-12T12:19:27.095Z] Audio completed
+[2024-12-12T12:19:27.096Z] TURN : ****LISTENING****
+[2024-12-12T12:19:27.096Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-12T12:19:27.096Z] Bot - finishedSpeaking
+[2024-12-12T12:19:31.669Z] Audio uploaded successfully
+[2024-12-12T12:19:32.055Z] No speech could be recognized.
+[2024-12-12T12:19:32.056Z] No speech could be recognized.
+[2024-12-12T12:19:32.102Z] TURN : ****SPEAKING****
+[2024-12-12T12:19:32.102Z] api request sent: {"CandidateID":"1734005948809_rzoyy3ozf","moduleID":"1234","sID":1,"section":"conversational.1","question":"Assessment has been started","response":"","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-12T12:19:32.102Z] question Number : 1, stageIndexRef: 0 
+[2024-12-12T12:19:32.596Z] unable to get api response retry count: 0
+[2024-12-12T12:19:32.617Z] unable to get api response retry count: 1
+[2024-12-12T12:19:32.634Z] unable to get api response retry count: 2
+[2024-12-12T12:19:33.530Z] Recognizing: chane tum may be a
+[2024-12-12T12:19:33.531Z] ****USER BARGED IN****
+[2024-12-12T12:19:33.531Z] TURN : ****LISTENING****
+[2024-12-12T12:19:33.532Z] Bot - stopSpeaking
+[2024-12-12T12:19:33.532Z] System - {'prevTTSTime': 5.629333}
+[2024-12-12T12:19:33.532Z] System - {'currentTTSTime': 5.629333, "botSpeechTime": null, "currentDuration": 0}
+[2024-12-12T12:19:33.721Z] Recognizing: chane tum may be a gole
+[2024-12-12T12:19:34.133Z] Recognizing: chane tum may be a golegoth
+[2024-12-12T12:19:34.434Z] Recognizing: chane tum may be a golegothe ko
+[2024-12-12T12:19:34.723Z] Recognizing: chane tum may be a golegothe ko kawar kare
+[2024-12-12T12:19:35.021Z] Recognizing: chane tum may be a golegothe ko kawar kare ka
+[2024-12-12T12:19:35.423Z] Recognizing: chane tum may be a golegothe ko kawar kare ka shalagi
+[2024-12-12T12:19:35.623Z] Recognizing: chane tum may be a golegothe ko kawar kare ka shalagi patani
+[2024-12-12T12:19:36.360Z] Audio uploaded successfully
+[2024-12-12T12:19:36.625Z] TURN : ****SPEAKING****
+[2024-12-12T12:19:36.625Z] api request sent: {"CandidateID":"1734005948809_rzoyy3ozf","moduleID":"1234","sID":1,"section":"conversational.1","question":"Assessment has been started","response":" chane tum may be a golegothe ko kawar kare ka shalagi patani","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-12T12:19:36.625Z] question Number : 1, stageIndexRef: 0 
+[2024-12-12T12:19:36.646Z] unable to get api response retry count: 0
+[2024-12-12T12:19:36.663Z] unable to get api response retry count: 1
+[2024-12-12T12:19:36.680Z] unable to get api response retry count: 2
+[2024-12-12T12:19:37.583Z] Recognized: Chane tum may be a golegothe ko kawar kare ka shalagi patani.
+[2024-12-12T12:19:37.939Z] Recognizing: toh
+[2024-12-12T12:19:37.939Z] ****USER BARGED IN****
+[2024-12-12T12:19:37.939Z] TURN : ****LISTENING****
+[2024-12-12T12:19:37.939Z] Bot - stopSpeaking
+[2024-12-12T12:19:37.939Z] System - {'prevTTSTime': 0}
+[2024-12-12T12:19:37.939Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-12T12:19:38.140Z] Recognizing: tohriya
+[2024-12-12T12:19:38.746Z] Recognizing: tohriya maiya
+[2024-12-12T12:19:39.439Z] Recognizing: tohriya maiya gole
+[2024-12-12T12:19:39.942Z] Recognizing: tohriya maiya
+[2024-12-12T12:19:40.945Z] TURN : ****SPEAKING****
+[2024-12-12T12:19:40.945Z] api request sent: {"CandidateID":"1734005948809_rzoyy3ozf","moduleID":"1234","sID":1,"section":"conversational.1","question":"Assessment has been started","response":" chane tum may be a golegothe ko kawar kare ka shalagi patani tohriya maiya","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-12T12:19:40.945Z] question Number : 1, stageIndexRef: 0 
+[2024-12-12T12:19:40.963Z] unable to get api response retry count: 0
+[2024-12-12T12:19:40.981Z] unable to get api response retry count: 1
+[2024-12-12T12:19:41.010Z] unable to get api response retry count: 2
+[2024-12-12T12:19:41.140Z] Recognizing: tohriya maiya kardo
+[2024-12-12T12:19:41.140Z] ****USER BARGED IN****
+[2024-12-12T12:19:41.140Z] TURN : ****LISTENING****
+[2024-12-12T12:19:41.141Z] Bot - stopSpeaking
+[2024-12-12T12:19:41.141Z] System - {'prevTTSTime': 0}
+[2024-12-12T12:19:41.142Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-12T12:19:41.407Z] Audio uploaded successfully
+[2024-12-12T12:19:42.339Z] Recognizing: tohriya maiya kardo so
+[2024-12-12T12:19:42.440Z] Recognizing: tohriya maiya kardo sosthen
+[2024-12-12T12:19:42.640Z] Recognizing: tohriya maiya kardo sostheni
+[2024-12-12T12:19:43.042Z] Recognizing: tohriya maiya kardo sostheni ayyar
+[2024-12-12T12:19:43.241Z] Recognizing: tohriya maiya kardo sostheni ayyar kais
+[2024-12-12T12:19:43.340Z] Recognizing: tohriya maiya kardo sostheni ayyar kaisal
+[2024-12-12T12:19:43.640Z] Recognizing: tohriya maiya kardo sostheni ayyar kaisala ge
+[2024-12-12T12:19:43.741Z] Recognizing: tohriya maiya kardo sostheni ayyar kaisala geka
+[2024-12-12T12:19:43.952Z] Recognizing: tohriya maiya kardo sostheni ayyar kaisala geka ky
+[2024-12-12T12:19:44.042Z] Recognizing: tohriya maiya kardo sostheni ayyar kaisala geka kya
+[2024-12-12T12:19:44.241Z] Recognizing: tohriya maiya kardo sostheni ayyar kaisala geka kya lage
+[2024-12-12T12:19:44.341Z] Recognizing: tohriya maiya kardo sostheni ayyar kaisala geka kya lagi
+[2024-12-12T12:19:44.542Z] Recognizing: tohriya maiya kardo sostheni ayyar kaisala geka kya lagega
+[2024-12-12T12:19:45.392Z] Recognized: Tohriya maiya kardo sostheni ayyar kaisal geka kya lagega.
+[2024-12-12T12:19:45.543Z] TURN : ****SPEAKING****
+[2024-12-12T12:19:45.544Z] api request sent: {"CandidateID":"1734005948809_rzoyy3ozf","moduleID":"1234","sID":1,"section":"conversational.1","question":"Assessment has been started","response":" chane tum may be a golegothe ko kawar kare ka shalagi patani tohriya maiya Tohriya maiya kardo sostheni ayyar kaisal geka kya lagega.","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-12T12:19:45.544Z] question Number : 1, stageIndexRef: 0 
+[2024-12-12T12:19:45.564Z] unable to get api response retry count: 0
+[2024-12-12T12:19:45.581Z] unable to get api response retry count: 1
+[2024-12-12T12:19:45.595Z] unable to get api response retry count: 2
+[2024-12-12T12:19:46.618Z] Audio uploaded successfully
+[2024-12-12T12:19:48.745Z] Recognizing: experience
+[2024-12-12T12:19:48.745Z] ****USER BARGED IN****
+[2024-12-12T12:19:48.745Z] TURN : ****LISTENING****
+[2024-12-12T12:19:48.746Z] Bot - stopSpeaking
+[2024-12-12T12:19:48.746Z] System - {'prevTTSTime': 0}
+[2024-12-12T12:19:48.746Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-12T12:19:50.552Z] Recognized: Experience.
+[2024-12-12T12:19:51.778Z] Audio uploaded successfully
+[2024-12-12T12:19:53.747Z] TURN : ****SPEAKING****
+[2024-12-12T12:19:53.748Z] api request sent: {"CandidateID":"1734005948809_rzoyy3ozf","moduleID":"1234","sID":1,"section":"conversational.1","question":"Assessment has been started","response":" chane tum may be a golegothe ko kawar kare ka shalagi patani tohriya maiya Tohriya maiya kardo sostheni ayyar kaisal geka kya lagega. Experience.","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-12T12:19:53.749Z] question Number : 1, stageIndexRef: 0 
+[2024-12-12T12:19:53.773Z] unable to get api response retry count: 0
+[2024-12-12T12:19:53.792Z] unable to get api response retry count: 1
+[2024-12-12T12:19:53.814Z] unable to get api response retry count: 2
+[2024-12-12T12:19:56.628Z] Audio uploaded successfully
+[2024-12-12T12:19:57.133Z] Recognizing: lagnew
+[2024-12-12T12:19:57.133Z] ****USER BARGED IN****
+[2024-12-12T12:19:57.133Z] TURN : ****LISTENING****
+[2024-12-12T12:19:57.134Z] Bot - stopSpeaking
+[2024-12-12T12:19:57.134Z] System - {'prevTTSTime': 0}
+[2024-12-12T12:19:57.134Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-12T12:19:57.426Z] Recognizing: lagniavale
+[2024-12-12T12:19:58.426Z] TURN : ****SPEAKING****
+[2024-12-12T12:19:58.427Z] api request sent: {"CandidateID":"1734005948809_rzoyy3ozf","moduleID":"1234","sID":1,"section":"conversational.1","question":"Assessment has been started","response":" chane tum may be a golegothe ko kawar kare ka shalagi patani tohriya maiya Tohriya maiya kardo sostheni ayyar kaisal geka kya lagega. Experience. lagniavale","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-12T12:19:58.427Z] question Number : 1, stageIndexRef: 0 
+[2024-12-12T12:19:58.447Z] unable to get api response retry count: 0
+[2024-12-12T12:19:58.463Z] unable to get api response retry count: 1
+[2024-12-12T12:19:58.478Z] unable to get api response retry count: 2
+[2024-12-12T12:19:59.258Z] Recognized: Lagnewale.
+[2024-12-12T12:19:59.732Z] Recognizing: mere
+[2024-12-12T12:19:59.732Z] ****USER BARGED IN****
+[2024-12-12T12:19:59.732Z] TURN : ****LISTENING****

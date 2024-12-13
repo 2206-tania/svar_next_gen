@@ -1,0 +1,44 @@
+[2024-12-11T09:43:54.737Z] Interview started for sessionId : 1733910215868_slmqjyidm
+[2024-12-11T09:43:54.741Z] TURN : ****SPEAKING****
+[2024-12-11T09:43:54.741Z] FIRST QUESTION
+[2024-12-11T09:43:54.741Z] BOT - SPOKE2 - MSG -  You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.
+[2024-12-11T09:43:55.985Z] STARTED RECORDING
+[2024-12-11T09:43:56.785Z] PLAYER - AUDIO STARTED - 4
+[2024-12-11T09:43:56.785Z] Bot - speechLoadingEnd
+[2024-12-11T09:43:56.785Z] Bot - startedSpeaking
+[2024-12-11T09:43:57.196Z] synthesis finished
+[2024-12-11T09:43:57.196Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"C1601C0607214B60967B0EF79F12011B","privReason":10,"privAudioData":{},"privAudioDuration":123250000}}}
+[2024-12-11T09:44:01.611Z] Audio uploaded successfully
+[2024-12-11T09:44:06.532Z] Audio uploaded successfully
+[2024-12-11T09:44:09.117Z] Audio completed
+[2024-12-11T09:44:09.118Z] TURN : ****THINKING****
+[2024-12-11T09:44:09.118Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-11T09:44:09.119Z] Bot - finishedSpeaking
+[2024-12-11T09:44:11.631Z] Audio uploaded successfully
+[2024-12-11T09:44:11.927Z] No speech could be recognized.
+[2024-12-11T09:44:11.927Z] No speech could be recognized.
+[2024-12-11T09:44:14.126Z] BOT - SPOKE2 - MSG - You can start the conversation now
+[2024-12-11T09:44:14.441Z] PLAYER - AUDIO STARTED - 4
+[2024-12-11T09:44:14.441Z] Bot - speechLoadingEnd
+[2024-12-11T09:44:14.441Z] Bot - startedSpeaking
+[2024-12-11T09:44:14.672Z] synthesis finished
+[2024-12-11T09:44:14.672Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"65FFFC389A0047E0845697563E3C22BB","privReason":10,"privAudioData":{},"privAudioDuration":29750000}}}
+[2024-12-11T09:44:16.654Z] Audio uploaded successfully
+[2024-12-11T09:44:17.476Z] Audio completed
+[2024-12-11T09:44:17.477Z] TURN : ****LISTENING****
+[2024-12-11T09:44:17.477Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-11T09:44:17.477Z] Bot - finishedSpeaking
+[2024-12-11T09:44:21.667Z] Audio uploaded successfully
+[2024-12-11T09:44:22.478Z] TURN : ****SPEAKING****
+[2024-12-11T09:44:22.479Z] api request sent: {"CandidateID":"1733910215868_slmqjyidm","moduleID":"1234","sID":1,"section":"conversational.1","question":"You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.","response":"","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-11T09:44:22.480Z] question Number : 1, stageIndexRef: 0 
+[2024-12-11T09:44:22.922Z] unable to get api response retry count: 0
+[2024-12-11T09:44:22.966Z] unable to get api response retry count: 1
+[2024-12-11T09:44:23.009Z] unable to get api response retry count: 2
+[2024-12-11T09:44:26.718Z] Audio uploaded successfully
+[2024-12-11T09:44:27.012Z] No speech could be recognized.
+[2024-12-11T09:44:27.014Z] No speech could be recognized.
+[2024-12-11T09:44:31.722Z] Audio uploaded successfully
+[2024-12-11T09:44:36.736Z] Audio uploaded successfully
+[2024-12-11T09:44:41.734Z] Audio uploaded successfully
+[2024-12-11T09:44:42.225Z] No speech could be recognized.

@@ -1,0 +1,473 @@
+[2024-12-13T06:57:15.011Z] Interview started for sessionId : 1734072990206_07pwpnbgv
+[2024-12-13T06:57:15.013Z] TURN : ****SPEAKING****
+[2024-12-13T06:57:15.013Z] FIRST QUESTION
+[2024-12-13T06:57:15.013Z] BOT - SPOKE2 - MSG -  Assessment has been started
+[2024-12-13T06:57:17.038Z] STARTED RECORDING
+[2024-12-13T06:57:17.065Z] synthesis finished
+[2024-12-13T06:57:17.065Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"06D94408570D441CA3D55286B85249AF","privReason":10,"privAudioData":{},"privAudioDuration":25875000}}}
+[2024-12-13T06:57:17.129Z] PLAYER - AUDIO STARTED - 4
+[2024-12-13T06:57:17.129Z] Bot - speechLoadingEnd
+[2024-12-13T06:57:17.129Z] Bot - startedSpeaking
+[2024-12-13T06:57:20.111Z] Audio completed
+[2024-12-13T06:57:20.112Z] TURN : ****THINKING****
+[2024-12-13T06:57:20.112Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-13T06:57:20.112Z] Bot - finishedSpeaking
+[2024-12-13T06:57:21.668Z] Recognizing: is my
+[2024-12-13T06:57:21.863Z] Recognizing: is my us
+[2024-12-13T06:57:21.963Z] Recognizing: is my users
+[2024-12-13T06:57:22.563Z] Recognizing: is my users in
+[2024-12-13T06:57:22.604Z] Audio uploaded successfully
+[2024-12-13T06:57:22.976Z] Recognizing: is my users in cheek
+[2024-12-13T06:57:23.064Z] Recognizing: is my users in chika
+[2024-12-13T06:57:23.165Z] Recognizing: is my users in chika chakraborty
+[2024-12-13T06:57:25.096Z] Recognized: Is my users in Chika Chakraborty?
+[2024-12-13T06:57:25.120Z] BOT - SPOKE2 - MSG - You can start the conversation now
+[2024-12-13T06:57:25.446Z] PLAYER - AUDIO STARTED - 4
+[2024-12-13T06:57:25.446Z] Bot - speechLoadingEnd
+[2024-12-13T06:57:25.446Z] Bot - startedSpeaking
+[2024-12-13T06:57:25.486Z] Recognizing: is assessment
+[2024-12-13T06:57:25.676Z] synthesis finished
+[2024-12-13T06:57:25.676Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"88EAD2B4811940788A607B5BED09AEE6","privReason":10,"privAudioData":{},"privAudioDuration":29750000}}}
+[2024-12-13T06:57:26.087Z] Recognizing: his assessment has been
+[2024-12-13T06:57:26.885Z] Recognizing: his assessment has been started
+[2024-12-13T06:57:27.741Z] Audio uploaded successfully
+[2024-12-13T06:57:28.130Z] Recognizing: his assessment has been started in ghoda text
+[2024-12-13T06:57:28.470Z] Audio completed
+[2024-12-13T06:57:28.471Z] TURN : ****LISTENING****
+[2024-12-13T06:57:28.471Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-13T06:57:28.472Z] Bot - finishedSpeaking
+[2024-12-13T06:57:28.524Z] Recognizing: his assessment has been started
+[2024-12-13T06:57:28.894Z] Recognizing: his assessment has been started assessment
+[2024-12-13T06:57:29.575Z] Recognizing: his assessment has been started assessment starting
+[2024-12-13T06:57:30.286Z] Recognizing: his assessment has been started assessment starting boggle
+[2024-12-13T06:57:30.488Z] Recognizing: his assessment has been started assessment starting bogalat
+[2024-12-13T06:57:30.686Z] Recognizing: his assessment has been started assessment starting bogalat laine
+[2024-12-13T06:57:31.288Z] Recognizing: his assessment has been started assessment starting bogalat laine mildwoman
+[2024-12-13T06:57:31.687Z] Recognizing: his assessment has been started assessment starting bogalat laine mildwoman dum
+[2024-12-13T06:57:31.790Z] Recognizing: his assessment has been started assessment starting bogalat laine mildwoman dummy
+[2024-12-13T06:57:31.999Z] Recognizing: his assessment has been started assessment starting bogalat laine mildwoman dummy E
+[2024-12-13T06:57:32.091Z] Recognizing: his assessment has been started assessment starting bogalat laine mildwoman dummy ekvadala
+[2024-12-13T06:57:32.592Z] Recognizing: his assessment has been started assessment starting bogalat laine mildwoman dummy ekvadala dhoot
+[2024-12-13T06:57:32.700Z] Recognizing: his assessment has been started assessment starting bogalat laine mildwoman dummy ekvadala dhokla
+[2024-12-13T06:57:32.753Z] Audio uploaded successfully
+[2024-12-13T06:57:33.706Z] TURN : ****SPEAKING****
+[2024-12-13T06:57:33.706Z] api request sent: {"CandidateID":"1734072990206_07pwpnbgv","moduleID":"1234","sID":1,"section":"conversational.1","question":"Assessment has been started","response":" his assessment has been started assessment starting bogalat laine mildwoman dummy ekvadala dhokla","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-13T06:57:33.706Z] question Number : 1, stageIndexRef: 0 
+[2024-12-13T06:57:34.491Z] Recognizing: his assessment has been started assessment starting bogalat laine mildwoman dummy ekvadala dhokla hi how are you
+[2024-12-13T06:57:34.491Z] ****USER BARGED IN****
+[2024-12-13T06:57:34.491Z] TURN : ****LISTENING****
+[2024-12-13T06:57:34.491Z] Bot - stopSpeaking
+[2024-12-13T06:57:34.492Z] System - {'prevTTSTime': 5.629333}
+[2024-12-13T06:57:34.492Z] System - {'currentTTSTime': 5.629333, "botSpeechTime": null, "currentDuration": 0}
+[2024-12-13T06:57:34.604Z] Recognizing: his assessment has been started assessment starting bogalat laine mildwoman dummy ekvadala dhokla hi how
+[2024-12-13T06:57:34.904Z] Recognizing: his assessment has been started assessment starting bogalat laine mildwoman dummy ekvadala dhokla how are you today
+[2024-12-13T06:57:35.305Z] Recognized: His assessment has been started. Assessment starting. Bogalat Laine, Mildwoman Dummy, Ekvadala Dhokla how are you today?
+[2024-12-13T06:57:35.904Z] TURN : ****SPEAKING****
+[2024-12-13T06:57:35.905Z] api request sent: {"CandidateID":"1734072990206_07pwpnbgv","moduleID":"1234","sID":1,"section":"conversational.1","question":"Assessment has been started","response":" his assessment has been started assessment starting bogalat laine mildwoman dummy ekvadala dhokla His assessment has been started. Assessment starting. Bogalat Laine, Mildwoman Dummy, Ekvadala Dhokla how are you today?","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":1,"test_form":"conversational"}
+[2024-12-13T06:57:35.906Z] question Number : 1, stageIndexRef: 0 
+[2024-12-13T06:57:36.991Z] api response is : {"output":"I am sorry, but I could not understand your question. Do you have anything else to ask.","final_status":"invalid","time_taken":1.5288949012756348}
+[2024-12-13T06:57:36.991Z] BOT - SPOKE2 - MSG -  I am sorry, but I could not understand your question. Do you have anything else to ask.
+[2024-12-13T06:57:37.873Z] Audio uploaded successfully
+[2024-12-13T06:57:38.451Z] api response is : {"output":"I am sorry, but I could not understand your question. Do you have anything else to ask.","final_status":"invalid","time_taken":1.4230871200561523}
+[2024-12-13T06:57:38.665Z] PLAYER - AUDIO STARTED - 4
+[2024-12-13T06:57:38.665Z] Bot - speechLoadingEnd
+[2024-12-13T06:57:38.665Z] Bot - startedSpeaking
+[2024-12-13T06:57:38.970Z] synthesis finished
+[2024-12-13T06:57:38.970Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"7DBC262B9867446A9B82E527EB32D853","privReason":10,"privAudioData":{},"privAudioDuration":70500000}}}
+[2024-12-13T06:57:42.768Z] Audio uploaded successfully
+[2024-12-13T06:57:45.691Z] Audio completed
+[2024-12-13T06:57:45.691Z] TURN : ****LISTENING****
+[2024-12-13T06:57:45.692Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-13T06:57:45.692Z] Bot - finishedSpeaking
+[2024-12-13T06:57:47.675Z] Recognizing: hey how are you
+[2024-12-13T06:57:47.827Z] Audio uploaded successfully
+[2024-12-13T06:57:48.068Z] Recognizing: hey how are you today
+[2024-12-13T06:57:48.876Z] Recognized: Hey, how are you today?
+[2024-12-13T06:57:49.069Z] TURN : ****SPEAKING****
+[2024-12-13T06:57:49.069Z] api request sent: {"CandidateID":"1734072990206_07pwpnbgv","moduleID":"1234","sID":1,"section":"conversational.1","question":"I am sorry, but I could not understand your question. Do you have anything else to ask.I am sorry, but I could not understand your question. Do you have anything else to ask.","response":" Hey, how are you today?","question_type":"main_question","current_state":"conversational.1.question.1","is_last":"false","turn":3,"test_form":"conversational"}
+[2024-12-13T06:57:49.069Z] question Number : 1, stageIndexRef: 0 
+[2024-12-13T06:57:52.865Z] Audio uploaded successfully
+[2024-12-13T06:57:57.731Z] api response is : {"output":"I am doing well, thank you for asking.","final_status":"valid","time_taken":7.984605073928833}
+[2024-12-13T06:57:57.732Z] BOT - SPOKE2 - MSG -  I am doing well, thank you for asking.
+[2024-12-13T06:57:57.875Z] Audio uploaded successfully
+[2024-12-13T06:57:58.071Z] PLAYER - AUDIO STARTED - 4
+[2024-12-13T06:57:58.071Z] Bot - speechLoadingEnd
+[2024-12-13T06:57:58.071Z] Bot - startedSpeaking
+[2024-12-13T06:57:58.268Z] synthesis finished
+[2024-12-13T06:57:58.268Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"BB22BE54CA38431F891A49FF5D086018","privReason":10,"privAudioData":{},"privAudioDuration":32375000}}}
+[2024-12-13T06:58:01.364Z] Audio completed
+[2024-12-13T06:58:01.364Z] TURN : ****LISTENING****
+[2024-12-13T06:58:01.366Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-13T06:58:01.367Z] Bot - finishedSpeaking
+[2024-12-13T06:58:03.066Z] Audio uploaded successfully
+[2024-12-13T06:58:04.139Z] Recognizing: can i
+[2024-12-13T06:58:04.330Z] Recognizing: can i know
+[2024-12-13T06:58:04.720Z] Recognizing: can i know your name please
+[2024-12-13T06:58:04.938Z] Recognized: Can I know your name please?
+[2024-12-13T06:58:07.461Z] TURN : ****SPEAKING****
+[2024-12-13T06:58:07.462Z] api request sent: {"CandidateID":"1734072990206_07pwpnbgv","moduleID":"1234","sID":1,"section":"conversational.1","question":"I am doing well, thank you for asking.","response":" Can I know your name please?","question_type":"main_question","current_state":"conversational.1.question.2","is_last":"false","turn":3,"test_form":"conversational"}
+[2024-12-13T06:58:07.462Z] question Number : 1, stageIndexRef: 1 
+[2024-12-13T06:58:08.828Z] Audio uploaded successfully
+[2024-12-13T06:58:09.167Z] api response is : {"output":"My name is Alex Morgan.","final_status":"valid","time_taken":0.954625129699707}
+[2024-12-13T06:58:09.168Z] BOT - SPOKE2 - MSG -  My name is Alex Morgan.
+[2024-12-13T06:58:09.499Z] PLAYER - AUDIO STARTED - 4
+[2024-12-13T06:58:09.499Z] Bot - speechLoadingEnd
+[2024-12-13T06:58:09.499Z] Bot - startedSpeaking
+[2024-12-13T06:58:09.695Z] synthesis finished
+[2024-12-13T06:58:09.695Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"6B563C8F0A214A86BC2AAC8128BCC61D","privReason":10,"privAudioData":{},"privAudioDuration":26250000}}}
+[2024-12-13T06:58:12.180Z] Audio completed
+[2024-12-13T06:58:12.180Z] TURN : ****LISTENING****
+[2024-12-13T06:58:12.181Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-13T06:58:12.182Z] Bot - finishedSpeaking
+[2024-12-13T06:58:12.861Z] Audio uploaded successfully
+[2024-12-13T06:58:16.448Z] Recognizing: boy so
+[2024-12-13T06:58:16.748Z] Recognizing: boy so uh i think
+[2024-12-13T06:58:16.949Z] Recognizing: go to i think
+[2024-12-13T06:58:17.449Z] Recognizing: boy so uh i think uh
+[2024-12-13T06:58:17.653Z] Recognizing: boy so uh i think uh you
+[2024-12-13T06:58:17.943Z] Audio uploaded successfully
+[2024-12-13T06:58:18.050Z] Recognizing: boy so uh i think uh you are
+[2024-12-13T06:58:18.350Z] Recognizing: boy so uh i think uh you are here to
+[2024-12-13T06:58:18.750Z] Recognizing: boy so uh i think uh you are here to check
+[2024-12-13T06:58:18.952Z] Recognizing: boy so uh i think uh you are here to check in today
+[2024-12-13T06:58:19.951Z] Recognizing: boy so uh i think uh you are here to check in today so
+[2024-12-13T06:58:20.656Z] Recognizing: boy so uh i think uh you are here to check in today so uh
+[2024-12-13T06:58:21.254Z] Recognizing: boy so uh i think uh you are here to check in today so uh you
+[2024-12-13T06:58:21.554Z] Recognizing: boy so uh i think uh you are here to check in today so uh you are
+[2024-12-13T06:58:21.955Z] Recognizing: boy so uh i think uh you are here to check in today so uh you are booked for
+[2024-12-13T06:58:22.566Z] Recognizing: boy so uh i think uh you are here to check in today so uh you are booked for three
+[2024-12-13T06:58:22.863Z] Recognizing: boy so uh i think uh you are here to check in today so uh you are booked for three uh
+[2024-12-13T06:58:22.986Z] Audio uploaded successfully
+[2024-12-13T06:58:23.161Z] Recognizing: boy so uh i think uh you are here to check in today so uh you are booked for three uh nights
+[2024-12-13T06:58:24.059Z] Recognizing: boy so uh i think uh you are here to check in today so uh you are booked for three uh nights in
+[2024-12-13T06:58:24.470Z] Recognizing: boy so uh i think uh you are here to check in today so uh you are booked for three uh nights in a
+[2024-12-13T06:58:24.758Z] Recognizing: boy so uh i think uh you are here to check in today so uh you are booked for three uh nights in a suite room
+[2024-12-13T06:58:25.362Z] Recognizing: boy so uh i think uh you are here to check in today so uh you are booked for three uh nights in a suite room is that correct
+[2024-12-13T06:58:26.367Z] TURN : ****SPEAKING****
+[2024-12-13T06:58:26.367Z] api request sent: {"CandidateID":"1734072990206_07pwpnbgv","moduleID":"1234","sID":1,"section":"conversational.1","question":"My name is Alex Morgan.","response":" boy so uh i think uh you are here to check in today so uh you are booked for three uh nights in a suite room is that correct","question_type":"main_question","current_state":"conversational.1.question.3","is_last":"false","turn":3,"test_form":"conversational"}
+[2024-12-13T06:58:26.367Z] question Number : 1, stageIndexRef: 2 
+[2024-12-13T06:58:26.748Z] Recognized: Go to. I think you are here to check in today. So, uh, you are booked for three, uh, nights in a suite room, is that correct?
+[2024-12-13T06:58:27.958Z] Audio uploaded successfully
+[2024-12-13T06:58:32.986Z] Audio uploaded successfully
+[2024-12-13T06:58:38.016Z] Audio uploaded successfully
+[2024-12-13T06:58:38.454Z] api response is : {"output":"I have a reservation for a three-night stay, but it is for a standard room, not a suite.","final_status":"valid","time_taken":11.397246837615967}
+[2024-12-13T06:58:38.454Z] BOT - SPOKE2 - MSG -  I have a reservation for a three-night stay, but it is for a standard room, not a suite.
+[2024-12-13T06:58:38.947Z] PLAYER - AUDIO STARTED - 4
+[2024-12-13T06:58:38.947Z] Bot - speechLoadingEnd
+[2024-12-13T06:58:38.947Z] Bot - startedSpeaking
+[2024-12-13T06:58:39.182Z] synthesis finished
+[2024-12-13T06:58:39.182Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"347006EF4F9840BA9F96F6F6889D3479","privReason":10,"privAudioData":{},"privAudioDuration":61500000}}}
+[2024-12-13T06:58:42.958Z] Audio uploaded successfully
+[2024-12-13T06:58:45.130Z] Audio completed
+[2024-12-13T06:58:45.130Z] TURN : ****LISTENING****
+[2024-12-13T06:58:45.131Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-13T06:58:45.131Z] Bot - finishedSpeaking
+[2024-12-13T06:58:46.658Z] No speech could be recognized.
+[2024-12-13T06:58:46.662Z] No speech could be recognized.
+[2024-12-13T06:58:48.271Z] Audio uploaded successfully
+[2024-12-13T06:58:50.132Z] TURN : ****SPEAKING****
+[2024-12-13T06:58:50.132Z] api request sent: {"CandidateID":"1734072990206_07pwpnbgv","moduleID":"1234","sID":1,"section":"conversational.1","question":"I have a reservation for a three-night stay, but it is for a standard room, not a suite.","response":"","question_type":"main_question","current_state":"conversational.1.question.4","is_last":"false","turn":3,"test_form":"conversational"}
+[2024-12-13T06:58:50.133Z] question Number : 1, stageIndexRef: 3 
+[2024-12-13T06:58:50.786Z] api response is : {"output":"It appears I missed your question. Could you please ask again?","final_status":"invalid","time_taken":0.0003211498260498047}
+[2024-12-13T06:58:50.786Z] BOT - SPOKE2 - MSG -  It appears I missed your question. Could you please ask again?
+[2024-12-13T06:58:51.304Z] Recognizing: got it
+[2024-12-13T06:58:51.304Z] ****USER BARGED IN****
+[2024-12-13T06:58:51.304Z] TURN : ****LISTENING****
+[2024-12-13T06:58:51.304Z] Bot - stopSpeaking
+[2024-12-13T06:58:51.305Z] System - {'prevTTSTime': 19.261333}
+[2024-12-13T06:58:51.305Z] System - {'currentTTSTime': 19.261333, "botSpeechTime": null, "currentDuration": 0}
+[2024-12-13T06:58:52.694Z] Recognizing: got it so
+[2024-12-13T06:58:52.932Z] Audio uploaded successfully
+[2024-12-13T06:58:53.397Z] Recognizing: got it so understood
+[2024-12-13T06:58:53.701Z] Recognizing: got it so understood i
+[2024-12-13T06:58:53.997Z] Recognizing: got it so understood i have noted
+[2024-12-13T06:58:54.097Z] Recognizing: got it so understood i have noted that
+[2024-12-13T06:58:55.098Z] Recognizing: got it so understood i have noted that now
+[2024-12-13T06:58:56.104Z] TURN : ****SPEAKING****
+[2024-12-13T06:58:56.104Z] api request sent: {"CandidateID":"1734072990206_07pwpnbgv","moduleID":"1234","sID":1,"section":"conversational.1","question":"I have a reservation for a three-night stay, but it is for a standard room, not a suite.","response":" got it so understood i have noted that now","question_type":"main_question","current_state":"conversational.1.question.4","is_last":"false","turn":3,"test_form":"conversational"}
+[2024-12-13T06:58:56.106Z] question Number : 1, stageIndexRef: 3 
+[2024-12-13T06:58:56.407Z] Recognizing: got it so understood i have noted that now also
+[2024-12-13T06:58:56.407Z] ****USER BARGED IN****
+[2024-12-13T06:58:56.407Z] TURN : ****LISTENING****
+[2024-12-13T06:58:56.408Z] Bot - stopSpeaking
+[2024-12-13T06:58:56.408Z] System - {'prevTTSTime': 0}
+[2024-12-13T06:58:56.408Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-13T06:58:57.504Z] Recognizing: got it so understood i have noted that now also anything
+[2024-12-13T06:58:57.700Z] Recognizing: got it so understood i have noted that now also anything else
+[2024-12-13T06:58:57.937Z] Audio uploaded successfully
+[2024-12-13T06:58:58.303Z] Recognizing: got it so understood i have noted that now also anything else you would
+[2024-12-13T06:58:58.466Z] api response is : {"output":"Thank you for confirming my reservation details.","final_status":"conclusive","time_taken":1.6448171138763428}
+[2024-12-13T06:58:58.466Z] IGNORING API RESPONSE BECAUSE OF BARGEIN
+[2024-12-13T06:58:58.603Z] Recognizing: got it so understood i have noted that now also anything else you would like
+[2024-12-13T06:58:59.000Z] Recognizing: got it so understood i have noted that now also anything else you would like to
+[2024-12-13T06:58:59.911Z] Recognizing: got it so understood i have noted that now also anything else you would like to know
+[2024-12-13T06:59:00.202Z] Recognizing: got it so understood i have noted that now also anything else you would like to know about
+[2024-12-13T06:59:01.085Z] Recognized: Got it, So understood. I have noted that now also. Anything else you would like to know about?
+[2024-12-13T06:59:01.208Z] TURN : ****SPEAKING****
+[2024-12-13T06:59:01.209Z] api request sent: {"CandidateID":"1734072990206_07pwpnbgv","moduleID":"1234","sID":1,"section":"conversational.1","question":"I have a reservation for a three-night stay, but it is for a standard room, not a suite.","response":" got it so understood i have noted that now Got it, So understood. I have noted that now also. Anything else you would like to know about?","question_type":"main_question","current_state":"conversational.1.question.4","is_last":"false","turn":3,"test_form":"conversational"}
+[2024-12-13T06:59:01.209Z] question Number : 1, stageIndexRef: 3 
+[2024-12-13T06:59:02.553Z] api response is : {"output":"No, I do not have any further questions at this time.","final_status":"conclusive","time_taken":0.9347810745239258}
+[2024-12-13T06:59:02.554Z] BOT - SPOKE2 - MSG -  No, I do not have any further questions at this time.
+[2024-12-13T06:59:03.021Z] Audio uploaded successfully
+[2024-12-13T06:59:04.175Z] PLAYER - AUDIO STARTED - 4
+[2024-12-13T06:59:04.175Z] Bot - speechLoadingEnd
+[2024-12-13T06:59:04.175Z] Bot - startedSpeaking
+[2024-12-13T06:59:04.230Z] synthesis finished
+[2024-12-13T06:59:04.230Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"B3D0E818674644B3B66CA500C3B8E609","privReason":10,"privAudioData":{},"privAudioDuration":43875000}}}
+[2024-12-13T06:59:08.076Z] Audio uploaded successfully
+[2024-12-13T06:59:08.571Z] Audio completed
+[2024-12-13T06:59:08.573Z] Bot - stopSpeaking
+[2024-12-13T06:59:08.573Z] System - {'prevTTSTime': 4.351249}
+[2024-12-13T07:00:56.650Z] Interview started for sessionId : 1734072990206_07pwpnbgv
+[2024-12-13T07:00:56.653Z] TURN : ****SPEAKING****
+[2024-12-13T07:00:56.654Z] BOT - SPOKE2 - MSG - Hello, my name is Emily, and I will be your examiner for this part of the test. Please make sure to follow the given instructions carefully throughout the test.Now, I will ask you the first question. What is your favorite way to spend a weekend?
+[2024-12-13T07:00:56.971Z] STARTED RECORDING
+[2024-12-13T07:00:58.547Z] PLAYER - AUDIO STARTED - 4
+[2024-12-13T07:00:58.547Z] Bot - speechLoadingEnd
+[2024-12-13T07:00:58.547Z] Bot - startedSpeaking
+[2024-12-13T07:00:59.056Z] synthesis finished
+[2024-12-13T07:00:59.056Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"027ED391E9F74FCC9E3FDF4277ABB88A","privReason":10,"privAudioData":{},"privAudioDuration":174625000}}}
+[2024-12-13T07:01:02.505Z] Recognized: BJP.
+[2024-12-13T07:01:03.074Z] Audio uploaded successfully
+[2024-12-13T07:01:07.666Z] Audio uploaded successfully
+[2024-12-13T07:01:12.659Z] Audio uploaded successfully
+[2024-12-13T07:01:13.191Z] Recognizing: jessica
+[2024-12-13T07:01:13.394Z] Recognizing: jessica moefel
+[2024-12-13T07:01:13.794Z] Recognizing: jessica moefelst
+[2024-12-13T07:01:14.089Z] Recognizing: jessica moefelsteauf
+[2024-12-13T07:01:14.420Z] Recognizing: jessica moefelsteaufel
+[2024-12-13T07:01:14.453Z] Recognized: Jessica Waffles, TOEFL.
+[2024-12-13T07:01:16.010Z] Audio completed
+[2024-12-13T07:01:16.010Z] TURN : ****THINKING****
+[2024-12-13T07:01:16.011Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-13T07:01:16.011Z] Bot - finishedSpeaking
+[2024-12-13T07:01:17.655Z] Audio uploaded successfully
+[2024-12-13T07:01:18.694Z] Recognizing: so i
+[2024-12-13T07:01:19.519Z] Recognized: So I like.
+[2024-12-13T07:01:21.012Z] BOT - SPOKE2 - MSG - You can start speaking now.
+[2024-12-13T07:01:21.398Z] PLAYER - AUDIO STARTED - 4
+[2024-12-13T07:01:21.398Z] Bot - speechLoadingEnd
+[2024-12-13T07:01:21.398Z] Bot - startedSpeaking
+[2024-12-13T07:01:21.611Z] synthesis finished
+[2024-12-13T07:01:21.611Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"182CF42E39AE4AD99BC4A53ACFE11D53","privReason":10,"privAudioData":{},"privAudioDuration":25500000}}}
+[2024-12-13T07:01:22.661Z] Audio uploaded successfully
+[2024-12-13T07:01:24.009Z] Audio completed
+[2024-12-13T07:01:24.010Z] TURN : ****LISTENING****
+[2024-12-13T07:01:24.010Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-13T07:01:24.010Z] Bot - finishedSpeaking
+[2024-12-13T07:01:25.592Z] Recognizing: i like
+[2024-12-13T07:01:26.195Z] Recognizing: i like spending my
+[2024-12-13T07:01:26.597Z] Recognizing: i like spending my weekend
+[2024-12-13T07:01:26.898Z] Recognizing: i like spending my weekend with
+[2024-12-13T07:01:27.308Z] Recognizing: i like spending my weekend with friends
+[2024-12-13T07:01:27.790Z] Audio uploaded successfully
+[2024-12-13T07:01:29.102Z] Recognizing: i like spending my weekend with friends so
+[2024-12-13T07:01:29.297Z] Recognizing: i like spending my weekend with friends so going
+[2024-12-13T07:01:29.395Z] Recognizing: i like spending my weekend with friends so going out
+[2024-12-13T07:01:29.695Z] Recognizing: i like spending my weekend with friends so going out with
+[2024-12-13T07:01:29.998Z] Recognizing: i like spending my weekend with friends so going out with them
+[2024-12-13T07:01:30.098Z] Recognizing: i like spending my weekend with friends so going out with them and
+[2024-12-13T07:01:30.396Z] Recognizing: i like spending my weekend with friends so going out with them and you
+[2024-12-13T07:01:30.496Z] Recognizing: i like spending my weekend with friends so going out with them and you know
+[2024-12-13T07:01:31.408Z] Recognizing: i like spending my weekend with friends so going out with them and you know trying out
+[2024-12-13T07:01:31.957Z] Recognizing: i like spending my weekend with friends so going out with them and you know trying out new
+[2024-12-13T07:01:32.017Z] Recognizing: i like spending my weekend with friends so going out with them and you know trying out new places
+[2024-12-13T07:01:32.518Z] Recognizing: i like spending my weekend with friends so going out with them and you know trying out new places for
+[2024-12-13T07:01:32.752Z] Audio uploaded successfully
+[2024-12-13T07:01:35.100Z] Recognizing: i like spending my weekend with friends so going out with them and you know trying out new places for uh
+[2024-12-13T07:01:35.297Z] Recognizing: i like spending my weekend with friends so going out with them and you know trying out new places for uh different differe
+[2024-12-13T07:01:35.399Z] Recognizing: i like spending my weekend with friends so going out with them and you know trying out new places for uh different different foods
+[2024-12-13T07:01:35.600Z] Recognizing: i like spending my weekend with friends so going out with them and you know trying out new places for uh different different foods that's
+[2024-12-13T07:01:35.804Z] Recognizing: i like spending my weekend with friends so going out with them and you know trying out new places for uh different different foods that's how i
+[2024-12-13T07:01:36.205Z] Recognizing: i like spending my weekend with friends so going out with them and you know trying out new places for uh different different foods that's how i like
+[2024-12-13T07:01:36.503Z] Recognizing: i like spending my weekend with friends so going out with them and you know trying out new places for uh different different foods that's how i like to spend
+[2024-12-13T07:01:36.903Z] Recognizing: i like spending my weekend with friends so going out with them and you know trying out new places for uh different different foods that's how i like to spend my time
+[2024-12-13T07:01:38.079Z] Recognized: I like spending my weekend with friends, so going out with them and, you know, trying out new places for, uh, different, different foods. That's how I like to spend my time.
+[2024-12-13T07:01:38.105Z] Audio uploaded successfully
+[2024-12-13T07:01:39.904Z] TURN : ****SPEAKING****
+[2024-12-13T07:01:39.904Z] last_response_remaining_time15000
+[2024-12-13T07:01:39.904Z] BOT - SPOKE2 - MSG - All right!! your response is noted 
+[2024-12-13T07:01:39.905Z] api request sent: {"CandidateID":"1734072990206_07pwpnbgv","moduleID":"1234","sID":"1","section":"freeSpeech.1","question":"What is your favorite way to spend a weekend?","response":" I like spending my weekend with friends, so going out with them and, you know, trying out new places for, uh, different, different foods. That's how I like to spend my time.","question_type":"main_question","current_state":"freeSpeech.1.question.1","is_last":"false","turn":1,"test_form":"free_speech"}
+[2024-12-13T07:01:39.905Z] question Number : 1, stageIndexRef: 0 
+[2024-12-13T07:01:39.905Z] Api request count: 0
+[2024-12-13T07:01:40.656Z] PLAYER - AUDIO STARTED - 4
+[2024-12-13T07:01:40.656Z] Bot - speechLoadingEnd
+[2024-12-13T07:01:40.656Z] Bot - startedSpeaking
+[2024-12-13T07:01:40.843Z] synthesis finished
+[2024-12-13T07:01:40.844Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"227E6B45AF444ABE9279A7E8A6523FA4","privReason":10,"privAudioData":{},"privAudioDuration":41625000}}}
+[2024-12-13T07:01:42.749Z] Audio uploaded successfully
+[2024-12-13T07:01:44.859Z] Audio completed
+[2024-12-13T07:01:46.394Z] api response is : {"final_status":"failed","partial_speech":"Thank you for your input but can you please elaborate on your response?","output":"What is your favorite way to spend a weekend?","time_taken":5.804861307144165,"CandidateID":"1734072990206_07pwpnbgv","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"What is your favorite way to spend a weekend?","response":" I like spending my weekend with friends, so going out with them and, you know, trying out new places for, uh, different, different foods. That's how I like to spend my time.","question_type":"main_question","current_state":"freeSpeech.1.question.1","is_last":"false","turn":1,"test_form":"free_speech"}
+[2024-12-13T07:01:46.395Z] BOT - SPOKE2 - MSG - Thank you for your input but can you please elaborate on your response? What is your favorite way to spend a weekend?
+[2024-12-13T07:01:47.041Z] PLAYER - AUDIO STARTED - 4
+[2024-12-13T07:01:47.041Z] Bot - speechLoadingEnd
+[2024-12-13T07:01:47.041Z] Bot - startedSpeaking
+[2024-12-13T07:01:47.192Z] synthesis finished
+[2024-12-13T07:01:47.192Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"5005377E8C9140B2BE4420C2B18AD5F3","privReason":10,"privAudioData":{},"privAudioDuration":79250000}}}
+[2024-12-13T07:01:47.821Z] Audio uploaded successfully
+[2024-12-13T07:01:52.746Z] Audio uploaded successfully
+[2024-12-13T07:01:55.019Z] Audio completed
+[2024-12-13T07:01:55.019Z] TURN : ****LISTENING****
+[2024-12-13T07:01:55.019Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-13T07:01:55.020Z] Bot - finishedSpeaking
+[2024-12-13T07:01:57.841Z] Audio uploaded successfully
+[2024-12-13T07:01:58.087Z] No speech could be recognized.
+[2024-12-13T07:01:58.088Z] No speech could be recognized.
+[2024-12-13T07:02:00.021Z] TURN : ****SPEAKING****
+[2024-12-13T07:02:00.021Z] last_response_remaining_time26000
+[2024-12-13T07:02:00.021Z] api request sent: {"CandidateID":"1734072990206_07pwpnbgv","moduleID":"1234","sID":"1","section":"freeSpeech.1","question":"What is your favorite way to spend a weekend?","response":"","question_type":"main_question","current_state":"freeSpeech.1.question.1","is_last":"false","turn":2,"test_form":"free_speech"}
+[2024-12-13T07:02:00.021Z] question Number : 1, stageIndexRef: 0 
+[2024-12-13T07:02:00.022Z] Api request count: 0
+[2024-12-13T07:02:00.685Z] api response is : {"final_status":"failed","partial_speech":"It appears I missed your response. Could you please speak again? Allow me to restate the question.","output":"What is your favorite way to spend a weekend?","time_taken":0.00036072731018066406,"CandidateID":"1734072990206_07pwpnbgv","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"What is your favorite way to spend a weekend?","response":"","question_type":"main_question","current_state":"freeSpeech.1.question.1","is_last":"false","turn":2,"test_form":"free_speech","fail_message":"empty_response"}
+[2024-12-13T07:02:00.685Z] BOT - SPOKE2 - MSG - It appears I missed your response. Could you please speak again? Allow me to restate the question. What is your favorite way to spend a weekend?
+[2024-12-13T07:02:01.339Z] PLAYER - AUDIO STARTED - 4
+[2024-12-13T07:02:01.340Z] Bot - speechLoadingEnd
+[2024-12-13T07:02:01.340Z] Bot - startedSpeaking
+[2024-12-13T07:02:01.362Z] Recognizing: the
+[2024-12-13T07:02:01.363Z] ****USER BARGED IN****
+[2024-12-13T07:02:01.364Z] TURN : ****LISTENING****
+[2024-12-13T07:02:01.365Z] Bot - stopSpeaking
+[2024-12-13T07:02:01.366Z] System - {'prevTTSTime': 32.323461}
+[2024-12-13T07:02:01.367Z] System - {'currentTTSTime': 32.323461, "botSpeechTime": 32.317487, "currentDuration": 0}
+[2024-12-13T07:02:01.727Z] Recognizing: the valid
+[2024-12-13T07:02:02.069Z] Recognizing: the valid neeman
+[2024-12-13T07:02:02.661Z] Recognizing: the valid nimano
+[2024-12-13T07:02:03.183Z] Audio uploaded successfully
+[2024-12-13T07:02:03.361Z] Recognizing: the valid nimano so
+[2024-12-13T07:02:03.660Z] Recognizing: the valid nimano so i
+[2024-12-13T07:02:03.970Z] Recognizing: the valid nimano so i like spending
+[2024-12-13T07:02:04.363Z] Recognizing: the valid nimano so i like spending my
+[2024-12-13T07:02:04.570Z] Recognizing: the valid nimano so i like spending my weekend
+[2024-12-13T07:02:05.268Z] Recognizing: the valid nimano so i like spending my weekend with
+[2024-12-13T07:02:06.270Z] Recognizing: the valid nimano so i like spending my weekend with friends
+[2024-12-13T07:02:06.564Z] Recognizing: the valid nimano so i like spending my weekend with friends as i
+[2024-12-13T07:02:06.864Z] Recognizing: the valid nimano so i like spending my weekend with friends as i just said
+[2024-12-13T07:02:07.564Z] Recognizing: the valid nimano so i like spending my weekend with friends as i just said going out
+[2024-12-13T07:02:07.767Z] Recognizing: the valid nimano so i like spending my weekend with friends as i just said going out with
+[2024-12-13T07:02:07.874Z] Audio uploaded successfully
+[2024-12-13T07:02:08.167Z] Recognizing: the valid nimano so i like spending my weekend with friends as i just said going out with them
+[2024-12-13T07:02:08.465Z] Recognizing: the valid nimano so i like spending my weekend with friends as i just said going out with them trying
+[2024-12-13T07:02:08.868Z] Recognizing: the valid nimano so i like spending my weekend with friends as i just said going out with them trying out new
+[2024-12-13T07:02:09.474Z] Recognizing: the valid nimano so i like spending my weekend with friends as i just said going out with them trying out new cuisines
+[2024-12-13T07:02:10.306Z] Recognized: The Valid Neeman So I like spending my weekend with friends, as I just said, going out with them, trying out new cuisines, uh at.
+[2024-12-13T07:02:11.300Z] Recognizing: the local
+[2024-12-13T07:02:11.582Z] Recognizing: the local restaur
+[2024-12-13T07:02:11.784Z] Recognizing: the local restaurants that
+[2024-12-13T07:02:11.880Z] Recognizing: the local restaurants
+[2024-12-13T07:02:12.129Z] Recognizing: the local restaurants that's how
+[2024-12-13T07:02:12.191Z] Recognizing: the local restaurants that's how i
+[2024-12-13T07:02:12.587Z] Recognizing: the local restaurants that's how i like to
+[2024-12-13T07:02:12.783Z] Recognizing: the local restaurants that's how i like to spend my
+[2024-12-13T07:02:12.863Z] Audio uploaded successfully
+[2024-12-13T07:02:13.085Z] Recognizing: the local restaurants that's how i like to spend my time
+[2024-12-13T07:02:14.437Z] Recognized: The local restaurants, that's how I like to spend my time.
+[2024-12-13T07:02:16.087Z] TURN : ****SPEAKING****
+[2024-12-13T07:02:16.087Z] last_response_remaining_time12000
+[2024-12-13T07:02:16.087Z] BOT - SPOKE2 - MSG - Okay, Thank you for reply. 
+[2024-12-13T07:02:16.087Z] api request sent: {"CandidateID":"1734072990206_07pwpnbgv","moduleID":"1234","sID":"1","section":"freeSpeech.1","question":"What is your favorite way to spend a weekend?","response":" The Valid Neeman So I like spending my weekend with friends, as I just said, going out with them, trying out new cuisines, uh at. The local restaurants, that's how I like to spend my time.","question_type":"main_question","current_state":"freeSpeech.1.question.1","is_last":"false","turn":2,"test_form":"free_speech"}
+[2024-12-13T07:02:16.087Z] question Number : 1, stageIndexRef: 0 
+[2024-12-13T07:02:16.087Z] Api request count: 0
+[2024-12-13T07:02:17.815Z] PLAYER - AUDIO STARTED - 4
+[2024-12-13T07:02:17.815Z] Bot - speechLoadingEnd
+[2024-12-13T07:02:17.815Z] Bot - startedSpeaking
+[2024-12-13T07:02:17.861Z] Audio uploaded successfully
+[2024-12-13T07:02:17.939Z] synthesis finished
+[2024-12-13T07:02:17.940Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"ABFD7A96BB78443BA6119EE318B0011C","privReason":10,"privAudioData":{},"privAudioDuration":28750000}}}
+[2024-12-13T07:02:20.679Z] Audio completed
+[2024-12-13T07:02:22.858Z] Audio uploaded successfully
+[2024-12-13T07:02:27.884Z] Audio uploaded successfully
+[2024-12-13T07:02:33.208Z] Audio uploaded successfully
+[2024-12-13T07:02:34.513Z] No speech could be recognized.
+[2024-12-13T07:02:34.515Z] No speech could be recognized.
+[2024-12-13T07:02:37.871Z] Audio uploaded successfully
+[2024-12-13T07:02:42.106Z] api response is : {"final_status":"failed","partial_speech":"Thank you for your input but can you please elaborate on your response?","output":"What is your favorite way to spend a weekend?","time_taken":25.37034296989441,"CandidateID":"1734072990206_07pwpnbgv","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"What is your favorite way to spend a weekend?","response":" The Valid Neeman So I like spending my weekend with friends, as I just said, going out with them, trying out new cuisines, uh at. The local restaurants, that's how I like to spend my time.","question_type":"main_question","current_state":"freeSpeech.1.question.1","is_last":"false","turn":2,"test_form":"free_speech"}
+[2024-12-13T07:02:42.106Z] BOT - SPOKE2 - MSG - Thank you for your input but can you please elaborate on your response? What is your favorite way to spend a weekend?
+[2024-12-13T07:02:42.480Z] PLAYER - AUDIO STARTED - 4
+[2024-12-13T07:02:42.481Z] Bot - speechLoadingEnd
+[2024-12-13T07:02:42.482Z] Bot - startedSpeaking
+[2024-12-13T07:02:42.867Z] Audio uploaded successfully
+[2024-12-13T07:02:42.944Z] synthesis finished
+[2024-12-13T07:02:42.944Z] Bot - speechSynthesis - {"audioToSpeak": {"result":{"privResultId":"B619413BDE2E409A813C986C97272BA4","privReason":10,"privAudioData":{},"privAudioDuration":79250000}}}
+[2024-12-13T07:02:48.065Z] Audio uploaded successfully
+[2024-12-13T07:02:49.639Z] No speech could be recognized.
+[2024-12-13T07:02:49.641Z] No speech could be recognized.
+[2024-12-13T07:02:50.429Z] Audio completed
+[2024-12-13T07:02:50.429Z] TURN : ****LISTENING****
+[2024-12-13T07:02:50.430Z] PLAYER - AUDIO COMPLETE - 2
+[2024-12-13T07:02:50.432Z] Bot - finishedSpeaking
+[2024-12-13T07:02:51.281Z] Recognizing: women's
+[2024-12-13T07:02:51.480Z] Recognizing: women's protest
+[2024-12-13T07:02:51.784Z] Recognizing: women's contestants are
+[2024-12-13T07:02:52.104Z] Recognizing: women's contestants are back
+[2024-12-13T07:02:52.690Z] Recognizing: women's contestants are back in
+[2024-12-13T07:02:52.988Z] Audio uploaded successfully
+[2024-12-13T07:02:53.082Z] Recognizing: women's contestants are back in fattah
+[2024-12-13T07:02:53.383Z] Recognizing: women's contestants are back in fattah pepura
+[2024-12-13T07:02:55.264Z] Recognized: Women's contestants are back in Fuddruckers.
+[2024-12-13T07:02:56.385Z] TURN : ****SPEAKING****
+[2024-12-13T07:02:56.386Z] last_response_remaining_time25000
+[2024-12-13T07:02:56.386Z] api request sent: {"CandidateID":"1734072990206_07pwpnbgv","moduleID":"1234","sID":"1","section":"freeSpeech.1","question":"What is your favorite way to spend a weekend?","response":" Women's contestants are back in Fuddruckers.","question_type":"main_question","current_state":"freeSpeech.1.question.1","is_last":"false","turn":3,"test_form":"free_speech"}
+[2024-12-13T07:02:56.387Z] question Number : 1, stageIndexRef: 0 
+[2024-12-13T07:02:56.387Z] Api request count: 0
+[2024-12-13T07:02:57.959Z] Audio uploaded successfully
+[2024-12-13T07:02:59.884Z] Recognizing: raj
+[2024-12-13T07:02:59.884Z] ****USER BARGED IN****
+[2024-12-13T07:02:59.884Z] TURN : ****LISTENING****
+[2024-12-13T07:02:59.885Z] Bot - stopSpeaking
+[2024-12-13T07:02:59.885Z] System - {'prevTTSTime': 10.877333}
+[2024-12-13T07:02:59.886Z] System - {'currentTTSTime': 10.877333, "botSpeechTime": null, "currentDuration": 0}
+[2024-12-13T07:03:00.284Z] Recognizing: raju
+[2024-12-13T07:03:00.883Z] Recognizing: rajput jadhav
+[2024-12-13T07:03:02.690Z] Recognized: Raju.
+[2024-12-13T07:03:02.940Z] Audio uploaded successfully
+[2024-12-13T07:03:03.496Z] Recognizing: visual scenario in
+[2024-12-13T07:03:03.999Z] Recognizing: visual scenario in chemical
+[2024-12-13T07:03:04.102Z] Recognizing: visual scenario in chemical response
+[2024-12-13T07:03:04.397Z] Recognizing: visual scenario in chemical response in
+[2024-12-13T07:03:04.699Z] Recognizing: visual scenario in chemical response in araya
+[2024-12-13T07:03:04.904Z] api response is : {"final_status":"success","partial_speech":"Okay, let us go on to another question.","output":null,"time_taken":7.865533113479614,"CandidateID":"1734072990206_07pwpnbgv","moduleID":"1234","sID":1,"section":"freeSpeech.1","question":"What is your favorite way to spend a weekend?","response":" Women's contestants are back in Fuddruckers.","question_type":"main_question","current_state":"freeSpeech.1.question.1","is_last":"false","turn":3,"test_form":"free_speech"}
+[2024-12-13T07:03:04.904Z] IGNORING API RESPONSE BECAUSE OF BARGEIN
+[2024-12-13T07:03:05.003Z] Recognizing: visual scenario in chemical response in aadhaar
+[2024-12-13T07:03:06.302Z] Recognizing: visual scenario in chemical response in aadhaar a
+[2024-12-13T07:03:06.616Z] Recognizing: visual scenario in chemical response in aadhaar a ah
+[2024-12-13T07:03:06.733Z] Recognizing: visual scenario in chemical response in aadhaar a ahmedabad
+[2024-12-13T07:03:07.317Z] Recognizing: visual scenario in chemical response in aadhaar a ahmedabad's
+[2024-12-13T07:03:07.991Z] Audio uploaded successfully
+[2024-12-13T07:03:08.208Z] Recognized: Visual scenario in chemical response in R Apple A, Ahmedabad.
+[2024-12-13T07:03:09.250Z] Recognizing: JERI
+[2024-12-13T07:03:09.411Z] Recognizing: JERIZ
+[2024-12-13T07:03:09.814Z] Recognizing: JERIZE
+[2024-12-13T07:03:09.904Z] Recognizing: jeri darshan bol
+[2024-12-13T07:03:10.006Z] Recognizing: JERIZE bolne
+[2024-12-13T07:03:10.406Z] Recognizing: jeri darshan bolne kilje
+[2024-12-13T07:03:11.411Z] Recognizing: jeri darshan bolne kilje finest
+[2024-12-13T07:03:11.803Z] Recognizing: jeri darshan bolne kilje final status
+[2024-12-13T07:03:12.006Z] Recognizing: jeri darshan bolne kilje final status failed
+[2024-12-13T07:03:12.806Z] Recognizing: jeri darshan bolne kilje final status failed budayagi
+[2024-12-13T07:03:13.295Z] Audio uploaded successfully
+[2024-12-13T07:03:13.336Z] Recognized: Jeri Darshan, Bolne Kilje Final status failed.
+[2024-12-13T07:03:14.379Z] Recognizing: the response
+[2024-12-13T07:03:14.672Z] Recognizing: the response is
+[2024-12-13T07:03:15.274Z] Recognizing: the response is invalid
+[2024-12-13T07:03:15.703Z] Recognized: The response is invalid.
+[2024-12-13T07:03:17.965Z] Audio uploaded successfully
+[2024-12-13T07:03:18.277Z] TURN : ****SPEAKING****
+[2024-12-13T07:03:18.277Z] last_response_remaining_time7000
+[2024-12-13T07:03:18.278Z] BOT - SPOKE2 - MSG - All right! Thank you for responding. 
+[2024-12-13T07:03:18.278Z] api request sent: {"CandidateID":"1734072990206_07pwpnbgv","moduleID":"1234","sID":"1","section":"freeSpeech.1","question":"What is your favorite way to spend a weekend?","response":" Women's contestants are back in Fuddruckers. Raju. Visual scenario in chemical response in R Apple A, Ahmedabad. Jeri Darshan, Bolne Kilje Final status failed. The response is invalid.","question_type":"main_question","current_state":"freeSpeech.1.question.1","is_last":"false","turn":3,"test_form":"free_speech"}
+[2024-12-13T07:03:18.278Z] question Number : 1, stageIndexRef: 0 
+[2024-12-13T07:03:18.278Z] Api request count: 0
+[2024-12-13T07:03:18.817Z] Recognizing: this is not
+[2024-12-13T07:03:18.817Z] ****USER BARGED IN****
+[2024-12-13T07:03:18.817Z] TURN : ****LISTENING****
+[2024-12-13T07:03:18.819Z] Bot - stopSpeaking
+[2024-12-13T07:03:18.819Z] System - {'prevTTSTime': 0}
+[2024-12-13T07:03:18.819Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-13T07:03:21.541Z] EXITING INTERVIEW
+[2024-12-13T07:03:21.541Z] Bot - stopSpeaking
+[2024-12-13T07:03:21.541Z] System - {'prevTTSTime': 0}
+[2024-12-13T07:03:21.541Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-13T07:03:21.542Z] Bot - stopSpeaking
+[2024-12-13T07:03:21.542Z] System - {'prevTTSTime': 0}
+[2024-12-13T07:03:21.542Z] System - {'currentTTSTime': 0, "botSpeechTime": 0, "currentDuration": 0}
+[2024-12-13T07:03:21.543Z] Asked to Stop Recording

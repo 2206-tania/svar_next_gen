@@ -18,14 +18,24 @@ export default function LS({ setSection, session_id }) {
   const [audioProgress, setAudioProgress] = useState(0);
   const maxTime = 10;
 
-
+  const nextButtonText = ()=>{
+    if (questionNo == 0){
+      return "Start Assessment";
+    }
+    if (questionArray[questionNo]["type"] == "ques" && questionNo>0 ){
+      return "Next";
+    }
+    else {
+      return "Submit"
+    }
+  }
 
   useEffect(() => {
     setFilled(100 - (timeLeft * 100) / maxTime)
   }, [timeLeft])
 
   const questionArray = [
-    { "type": "ques", "audioNo": 1, "heading": "You wil hear a brief story in this section. Each story will be spoken once. Once story telling is done your screen will automatically move to the next screen. You will have 30 seconds to summarize the story in your own words. You will be notified at the end of the 30 seconds. Click on NEXT button once you completely understand these instructions.", },
+    { "type": "ques", "audioNo": 0, "heading": "You wil hear a brief story in this section. Each story will be spoken once. Once story telling is done your screen will automatically move to the next screen. You will have 30 seconds to summarize the story in your own words. You will be notified at the end of the 30 seconds. Click on Start Assessment button once you completely understand these instructions.", },
     { "type": "ques", "audioNo": 1, "heading": "Please listen to the story carefully" },
     { "type": "ans", "heading": "Summarize the story in your own words" },
   ]
@@ -55,7 +65,7 @@ export default function LS({ setSection, session_id }) {
       stopRecording();
     }
     if (questionNo == questionArray.length - 1) {
-      setSection("FS_Main")
+      setSection("PostInterview")
     } else {
       setQuestionNo(questionNo + 1);
     }
@@ -190,9 +200,9 @@ export default function LS({ setSection, session_id }) {
     // <div className="h-full  flex flex-col bg-gray-100">
 
     <main className=" flex flex-grow   h-full flex-col justify-center items-center p-4">
-      <div className=" w-[100%] lg:w-[60%] h-full p-4 bg-white rounded-lg shadow-lg p-4 flex flex-col justify-between items-center">
+      <div className=" w-[100%] lg:w-[60%] h-full  bg-white rounded-lg shadow-lg p-4 flex flex-col justify-between items-center">
         <div className='w-full'>
-          <h2 className="text-2xl font-bold  text-left mb-1">Section C: Listen and Summarize</h2>
+          <h2 className="text-2xl font-bold  text-left mb-1">Section E: Listen and Summarize</h2>
           <hr className='mb-2 '></hr>
           <div className="space-y-6">
             <div className='text-left w-full' >
@@ -220,7 +230,7 @@ export default function LS({ setSection, session_id }) {
               >
                 <Play size={24} />
               </button>}
-              <audio ref={audioRef} src={"./LR/LR_" + questionArray[questionNo]["audioNo"] + ".mp3"} onPlaying={() => { setAudioProgress(100); }} />
+              <audio ref={audioRef} src={"./LS/LS_" + questionArray[questionNo]["audioNo"] + ".mp3"} onPlaying={() => { setAudioProgress(100); }} />
               <div key={questionNo} className="w-[60%] h-2 bg-gray-200 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-blue-500"
@@ -247,7 +257,7 @@ export default function LS({ setSection, session_id }) {
 
             </div>}
         </div>
-        <div className='h-[3%]' ></div>
+        {/* <div className='h-[3%]' ></div> */}
       </div>
       {/* <button className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4" onClick={updateQuestion}> */}
       <button
@@ -256,7 +266,8 @@ export default function LS({ setSection, session_id }) {
         onClick={updateQuestion}
         disabled={(isNextDisabled && questionArray[questionNo]["type"] == "ques" && questionNo > 0)}
       >
-        {questionNo == 0 ? "Start Assessment" : "Submit"}
+        {/* {questionNo == 0 ? "Start Assessment" : "Submit"} */}
+        {nextButtonText()}
       </button>
     </main>
   )
