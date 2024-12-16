@@ -18,6 +18,7 @@ const TopicsSelection = ({ selectedTopics, setSelectedTopics, topics }) => {
         scrollShadowProps={{
           isEnabled: true,
         }}
+        items={topics}
         // label="Topics"
         classNames={{base:"flex",trigger:"py-1",selectorIcon:"hidden" , listbox:"max-h-48", }}
         labelPlacement="outside-left"
@@ -27,7 +28,9 @@ const TopicsSelection = ({ selectedTopics, setSelectedTopics, topics }) => {
         onSelectionChange={(e) => { console.log("selected topics are: ", selectedTopics); if (Array.from(e).length > maxSelectionLimit) { return; } setSelectedTopics(e); }}
       >
         {topics.map((topic) => (
-          <SelectItem key={topic.sID} color='default' classNames={{}}  >{topic.question_text}</SelectItem>
+          // <SelectItem key={topic.sID} color='default' classNames={{}}  >{Array.from(selectedTopics).includes(String(topic.sID)) && "✅ "} {topic.question_text}</SelectItem>
+          <SelectItem key={topic.sID} color='default' classNames={{}}  > {topic.question_text}</SelectItem>
+
         ))}
       </Select>
 

@@ -18,7 +18,7 @@ import PostInterview from "./components/post_interview/page";
 
 
 export default function Home() {
-  const [section, setSection] = useState("Login");
+  const [section, setSection] = useState("");
   const [fs_part , set_fs_part] = useState("first_instructions");
   const [total_time, set_total_time] = useState(300);
   const mainTimerIntervalId = useRef();
@@ -33,8 +33,26 @@ export default function Home() {
     const remainingSeconds = seconds % 60;
     return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
 };
-  const session_id = useRef<string>(`${Date.now()}_${Math.random().toString(36).substr(2, 9)}`);
+  const session_id = useRef<string>();
 
+  useEffect(()=>{
+   if (sessionStorage.getItem("section") == null){
+    setSection("FS_Main");
+   }
+   else {
+    setSection(sessionStorage.getItem("section"));
+   }
+   if (sessionStorage.getItem("sessionID") == null){
+    session_id.current = `${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+   }
+   else {
+    session_id.current = sessionStorage.getItem("sessionID")
+   }
+  },[])
+
+  useEffect(()=>{
+    sessionStorage.setItem('section', (section));
+  },[section])
 
   useEffect(()=>{
     if (section == "QuesAnsConversational" && fs_part == "ConversationQuesAns"  && ((!mainTimerIntervalId.current) || mainTimerIntervalId.current == null) ){
