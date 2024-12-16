@@ -17,7 +17,7 @@ COPY . .
 # RUN npm run build
 
 # Expose the port the app runs on
-EXPOSE 2501
+EXPOSE 2601
 
 # Start the Next.js application
 CMD ["npm", "run","dev"]
