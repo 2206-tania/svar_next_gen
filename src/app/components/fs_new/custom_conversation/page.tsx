@@ -80,7 +80,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
 
     const configRef = useRef({
         "speaking_time": {
-            "main": 30000,
+            "main": 45000,
             "followup": 30000,
         },
         "thinking_time": {
@@ -102,7 +102,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         // const logBatch = [...allLogsArr.current];
         // allLogsArr.current = [];
         try {
-            const response = await fetch('http://192.168.48.218:2501/api/save_logs/', {
+            const response = await fetch('http://192.168.48.218:2601/api/save_logs/', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -380,7 +380,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         formData.append('moduleId', moduleId)
         try {
             isAudioAPI_Free.current = false;
-            const response = await fetch('http://192.168.48.218:2501/api/save_fs_audio', {
+            const response = await fetch('http://192.168.48.218:2601/api/save_fs_audio', {
                 mode: 'no-cors',
 
                 method: 'POST',
@@ -615,7 +615,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             isbargein_enabled.current = false;
 
             console.log("FIRST QUESTION"+ main_question_arr[questionNumberRef.current - 1]);
-            playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "Hello, my name is Emily, and I will be your examiner for this part of the test. Please make sure to follow the given instructions carefully throughout the test." + "Now, I will ask you the first question.");
+            playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "Hello, my name is Emily, and I will be your examiner for this part of the test. Please make sure to follow the given instructions carefully throughout the test. " + "Now, I will ask you the first question.");
             // playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "", true);
 
             is_first_quest_Ref.current = false;

@@ -88,7 +88,7 @@ export default function Component({ setSection, session_id }) {
     formData.append('moduleId', moduleId);
 
 
-    const response = await fetch('http://192.168.48.218:2501/api', {
+    const response = await fetch('http://192.168.48.218:2601/api', {
       mode: 'no-cors',
 
       method: 'POST',

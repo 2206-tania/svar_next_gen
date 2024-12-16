@@ -11,26 +11,23 @@ const TopicsSelection = ({ selectedTopics, setSelectedTopics, topics }) => {
 
     <div className="flex w-full flex-wrap flex-grow gap-4 ">
       <Select
-        size='lg'
+        size="md"
         className=""
         variant='faded'
         radius='sm'
         scrollShadowProps={{
           isEnabled: true,
         }}
-        items={topics}
-        // label="Topics"
-        classNames={{base:"flex",trigger:"py-1",selectorIcon:"hidden" , listbox:"max-h-48", }}
+        label="Select 2 topics"
+        classNames={{base:"flex",trigger:"py-1",selectorIcon:"hidden" , listbox:"max-h-48", label:"text-md font-semibold min-w-32" }}
         labelPlacement="outside-left"
         placeholder="Select 2 topics"
         selectedKeys={selectedTopics}
         selectionMode="multiple"
-        onSelectionChange={(e) => { console.log("selected topics are: ", selectedTopics); if (Array.from(e).length > maxSelectionLimit) { return; } setSelectedTopics(e); }}
+        onSelectionChange={(e) => { if (Array.from(e).length > maxSelectionLimit) { return; } setSelectedTopics(e); }}
       >
         {topics.map((topic) => (
-          // <SelectItem key={topic.sID} color='default' classNames={{}}  >{Array.from(selectedTopics).includes(String(topic.sID)) && "✅ "} {topic.question_text}</SelectItem>
-          <SelectItem key={topic.sID} color='default' classNames={{}}  > {topic.question_text}</SelectItem>
-
+          <SelectItem key={topic.sID} color='default' classNames={{selectedIcon:"bg-blue-500",}} textValue={topic.question_text}  > {topic.question_text}</SelectItem>
         ))}
       </Select>
 
@@ -115,7 +112,7 @@ export default function FS_Instructions({ section, set_fs_part, set_main_questio
 
           {section == "QuesAnsConversational" ?
             <>
-              <h3 className="text-md text-gray-700 font-semibold mb-2 mr-4"> Please select a topic</h3>
+              <h3 className="text-md text-gray-700 font-semibold mb-2 mr-4">Select a topic</h3>
               <select
                 value={selectedTopic}
                 onChange={(e) => setSelectedTopic(e.target.value)}
@@ -126,7 +123,7 @@ export default function FS_Instructions({ section, set_fs_part, set_main_questio
             </>
             :
             <>
-              <h3 className="text-md text-gray-700 font-semibold mb-2 mr-4 "> Please select 2 topics</h3>
+              {/* <h3 className="text-md text-gray-700 font-semibold mb-2 mr-4 "> Please select 2 topics</h3> */}
               <TopicsSelection selectedTopics={selectedTopics} setSelectedTopics={setSelectedTopics} topics={topics} />
             </>
           }
