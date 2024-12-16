@@ -19,7 +19,7 @@ const TopicsSelection = ({ selectedTopics, setSelectedTopics, topics }) => {
           isEnabled: true,
         }}
         label="Select 2 topics"
-        classNames={{base:"flex",trigger:"py-1",selectorIcon:"hidden" , listbox:"max-h-48", label:"text-md font-semibold min-w-32" }}
+        classNames={{base:"flex",trigger:"py-1",listboxWrapper:"", selectorIcon:"hidden" , listbox:"max-h-48", label:"text-md font-semibold min-w-32", value:"text-md font-normal text-slate-900 " }}
         labelPlacement="outside-left"
         placeholder="Select 2 topics"
         selectedKeys={selectedTopics}
@@ -27,7 +27,7 @@ const TopicsSelection = ({ selectedTopics, setSelectedTopics, topics }) => {
         onSelectionChange={(e) => { if (Array.from(e).length > maxSelectionLimit) { return; } setSelectedTopics(e); }}
       >
         {topics.map((topic) => (
-          <SelectItem key={topic.sID} color='default' classNames={{selectedIcon:"bg-blue-500",}} textValue={topic.question_text}  > {topic.question_text}</SelectItem>
+          <SelectItem key={topic.sID} color='default' classNames={{selectedIcon:"bg-blue-500", base:"gray-200 my-0.5 py-0 cursor-pointer"}} textValue={topic.question_text}  >{Array.from(selectedTopics).includes(String(topic.sID)) && "✅ "} {topic.question_text}</SelectItem>
         ))}
       </Select>
 

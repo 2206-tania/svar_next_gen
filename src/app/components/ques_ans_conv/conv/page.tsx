@@ -714,7 +714,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             let retries_count = 0;
             while (retries_count < max_retries_limit["conversational_response"]) {
                 try {
-                    responseTemp = await fetch('http://192.168.48.218:2502/run_pipeline/', {
+                    responseTemp = await fetch('http://192.168.48.218:2602/run_pipeline/', {
                         method: 'POST',
                         body: JSON.stringify(inputData),
                         headers: {

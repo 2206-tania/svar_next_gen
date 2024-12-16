@@ -14,6 +14,7 @@ import QuesAnsConversational from "./components/ques_ans_conv/page";
 import Login from "./components/login/page";
 import SystemRequirements from "./components/sysReq/page";
 import PostInterview from "./components/post_interview/page";
+import MasterPage from "./components/master_page/page";
 
 
 
@@ -37,7 +38,7 @@ export default function Home() {
 
   useEffect(()=>{
    if (sessionStorage.getItem("section") == null){
-    setSection("Login");
+    setSection("MasterPage");
    }
    else {
     setSection(sessionStorage.getItem("section"));
@@ -86,6 +87,7 @@ export default function Home() {
 
           {section == "QuesAnsConversational" && <QuesAnsConversational session_id={session_id} setSection={setSection} fs_part={fs_part} set_fs_part={set_fs_part} total_time={total_time} />}
           {section == "PostInterview" && <PostInterview /> }
+          {section == "MasterPage" && <MasterPage setSection={setSection} />}
         </div>
       </div>
     </>
