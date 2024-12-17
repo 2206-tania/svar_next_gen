@@ -9,7 +9,7 @@ const TopicsSelection = ({ selectedTopics, setSelectedTopics, topics }) => {
 
   return (
 
-    <div className="flex w-full flex-wrap flex-grow gap-4 ">
+    <div className="flex w-full flex-wrap flex-grow gap-4  ">
       <Select
         size="md"
         className=""
@@ -19,7 +19,7 @@ const TopicsSelection = ({ selectedTopics, setSelectedTopics, topics }) => {
           isEnabled: true,
         }}
         label="Select 2 topics"
-        classNames={{base:"flex",trigger:"py-1",listboxWrapper:"", selectorIcon:"hidden" , listbox:"max-h-48", label:"text-md font-semibold min-w-32", value:"text-md font-normal text-slate-900 " }}
+        classNames={{base:"max-w-96 ",trigger:"",listboxWrapper:"", selectorIcon:"" , listbox:"", label:"text-md font-semibold min-w-32 my-auto", value:"text-md font-normal text-slate-900 overflow-x-auto" }}
         labelPlacement="outside-left"
         placeholder="Select 2 topics"
         selectedKeys={selectedTopics}
@@ -27,7 +27,7 @@ const TopicsSelection = ({ selectedTopics, setSelectedTopics, topics }) => {
         onSelectionChange={(e) => { if (Array.from(e).length > maxSelectionLimit) { return; } setSelectedTopics(e); }}
       >
         {topics.map((topic) => (
-          <SelectItem key={topic.sID} color='default' classNames={{selectedIcon:"bg-blue-500", base:"gray-200 my-0.5 py-0 cursor-pointer"}} textValue={topic.question_text}  >{Array.from(selectedTopics).includes(String(topic.sID)) && "✅ "} {topic.question_text}</SelectItem>
+          <SelectItem key={topic.sID} color='default' classNames={{selectedIcon:"bg-blue-500", base:"gray-200 my-0.5 py-0 cursor-pointer"}} textValue={topic.question_text}  > {topic.question_text}</SelectItem>
         ))}
       </Select>
 
@@ -58,20 +58,6 @@ export default function FS_Instructions({ section, set_fs_part, set_main_questio
     }
   }, [selectedTopic])
 
-  // useEffect(() => {
-
-  //   if (selectedTopic == 0) {
-  //     const len = topics.length;
-
-  //     const randomIndex = Math.floor(Math.random() * (len - 1) + 1);
-  //     set_main_question_arr([{ "question_text": topics[1]["question_text"], "sID": topics[1]["sID"] },{ "question_text": topics[2]["question_text"], "sID": topics[2]["sID"] }]);
-  //     console.log([{ "question_text": topics[randomIndex]["question_text"], "sID": topics[randomIndex]["sID"] }])
-  //   }
-  //   else {
-  //     set_main_question_arr([{ "question_text": topics[selectedTopic]["question_text"], "sID": topics[selectedTopic]["sID"] }, { "question_text": topics[selectedTopic]["question_text"], "sID": topics[selectedTopic]["sID"] }]);
-  //     console.log([{ "question_text": topics[selectedTopic]["question_text"], "sID": topics[selectedTopic]["sID"] }])
-  //   }
-  // }, [selectedTopic])
 
   useEffect(() => {
     if (section == "FS_Main") {

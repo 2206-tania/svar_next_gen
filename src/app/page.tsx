@@ -38,7 +38,7 @@ export default function Home() {
 
   useEffect(() => {
     if (sessionStorage.getItem("section") == null) {
-      setSection("Login");
+      setSection("FS_Main");
     }
     else {
       setSection(sessionStorage.getItem("section"));
