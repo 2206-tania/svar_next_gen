@@ -7,7 +7,6 @@ import Speaking_Circle from "../../fs_new/speaking_circle/page";
 import { ToastContainer } from "react-toastify";
 // import {toast} from "react-toastify"
 import 'react-toastify/dist/ReactToastify.css';
-import { exit } from "process";
 
 const ContextInfo = ({ context }: { context: string }) => {
     return (

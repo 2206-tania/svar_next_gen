@@ -15,59 +15,69 @@ import Login from "./components/login/page";
 import SystemRequirements from "./components/sysReq/page";
 import PostInterview from "./components/post_interview/page";
 import MasterPage from "./components/master_page/page";
+import {Snippet} from "@nextui-org/snippet";
 
 
 
 export default function Home() {
   const [section, setSection] = useState("");
-  const [fs_part , set_fs_part] = useState("first_instructions");
+  const [fs_part, set_fs_part] = useState("first_instructions");
   const [total_time, set_total_time] = useState(300);
   const mainTimerIntervalId = useRef();
   const formatTime = (seconds: number) => {
-    if (section != "QuesAnsConversational" || fs_part != "ConversationQuesAns"){
+    if (section != "QuesAnsConversational" || fs_part != "ConversationQuesAns") {
       return ""
     }
-    if (seconds < 0){
+    if (seconds < 0) {
       seconds = 0;
     }
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = seconds % 60;
     return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
-};
+  };
   const session_id = useRef<string>();
 
-  useEffect(()=>{
-   if (sessionStorage.getItem("section") == null){
-    setSection("MasterPage");
-   }
-   else {
-    setSection(sessionStorage.getItem("section"));
-   }
-   if (sessionStorage.getItem("sessionID") == null){
-    session_id.current = `${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
-   }
-   else {
-    session_id.current = sessionStorage.getItem("sessionID")
-   }
-  },[])
+  useEffect(() => {
+    if (sessionStorage.getItem("section") == null) {
+      setSection("Login");
+    }
+    else {
+      setSection(sessionStorage.getItem("section"));
+    }
+    if (sessionStorage.getItem("sessionID") == null) {
+      session_id.current = `${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+    }
+    else {
+      session_id.current = sessionStorage.getItem("sessionID")
+    }
+  }, [])
 
-  useEffect(()=>{
+  useEffect(() => {
     sessionStorage.setItem('section', (section));
-  },[section])
+  }, [section])
 
-  useEffect(()=>{
-    if (section == "QuesAnsConversational" && fs_part == "ConversationQuesAns"  && ((!mainTimerIntervalId.current) || mainTimerIntervalId.current == null) ){
-      console.log("section is : ", section, " part is : ",fs_part , " intervalId is: ", mainTimerIntervalId.current)
-      mainTimerIntervalId.current  = setInterval( ()=>{ if(total_time <=0){ clearInterval(mainTimerIntervalId.current); }else {set_total_time((time)=>(time-1)); } },1000 )
+  useEffect(() => {
+    if (section == "QuesAnsConversational" && fs_part == "ConversationQuesAns" && ((!mainTimerIntervalId.current) || mainTimerIntervalId.current == null)) {
+      console.log("section is : ", section, " part is : ", fs_part, " intervalId is: ", mainTimerIntervalId.current)
+      mainTimerIntervalId.current = setInterval(() => { if (total_time <= 0) { clearInterval(mainTimerIntervalId.current); } else { set_total_time((time) => (time - 1)); } }, 1000)
     }
   }, [section, fs_part])
 
   return (
 
     <>
-      <div className="box-border text-xl font-bold h-[7%]  p-2 border-black flex justify-between items-center">
+      <div className="box-border text-xl font-bold h-[7%]  p-1 border-black flex justify-between items-center">
         <img src="/SHL-LOGO-1.png" alt="SHL" className="h-6" />
-        <span className="text-gray-700">{formatTime(total_time)}</span>
+        <div className="h-full  items-center justify-center">
+          <Snippet symbol="" size="sm" variant="bordered" tooltipProps={{
+            color: "foreground",
+            content: "",
+            disableAnimation: true,
+            placement: "right",
+            closeDelay: 0,
+          }} classNames={{base:"mr-2 flex flex-row p-0 ", copyButton:""}} >{session_id.current}</Snippet>
+          <span className="text-gray-700">{formatTime(total_time)}</span>
+        </div>
       </div>
       <div className=" w-full h-[93%] bg-gray-100  ">
         <div className="h-full w-full">
@@ -75,10 +85,10 @@ export default function Home() {
           {section == "SystemRequirements" && <SystemRequirements setSection={setSection} />}
           {/* Realtimer */}
           {/* {section == "FS" && <Fs section={section} setSection={setSection} />} */}
-          {section == "RS" && <RS  setSection={setSection} session_id={session_id} />}
-          {section == "LR" && <LR  setSection={setSection} session_id={session_id} />}
+          {section == "RS" && <RS setSection={setSection} session_id={session_id} />}
+          {section == "LR" && <LR setSection={setSection} session_id={session_id} />}
           {/* {section == "RR" && <NewRetell />} */}
-          {section == 'LS' && <LS  setSection={setSection} session_id={session_id} />}
+          {section == 'LS' && <LS setSection={setSection} session_id={session_id} />}
           {/* {section == "FS_New" && <FS_New section={section} setSection={setSection} session_id ={session_id} /> } */}
           {/* Retell */}
           {/* {section == "FS_Conversation" && <FS_Conversation  section={section} setSection={setSection}  /> } */}
@@ -86,7 +96,7 @@ export default function Home() {
           {section == "FS_Main" && <FS_Main session_id={session_id} setSection={setSection} />}
 
           {section == "QuesAnsConversational" && <QuesAnsConversational session_id={session_id} setSection={setSection} fs_part={fs_part} set_fs_part={set_fs_part} total_time={total_time} />}
-          {section == "PostInterview" && <PostInterview /> }
+          {section == "PostInterview" && <PostInterview />}
           {section == "MasterPage" && <MasterPage setSection={setSection} />}
         </div>
       </div>
