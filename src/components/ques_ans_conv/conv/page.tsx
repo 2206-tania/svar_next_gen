@@ -92,7 +92,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     const configRef = useRef({
         "speaking_time": 30000,
-        "thinking_time": 5000,
+        "thinking_time": 45000,
         "silence_threshold": 1000,
         "no_speech_threshold": 5000,
         "bargein_threshold": 5000,
@@ -243,7 +243,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
                 const thinking_timer = configRef.current['thinking_time'];
                 if (isInstructionsTurn.current == true) {
-                    console.log("speak now audio ended, now going to turn listening");
+                    
                     isInstructionsTurn.current = true;
                     turnChange_to_listening();
                 }
@@ -634,7 +634,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             isbargein_enabled.current = false;
 
             consoleLog("FIRST QUESTION");
-            playAudio("You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.","", true );
+            playAudio("You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.", "", true);
             // playAudio("Assessment has been started")
             is_first_quest_Ref.current = false;
         }
@@ -971,7 +971,18 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     return (
         <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
-            <div className=" w-[100%] lg:w-[60%] h-full bg-white rounded-lg shadow-lg p-4 flex flex-col justify-between items-center">
+            <div className=" w-[100%] lg:w-[60%] h-full bg-white rounded-lg shadow-lg p-4 flex flex-col justify-between items-center relative">
+                {/* Info Icon */}
+                <div className="absolute top-2 right-2 group">
+                    <div className="flex items-center justify-center w-8 h-8 bg-gray-200 rounded-full cursor-pointer hover:bg-gray-300">
+                        <span className="text-gray-700 text-lg font-bold">i</span>
+                    </div>
+                    {/* Info Tooltip Box */}
+                    <div className="absolute top-10 right-0 w-64 p-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg">
+                        This is additional information about the interview process or instructions.
+                    </div>
+                </div>
+
 
                 <div className="text-2xl font-bold mb-4 h-[5%]  ">
                     {formatTime(timeLeft)}
