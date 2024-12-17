@@ -84,7 +84,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             "followup": 30000,
         },
         "thinking_time": {
-            "main": 5000,
+            "main": 45000,
             "followup": 0,
         },
         "silence_threshold": {
@@ -615,7 +615,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             isbargein_enabled.current = false;
 
             console.log("FIRST QUESTION"+ main_question_arr[questionNumberRef.current - 1]);
-            playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "Hello, my name is Emily, and I will be your examiner for this part of the test. Please make sure to follow the given instructions carefully throughout the test. " + "Now, I will ask you the first question.");
+            playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] + " Your thinking time starts now. ", "Hello, my name is Emily, and I will be your examiner for this part of the test. Please make sure to follow the given instructions carefully throughout the test. " + "Now, I will ask you the first question.");
             // playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "", true);
 
             is_first_quest_Ref.current = false;
@@ -763,10 +763,10 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
                 else if (response["is_last"] == "true") {
                     questionNumberRef.current += 1;
                     if (partial_response != "") {
-                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], partial_response, true)
+                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] +" Your thinking time starts now. ", partial_response, true)
                     }
                     else {
-                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "Let's move on the next question.", true);
+                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] +" Your thinking time starts now. ", "Let's move on the next question.", true);
                     }
                     stageIndexRef.current = 0;
                 }

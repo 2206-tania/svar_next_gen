@@ -112,7 +112,7 @@ export default function FS_Instructions({ section, set_fs_part, set_main_questio
 
           {section == "QuesAnsConversational" ?
             <>
-              <h3 className="text-md text-gray-700 font-semibold mb-2 mr-4">Select a topic</h3>
+              <h3 className="text-md text-gray-700 font-semibold mb-2 mr-4">Select a role</h3>
               <select
                 value={selectedTopic}
                 onChange={(e) => setSelectedTopic(e.target.value)}

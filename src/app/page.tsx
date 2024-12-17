@@ -1,21 +1,20 @@
 'use client'
 import { useEffect, useRef, useState } from "react";
 // import Fs from "./components/fs/page";
-import RS from "./components/rs/page";
-import LR from "./components/lr/page";
+import RS from "../components/rs/page";
+import LR from "../components/lr/page";
 // import RetellComponent from "./components/retell_ai/page";
 // import NewRetell from "./components/temp_retell_ai/page";
 // import FS_New from "./components/fs_new/page";
-import LS from "./components/ls/page";
+import LS from "../components/ls/page";
 // import FS_Conversation from "./components/fs_new/conversation/page";
-// import Custom_Conversation from "./components/fs_new/custom_conversation/page";
-import FS_Main from "./components/fs_total/page";
-import QuesAnsConversational from "./components/ques_ans_conv/page";
-import Login from "./components/login/page";
-import SystemRequirements from "./components/sysReq/page";
-import PostInterview from "./components/post_interview/page";
+import FS_Main from "../components/fs_total/page";
+import QuesAnsConversational from "../components/ques_ans_conv/page";
+import Login from "../components/login/page";
+import SystemRequirements from "../components/sysReq/page";
+import PostInterview from "../components/post_interview/page";
+import { Snippet } from "@nextui-org/react";
 import MasterPage from "./components/master_page/page";
-import {Snippet} from "@nextui-org/snippet";
 
 
 
