@@ -230,7 +230,7 @@ export default function LS({ setSection, session_id }) {
               >
                 <Play size={24} />
               </button>}
-              <audio ref={audioRef} src={"./LS/LS_" + questionArray[questionNo]["audioNo"] + ".mp3"} onPlaying={() => { setAudioProgress(100); }} />
+              <audio ref={audioRef} src={"/t1/LS/LS_" + questionArray[questionNo]["audioNo"] + ".mp3"} onPlaying={() => { setAudioProgress(100); }} />
               <div key={questionNo} className="w-[60%] h-2 bg-gray-200 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-blue-500"

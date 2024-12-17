@@ -66,7 +66,7 @@ export default function Home() {
 
     <>
       <div className="box-border text-xl font-bold h-[7%]  p-1 border-black flex justify-between items-center">
-        <img src="/SHL-LOGO-1.png" alt="SHL" className="h-6" />
+        <img src="/t1/SHL-LOGO-1.png" alt="SHL" className="h-6" />
 
         <div className="h-full flex flex-row items-center ">
           <Snippet symbol="" size="sm" variant="bordered" tooltipProps={{

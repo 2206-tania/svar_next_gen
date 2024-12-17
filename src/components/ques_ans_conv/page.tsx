@@ -15,7 +15,7 @@ export default function QuesAnsConversational({ session_id, setSection, fs_part,
         const first_part_instructions = "In this section, you will be given a context description with a role to act. You will engage in a conversation with another character described in the context. Your task is to drive the conversation by asking relevant questions based on the details provided in the context description that will guide you on what information to seek."
         // const first_part_instructions = `In this section, you will be provided with topics to speak about. For each topic, you will be provided with 3 cue questions to help you speak about the topic. Please note that these are just suggestions and you don't neccessarily need to answer these 3 suggested cue questions. You will have 30 seconds to think about the topic and 1 minute to speak about it. Please speak about the topic in as much detail and depth as you can for at least 45 seconds. You may take notes during preparation in order to structure your thoughts.`;
 
-        return <Instructions instructions={first_part_instructions} audioPath="./CR/CR_0.mp3" sectionString={sectionString} next_part="FS_Instructions" set_next_part={set_fs_part} />
+        return <Instructions instructions={first_part_instructions} audioPath="/t1/CR/CR_0.mp3" sectionString={sectionString} next_part="FS_Instructions" set_next_part={set_fs_part} />
     }
     if (fs_part == "FS_Instructions") {
         // const fsInstructions = `In this section, you will be provided with topics to speak about. For each topic, you will be provided with 3 cue questions to help you speak about the topic. Please note that these are just suggestions and you don't neccessarily need to answer these 3 suggested cue questions. You will have 30 seconds to think about the topic and 1 minute to speak about it. Please speak about the topic in as much detail and depth as you can for at least 45 seconds. You may take notes during preparation in order to structure your thoughts. Begin speaking on the topic when you see the message SPEAK NOW on the screen.`;
@@ -43,7 +43,7 @@ You can end the assessment by clicking the "Exit Conversation" button or by maki
         //     { 'value': 2, "Text": "Recent Meal", "sID": 2, "question_text": "Describe a memorable meal you had recently?" },
         //     { 'value': 3, "Text": "Favourite Season", "sID": 5, "question_text": "What is your favorite season?" },
         // ]
-        return <FS_Instructions section="QuesAnsConversational" instructions={fsInstructions} set_fs_part={set_fs_part} set_main_question_arr={set_main_question_arr} next_part="ConversationQuesAns" topics={topics} sectionString={sectionString} audioPath="./CR/CR_1.mp3" />
+        return <FS_Instructions section="QuesAnsConversational" instructions={fsInstructions} set_fs_part={set_fs_part} set_main_question_arr={set_main_question_arr} next_part="ConversationQuesAns" topics={topics} sectionString={sectionString} audioPath="/t1/CR/CR_1.mp3" />
     }
     else if (fs_part == "ConversationQuesAns") {
         return <ConversationQuesAns session_id={session_id} main_question_arr={main_question_arr} setSection={setSection} total_time={total_time} />

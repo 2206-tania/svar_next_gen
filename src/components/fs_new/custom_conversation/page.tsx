@@ -55,9 +55,9 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
     const { isOpen, onOpenChange } = useDisclosure();
 
     const flowArr = useRef([
-        { "question_type": "main", "question": "First free speech question", "audio_path": "./FS/fs_Q1_main.mp3" },
-        { "question_type": "followup", "question": "follow up 1 for question 1", "audio_path": "./FS/fs_Q1_F1.mp3" },
-        { "question_type": "followup", "question": "follow up 2 for question 1", "audio_path": "./FS/fs_Q1_F2.mp3" },
+        { "question_type": "main", "question": "First free speech question", "audio_path": "/t1/FS/fs_Q1_main.mp3" },
+        { "question_type": "followup", "question": "follow up 1 for question 1", "audio_path": "/t1/FS/fs_Q1_F1.mp3" },
+        { "question_type": "followup", "question": "follow up 2 for question 1", "audio_path": "/t1/FS/fs_Q1_F2.mp3" },
     ]);
 
     const last_request = useRef(null);

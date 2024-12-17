@@ -203,7 +203,7 @@ export default function Component({ setSection, session_id }) {
             >
               <Play size={24} />
             </button>}
-            <audio ref={audioRef} src="./RS/RS_0.mp3" onPlaying={() => { setAudioProgress(100); }} />
+            <audio ref={audioRef} src="/t1/RS/RS_0.mp3" onPlaying={() => { setAudioProgress(100); }} />
 
             <div className="w-[60%] h-2 bg-gray-200 rounded-full overflow-hidden">
               <div

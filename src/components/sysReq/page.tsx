@@ -17,7 +17,7 @@ export default function SystemRequirements({ setSection }) {
         navigator.mediaDevices.getUserMedia({ audio: true }).then(() => { setMicPermission(true); })
     }
     // const handleAudioTest = () => {
-    //     const audio = new Audio('./LR/LR_1.mp3'); // Specify the path to your audio file
+    //     const audio = new Audio('/t1/LR/LR_1.mp3'); // Specify the path to your audio file
     //     audio.play().then(() => { setIsAudioTestDone(true) }).catch(error => {
     //         console.error("Error playing audio:", error);
     //     })
@@ -122,7 +122,7 @@ export default function SystemRequirements({ setSection }) {
                             <button className="bg-blue-500 text-white font-semibold py-0.5 px-2 ml-2 rounded-lg" onClick={handleAudioTest}>
                                 Test Audio
                             </button>
-                            <audio id="audioPlayer" src="./LR/LR_1.mp3" hidden></audio>
+                            <audio id="audioPlayer" src="/t1/LR/LR_1.mp3" hidden></audio>
 
                         </div>
                         <div className="flex items-center" >
