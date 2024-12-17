@@ -67,15 +67,16 @@ export default function Home() {
     <>
       <div className="box-border text-xl font-bold h-[7%]  p-1 border-black flex justify-between items-center">
         <img src="/SHL-LOGO-1.png" alt="SHL" className="h-6" />
-        <div className="h-full  items-center justify-center">
+
+        <div className="h-full flex flex-row items-center ">
           <Snippet symbol="" size="sm" variant="bordered" tooltipProps={{
             color: "foreground",
             content: "",
             disableAnimation: true,
-            placement: "right",
+            // placement: "right",
             closeDelay: 0,
           }} classNames={{base:"mr-2 flex flex-row p-0 ", copyButton:""}} >{session_id.current}</Snippet>
-          <span className="text-gray-700">{formatTime(total_time)}</span>
+          <div className="text-gray-700">{formatTime(total_time)}</div>
         </div>
       </div>
       <div className=" w-full h-[93%] bg-gray-100  ">
