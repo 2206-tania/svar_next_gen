@@ -102,7 +102,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         // const logBatch = [...allLogsArr.current];
         // allLogsArr.current = [];
         try {
-            const response = await fetch('/api/save_logs/', {
+            const response = await fetch('/api/svar-next-gen/save_logs/', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -380,7 +380,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         formData.append('moduleId', moduleId)
         try {
             isAudioAPI_Free.current = false;
-            const response = await fetch('/api/save_fs_audio', {
+            const response = await fetch('/api/svar-next-gen/save_fs_audio', {
                 mode: 'no-cors',
 
                 method: 'POST',
@@ -705,7 +705,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             while (retries_count < max_retries_limit["conversational_response"]) {
                 consoleLog("Api request count: " + retries_count)
                 try {
-                    responseTemp = await fetch('http://192.168.48.218:2602/run_pipeline/', {
+                    responseTemp = await fetch('https://labs.shl.com/svar-next-gen-backend/run_pipeline/', {
                         method: 'POST',
                         body: JSON.stringify(inputData),
                         headers: {
