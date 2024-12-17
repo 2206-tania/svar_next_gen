@@ -979,7 +979,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                     </div>
                     {/* Info Tooltip Box */}
                     <div className="absolute top-10 right-0 w-64 p-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg">
-                        This is additional information about the interview process or instructions.
+                    {main_question_arr[0]["candidate_description"]}
                     </div>
                 </div>
 
