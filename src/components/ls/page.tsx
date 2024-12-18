@@ -131,7 +131,7 @@ export default function LS({ setSection, session_id }) {
     formData.append('moduleId', moduleId);
 
 
-    const response = await fetch('api/svar-next-gen/', {
+    const response = await fetch('/svar-next-gen/api/', {
       mode: 'no-cors',
 
       method: 'POST',

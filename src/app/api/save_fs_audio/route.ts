@@ -64,7 +64,7 @@ export async function POST(req) {
   catch (error) {
     console.log("unable to save the audio ", error);
     return NextResponse.json({
-      success: true,
+      success: false,
       fileName: "abc"
     });
   }

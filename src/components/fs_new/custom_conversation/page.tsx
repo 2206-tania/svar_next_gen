@@ -102,7 +102,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         // const logBatch = [...allLogsArr.current];
         // allLogsArr.current = [];
         try {
-            const response = await fetch('/api/svar-next-gen/save_logs/', {
+            const response = await fetch('/svar-next-gen/api/save_logs/', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -380,7 +380,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         formData.append('moduleId', moduleId)
         try {
             isAudioAPI_Free.current = false;
-            const response = await fetch('/api/svar-next-gen/save_fs_audio', {
+            const response = await fetch('/svar-next-gen/api/save_fs_audio', {
                 mode: 'no-cors',
 
                 method: 'POST',
