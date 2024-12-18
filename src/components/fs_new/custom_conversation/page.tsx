@@ -578,11 +578,11 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         clearTimeout(silence_timeout_id.current);
         set_current_state("THINKING");
         clearTimeout(turn_timeout_id.current);
-        turn_timeout_id.current = setTimeout(() => { console.log("lastttt"); isInstructionsTurn.current = true; azureSpeechSynthesisRef.current?.speakText(thinking_ended_speech_text); }, timer);
+        // turn_timeout_id.current = setTimeout(() => { console.log("lastttt"); isInstructionsTurn.current = true; azureSpeechSynthesisRef.current?.speakText(thinking_ended_speech_text); }, timer);
 
         setTimeLeft(() => (timer / 1000))
         clearInterval(timerIntervalId.current);
-        timerIntervalId.current = setInterval(() => { setTimeLeft((a) => (a - 1)) }, 1000);
+        timerIntervalId.current = setInterval(() => { setTimeLeft((a) => { if(a==1 && isInstructionsTurn.current == false){ isInstructionsTurn.current = true; azureSpeechSynthesisRef.current?.speakText(thinking_ended_speech_text); }; return a - 1;}) }, 1000);
     }
     async function turnChange_to_speaking() {
 
