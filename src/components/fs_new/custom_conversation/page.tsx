@@ -84,7 +84,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             "followup": 30000,
         },
         "thinking_time": {
-            "main": 45000,
+            "main": 5000,
             "followup": 0,
         },
         "silence_threshold": {
@@ -578,7 +578,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         clearTimeout(silence_timeout_id.current);
         set_current_state("THINKING");
         clearTimeout(turn_timeout_id.current);
-        turn_timeout_id.current = setTimeout(() => { isInstructionsTurn.current = true; azureSpeechSynthesisRef.current?.speakText(thinking_ended_speech_text); }, timer);
+        turn_timeout_id.current = setTimeout(() => { console.log("lastttt"); isInstructionsTurn.current = true; azureSpeechSynthesisRef.current?.speakText(thinking_ended_speech_text); }, timer);
 
         setTimeLeft(() => (timer / 1000))
         clearInterval(timerIntervalId.current);
@@ -602,7 +602,6 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             recognizer.current.stopContinuousRecognitionAsync();
             set_microphone_state(false);
             pauseAudio();
-            clearTimeout(turn_timeout_id.current);
             set_current_state("Test Ended");
             stopRecording();
             return;
@@ -615,7 +614,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             isbargein_enabled.current = false;
 
             console.log("FIRST QUESTION"+ main_question_arr[questionNumberRef.current - 1]);
-            playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] + " Your thinking time starts now. ", "Hello, my name is Emily, and I will be your examiner for this part of the test. Please make sure to follow the given instructions carefully throughout the test. " + "Now, I will ask you the first question.");
+            playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] , "Hello, my name is Emily, and I will be your examiner for this part of the test. Please make sure to follow the given instructions carefully throughout the test. " + "Now, I will ask you the first question.");
             // playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "", true);
 
             is_first_quest_Ref.current = false;
@@ -763,10 +762,10 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
                 else if (response["is_last"] == "true") {
                     questionNumberRef.current += 1;
                     if (partial_response != "") {
-                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] +" Your thinking time starts now. ", partial_response, true)
+                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] , partial_response, true)
                     }
                     else {
-                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] +" Your thinking time starts now. ", "Let's move on the next question.", true);
+                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "Let's move on the next question.", true);
                     }
                     stageIndexRef.current = 0;
                 }
@@ -893,7 +892,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             set_microphone_state(true);
             turnChange_to_speaking();
             clearInterval(timerIntervalId.current);
-            clearTimeout(turn_timeout_id.current);
+            // clearTimeout(turn_timeout_id.current);
         }
         else {
             //    exit_interview();
