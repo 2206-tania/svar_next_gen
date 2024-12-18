@@ -182,15 +182,17 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             }
         }
         onStart() {
+            console.log("started speaking text ")
             if (isbargein_started.current == true) {
                 this.stopSpeech.call(this);
             }
-
+            
             if (this.botSpeechTime == null) {
                 this.botSpeechTime = this.player.internalAudio.currentTime;
             }
-            this.botSpeechTime = this.player.internalAudio.currentTime;
 
+            this.botSpeechTime = this.player.internalAudio.currentTime;
+            console.log("bargein not started " , this.botSpeechTime);
 
             consoleLog(`PLAYER - AUDIO STARTED - ${this.player.internalAudio.readyState}`);
             this.audioPlayed = true;
@@ -223,7 +225,8 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
 
             }
             audioPlayerQueue.current = [];
-
+            consoleLog(`PLAYER - AUDIO COMPLETE - ${this.player.internalAudio.readyState}`);
+            consoleLog(`Bot - finishedSpeaking`);
 
             if (isTestEnded.current == true) {
                 recognizer.current.stopContinuousRecognitionAsync();
@@ -249,9 +252,6 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
                 }
 
             }
-
-            consoleLog(`PLAYER - AUDIO COMPLETE - ${this.player.internalAudio.readyState}`);
-            consoleLog(`Bot - finishedSpeaking`);
 
             this.botSpeechTime = null;
             this.botSpeechTimeArr = []
@@ -516,8 +516,6 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         clearTimeout(turn_timeout_id.current);
         clearTimeout(bargein_timeout_id.current);
 
-        // create_new_tts_object();
-
         questionNumberRef.current = last_request.current["questionNumberRef"];
         numberOfTurns.current = last_request.current["numberOfTurns"];
         stageIndexRef.current = last_request.current["stageIndexRef"]
@@ -537,7 +535,6 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
     }
 
     function turnChange_to_listening() {
-
         consoleLog("TURN : ****LISTENING****");
 
         console.log("conversation arr : ", conversationRef.current)
@@ -570,7 +567,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         clearInterval(timerIntervalId.current);
         timerIntervalId.current = setInterval(() => { setTimeLeft((a) => { last_response_remaining_time.current = (a - 1) * 1000; return (a - 1); }); }, 1000)
 
-
+        create_new_tts_object();
         // startRecording()
     }
     const turnChange_to_user_thinking = (timer: number) => {
@@ -614,8 +611,8 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             isbargein_enabled.current = false;
 
             console.log("FIRST QUESTION"+ main_question_arr[questionNumberRef.current - 1]);
-            playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] , "Hello, my name is Emily, and I will be your examiner for this part of the test. Please make sure to follow the given instructions carefully throughout the test. " + "Now, I will ask you the first question.");
-            // playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "", true);
+            // playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] , "Hello, my name is Emily, and I will be your examiner for this part of the test. Please make sure to follow the given instructions carefully throughout the test. " + "Now, I will ask you the first question.");
+            playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "", true);
 
             is_first_quest_Ref.current = false;
         }
