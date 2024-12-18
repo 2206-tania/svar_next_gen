@@ -87,7 +87,7 @@ export default function Component({ setSection, session_id }) {
     formData.append('file_name', "rs_" + String(questionNo));
     formData.append('moduleId', moduleId);
 
-    const response = await fetch('/svar-next-gen/api/', {
+    const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_audio', {
       mode: 'no-cors',
 
       method: 'POST',
