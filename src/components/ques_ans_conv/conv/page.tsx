@@ -91,7 +91,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     const configRef = useRef({
         "speaking_time": 30000,
-        "thinking_time": 45000,
+        "thinking_time": 60000,
         "silence_threshold": 1000,
         "no_speech_threshold": 5000,
         "bargein_threshold": 5000,
@@ -374,27 +374,31 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
 
 
-    async function sendAudioChunks() {
-        const file_name = "fs_1"
+    async function sendAudioChunks(audioBlob) {
+        const file_name = "realtime_1"
         const formData = new FormData();
 
-        const audioBlob = new Blob(audio_chunks.current, { type: 'audio/wav' });
-        if (audio_chunks.current.length == 0) {
-            return;
-        }
+        // const audioBlob = new Blob(audio_chunks.current, { type: 'audio/wav' });
+        // if (audio_chunks.current.length == 0) {
+        //     return;
+        // }
 
-        formData.append('file', audioBlob);
+        // formData.append('file', audioBlob);
+        // formData.append('session_id', session_id.current);
+        // formData.append('file_name', file_name)
+        // formData.append('moduleId', moduleId)
+        formData.append("file", audioBlob,file_name + '.webm');
         formData.append('session_id', session_id.current);
-        formData.append('file_name', file_name)
-        formData.append('moduleId', moduleId)
+        formData.append('file_name', file_name);
+        formData.append('moduleId', moduleId);
         try {
             const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_audio', {
-                mode: 'no-cors',
+                // mode: 'no-cors',
 
                 method: 'POST',
                 body: formData,
 
-                credentials: 'include',
+                // credentials: 'include',
             });
 
             if (response.ok) {
@@ -414,17 +418,18 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         mediaRecorderRef.current = new MediaRecorder(stream);
         mediaRecorderRef.current.ondataavailable = (event) => {
             if (event.data && event.data.size > 0) {
-                audio_chunks.current.push(event.data);
+                // audio_chunks.current.push(event.data);
+                sendAudioChunks(event.data);
             }
         };
 
         mediaRecorderRef.current.onstop = () => {
-            sendAudioChunks();
+            // sendAudioChunks();
         };
         mediaRecorderRef.current.start(5000);
         consoleLog("STARTED RECORDING");
         recordingStartTime.current = Date.now();
-        recordingIntervalId.current = setInterval(sendAudioChunks, 5000);
+        // recordingIntervalId.current = setInterval(sendAudioChunks, 5000);
     };
 
     const stopRecording = () => {

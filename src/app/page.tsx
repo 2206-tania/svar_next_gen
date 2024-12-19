@@ -69,6 +69,7 @@ export default function Home() {
         <img src="/t1/SHL-LOGO-1.png" alt="SHL" className="h-6" />
 
         <div className="h-full flex flex-row items-center ">
+          <div className="mr-2 text-md font-semibold" >Session ID : </div>
           <Snippet symbol="" size="sm" variant="bordered" tooltipProps={{
             color: "foreground",
             content: "",
