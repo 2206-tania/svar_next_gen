@@ -84,7 +84,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             "followup": 30000,
         },
         "thinking_time": {
-            "main": 5000,
+            "main": 45000,
             "followup": 0,
         },
         "silence_threshold": {
@@ -579,7 +579,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
 
         setTimeLeft(() => (timer / 1000))
         clearInterval(timerIntervalId.current);
-        timerIntervalId.current = setInterval(() => { setTimeLeft((a) => { if(a==1 && isInstructionsTurn.current == false){ isInstructionsTurn.current = true; azureSpeechSynthesisRef.current?.speakText(thinking_ended_speech_text); }; return a - 1;}) }, 1000);
+        timerIntervalId.current = setInterval(() => { setTimeLeft((a) => { return a - 1;}) }, 1000);
     }
     async function turnChange_to_speaking() {
 

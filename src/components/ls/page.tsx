@@ -59,7 +59,7 @@ export default function LS({ setSection, session_id }) {
     setIsAudioPlayed(false);
     setIsNextDisabled(true);
     setFilled(0);
-    setTimeLeft(10);
+    setTimeLeft(30);
     audioRef.current?.pause();
     if (questionArray[questionNo]["type"] == "ans") {
       stopRecording();

@@ -421,7 +421,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         mediaRecorderRef.current.onstop = () => {
             sendAudioChunks();
         };
-        mediaRecorderRef.current.start(200);
+        mediaRecorderRef.current.start(5000);
         consoleLog("STARTED RECORDING");
         recordingStartTime.current = Date.now();
         recordingIntervalId.current = setInterval(sendAudioChunks, 5000);
