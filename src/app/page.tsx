@@ -14,7 +14,7 @@ import Login from "../components/login/page";
 import SystemRequirements from "../components/sysReq/page";
 import PostInterview from "../components/post_interview/page";
 import { Snippet } from "@nextui-org/react";
-import MasterPage from "./components/master_page/page";
+import MasterPage from "../components/master_page/page";
 
 
 

@@ -613,6 +613,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         audioPlayerQueue.current = [];
 
         isbargein_started.current = false;
+        isTestEnded.current = false;
 
         // clearTimeout(turn_timeout_id.current);
         clearInterval(timerIntervalId.current);
@@ -638,7 +639,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             isbargein_enabled.current = false;
 
             consoleLog("FIRST QUESTION");
-            playAudio("You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now.", "", true);
+            playAudio("You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now. ", "", true);
             // playAudio("Assessment has been started")
             is_first_quest_Ref.current = false;
         }

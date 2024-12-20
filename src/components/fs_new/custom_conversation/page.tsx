@@ -48,7 +48,8 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         "conversational_response": 3,
     }
 
-    const thinking_ended_speech_text = "You can start speaking now."
+    const thinking_ended_speech_text = "You can start speaking now.";
+    const thinking_time_start_speech = " Your thinking time starts now. ";
     const isInstructionsTurn = useRef<boolean>(false);
 
 
@@ -493,8 +494,10 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             conversationRef.current.push({ "question": "", "turn": "assistant", "partial_res": "" });
         }
         length_of_arr += 1;
+        
         if (is_last == true) {
-            conversationRef.current[conversationRef.current.length - 1]["question"] += (question);
+            const temp_ques = question.split(thinking_time_start_speech)[0];
+            conversationRef.current[conversationRef.current.length - 1]["question"] += (temp_ques);
         }
         else {
             conversationRef.current[conversationRef.current.length - 1]["partial_res"] += (partial_res);
@@ -577,7 +580,8 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         clearTimeout(silence_timeout_id.current);
         set_current_state("THINKING");
         clearTimeout(turn_timeout_id.current);
-        // turn_timeout_id.current = setTimeout(() => { console.log("lastttt"); isInstructionsTurn.current = true; azureSpeechSynthesisRef.current?.speakText(thinking_ended_speech_text); }, timer);
+        turn_timeout_id.current = setTimeout(() => { console.log("lastttt"); isInstructionsTurn.current = true; azureSpeechSynthesisRef.current?.speakText(thinking_ended_speech_text); }, timer);
+        // turn_timeout_id.current = setTimeout(() => {turnChange_to_listening(); }, timer);
 
         setTimeLeft(() => (timer / 1000))
         clearInterval(timerIntervalId.current);
@@ -590,6 +594,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         audioPlayerQueue.current = [];
 
         isbargein_started.current = false;
+        isTestEnded.current = false;
 
         clearTimeout(turn_timeout_id.current);
         clearInterval(timerIntervalId.current);
@@ -613,8 +618,8 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             isbargein_enabled.current = false;
 
             console.log("FIRST QUESTION"+ main_question_arr[questionNumberRef.current - 1]);
-            // playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] , "Hello, my name is Emily, and I will be your examiner for this part of the test. Please make sure to follow the given instructions carefully throughout the test. " + "Now, I will ask you the first question.");
-            playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "", true);
+            playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] + thinking_time_start_speech , "Hello, my name is Emily, and I will be your examiner for this part of the test. Please make sure to follow the given instructions carefully throughout the test. " + "Now, I will ask you the first question.");
+            // playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "", true);
 
             is_first_quest_Ref.current = false;
         }
@@ -761,10 +766,10 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
                 else if (response["is_last"] == "true") {
                     questionNumberRef.current += 1;
                     if (partial_response != "") {
-                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] , partial_response, true)
+                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] +thinking_time_start_speech , partial_response, true)
                     }
                     else {
-                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "Let's move on the next question.", true);
+                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] +thinking_time_start_speech, "Let's move on the next question.", true);
                     }
                     stageIndexRef.current = 0;
                 }
@@ -816,7 +821,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
     function create_new_tts_object() {
         pauseAudio();
         azureSpeechSynthesisRef.current?.speechSynthesizer.close();
-        azureSpeechSynthesisRef.current.player = null;
+        // azureSpeechSynthesisRef.current.player = null;
         azureSpeechSynthesisRef.current = new AzureSpeechSynthesis()
     }
 

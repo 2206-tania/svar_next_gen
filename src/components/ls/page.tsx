@@ -7,7 +7,7 @@ import TimerVisualizer from '../time_left/page';
 export default function LS({ setSection, session_id }) {
   const moduleId = "1234";
   const [questionNo, setQuestionNo] = useState<number>(0);
-  const [timeLeft, setTimeLeft] = useState(10);
+  const [timeLeft, setTimeLeft] = useState(30);
   const [isRecording, setIsRecording] = useState(false);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const [isNextDisabled, setIsNextDisabled] = useState<boolean>(true)
@@ -16,7 +16,7 @@ export default function LS({ setSection, session_id }) {
   const [isAudioPlayed, setIsAudioPlayed] = useState<boolean>(false);
   const [filled, setFilled] = useState(0);
   const [audioProgress, setAudioProgress] = useState(0);
-  const maxTime = 10;
+  const maxTime = 30;
 
   const nextButtonText = ()=>{
     if (questionNo == 0){
@@ -96,7 +96,7 @@ export default function LS({ setSection, session_id }) {
       mediaRecorderRef.current = mediaRecorder;
       mediaRecorder.start(200);
       setIsRecording(true);
-      setTimeLeft(10);
+      setTimeLeft(30);
       audioChunks.current = [];
 
       mediaRecorder.ondataavailable = (event) => {
@@ -127,7 +127,7 @@ export default function LS({ setSection, session_id }) {
 
     formData.append('file', audioBlob);
     formData.append('session_id', session_id.current);
-    formData.append('file_name', '_ls' + String(questionNo));
+    formData.append('file_name', 'ls_' + String(questionNo));
     formData.append('moduleId', moduleId);
 
 
