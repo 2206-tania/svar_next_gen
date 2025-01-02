@@ -242,7 +242,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
                 const thinking_timer = configRef.current['thinking_time'];
                 if (isInstructionsTurn.current == true) {
-                    
+
                     isInstructionsTurn.current = true;
                     turnChange_to_listening();
                 }
@@ -369,7 +369,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         }
     }, [])
     useEffect(() => {
-
+        consoleLog(JSON.stringify(main_question_arr))
     }, [])
 
 
@@ -387,28 +387,40 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         // formData.append('session_id', session_id.current);
         // formData.append('file_name', file_name)
         // formData.append('moduleId', moduleId)
-        formData.append("file", audioBlob,file_name + '.webm');
+        formData.append("file", audioBlob, file_name + '.webm');
         formData.append('session_id', session_id.current);
         formData.append('file_name', file_name);
         formData.append('moduleId', moduleId);
-        try {
-            const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_audio', {
-                // mode: 'no-cors',
+        const max_retries = 3;
+        let current_count = 0;
+        while (current_count < max_retries) {
+            current_count += 1;
+            consoleLog("sending audio data retries count : " + current_count)
+            try {
+                const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_audio', {
+                    // mode: 'no-cors',
 
-                method: 'POST',
-                body: formData,
+                    method: 'POST',
+                    body: formData,
 
-                // credentials: 'include',
-            });
+                    // credentials: 'include',
+                });
 
-            if (response.ok) {
-                consoleLog('Audio uploaded successfully');
-            } else {
-                consoleLog('Failed to upload audio');
+                if (response.ok) {
+                    consoleLog('Audio uploaded successfully');
+                    const resJson = await response.json();
+                    consoleLog(JSON.stringify(resJson) )
+                    if (resJson.message.includes('Chunk processed') ) {
+                        current_count =4;
+                    }
+                    
+                } else {
+                    consoleLog('Failed to upload audio');
+                }
             }
-        }
-        catch {
-            consoleLog("unable to save audio chunk")
+            catch {
+                consoleLog("unable to save audio chunk")
+            }
         }
     }
 
@@ -984,7 +996,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                     </div>
                     {/* Info Tooltip Box */}
                     <div className="absolute top-10 right-0 w-64 max-h-72 overflow-y-auto p-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg">
-                    {main_question_arr[0]["candidate_description"]}
+                        {main_question_arr[0]["candidate_description"]}
                     </div>
                 </div>
 

@@ -75,9 +75,9 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
     //     maxQuestionRef.current = main_question_arr.length;
     // },[])
 
-    useEffect(()=>{
+    useEffect(() => {
         console.log("main_question_arr is :", main_question_arr)
-    },[])
+    }, [])
 
     const configRef = useRef({
         "speaking_time": {
@@ -187,13 +187,13 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             if (isbargein_started.current == true) {
                 this.stopSpeech.call(this);
             }
-            
+
             if (this.botSpeechTime == null) {
                 this.botSpeechTime = this.player.internalAudio.currentTime;
             }
 
             this.botSpeechTime = this.player.internalAudio.currentTime;
-            console.log("bargein not started " , this.botSpeechTime);
+            console.log("bargein not started ", this.botSpeechTime);
 
             consoleLog(`PLAYER - AUDIO STARTED - ${this.player.internalAudio.readyState}`);
             this.audioPlayed = true;
@@ -349,17 +349,17 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
 
 
     useEffect(() => {
-        if (azureSpeechSynthesisRef.current == null){
-        azureSpeechSynthesisRef.current = new AzureSpeechSynthesis();
-        if (has_handle_microphone_called.current == false) { handle_microphone(); has_handle_microphone_called.current = true; }
-        window.addEventListener('beforeunload', () => {
-            const logBatch = [...allLogsArr.current];
-            allLogsArr.current = []; sendLogs(logBatch);
-        });
-    }
+        if (azureSpeechSynthesisRef.current == null) {
+            azureSpeechSynthesisRef.current = new AzureSpeechSynthesis();
+            if (has_handle_microphone_called.current == false) { handle_microphone(); has_handle_microphone_called.current = true; }
+            window.addEventListener('beforeunload', () => {
+                const logBatch = [...allLogsArr.current];
+                allLogsArr.current = []; sendLogs(logBatch);
+            });
+        }
     }, [])
     useEffect(() => {
-
+        console.log(JSON.stringify(main_question_arr))
     }, [])
 
 
@@ -375,31 +375,42 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         // }
         // audio_chunks.current = [];
 
-        formData.append("file", audioBlob,file_name + '.webm');
+        formData.append("file", audioBlob, file_name + '.webm');
         formData.append('session_id', session_id.current);
         formData.append('file_name', file_name);
         formData.append('moduleId', moduleId);
-        try {
-            isAudioAPI_Free.current = false;
-            const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_audio', {
-                // mode: 'no-cors',
+        const max_retries = 3;
+        let current_count = 0;
+        while (current_count < max_retries) {
+            current_count += 1;
+            consoleLog("sending audio data retries count : " + current_count)
+            try {
+                isAudioAPI_Free.current = false;
+                const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_audio', {
+                    // mode: 'no-cors',
 
-                method: 'POST',
-                body: formData,
+                    method: 'POST',
+                    body: formData,
 
-                // credentials: 'include',
-            });
+                    // credentials: 'include',
+                });
 
-            isAudioAPI_Free.current = true;
-            if (response.ok) {
-                consoleLog('Audio uploaded successfully');
-            } else {
-                consoleLog('Failed to upload audio');
+                isAudioAPI_Free.current = true;
+                if (response.ok) {
+                    consoleLog('Audio uploaded successfully');
+                    const resJson = await response.json();
+                    consoleLog(JSON.stringify(resJson) )
+                    if (resJson.message.includes('Chunk processed') ) {
+                        current_count =4;
+                    }
+                } else {
+                    consoleLog('Failed to upload audio');
+                }
             }
-        }
-        catch {
-            isAudioAPI_Free.current = true;
-            consoleLog("unable to save audio chunk")
+            catch {
+                isAudioAPI_Free.current = true;
+                consoleLog("unable to save audio chunk")
+            }
         }
     }
 
@@ -494,7 +505,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             conversationRef.current.push({ "question": "", "turn": "assistant", "partial_res": "" });
         }
         length_of_arr += 1;
-        
+
         if (is_last == true) {
             const temp_ques = question.split(thinking_time_start_speech)[0];
             conversationRef.current[conversationRef.current.length - 1]["question"] += (temp_ques);
@@ -585,7 +596,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
 
         setTimeLeft(() => (timer / 1000))
         clearInterval(timerIntervalId.current);
-        timerIntervalId.current = setInterval(() => { setTimeLeft((a) => { return a - 1;}) }, 1000);
+        timerIntervalId.current = setInterval(() => { setTimeLeft((a) => { return a - 1; }) }, 1000);
     }
     async function turnChange_to_speaking() {
 
@@ -617,8 +628,8 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         if (is_first_quest_Ref.current == true) {
             isbargein_enabled.current = false;
 
-            console.log("FIRST QUESTION"+ main_question_arr[questionNumberRef.current - 1]);
-            playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] + thinking_time_start_speech , "Hello, my name is Emily, and I will be your examiner for this part of the test. Please make sure to follow the given instructions carefully throughout the test. " + "Now, I will ask you the first question.");
+            console.log("FIRST QUESTION" + main_question_arr[questionNumberRef.current - 1]);
+            playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] + thinking_time_start_speech, "Hello, my name is Emily, and I will be your examiner for this part of the test. Please make sure to follow the given instructions carefully throughout the test. " + "Now, I will ask you the first question.");
             // playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "", true);
 
             is_first_quest_Ref.current = false;
@@ -766,10 +777,10 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
                 else if (response["is_last"] == "true") {
                     questionNumberRef.current += 1;
                     if (partial_response != "") {
-                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] +thinking_time_start_speech , partial_response, true)
+                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] + thinking_time_start_speech, partial_response, true)
                     }
                     else {
-                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] +thinking_time_start_speech, "Let's move on the next question.", true);
+                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] + thinking_time_start_speech, "Let's move on the next question.", true);
                     }
                     stageIndexRef.current = 0;
                 }
@@ -931,17 +942,17 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
     //     return words.length;
     // }
 
-    const stateMappingFunction = ()=>{
-        if (!current_state || current_state == ""){
+    const stateMappingFunction = () => {
+        if (!current_state || current_state == "") {
             return "Waiting to Start..."
         }
-        if (current_state == "SPEAKING"){
+        if (current_state == "SPEAKING") {
             return "SYSTEM SPEAKING"
         }
-        else if (current_state == "THINKING"){
+        else if (current_state == "THINKING") {
             return "USER THINKING"
         }
-        else if (current_state == "LISTENING"){
+        else if (current_state == "LISTENING") {
             return "USER SPEAKING"
         }
         return current_state
@@ -957,7 +968,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
                 <div className="text-lg font-bold text-gray-700 mb-4">
                     {stateMappingFunction()}
                 </div>
-                
+
                 {/* <ToastContainer
                     position="top-center"
                     pauseOnHover
@@ -970,7 +981,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
 
                 {/* <Speaking_Circle current_state={current_state} /> */}
 
-                
+
 
                 <div className="flex gap-4 mt-8">
                     <button
