@@ -143,7 +143,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         constructor() {
             this.player = new SpeechSDK.SpeakerAudioDestination();
 
-            this.speechConfig = SpeechSDK.SpeechConfig.fromSubscription('7e426ca26a2148978a53422986addaef', 'eastus');
+            this.speechConfig = SpeechSDK.SpeechConfig.fromSubscription(process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY, 'eastus');
             this.speechConfig.speechSynthesisLanguage = "en-IN";
             this.speechConfig.speechSynthesisVoiceName = "en-IN-NeerjaNeural";
 
@@ -864,7 +864,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             consoleLog("Interview started for sessionId : " + session_id.current)
             startRecording();
             if (recognizer.current == null) {
-                const speechConfig = SpeechSDK.SpeechConfig.fromSubscription('7e426ca26a2148978a53422986addaef', 'eastus');
+                const speechConfig = SpeechSDK.SpeechConfig.fromSubscription(process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY, 'eastus');
                 const audioConfig = SpeechSDK.AudioConfig.fromDefaultMicrophoneInput();
                 recognizer.current = new SpeechSDK.SpeechRecognizer(speechConfig, audioConfig);
             }
