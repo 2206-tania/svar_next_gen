@@ -75,9 +75,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
     //     maxQuestionRef.current = main_question_arr.length;
     // },[])
 
-    useEffect(() => {
-        console.log("main_question_arr is :", main_question_arr)
-    }, [])
+
 
     const configRef = useRef({
         "speaking_time": {
@@ -183,7 +181,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             }
         }
         onStart() {
-            console.log("started speaking text ")
+          
             if (isbargein_started.current == true) {
                 this.stopSpeech.call(this);
             }
@@ -193,7 +191,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             }
 
             this.botSpeechTime = this.player.internalAudio.currentTime;
-            console.log("bargein not started ", this.botSpeechTime);
+           
 
             consoleLog(`PLAYER - AUDIO STARTED - ${this.player.internalAudio.readyState}`);
             this.audioPlayed = true;
@@ -230,6 +228,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             consoleLog(`Bot - finishedSpeaking`);
 
             if (isTestEnded.current == true) {
+                consoleLog("Test ended and audio completed")
                 recognizer.current.stopContinuousRecognitionAsync();
                 set_microphone_state(false);
                 pauseAudio();
@@ -359,7 +358,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         }
     }, [])
     useEffect(() => {
-        console.log(JSON.stringify(main_question_arr))
+        consoleLog("Selected topics are: "+ JSON.stringify(main_question_arr))
     }, [])
 
 
@@ -591,7 +590,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         clearTimeout(silence_timeout_id.current);
         set_current_state("THINKING");
         clearTimeout(turn_timeout_id.current);
-        turn_timeout_id.current = setTimeout(() => { console.log("lastttt"); isInstructionsTurn.current = true; azureSpeechSynthesisRef.current?.speakText(thinking_ended_speech_text); }, timer);
+        turn_timeout_id.current = setTimeout(() => { isInstructionsTurn.current = true; azureSpeechSynthesisRef.current?.speakText(thinking_ended_speech_text); }, timer);
         // turn_timeout_id.current = setTimeout(() => {turnChange_to_listening(); }, timer);
 
         setTimeLeft(() => (timer / 1000))
@@ -628,7 +627,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         if (is_first_quest_Ref.current == true) {
             isbargein_enabled.current = false;
 
-            console.log("FIRST QUESTION" + main_question_arr[questionNumberRef.current - 1]);
+           
             playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] + thinking_time_start_speech, "Hello, my name is Emily, and I will be your examiner for this part of the test. Please make sure to follow the given instructions carefully throughout the test. " + "Now, I will ask you the first question.");
             // playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "", true);
 
@@ -985,7 +984,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
 
                 <div className="flex gap-4 mt-8">
                     <button
-                        onClick={handle_microphone}
+                        onClick={()=>{ consoleLog("Clicked on exit interview button"); handle_microphone(); }}
                         // onClick = {onOpen}
                         // disabled={isTestEnded.current}
                         className="px-6 py-2 bg-red-400 text-white rounded-lg hover:bg-red-600 transition-colors"

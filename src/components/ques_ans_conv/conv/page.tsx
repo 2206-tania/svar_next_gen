@@ -99,6 +99,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     useEffect(() => {
         if (total_time <= 0) {
+            consoleLog("EXITING INTERVIEW BECAUSE OF TIME UP")
             exit_interview();
         }
     }, [total_time])
@@ -231,7 +232,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
 
             if (isTestEnded.current == true) {
-                console.log("Test ended and audio completed")
+                consoleLog("Test ended and audio completed")
                 recognizer.current.stopContinuousRecognitionAsync();
                 set_microphone_state(false);
                 pauseAudio();
@@ -370,7 +371,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         }
     }, [])
     useEffect(() => {
-        consoleLog(JSON.stringify(main_question_arr))
+        consoleLog("Selected topics are: "+ JSON.stringify(main_question_arr))
     }, [])
 
 
@@ -1030,7 +1031,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 <div className="flex gap-4 mt-8">
 
                     <button
-                        onClick={handle_microphone}
+                        onClick={()=>{ consoleLog("Clicked on exit interview button"); handle_microphone(); }}
                         // onClick = {onOpen}
                         // disabled={isTestEnded.current}
                         className="px-6 py-2 bg-red-400 hover:bg-red-600  text-white rounded-lg transition-colors "
