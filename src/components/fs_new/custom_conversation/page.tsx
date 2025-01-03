@@ -348,6 +348,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
 
 
     useEffect(() => {
+        consoleLog('Current Section is Dialogue Discovery')
         if (azureSpeechSynthesisRef.current == null) {
             azureSpeechSynthesisRef.current = new AzureSpeechSynthesis();
             if (has_handle_microphone_called.current == false) { handle_microphone(); has_handle_microphone_called.current = true; }

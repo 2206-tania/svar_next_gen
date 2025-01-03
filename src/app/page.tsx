@@ -57,7 +57,6 @@ export default function Home() {
 
   useEffect(() => {
     if (section == "QuesAnsConversational" && fs_part == "ConversationQuesAns" && ((!mainTimerIntervalId.current) || mainTimerIntervalId.current == null)) {
-      console.log("section is : ", section, " part is : ", fs_part, " intervalId is: ", mainTimerIntervalId.current)
       mainTimerIntervalId.current = setInterval(() => { if (total_time <= 0) { clearInterval(mainTimerIntervalId.current); } else { set_total_time((time) => (time - 1)); } }, 1000)
     }
   }, [section, fs_part])
