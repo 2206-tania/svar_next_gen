@@ -81,7 +81,7 @@ export default function Home() {
       </div>
       <div className=" w-full h-[93%] bg-gray-100  ">
         <div className="h-full w-full">
-          {section == "Login" && <Login setSection={setSection} />}
+          {section == "Login" && <Login setSection={setSection} session_id={session_id}  />}
           {section == "SystemRequirements" && <SystemRequirements setSection={setSection} />}
           {/* Realtimer */}
           {/* {section == "FS" && <Fs section={section} setSection={setSection} />} */}

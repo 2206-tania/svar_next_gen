@@ -6,10 +6,12 @@ import { toast } from "react-toastify"
 import 'react-toastify/dist/ReactToastify.css';
 
 
-export default function Login({ setSection }) {
+export default function Login({ setSection , session_id}) {
     const [userName, setUserName] = useState('');
-    const [email, setEmail] = useState('')
-    const handleSubmit = () => {
+    const [email, setEmail] = useState('');
+    const moduleID = "1234"
+    
+    const handleSubmit = async() => {
         if (userName.trim() == "") {
             console.log("ad", userName)
             // alert("Invalid username");
@@ -20,8 +22,26 @@ export default function Login({ setSection }) {
             toast("Invalid Email");
             return;
         }
+        try {
+            const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_logs', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ logs: [JSON.stringify({"name":userName.trim(), "email":email.trim()})], session_id: session_id.current, moduleId: moduleID }),
+            });
 
-        setSection("SystemRequirements")
+            if (!response.ok) {
+                throw new Error(`Failed to send logs: ${response.statusText}`);
+            }
+
+            // consoleLog('Logs sent to backend:' + logBatch);
+            return await response.json();
+        } catch (error) {
+            consoleLog('Error sending logs to backend:' + JSON.stringify(error));
+            return { success: false, message: error.message };
+        }
+        setSection("SystemRequirements");
     }
 
 
