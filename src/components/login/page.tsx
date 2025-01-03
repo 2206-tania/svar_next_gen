@@ -38,7 +38,7 @@ export default function Login({ setSection , session_id}) {
             // consoleLog('Logs sent to backend:' + logBatch);
             return await response.json();
         } catch (error) {
-            consoleLog('Error sending logs to backend:' + JSON.stringify(error));
+            console.log('Error sending logs to backend:' + JSON.stringify(error));
             return { success: false, message: error.message };
         }
         setSection("SystemRequirements");
