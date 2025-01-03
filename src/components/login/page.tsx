@@ -23,12 +23,14 @@ export default function Login({ setSection , session_id}) {
             return;
         }
         try {
+            const message = `[${new Date().toISOString()}] `  + "candidate details are : "+ JSON.stringify({"name":userName.trim(), "email":email.trim()});
+            console.log(message)
             const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_logs', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ logs: [JSON.stringify({"name":userName.trim(), "email":email.trim()})], session_id: session_id.current, moduleId: moduleID }),
+                body: JSON.stringify({ logs: [message], session_id: session_id.current, moduleId: moduleID }),
             });
 
             if (!response.ok) {
@@ -36,10 +38,10 @@ export default function Login({ setSection , session_id}) {
             }
 
             // consoleLog('Logs sent to backend:' + logBatch);
-            return await response.json();
+            // return await response.json();
         } catch (error) {
             console.log('Error sending logs to backend:' + JSON.stringify(error));
-            return { success: false, message: error.message };
+            // return { success: false, message: error.message };
         }
         setSection("SystemRequirements");
     }
