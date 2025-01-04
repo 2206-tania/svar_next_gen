@@ -51,6 +51,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
     const thinking_ended_speech_text = "You can start speaking now.";
     const thinking_time_start_speech = " Your thinking time starts now. ";
     const isInstructionsTurn = useRef<boolean>(false);
+    const [showExitConversation, setShowExitConversation] = useState(false);
 
 
     const { isOpen, onOpenChange } = useDisclosure();
@@ -591,7 +592,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         clearTimeout(silence_timeout_id.current);
         set_current_state("THINKING");
         clearTimeout(turn_timeout_id.current);
-        turn_timeout_id.current = setTimeout(() => { isInstructionsTurn.current = true; azureSpeechSynthesisRef.current?.speakText(thinking_ended_speech_text); }, timer);
+        turn_timeout_id.current = setTimeout(() => { isInstructionsTurn.current = true; azureSpeechSynthesisRef.current?.speakText(thinking_ended_speech_text); setShowExitConversation(true); }, timer);
         // turn_timeout_id.current = setTimeout(() => {turnChange_to_listening(); }, timer);
 
         setTimeLeft(() => (timer / 1000))
@@ -984,14 +985,14 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
 
 
                 <div className="flex gap-4 mt-8">
-                    <button
+                    {showExitConversation && <button
                         onClick={()=>{ consoleLog("Clicked on exit interview button"); handle_microphone(); }}
                         // onClick = {onOpen}
                         // disabled={isTestEnded.current}
                         className="px-6 py-2 bg-red-400 text-white rounded-lg hover:bg-red-600 transition-colors"
                     >
                         {microphone_state ? "Exit Conversation" : "Next"}
-                    </button>
+                    </button>}
 
                     <>
                         {/* <Button onPress={onOpen}>Open Modal</Button> */}
