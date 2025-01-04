@@ -36,7 +36,6 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     const silence_timeout_id = useRef();
     const conversationRef = useRef([]);
 
-    const audio_chunks = useRef([]);
     const mediaRecorderRef = useRef(null);
     const recognizer = useRef(null);
     const [microphone_state, set_microphone_state] = useState<boolean>(false);
@@ -56,6 +55,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     const total_audio_generated = useRef<number>(0);
 
     const has_handle_microphone_called = useRef(false);
+
+    const [showReadInstructions, setShowReadInstructions] = useState(false);
+    const [showExitConversation, setShowExitConversation] = useState(false);
 
 
     const allLogsArr = useRef<string[]>([]);
@@ -617,7 +619,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         clearTimeout(silence_timeout_id.current);
         set_current_state("THINKING");
         clearTimeout(turn_timeout_id.current);
-        turn_timeout_id.current = setTimeout(() => { isInstructionsTurn.current = true; azureSpeechSynthesisRef.current?.speakText(thinking_ended_speech_text); }, timer);
+        turn_timeout_id.current = setTimeout(() => { isInstructionsTurn.current = true; azureSpeechSynthesisRef.current?.speakText(thinking_ended_speech_text); setShowExitConversation(true); setShowReadInstructions(true); }, timer);
 
         setTimeLeft(() => (timer / 1000))
         clearInterval(timerIntervalId.current);
@@ -995,7 +997,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
             <div className=" w-[100%] lg:w-[60%] h-full bg-white rounded-lg shadow-lg p-4 flex flex-col justify-between items-center relative">
                 {/* Info Icon */}
-                <div className="absolute top-2 right-2 group">
+                {showReadInstructions && <div className="absolute top-2 right-2 group">
                     <div onClick={()=>{setIsInstructionsVisible((val)=>{return (!val);});}} className="flex items-center justify-center bg-gray-200 cursor-pointer hover:bg-gray-300 p-2 rounded-lg">
                         <span className="text-gray-700 text-lg font-bold" > {isInstructionsVisible ? "Hide Instructions ✘":  "Read Instructions"}</span>
                     </div>
@@ -1003,7 +1005,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                     {isInstructionsVisible && <div className="absolute top-10 right-0 w-64 max-h-72 overflow-y-auto p-2 bg-gray-800 text-white text-sm rounded-lg  transition-opacity duration-300 shadow-lg">
                         {main_question_arr[0]["candidate_description"]}
                     </div>}
-                </div>
+                </div>}
 
 
                 <div className="text-2xl font-bold mb-4 h-[5%]  ">
@@ -1033,14 +1035,14 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
                 <div className="flex gap-4 mt-8">
 
-                    <button
+                    {showExitConversation &&  <button
                         onClick={()=>{ consoleLog("Clicked on exit interview button"); handle_microphone(); }}
                         // onClick = {onOpen}
                         // disabled={isTestEnded.current}
                         className="px-6 py-2 bg-red-400 hover:bg-red-600  text-white rounded-lg transition-colors "
                     >
                         {microphone_state ? "Exit Conversation" : "Next"}
-                    </button>
+                    </button>}
 
                     <>
                         {/* <Button onPress={onOpen}>Open Modal</Button> */}
