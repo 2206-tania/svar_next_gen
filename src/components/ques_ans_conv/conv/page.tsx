@@ -70,6 +70,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     const { isOpen, onOpenChange } = useDisclosure();
 
+    const [isInstructionsVisible , setIsInstructionsVisible] = useState(false);
+
     // const flowArr = useRef([
     //     { "question_type": "main", "question": "First free speech question" },
     //     { "question_type": "followup", "question": "follow up 1 for question 1" },
@@ -994,13 +996,13 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             <div className=" w-[100%] lg:w-[60%] h-full bg-white rounded-lg shadow-lg p-4 flex flex-col justify-between items-center relative">
                 {/* Info Icon */}
                 <div className="absolute top-2 right-2 group">
-                    <div className="flex items-center justify-center bg-gray-200 cursor-pointer hover:bg-gray-300 p-2 rounded-lg">
-                        <span className="text-gray-700 text-lg font-bold">Read Instructions</span>
+                    <div onClick={()=>{setIsInstructionsVisible((val)=>{return (!val);});}} className="flex items-center justify-center bg-gray-200 cursor-pointer hover:bg-gray-300 p-2 rounded-lg">
+                        <span className="text-gray-700 text-lg font-bold" > {isInstructionsVisible ? "Hide Instructions ✘":  "Read Instructions"}</span>
                     </div>
                     {/* Info Tooltip Box */}
-                    <div className="absolute top-10 right-0 w-64 max-h-72 overflow-y-auto p-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg">
+                    {isInstructionsVisible && <div className="absolute top-10 right-0 w-64 max-h-72 overflow-y-auto p-2 bg-gray-800 text-white text-sm rounded-lg  transition-opacity duration-300 shadow-lg">
                         {main_question_arr[0]["candidate_description"]}
-                    </div>
+                    </div>}
                 </div>
 
 

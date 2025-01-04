@@ -19,7 +19,7 @@ const TopicsSelection = ({ selectedTopics, setSelectedTopics, topics }) => {
           isEnabled: true,
         }}
         label="Select 2 topics"
-        classNames={{base:"max-w-96 ",trigger:"",listboxWrapper:"", selectorIcon:"" , listbox:"", label:"text-md font-semibold min-w-32 my-auto", value:"text-md font-normal text-slate-900 overflow-x-auto" }}
+        classNames={{base:"min-w-[80%] w-[80%] max-w-[80%]",trigger:"",listboxWrapper:"", selectorIcon:"" , listbox:"", label:"text-md font-semibold min-w-32 my-auto", value:"text-md font-normal text-slate-900 overflow-x-auto" }}
         labelPlacement="outside-left"
         placeholder="Select 2 topics"
         selectedKeys={selectedTopics}
@@ -27,7 +27,7 @@ const TopicsSelection = ({ selectedTopics, setSelectedTopics, topics }) => {
         onSelectionChange={(e) => { if (Array.from(e).length > maxSelectionLimit) { return; } setSelectedTopics(e); }}
       >
         {topics.map((topic) => (
-          <SelectItem key={topic.sID} color='default' classNames={{selectedIcon:"bg-blue-500", base:"gray-200 my-0.5 py-0 cursor-pointer"}} textValue={topic.question_text}  > {topic.question_text}</SelectItem>
+          <SelectItem key={topic.sID} color='default' classNames={{selectedIcon:"bg-blue-200 w-4 h-4", base:"gray-200 my-0.5 py-0 cursor-pointer"}} textValue={topic.question_text}  > {topic.question_text}</SelectItem>
         ))}
       </Select>
 
