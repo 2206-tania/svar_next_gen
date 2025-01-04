@@ -38,7 +38,7 @@ export default function Instructions({ sectionString, next_part, set_next_part, 
           </div>
         </div>
         <div className="flex-grow"></div>
-        <div className="mt-4 mb-4 w-full">
+        {/* <div className="mt-4 mb-4 w-full">
           <p className=" text-center text-lg font-semibold ">Tap on the play icon to listen to the instructions</p>
 
           {<div className="flex items-center justify-center space-x-4 mx-auto bg-white rounded-lg shadow-sm p-4 ">
@@ -64,16 +64,17 @@ export default function Instructions({ sectionString, next_part, set_next_part, 
             </div>
           </div>
           }
-        </div>
+        </div> */}
         {/* <div className='h-[3%]' ></div> */}
-      </div>
-      <button
+        <button
         className={`bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4 ${'hover:bg-blue-600'
           }`}
         onClick={updateQuestion}
       >
         Start Assessment
       </button>
+      </div>
+      
     </main>
   )
 }

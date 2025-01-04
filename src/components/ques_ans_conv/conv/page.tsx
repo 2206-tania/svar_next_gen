@@ -27,7 +27,8 @@ const SpeakingCircleOrInfo = ({ current_state, context = "" }) => {
 }
 
 export default function ConversationQuesAns({ session_id, main_question_arr, setSection, total_time }) {
-    const moduleId = "1234"
+    const moduleId = "1234";
+    
     const [timeLeft, setTimeLeft] = useState(-10);
     const [current_state, set_current_state] = useState<string>("");
     const timerIntervalId = useRef<number>();

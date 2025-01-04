@@ -189,53 +189,33 @@ export default function Component({ setSection, session_id }) {
         {/* Audio waveform */}
         <div className="flex-grow"></div>
         <div className="mt-4 mb-4 w-full">
-          <p className=" text-center text-lg font-semibold ">{questionNo == 0 ? "Tap on the play icon to listen to the instructions" : SpeakNowText()}</p>
+          {/* <p className=" text-center text-lg font-semibold ">{questionNo == 0 ? "Tap on the play icon to listen to the instructions" : SpeakNowText()}</p> */}
+          <p className=" text-center text-lg font-semibold ">{questionNo > 0 && SpeakNowText()}</p>
 
-          {questionNo == 0 ? <div className="flex items-center justify-center space-x-4 mx-auto  rounded-lg  p-4 shadow-sm ">
-            {<button
-              // className="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded-full "
-              className={`bg-blue-500 text-white p-2 rounded-full ${isAudioPlayed ? 'opacity-50 cursor-not-allowed hover:bg-blue-500' : 'hover:bg-blue-600'
-                }`}
-              aria-label="Play audio instructions"
-              onClick={playAudio}
-              disabled={isAudioPlayed}
-            >
-              <Play size={24} />
-            </button>}
-            <audio ref={audioRef} src="/t1/RS/RS_0.mp3" onPlaying={() => { setAudioProgress(100); }} />
-
-            <div className="w-[60%] h-2 bg-gray-200 rounded-full overflow-hidden">
-              <div
-                className="h-full bg-blue-500"
-                style={{
-                  width: `${audioProgress}%`,
-                  transition: `width ${audioRef.current?.duration || 0}s linear`
-                }}
-              ></div>
-            </div>
-          </div>
+          {questionNo == 0 
+          ?
+           <div></div>
             :
             <div className=' mx-4 rounded-lg  shadow-sm  p-4 '>
-
-              {/* <Mic size={48} className={timeLeft > 10 || timeLeft == 0 ? "text-blue-500" : "text-red-500"} /> */}
-
               <AudioVisualizer />
               <div className='mt-8'>
                 <TimerVisualizer filled={filled} />
                 <div className='ml-4 text-right'> {timeLeft > 0 && <span className='font-semibold mr-1'> Remaining Time: </span>} <span className='font-semibold'> {formatTime(timeLeft)} </span>  </div>
               </div>
-            </div>}
+            </div>
+            }
         </div>
         {/* <div className='h-[3%]' ></div> */}
-      </div>
-      <button
-        className={`bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4 ${(false) ? 'opacity-50 cursor-not-allowed' : 'hover:bg-blue-600'
-          }`}
-        onClick={updateQuestion}
+        <button
+          className={`bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4 ${(false) ? 'opacity-50 cursor-not-allowed' : 'hover:bg-blue-600'
+            }`}
+          onClick={updateQuestion}
         // disabled={isNextDisabled}
-      >
-        {questionNo == 0 ? "Start Assessment" : "Submit"}
-      </button>
+        >
+          {questionNo == 0 ? "Start Assessment" : "Submit"}
+        </button>
+      </div>
+
     </main>
   )
 }

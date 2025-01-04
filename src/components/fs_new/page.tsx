@@ -93,6 +93,8 @@ export default function FS_Instructions({ section, set_fs_part, set_main_questio
 
         {/* </div> */}
 
+        
+        
 
         <div className="w-full flex items-center mb-2">
 
@@ -117,11 +119,10 @@ export default function FS_Instructions({ section, set_fs_part, set_main_questio
 
 
 
-        <div className='h-[3%]'></div>
+        {/* <div className='h-[3%]'></div> */}
 
         <div className="w-full overflow-y-auto  ">
           <div className='text-left w-full ' >
-            {/* {questionNo != 0 && <h3 className="text-lg font-semibold mb-2 text-blue-500">Read out loud the given sentence.</h3>} */}
             <p className="text-gray-700 text-md font-medium leading-normal  rounded-lg text-justify ">
               {instructions}
             </p>
@@ -130,7 +131,7 @@ export default function FS_Instructions({ section, set_fs_part, set_main_questio
 
         <div className="flex-grow"></div>
 
-        <div className="mt-4 mb-4 w-full">
+        {/* <div className="mt-4 mb-4 w-full">
           <p className=" text-center text-lg font-semibold ">Tap on the play icon to listen to the instructions</p>
 
           {<div className="flex items-center justify-center space-x-4 mx-auto bg-white rounded-lg shadow-sm p-4 ">
@@ -156,16 +157,17 @@ export default function FS_Instructions({ section, set_fs_part, set_main_questio
             </div>
           </div>
           }
-        </div>
+        </div> */}
         <ToastContainer />
-      </div>
-      <button
+        <button
         className={`bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4  hover:bg-blue-600`}
         onClick={updateQuestion}
         // disabled = { section == "FS_Main" && Array.from(selectedTopics).length < 2}
       >
         Next
       </button>
+      </div>
+      
     </main>
   )
 }

@@ -15,6 +15,7 @@ import SystemRequirements from "../components/sysReq/page";
 import PostInterview from "../components/post_interview/page";
 import { Snippet } from "@nextui-org/react";
 import MasterPage from "../components/master_page/page";
+import NewLogin from "@/components/new_login/page";
 
 
 
@@ -38,7 +39,7 @@ export default function Home() {
 
   useEffect(() => {
     if (sessionStorage.getItem("section") == null) {
-      setSection("Login");
+      setSection("RS");
     }
     else {
       setSection(sessionStorage.getItem("section"));
@@ -79,8 +80,9 @@ export default function Home() {
           <div className="text-gray-700">{formatTime(total_time)}</div>
         </div>
       </div>
-      <div className=" w-full h-[93%] bg-gray-100  ">
-        <div className="h-full w-full">
+      <div className=" w-full h-[93%] bg-white ">
+        <div className="h-full w-full ">
+          {section == "NewLogin" && <NewLogin setSection={setSection} session_id={session_id}  />}
           {section == "Login" && <Login setSection={setSection} session_id={session_id}  />}
           {section == "SystemRequirements" && <SystemRequirements setSection={setSection} />}
           {/* Realtimer */}

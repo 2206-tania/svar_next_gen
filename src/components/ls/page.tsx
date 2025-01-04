@@ -216,7 +216,7 @@ export default function LS({ setSection, session_id }) {
 
         {/* Audio waveform */}
         <div className="flex-grow"></div>
-        <div className="mt-4 mb-4 w-full">
+        {questionNo >0 && <div className="mt-4 mb-4 w-full">
           <p className=" text-center text-lg font-semibold ">{questionArray[questionNo]["type"] == "ques" && questionNo == 0 ? "Tap on the play icon to listen to the instructions" : SpeakNowText()}</p>
 
           {questionArray[questionNo]["type"] == "ques" ?
@@ -256,7 +256,7 @@ export default function LS({ setSection, session_id }) {
               </div>
 
             </div>}
-        </div>
+        </div>}
         {/* <div className='h-[3%]' ></div> */}
       </div>
       {/* <button className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4" onClick={updateQuestion}> */}

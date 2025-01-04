@@ -147,7 +147,8 @@ export default function Component({setSection,  session_id }) {
   }
   function InstructionsText(){
     if(questionNo ==0){
-      return "Tap on the play icon to listen to the instructions";
+      // return "Tap on the play icon to listen to the instructions";
+      return  "";
     }else {
       return "Listen carefully";
     }
@@ -213,7 +214,7 @@ export default function Component({setSection,  session_id }) {
 
         {/* Audio waveform */}
         <div className="flex-grow"></div>
-        <div className="mt-4 mb-4 w-full">
+        {questionNo >0 && <div className="mt-4 mb-4 w-full">
           <p className=" text-center text-lg font-semibold ">{questionArray[questionNo]["type"] == "ques" ? InstructionsText() : SpeakNowText()}</p>
 
           {questionArray[questionNo]["type"] == "ques" ?
@@ -252,7 +253,7 @@ export default function Component({setSection,  session_id }) {
                 <div className='ml-4 text-right'> {timeLeft > 0 && <span className='font-semibold mr-1'> Remaining Time: </span>} <span className='font-semibold'> {formatTime(timeLeft)} </span>  </div>
               </div>
             </div>}
-        </div>
+        </div>}
         {/* <div className='h-[3%]' ></div> */}
       </div>
       {/* <button className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4" onClick={updateQuestion}> */}
