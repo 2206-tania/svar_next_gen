@@ -10,7 +10,7 @@ import 'react-toastify/dist/ReactToastify.css';
 
 const ContextInfo = ({ context }: { context: string }) => {
     return (
-        <div className="w-full flex-grow overflow-y-auto bg-gray-50 rounded shadow-sm p-4  mx-auto">
+        <div className="w-full overflow-y-auto bg-gray-50 rounded shadow-sm p-4  mx-auto">
             <div className="text-md font-semibold">Your Context</div>
             <div  > {context}</div>
         </div>
@@ -996,16 +996,16 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     }
 
     return (
-        <main className="flex-grow flex h-full flex-col justify-center items-center p-4 gap-2">
+        <main className="flex-grow flex h-full flex-col justify-center items-center p-4 gap-2" onClick={()=>{setIsInstructionsVisible(false);}}>
             <div className=" w-[100%] lg:w-[60%] h-full bg-white rounded-lg shadow-lg p-4 flex flex-col justify-between items-center relative">
                 {/* Info Icon */}
                 <div>
                     {showReadInstructions && <div className="absolute top-2 right-2 group">
-                        <div onClick={() => { setIsInstructionsVisible((val) => { return (!val); }); }} className="flex items-center justify-center bg-gray-200 cursor-pointer hover:bg-gray-300 p-2 rounded-lg">
+                        <div onClick={(e) => {e.preventDefault(); e.stopPropagation(); setIsInstructionsVisible((val) => { return (!val); });  }} className="flex items-center justify-center bg-gray-200 cursor-pointer hover:bg-gray-300 p-2 rounded-lg">
                             <span className="text-gray-700 text-lg font-bold" > {isInstructionsVisible ? "Hide Instructions" : "Read Instructions"}</span>
                         </div>
                         {/* Info Tooltip Box */}
-                        {isInstructionsVisible && <div className="absolute top-10 right-0 w-64 max-h-72 overflow-y-auto p-2 bg-gray-800 text-white text-sm rounded-lg  transition-opacity duration-300 shadow-lg">
+                        {isInstructionsVisible && <div onClick={(e)=>{e.preventDefault(); }} className="absolute top-10 right-0 w-64 max-h-72 overflow-y-auto p-2 bg-gray-800 text-white text-sm rounded-lg  transition-opacity duration-300 shadow-lg">
                             {main_question_arr[0]["candidate_description"]}
                         </div>}
                     </div>
