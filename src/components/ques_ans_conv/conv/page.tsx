@@ -251,6 +251,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
                     isInstructionsTurn.current = true;
                     turnChange_to_listening();
+                    setShowExitConversation(true);
+                    setShowReadInstructions(true);
                 }
                 else if (thinking_timer > 0 && numberOfTurns.current == 1 && stageIndexRef.current == 0) {
                     turnChange_to_user_thinking(thinking_timer);
@@ -619,7 +621,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         clearTimeout(silence_timeout_id.current);
         set_current_state("THINKING");
         clearTimeout(turn_timeout_id.current);
-        turn_timeout_id.current = setTimeout(() => { isInstructionsTurn.current = true; azureSpeechSynthesisRef.current?.speakText(thinking_ended_speech_text); setShowExitConversation(true); setShowReadInstructions(true); }, timer);
+        turn_timeout_id.current = setTimeout(() => { isInstructionsTurn.current = true; azureSpeechSynthesisRef.current?.speakText(thinking_ended_speech_text); }, timer);
 
         setTimeLeft(() => (timer / 1000))
         clearInterval(timerIntervalId.current);
@@ -999,7 +1001,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 {/* Info Icon */}
                 {showReadInstructions && <div className="absolute top-2 right-2 group">
                     <div onClick={()=>{setIsInstructionsVisible((val)=>{return (!val);});}} className="flex items-center justify-center bg-gray-200 cursor-pointer hover:bg-gray-300 p-2 rounded-lg">
-                        <span className="text-gray-700 text-lg font-bold" > {isInstructionsVisible ? "Hide Instructions ✘":  "Read Instructions"}</span>
+                        <span className="text-gray-700 text-lg font-bold" > {isInstructionsVisible ? "Hide Instructions":  "Read Instructions"}</span>
                     </div>
                     {/* Info Tooltip Box */}
                     {isInstructionsVisible && <div className="absolute top-10 right-0 w-64 max-h-72 overflow-y-auto p-2 bg-gray-800 text-white text-sm rounded-lg  transition-opacity duration-300 shadow-lg">
