@@ -1,5 +1,5 @@
 export default function Success_Circle() {
-    return <div className="w-48 h-48 rounded-full bg-blue-400 flex items-center justify-center">
+    return <div className="w-48 h-48 my-auto rounded-full bg-blue-400 flex items-center justify-center">
         <svg
             xmlns="http://www.w3.org/2000/svg"
             width="70"

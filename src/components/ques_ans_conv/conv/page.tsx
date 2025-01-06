@@ -10,7 +10,7 @@ import 'react-toastify/dist/ReactToastify.css';
 
 const ContextInfo = ({ context }: { context: string }) => {
     return (
-        <div className="w-[80%] h-48 overflow-y-auto bg-gray-50 rounded shadow-sm p-4  mx-auto">
+        <div className="w-full flex-grow overflow-y-auto bg-gray-50 rounded shadow-sm p-4  mx-auto">
             <div className="text-md font-semibold">Your Context</div>
             <div  > {context}</div>
         </div>
@@ -72,7 +72,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     const { isOpen, onOpenChange } = useDisclosure();
 
-    const [isInstructionsVisible , setIsInstructionsVisible] = useState(false);
+    const [isInstructionsVisible, setIsInstructionsVisible] = useState(false);
 
     // const flowArr = useRef([
     //     { "question_type": "main", "question": "First free speech question" },
@@ -378,7 +378,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         }
     }, [])
     useEffect(() => {
-        consoleLog("Selected topics are: "+ JSON.stringify(main_question_arr))
+        consoleLog("Selected topics are: " + JSON.stringify(main_question_arr))
     }, [])
 
 
@@ -418,11 +418,11 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 if (response.ok) {
                     consoleLog('Audio uploaded successfully');
                     const resJson = await response.json();
-                    consoleLog(JSON.stringify(resJson) )
-                    if (resJson.message.includes('Chunk processed') ) {
-                        current_count =4;
+                    consoleLog(JSON.stringify(resJson))
+                    if (resJson.message.includes('Chunk processed')) {
+                        current_count = 4;
                     }
-                    
+
                 } else {
                     consoleLog('Failed to upload audio');
                 }
@@ -996,21 +996,24 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     }
 
     return (
-        <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
+        <main className="flex-grow flex h-full flex-col justify-center items-center p-4 gap-2">
             <div className=" w-[100%] lg:w-[60%] h-full bg-white rounded-lg shadow-lg p-4 flex flex-col justify-between items-center relative">
                 {/* Info Icon */}
-                {showReadInstructions && <div className="absolute top-2 right-2 group">
-                    <div onClick={()=>{setIsInstructionsVisible((val)=>{return (!val);});}} className="flex items-center justify-center bg-gray-200 cursor-pointer hover:bg-gray-300 p-2 rounded-lg">
-                        <span className="text-gray-700 text-lg font-bold" > {isInstructionsVisible ? "Hide Instructions":  "Read Instructions"}</span>
+                <div>
+                    {showReadInstructions && <div className="absolute top-2 right-2 group">
+                        <div onClick={() => { setIsInstructionsVisible((val) => { return (!val); }); }} className="flex items-center justify-center bg-gray-200 cursor-pointer hover:bg-gray-300 p-2 rounded-lg">
+                            <span className="text-gray-700 text-lg font-bold" > {isInstructionsVisible ? "Hide Instructions" : "Read Instructions"}</span>
+                        </div>
+                        {/* Info Tooltip Box */}
+                        {isInstructionsVisible && <div className="absolute top-10 right-0 w-64 max-h-72 overflow-y-auto p-2 bg-gray-800 text-white text-sm rounded-lg  transition-opacity duration-300 shadow-lg">
+                            {main_question_arr[0]["candidate_description"]}
+                        </div>}
                     </div>
-                    {/* Info Tooltip Box */}
-                    {isInstructionsVisible && <div className="absolute top-10 right-0 w-64 max-h-72 overflow-y-auto p-2 bg-gray-800 text-white text-sm rounded-lg  transition-opacity duration-300 shadow-lg">
-                        {main_question_arr[0]["candidate_description"]}
-                    </div>}
-                </div>}
+                }
+                </div>
 
 
-                <div className="text-2xl font-bold mb-4 h-[5%]  ">
+                <div className="text-2xl font-bold mb-4  ">
                     {formatTime(timeLeft)}
                 </div>
 
@@ -1020,7 +1023,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 </div>
 
 
-                <div className="flex justify-center" >
+                <div className="flex flex-grow justify-center justify-between" >
                     {/* {current_state == "Test Ended" ? (<Success_Circle />) : <Speaking_Circle current_state={current_state} />} */}
                     {current_state == "Test Ended" ? (<Success_Circle />) : <SpeakingCircleOrInfo context={main_question_arr[0]["candidate_description"]} current_state={current_state} />}
                 </div>
@@ -1037,8 +1040,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
                 <div className="flex gap-4 mt-8">
 
-                    {showExitConversation &&  <button
-                        onClick={()=>{ consoleLog("Clicked on exit interview button"); handle_microphone(); }}
+                    {showExitConversation && <button
+                        onClick={() => { consoleLog("Clicked on exit interview button"); handle_microphone(); }}
                         // onClick = {onOpen}
                         // disabled={isTestEnded.current}
                         className="px-6 py-2 bg-red-400 hover:bg-red-600  text-white rounded-lg transition-colors "
