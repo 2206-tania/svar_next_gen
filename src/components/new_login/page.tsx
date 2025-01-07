@@ -27,7 +27,7 @@ export const MailIcon = (props) => {
     );
 };
 
-export default function NewLogin({ setSection, session_id }) {
+export default function NewLogin({ setSection, session_id, userNameRef}) {
     const [userName, setUserName] = useState('');
     const [email, setEmail] = useState('');
     const moduleID = "1234"
@@ -53,8 +53,8 @@ export default function NewLogin({ setSection, session_id }) {
     },[userName, clicked])
 
     const handleSubmit = async () => {
+        userNameRef.current =userName;
         setClicked(true);
-        console.log("ttttt", isInvalidEmail, isInvalidUserName, userName, email)
         if (isInvalidEmail == true || isInvalidUserName == true || userName == "" || email == ""){
             return ; 
         }
@@ -82,9 +82,7 @@ export default function NewLogin({ setSection, session_id }) {
         setSection("SystemRequirements");
     }
 
-    useEffect(()=>{
-        console.log(userName, email )
-    },[userName , email])
+
 
     return (
         <div className="flex flex-col items-center justify-center h-full w-full bg-white">

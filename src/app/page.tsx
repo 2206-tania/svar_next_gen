@@ -24,6 +24,7 @@ export default function Home() {
   const [fs_part, set_fs_part] = useState("first_instructions");
   const [total_time, set_total_time] = useState(300);
   const mainTimerIntervalId = useRef();
+  const userNameRef = useRef<string>("")
   const formatTime = (seconds: number) => {
     if (section != "QuesAnsConversational" || fs_part != "ConversationQuesAns") {
       return ""
@@ -39,13 +40,16 @@ export default function Home() {
 
   useEffect(() => {
     if (sessionStorage.getItem("section") == null) {
-      setSection("NewLogin");
+      setSection("QuesAnsConversational");
     }
     else {
       setSection(sessionStorage.getItem("section"));
     }
     if (sessionStorage.getItem("sessionID") == null) {
-      session_id.current = `${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+      const timestampPart = String(Date.now()).slice(-5);
+      const randomPart = Math.floor(Math.random() * 100000).toString().padStart(5, '0');
+      session_id.current = `${timestampPart}${randomPart}`
+      sessionStorage.setItem('sessionID', session_id.current)
     }
     else {
       session_id.current = sessionStorage.getItem("sessionID")
@@ -62,28 +66,46 @@ export default function Home() {
     }
   }, [section, fs_part])
 
+  const handleCopy = () => {
+    if (session_id.current) {
+      navigator.clipboard.writeText(session_id.current)
+    }
+  };
+
   return (
 
     <>
-      <div className="box-border text-xl font-bold h-[7%]  p-1 border-black flex justify-between items-center">
+      <div className="box-border text-xl bg-green-400 font-bold h-[7%]  p-1 border-black flex justify-between items-center">
         <img src="/t1/SHL-LOGO-1.png" alt="SHL" className="h-6" />
 
         <div className="h-full flex flex-row items-center ">
-          <div className="mr-2 text-md font-semibold" >Session ID : </div>
-          <Snippet symbol="" size="sm" variant="bordered" tooltipProps={{
+          {/* <div className=" text-md font-semibold" >
+            {session_id.current} </div> */}
+
+          <div className="flex flex-row font-normal text-sm">
+            { (section != "Login" && section != "NewLogin" ) && <div className="flex-col text-center">
+              <div>{userNameRef.current}</div>
+              <div onClick={handleCopy} >{session_id.current}</div>
+            </div>}
+            <div className="my-auto ml-2">
+            <img src="/t1/user-logo.png" alt="User" className="h-6" />
+            </div>
+          </div>
+
+          {/* <Snippet symbol="" size="sm" variant="bordered" tooltipProps={{
             color: "foreground",
             content: "",
             disableAnimation: true,
             // placement: "right",
             closeDelay: 0,
-          }} classNames={{base:"mr-2 flex flex-row p-0 ", copyButton:""}} >{session_id.current}</Snippet>
+          }} classNames={{ base: "mr-2 flex flex-row p-0 ", copyButton: "" }} ></Snippet> */}
           <div className="text-gray-700">{formatTime(total_time)}</div>
         </div>
       </div>
       <div className=" w-full h-[93%] bg-white ">
         <div className="h-full w-full ">
-          {section == "NewLogin" && <NewLogin setSection={setSection} session_id={session_id}  />}
-          {section == "Login" && <Login setSection={setSection} session_id={session_id}  />}
+          {section == "NewLogin" && <NewLogin setSection={setSection} session_id={session_id} userNameRef ={userNameRef} />}
+          {section == "Login" && <Login setSection={setSection} session_id={session_id} userNameRef={userNameRef} />}
           {section == "SystemRequirements" && <SystemRequirements setSection={setSection} />}
           {/* Realtimer */}
           {/* {section == "FS" && <Fs section={section} setSection={setSection} />} */}

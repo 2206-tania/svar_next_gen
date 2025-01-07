@@ -4,6 +4,7 @@ import Custom_Conversation from "../fs_new/custom_conversation/page";
 import FS_Instructions from "../fs_new/page";
 // import FS_SysReq from "./systemReq/page";
 import Instructions from "../instructions/page";
+import NewInstructions from "../new_instructions/page";
 
 export default function FS_Main({ session_id, setSection }) {
 
