@@ -92,7 +92,7 @@ export default function Speaking_Circle({current_state}:{current_state: string})
 
     return (
         <div
-            className={`w-48 h-48 my-auto rounded-full bg-gradient-to-r from-pink-300 via-sky-300 to-blue-300 
+            className={`w-48 h-48 my-auto rounded-full bg-gradient-to-r from-green-300 via-green-400 to-green-500 
                         transition-transform duration-50 ease-out`}
             style={{
                 transform: `scale(${pulseScale})`,

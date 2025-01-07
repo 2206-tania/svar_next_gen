@@ -56,8 +56,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     const has_handle_microphone_called = useRef(false);
 
-    const [showReadInstructions, setShowReadInstructions] = useState(false);
-    const [showExitConversation, setShowExitConversation] = useState(false);
+    const [showReadInstructions, setShowReadInstructions] = useState(true);
+    const [showExitConversation, setShowExitConversation] = useState(true);
 
 
     const allLogsArr = useRef<string[]>([]);
@@ -236,7 +236,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
 
             if (isTestEnded.current == true) {
-                consoleLog("Test ended and audio completed")
+                consoleLog("Test ended and audio completed");
+                setShowReadInstructions(false);
                 recognizer.current.stopContinuousRecognitionAsync();
                 set_microphone_state(false);
                 pauseAudio();
@@ -246,20 +247,23 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             }
             else {
 
-                const thinking_timer = configRef.current['thinking_time'];
-                if (isInstructionsTurn.current == true) {
+                // const thinking_timer = configRef.current['thinking_time'];
+                // if (isInstructionsTurn.current == true) {
 
-                    isInstructionsTurn.current = true;
-                    turnChange_to_listening();
-                    setShowExitConversation(true);
-                    setShowReadInstructions(true);
-                }
-                else if (thinking_timer > 0 && numberOfTurns.current == 1 && stageIndexRef.current == 0) {
-                    turnChange_to_user_thinking(thinking_timer);
-                }
-                else {
-                    turnChange_to_listening();
-                }
+                //     isInstructionsTurn.current = false;
+                //     turnChange_to_listening();
+                //     setShowExitConversation(true);
+                //     setShowReadInstructions(true);
+                // }
+                // else if (thinking_timer > 0 && numberOfTurns.current == 1 && stageIndexRef.current == 0) {
+                //     turnChange_to_user_thinking(thinking_timer);
+                // }
+                // else {
+                //     turnChange_to_listening();
+                // }
+                turnChange_to_listening();
+                
+
 
                 // if (thinking_timer == 0) {
                 //     turnChange_to_listening();
@@ -660,7 +664,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             isbargein_enabled.current = false;
 
             consoleLog("FIRST QUESTION");
-            playAudio("You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now. ", "", true);
+            playAudio("Hi, i am here to check-in ")
+            // playAudio("You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now. ", "", true);
             // playAudio("Assessment has been started")
             is_first_quest_Ref.current = false;
         }
@@ -948,6 +953,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             create_new_tts_object();
             isTestEnded.current = true;
             pauseAudio();
+            setShowReadInstructions(false);
             recognizer.current.stopContinuousRecognitionAsync();
             azureSpeechSynthesisRef.current?.speechSynthesizer.close();
             set_microphone_state(false);
@@ -997,12 +1003,12 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     return (
         <main className="flex-grow flex h-full flex-col justify-center items-center p-4 gap-2" onClick={()=>{setIsInstructionsVisible(false);}}>
-            <div className=" w-[100%] lg:w-[60%] h-full bg-white rounded-lg shadow-lg p-4 flex flex-col justify-between items-center relative">
+            <div className=" w-[100%] lg:w-[60%] h-full bg-white rounded-lg  p-4 flex flex-col justify-between items-center relative">
                 {/* Info Icon */}
                 <div>
-                    {showReadInstructions && <div className="absolute top-2 right-2 group">
-                        <div onClick={(e) => {e.preventDefault(); e.stopPropagation(); setIsInstructionsVisible((val) => { return (!val); });  }} className="flex items-center justify-center bg-gray-200 cursor-pointer hover:bg-gray-300 p-2 rounded-lg">
-                            <span className="text-gray-700 text-lg font-bold" > {isInstructionsVisible ? "Hide Instructions" : "Read Instructions"}</span>
+                    {showReadInstructions &&  <div className="absolute top-2  right-2 group">
+                        <div onClick={(e) => {e.preventDefault(); e.stopPropagation(); setIsInstructionsVisible((val) => { return (!val); });  }} className="flex items-center justify-center bg-green-300 hover:bg-green-500 cursor-pointer  p-2 rounded-lg">
+                            <span className="  text-md " > {isInstructionsVisible ? "Hide Instructions" : "Read Instructions"}</span>
                         </div>
                         {/* Info Tooltip Box */}
                         {isInstructionsVisible && <div onClick={(e)=>{e.preventDefault(); }} className="absolute top-10 right-0 w-64 max-h-72 overflow-y-auto p-2 bg-gray-800 text-white text-sm rounded-lg  transition-opacity duration-300 shadow-lg">
@@ -1040,11 +1046,11 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
                 <div className="flex gap-4 mt-8">
 
-                    {showExitConversation && <button
+                    { <button
                         onClick={() => { consoleLog("Clicked on exit interview button"); handle_microphone(); }}
                         // onClick = {onOpen}
                         // disabled={isTestEnded.current}
-                        className="px-6 py-2 bg-red-400 hover:bg-red-600  text-white rounded-lg transition-colors "
+                        className="px-6 py-2 bg-gray-500 hover:bg-green-500  text-white rounded-lg transition-colors "
                     >
                         {microphone_state ? "Exit Conversation" : "Next"}
                     </button>}
