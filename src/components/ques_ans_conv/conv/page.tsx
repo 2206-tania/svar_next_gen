@@ -1008,7 +1008,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 <div>
                     {showReadInstructions &&  <div className="absolute top-2  right-2 group">
                         <div onClick={(e) => {e.preventDefault(); e.stopPropagation(); setIsInstructionsVisible((val) => { return (!val); });  }} className="flex items-center justify-center bg-green-300 hover:bg-green-500 cursor-pointer  p-2 rounded-lg">
-                            <span className="  text-md " > {isInstructionsVisible ? "Hide Instructions" : "Read Instructions"}</span>
+                            <span className="  text-md " > {isInstructionsVisible ? "Hide Instructions ▲" : "Read Instructions ▼"}</span>
                         </div>
                         {/* Info Tooltip Box */}
                         {isInstructionsVisible && <div onClick={(e)=>{e.preventDefault(); }} className="absolute top-10 right-0 w-64 max-h-72 overflow-y-auto p-2 bg-gray-800 text-white text-sm rounded-lg  transition-opacity duration-300 shadow-lg">

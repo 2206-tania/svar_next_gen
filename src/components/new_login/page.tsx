@@ -136,7 +136,7 @@ export default function NewLogin({ setSection, session_id, userNameRef}) {
                     />
                 </div>
             </div>
-            <div className="submit button  w-[20%]" >
+            <div className="submit button  w-[15%]" >
                 <Button  className="bg-gray-500 hover:bg-green-500 text-white w-full" type="submit" onClick={handleSubmit}  > Submit </Button>
             </div>
             {/* <div className="for signup"></div> */}

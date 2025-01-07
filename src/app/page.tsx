@@ -40,7 +40,7 @@ export default function Home() {
 
   useEffect(() => {
     if (sessionStorage.getItem("section") == null) {
-      setSection("SystemRequirements");
+      setSection("NewLogin");
     }
     else {
       setSection(sessionStorage.getItem("section"));
