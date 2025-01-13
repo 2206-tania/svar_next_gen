@@ -56,12 +56,9 @@ export default function ThirdFSInstructions({ set_next_part, next_part, sectionS
         <main className="flex h-full flex-col justify-center items-center p-4 ">
             <div className="w-[100%] flex-grow bg-white rounded-lg flex flex-col justify-between items-center overflow-y-auto ">
                 <div className='w-full '>
-                    {/* <h2 className="text-2xl font-semibold  text-left ">{sectionString}</h2> */}
                     <div className="w-full flex justify-between items-center mb-1 relative">
-                        {/* <div> */}
                         <span className="text-2xl font-semibold  text-left max-w-[40%] ">{sectionString}</span>
 
-                        {/* <span className='text-center text-2xl text-black-500 m-2 font-semibold' >0{formatTime(0)}</span> */}
                         <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTime(9)}</span>
                         <button
                         onClick={()=>{setSection("PostInterview")}}
@@ -80,7 +77,6 @@ export default function ThirdFSInstructions({ set_next_part, next_part, sectionS
                         <div className=' text-center text-2xl text-orange-500 m-2 font-semibold ml-6'  > 0{formatTime(timeLeft)}</div>
 
 
-                        {/* <div className='h-[10%]' ></div> */}
 
 
                         <div>

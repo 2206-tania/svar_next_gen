@@ -1,25 +1,15 @@
 'use client'
 import { useEffect, useMemo, useRef, useState } from "react";
-// import Fs from "./components/fs/page";
-// import LR from "../components/lr/page";
-// import RetellComponent from "./components/retell_ai/page";
-// import NewRetell from "./components/temp_retell_ai/page";
-// import FS_New from "./components/fs_new/page";
-// import LS from "../components/ls/page";
-// import FS_Conversation from "./components/fs_new/conversation/page";
+
 import FS_Main from "../components/fs_total/page";
 import QuesAnsConversational from "../components/ques_ans_conv/page";
-// import Login from "../components/login/page";
-// import SystemRequirements from "../components/sysReq/page";
+
 import PostInterview from "../components/post_interview/page";
 import MasterPage from "../components/master_page/page";
 import NewLogin from "@/components/new_login/page";
 import NewSystemRequirements from "@/components/sysReq/new_page";
 import NavBar from "@/components/navBar/page";
-// import RSInstructions from "@/components/rs/instructions";
-// import RS_Main from "@/components/rs/new_page";
-// import LRInstructions from "@/components/lr/instructions";
-// import LR_Main from "@/components/lr/new_page";
+
 import RS from "@/components/rs/total";
 import LR from "@/components/lr/total";
 import LS from "@/components/ls/total";
@@ -62,11 +52,12 @@ export default function Home() {
 
   useEffect(() => {
     if (sessionStorage.getItem("section") == null) {
-      setSection("RS");
+      setSection("NewLogin");
     }
     else {
-      if (sessionStorage.getItem("section") != null){
-        setSection(sessionStorage.getItem("section"));
+      const tempSection = sessionStorage.getItem("section")
+      if (tempSection != null){
+        setSection(tempSection);
       }
     }
     if (sessionStorage.getItem("sessionID") == null) {

@@ -1,11 +1,8 @@
 'use client'
 import {  Dispatch, MutableRefObject, SetStateAction, useState } from "react";
-// import FS_SysReq from "./systemReq/page";
-import Instructions from "../instructions/page";
 import ConversationQuesAns from "./conv/page";
-import FS_Instructions from "../fs_new/page";
 import SecondInstructions from "./instructions/second_page/page";
-import ThinkingPage from "../thinking_page/page";
+import ThinkingPage from "./instructions/thinking_page/page";
 import FirstInstructions from "./instructions/first_page/page";
 
 export default function QuesAnsConversational({ session_id, setSection, fs_part, set_fs_part, total_time }:{ session_id:MutableRefObject<string | null>, setSection:Dispatch<SetStateAction<string>>, fs_part:string, set_fs_part:Dispatch<SetStateAction<string>>, total_time : number }) {
@@ -23,11 +20,7 @@ export default function QuesAnsConversational({ session_id, setSection, fs_part,
     const sectionString = "Section A: Realtime Conversation"
     if (fs_part == "first_instructions") {
         
-        const first_part_instructions = "In this section, you will be given a context description with a role to act. You will engage in a conversation with another character described in the context. Your task is to drive the conversation by asking relevant questions based on the details provided in the context description that will guide you on what information to seek."
-        // const first_part_instructions = `In this section, you will be provided with topics to speak about. For each topic, you will be provided with 3 cue questions to help you speak about the topic. Please note that these are just suggestions and you don't neccessarily need to answer these 3 suggested cue questions. You will have 30 seconds to think about the topic and 1 minute to speak about it. Please speak about the topic in as much detail and depth as you can for at least 45 seconds. You may take notes during preparation in order to structure your thoughts.`;
-
-        // return <Instructions instructions={first_part_instructions} audioPath="/t1/CR/CR_0.mp3" sectionString={sectionString} next_part="FS_Instructions" set_next_part={set_fs_part} />
-        return <FirstInstructions sectionString={sectionString} next_part="FS_Instructions" set_next_part={set_fs_part} setSection={setSection} />
+       return <FirstInstructions sectionString={sectionString} next_part="FS_Instructions" set_next_part={set_fs_part} setSection={setSection} />
     }
     if (fs_part == "FS_Instructions") {
     
@@ -38,11 +31,6 @@ const topics = [
     {'value': 3, "sID": 4, "Text": "Pizza Shop Cashier", 'bot_description': 'Your name is Peter, and you are calling Pizza Grill to place an order for home delivery. You are ordering a large pepperoni pizza with extra cheese and mushrooms as additional toppings. You’d like marinara sauce on the side and a bottle of lemon-flavored soft drink. You are planning to pay in cash upon delivery.', 'bot_role': 'Customer at Pizza shop', 'candidate_description': "You will act as a customer care representative for Pizza Grill. Your objective is to assist a customer in placing an order by gathering all the necessary information. You need to inquire about the customer's name and type of order (delivery or pick-up). You must enquire about the items in the order and ask about their specific order details, including the size and toppings for the pizza. You must ask if they want to add any additional sauces on the pizza. You must ask id they want to add any drinks  and confirm if the customer would like anything else added to the order. Additionally, clarify the payment method that customer will use. Your goal is to ensure that all order details are accurately recorded and provide a smooth and professional customer service experience. You will have to frame and ask eight questions given the context to you. You must ask one question at a time and avoid merging multiple questions into a single query. You should try to maintain an order in the flow of the conversation. You should ensure that all questions are relevant to the scenario provided to you, sticking strictly to the context and avoiding any unnecessary or unrelated enquiries." },
     {'value': 4, "sID": 5, "Text": "Flight Co-Passenger", 'bot_description': "You are heading to London for a week-long vacation with your best friend Sara. This is your first time visiting London, and you are excited to explore the city's iconic landmarks. You plan to visit the Tower of London, Buckingham Palace, and the British Museum. You are also looking forward to trying some local dishes like fish and chips. You are thinking about catching a show at the West End theatre. On your first day, you plan to visit the St. Cathedral Church, which is located near your hotel.You also plan to buy some traditional tea and postcards, to take back home. During the flight, a friendly fellow passenger seated next to you starts a conversation.", 'bot_role': 'Co-Passenger on a flight', 'candidate_description': 'You will act as a friendly co-passenger seated next to a passenger traveling to London for a vacation. Your objective is to engage the traveller in a casual and pleasant conversation during the flight. You should ask about where they are heading and their plans at the trip. You should Inquire if it is their first visit to the place they are going or they have past experiences. Ask them whom they are traveling with, and how long they plan to stay. Explore what places they are most excited to visit, whether they plan to try local dishes, and if they have any special activities lined up during their stay. Additionally, ask about their first-day plans and if they are planning to shop for anything specific during the trip. Your goal is to create a warm and engaging interaction, making the traveller feel comfortable and excited about their upcoming adventure. You will have to frame and ask eight questions given the context to you. You must ask one question at a time and avoid merging multiple questions into a single query. You should try to maintain an order in the flow of the conversation. You should ensure that all questions are relevant to the scenario provided to you, sticking strictly to the context and avoiding any unnecessary or unrelated enquiries.' }
 ]
-
-
-       
-
-        // return <FS_Instructions section="QuesAnsConversational" instructions={fsInstructions} set_fs_part={set_fs_part} set_main_question_arr={set_main_question_arr} next_part="ConversationQuesAns" topics={topics} sectionString={sectionString} audioPath="/t1/CR/CR_1.mp3" />
         return <SecondInstructions sectionString={sectionString} next_part="ThinkingPage" set_next_part={set_fs_part }  topics ={topics} set_main_question_arr={ set_main_question_arr} setSection={setSection}  />
     }
     else if (fs_part == "ThinkingPage"){

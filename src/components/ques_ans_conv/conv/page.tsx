@@ -38,14 +38,14 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     const moduleId = "1234"
     const [timeLeft, setTimeLeft] = useState(-10);
     const [current_state, set_current_state] = useState<string>("");
-    const timerIntervalId = useRef<number>();
-    const turn_timeout_id = useRef<number>();
-    const bargein_timeout_id = useRef();
-    const silence_timeout_id = useRef();
-    const conversationRef = useRef([]);
+    const timerIntervalId = useRef<NodeJS.Timeout|null>(null);
+    const turn_timeout_id = useRef<NodeJS.Timeout|null>(null);
+    const bargein_timeout_id = useRef<NodeJS.Timeout|null>(null);
+    const silence_timeout_id = useRef<NodeJS.Timeout>();
+    const conversationRef = useRef<any[]>([]);
 
-    const mediaRecorderRef = useRef(null);
-    const recognizer = useRef(null);
+    const mediaRecorderRef = useRef<MediaRecorder |null >(null);
+    const recognizer = useRef<SpeechSDK.SpeechRecognizer |null>(null);
     const [microphone_state, set_microphone_state] = useState<boolean>(false);
 
     const azureSpeechSynthesisRef = useRef<AzureSpeechSynthesis | null>(null);
@@ -100,7 +100,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     const flowArr = useRef(["conversational.1.question.1", "conversational.1.question.2", "conversational.1.question.3", "conversational.1.question.4", "conversational.1.question.5", "conversational.1.question.6", "conversational.1.question.7", "conversational.1.question.8"])
 
-    const last_request = useRef(null);
+    const last_request = useRef<any>(null);
     // const last_response_remaining_time = useRef<number>(0);
     const last_recognizing = useRef<string>("");
 
@@ -108,7 +108,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     const recordingIntervalId = useRef();
 
-    const recordingStartTime = useRef();
+    const recordingStartTime = useRef<number>();
 
 
     const configRef = useRef({
@@ -167,6 +167,18 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     }
 
     class AzureSpeechSynthesis {
+        player: SpeechSDK.SpeakerAudioDestination | undefined;
+        speechConfig: SpeechSDK.SpeechConfig | undefined;
+        audioConfig: SpeechSDK.AudioConfig | undefined;
+        speechSynthesizer: SpeechSDK.SpeechSynthesizer | undefined;
+        handleResult: ((result: SpeechSDK.SpeechSynthesisResult) => any) | undefined;
+        handleError: ((err: any) => void) | undefined;
+        botSpeechTimeArr: number[] = [];
+        botSpeechTime: number|null =0;
+        audioPlayed: boolean = false;
+        currentDuration: number =0 ;
+        isSynthesisComplete: boolean = false;
+        isSpeechPaused: boolean = false;
         constructor() {
             if (!process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY) {
                 return;
@@ -207,7 +219,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
             try {
                 consoleLog(`BOT - SPOKE2 - MSG - ${text}`);
+                if(this.speechSynthesizer){
                 await this.speechSynthesizer.speakTextAsync(text, this.handleResult, this.handleError);
+                }
             }
             catch (err) {
                 consoleLog(JSON.stringify(err, Object.getOwnPropertyNames(err), 2));
@@ -218,13 +232,16 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 this.stopSpeech.call(this);
             }
 
-            if (this.botSpeechTime == null) {
+            if (this.botSpeechTime == null && this.player) {
                 this.botSpeechTime = this.player.internalAudio.currentTime;
             }
+            if (this.player){
             this.botSpeechTime = this.player.internalAudio.currentTime;
+        }
 
-
+        if (this.player){
             consoleLog(`PLAYER - AUDIO STARTED - ${this.player.internalAudio.readyState}`);
+        }
             this.audioPlayed = true;
 
             consoleLog(`Bot - speechLoadingEnd`);
@@ -232,7 +249,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
         }
         onAudioComplete() {
-            if (this.player.internalAudio.readyState != 2) return;
+            if (this.player && this.player.internalAudio.readyState != 2) return;
             // if (this.player.currentTime < this.botSpeechTime + this.currentDuration - 0.6) return;
 
             consoleLog("Audio completed");
@@ -262,10 +279,14 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             if (isTestEnded.current == true) {
                 consoleLog("Test ended and audio completed");
                 setShowReadInstructions(false);
+                if (recognizer.current){
                 recognizer?.current?.stopContinuousRecognitionAsync();
+                }
                 set_microphone_state(false);
                 pauseAudio();
+                if (turn_timeout_id.current){
                 clearTimeout(turn_timeout_id.current);
+                }
                 set_current_state("Test Ended");
                 stopRecording();
             }
@@ -297,8 +318,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 // }
 
             }
-
+            if(this.player){
             consoleLog(`PLAYER - AUDIO COMPLETE - ${this.player.internalAudio.readyState}`);
+            }
             consoleLog(`Bot - finishedSpeaking`);
 
             this.botSpeechTime = null;
@@ -319,13 +341,16 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             consoleLog("SYNTHESIS - COMPLETE");
         }
         stopSpeech() {
-
+            if (this.player){
             this.player.pause();
+            }
             consoleLog("Bot - stopSpeaking");
 
             this.isSpeechPaused = true;
 
+            if(this.player){
             consoleLog(`System - {'prevTTSTime': ${this.player.internalAudio.currentTime}}`)
+            }
 
             if (this.isSynthesisComplete) {
                 consoleLog(`System - TimeUpdated`);
@@ -338,16 +363,20 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 // }
 
                 // this.player.internalAudio.currentTime = currTime - 0.1;
+                if(this.player && this.botSpeechTime){
                 this.player.internalAudio.currentTime = this.botSpeechTime + this.currentDuration;
+                } 
                 // consoleLog("player current after speech stopped", this.player.internalAudio.currentTime);
                 // this.player.internalAudio.currentTime = this.botSpeechTime + this.currentDuration - 0.1;
             }
             // this.player.internalAudio.currentTime = total_audio_generated.current ; 
+            if (this.player){
             consoleLog(`System - {'currentTTSTime': ${this.player.internalAudio.currentTime}, "botSpeechTime": ${this.botSpeechTime}, "currentDuration": ${this.currentDuration}}`)
+            }
 
 
         }
-        onResult(result) {
+        onResult(result: SpeechSDK.SpeechSynthesisResult) {
 
             if (result.reason === SpeechSDK.ResultReason.SynthesizingAudioCompleted) {
                 this.isSynthesisComplete = true;
@@ -359,15 +388,18 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             if (result) {
 
                 consoleLog(`Bot - speechSynthesis - {"audioToSpeak": ${JSON.stringify({ result })}}`);
-
-                const curDuration = result.privAudioDuration / 10000000;
+                // if (result.audioDuration)
+                // {
+                //     console.log("audio durationnnnn", result.audioDuration ,result.privAudioDuration / 10000000 );
+                // }
+                const curDuration = result.audioDuration / 10000000;
                 total_audio_generated.current += curDuration;
 
                 this.botSpeechTimeArr.push(curDuration);
 
-                this.currentDuration = result.privAudioDuration / 10000000;
+                this.currentDuration = result.audioDuration / 10000000;
 
-                if (this.botSpeechTime === null) {
+                if (this.botSpeechTime === null && this.player) {
                     this.botSpeechTime = this.player.internalAudio.currentTime;
                 }
 
@@ -377,7 +409,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                     return result;
                 }
 
-                if (this.isSpeechPaused == true) {
+                if (this.isSpeechPaused == true && this.player) {
                     this.player.resume();
                     this.isSpeechPaused = false;
                 }
@@ -387,9 +419,11 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             }
         }
 
-        onError(err) {
-            consoleLog(`ERROR: ${err}`);
+        onError(err: any) {
+            consoleLog(`ERROR: ${JSON.stringify(err)}`);
+            if(this.speechSynthesizer){
             this.speechSynthesizer.close();
+            }
         }
     }
 
@@ -411,7 +445,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
 
 
-    async function sendAudioChunks(audioBlob) {
+    async function sendAudioChunks(audioBlob: Blob) {
         const file_name = "realtime_1"
         const formData = new FormData();
 
@@ -425,7 +459,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         // formData.append('file_name', file_name)
         // formData.append('moduleId', moduleId)
         formData.append("file", audioBlob, file_name + '.webm');
+        if (session_id.current != null){
         formData.append('session_id', session_id.current);
+        }
         formData.append('file_name', file_name);
         formData.append('moduleId', moduleId);
         const max_retries = 3;
@@ -478,13 +514,16 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         mediaRecorderRef.current.start(5000);
         consoleLog("STARTED RECORDING");
         recordingStartTime.current = Date.now();
+        consoleLog("recording started at " + recordingStartTime.current)
         // recordingIntervalId.current = setInterval(sendAudioChunks, 5000);
     };
 
     const stopRecording = () => {
         consoleLog("Asked to Stop Recording")
         clearInterval(recordingIntervalId.current);
+        if (mediaRecorderRef.current){
         mediaRecorderRef.current.stop();
+        }
     };
 
 
@@ -574,7 +613,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     function bargedIn() {
         consoleLog("****USER BARGED IN****");
         // clearTimeout(turn_timeout_id.current);
+        if (bargein_timeout_id.current){
         clearTimeout(bargein_timeout_id.current);
+        }
 
         // create_new_tts_object();
 
@@ -638,7 +679,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
 
         // setTimeLeft(() => (speaking_timer / 1000));
+        if (timerIntervalId.current){
         clearInterval(timerIntervalId.current);
+        }
         timerIntervalId.current = setInterval(() => { setTimeLeft((a) => (a - 1)); }, 1000)
 
 
@@ -648,24 +691,34 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         consoleLog("TURN : ****THINKING****");
         clearTimeout(silence_timeout_id.current);
         set_current_state("THINKING");
+        if (turn_timeout_id.current){
         clearTimeout(turn_timeout_id.current);
+        }
         turn_timeout_id.current = setTimeout(() => { isInstructionsTurn.current = true; azureSpeechSynthesisRef.current?.speakText(thinking_ended_speech_text); }, timer);
 
         setTimeLeft(() => (timer / 1000))
+        if (timerIntervalId.current){
         clearInterval(timerIntervalId.current);
+        }
         timerIntervalId.current = setInterval(() => { setTimeLeft((a) => (a - 1)) }, 1000);
     }
-    async function turnChange_to_speaking() {
+    async function turnChange_to_speaking(){
+        isbargein_started.current = false;
+        turnChange_to_speaking_helper();
+    }
+    async function turnChange_to_speaking_helper() {
 
         consoleLog("TURN : ****SPEAKING****");
 
         audioPlayerQueue.current = [];
 
-        isbargein_started.current = false;
+        
         isTestEnded.current = false;
 
         // clearTimeout(turn_timeout_id.current);
+        if (timerIntervalId.current){
         clearInterval(timerIntervalId.current);
+        }
         clearTimeout(silence_timeout_id.current);
 
         // setTimeLeft((a) => { last_response_remaining_time.current = a * 1000; return a; });
@@ -890,8 +943,10 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     function create_new_tts_object() {
         pauseAudio();
-        azureSpeechSynthesisRef.current?.speechSynthesizer.close();
-        azureSpeechSynthesisRef.current.player = null;
+        azureSpeechSynthesisRef.current?.speechSynthesizer?.close();
+        // if (azureSpeechSynthesisRef.current?.player){
+        // azureSpeechSynthesisRef.current.player = null;
+        // }
         azureSpeechSynthesisRef.current = new AzureSpeechSynthesis()
     }
 
@@ -899,16 +954,19 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         consoleLog("EXITING INTERVIEW")
         pauseAudio();
         set_current_state(() => ("Test Ended"));
-        recognizer.current.stopContinuousRecognitionAsync();
+        recognizer.current?.stopContinuousRecognitionAsync();
         try {
-            azureSpeechSynthesisRef.current?.speechSynthesizer.close();
+            azureSpeechSynthesisRef.current?.speechSynthesizer?.close();
         }
         catch {
             consoleLog("unable to close the azureSpeechSynthesisRef")
         }
         set_microphone_state(false);
+        if (turn_timeout_id.current){
         clearTimeout(turn_timeout_id.current);
-        clearInterval(timerIntervalId.current);
+        }
+        if(timerIntervalId.current){
+        clearInterval(timerIntervalId.current);}
         clearTimeout(silence_timeout_id.current);
         setTimeLeft(0);
 
@@ -926,7 +984,11 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             consoleLog("Interview started for sessionId : " + session_id.current)
             startRecording();
             if (recognizer.current == null) {
+                if (!process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY){
+                    return;
+                }
                 const speechConfig = SpeechSDK.SpeechConfig.fromSubscription(process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY, 'eastus');
+                
                 const audioConfig = SpeechSDK.AudioConfig.fromDefaultMicrophoneInput();
                 recognizer.current = new SpeechSDK.SpeechRecognizer(speechConfig, audioConfig);
             }
@@ -968,8 +1030,12 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             recognizer.current.startContinuousRecognitionAsync();
             set_microphone_state(true);
             turnChange_to_speaking();
+            if (timerIntervalId.current){
             clearInterval(timerIntervalId.current);
+            }
+            if (turn_timeout_id.current){
             clearTimeout(turn_timeout_id.current);
+            }
         }
         else {
             //    exit_interview();
@@ -978,11 +1044,17 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             isTestEnded.current = true;
             pauseAudio();
             setShowReadInstructions(false);
+            if (recognizer.current){
             recognizer.current.stopContinuousRecognitionAsync();
-            azureSpeechSynthesisRef.current?.speechSynthesizer.close();
+            }
+            azureSpeechSynthesisRef.current?.speechSynthesizer?.close();
             set_microphone_state(false);
+            if(turn_timeout_id.current){
             clearTimeout(turn_timeout_id.current);
+            }
+            if(timerIntervalId.current){
             clearInterval(timerIntervalId.current);
+            }
             clearTimeout(silence_timeout_id.current);
             setTimeLeft(0);
             set_current_state("Test Ended");

@@ -9,8 +9,7 @@ export default function RS_Main({ sectionString , setSection , session_id}: { se
     const mediaRecorderRef = useRef<MediaRecorder | null>(null);
     const moduleId = "1234";
     const audioChunks = useRef<Blob[]>([])
-    const questionsList = ["In this section, speak the sentence displayed on the screen. Make sure you read the sentence out loud only once. Click on the Start Assessment button to move ahead in the assessment. ",
-        "Let's relax before we start working again.",
+    const questionsList = ["Let's relax before we start working again.",
         "By what time will you submit the assignment?",
         "Would you like to book the aisle seat?",
       ]

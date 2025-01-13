@@ -1,8 +1,9 @@
 import { Card, CardBody, CardFooter, CardHeader, CircularProgress } from "@nextui-org/react"
 
 import { CheckCircle, Circle } from "lucide-react"
+import { Dispatch, SetStateAction } from "react"
 
-export default function MasterPage({ setSection }) {
+export default function MasterPage({ setSection }:{setSection : Dispatch<SetStateAction<string>>}) {
     const assessments = [{
         id: '1',
         title: 'JavaScript Basics',

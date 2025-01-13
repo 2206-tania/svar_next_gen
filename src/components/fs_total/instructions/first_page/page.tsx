@@ -1,6 +1,5 @@
 "use client"
 
-import { Button } from "@nextui-org/react";
 import { Dispatch, SetStateAction } from "react";
 
 export default function FirstFSInstructions({ sectionString, next_part, set_next_part, setSection }: { sectionString: string, next_part: string, set_next_part: Dispatch<SetStateAction<string>>, setSection: Dispatch<SetStateAction<string>> }) {

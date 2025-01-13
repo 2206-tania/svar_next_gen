@@ -1,5 +1,5 @@
 "use client"
-import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
+import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
 
 interface secondInstructionsInterface {
@@ -102,12 +102,7 @@ export default function SecondFSInstructions({ sectionString, next_part, set_nex
                         <div className='h-[10%]' ></div>
                         <div className='text-left w-full' >
 
-                            {/* <ul className="list-disc pl-6">
-                                {instructionsArray.map((instruction, index) => (
-                                    <li key={index} className="text-gray-800 text-justify">{instruction}</li>
-                                ))}
-
-                            </ul> */}
+                           
                             <div className='text-justify mt-12 '>
                             Upon clicking &quot;Next&quot; you will have 30 seconds of preparation time before the conversation starts automatically
                             </div>
