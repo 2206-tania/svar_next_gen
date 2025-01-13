@@ -1,0 +1,120 @@
+"use client"
+import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
+import { toast, ToastContainer } from 'react-toastify';
+
+interface secondInstructionsInterface {
+    sectionString: string,
+    next_part: string,
+    set_next_part: Dispatch<SetStateAction<string>>,
+    topics: {
+        value: number;
+        sID: number;
+        Text: string;
+        bot_description: string;
+        bot_role: string;
+        candidate_description: string;
+        
+    }[], set_main_question_arr: Dispatch<SetStateAction<{
+        value: number;
+        sID: number;
+        Text: string;
+        bot_description: string;
+        bot_role: string;
+        candidate_description: string;
+    }[]>>;
+    setSection : Dispatch<SetStateAction<string>>;
+}
+
+export default function SecondInstructions({ sectionString, next_part, set_next_part, topics, set_main_question_arr, setSection }: secondInstructionsInterface) {
+
+
+    const [selectedTopicIndex, setSelectedTopicIndex] = useState<number | null>(null);
+
+
+
+    const updateQuestion = () => {
+        if (selectedTopicIndex == null) {
+            toast("Choose a role first.")
+            return;
+        }
+        set_next_part(next_part)
+    };
+    const formatTime = (seconds: number) => {
+
+        if (seconds < 0) {
+            seconds = 0;
+        }
+        const minutes = Math.floor(seconds / 60);
+        const remainingSeconds = seconds % 60;
+        return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
+    };
+    return (
+        <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
+            <div className="w-[100%] h-full bg-white rounded-lg flex flex-col justify-between items-center">
+                <div className='w-full'>
+                    {/* <h2 className="text-2xl font-semibold  text-left ">{sectionString}</h2> */}
+
+                    <div className="w-full flex justify-between items-center mb-1 relative">
+                        {/* <div> */}
+                        <span className="text-2xl font-semibold  text-left max-w-[40%] ">{sectionString}</span>
+
+                        {/* <span className='text-center text-2xl text-black-500 m-2 font-semibold' >0{formatTime(0)}</span> */}
+                        <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTime(9)}</span>                        
+                        <button
+                        onClick={()=>{setSection("PostInterview")}}
+                            className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
+                        > Exit Test </button>
+                    </div>
+                    <hr className='mb-2 border-slate-600 border-1 	'></hr>
+                    <div className='w-[100%] lg:w-[60%] mx-auto flex-col '>
+                        <ToastContainer />
+                        {/* <div ></div> */}
+                        <div className=' my-2 pt-2 font-semibold text-center'>
+                            Please select your role for this assessment
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2  ">
+                            {topics.map((item, index) => {
+                                return (
+                                    <div
+                                        key={index}
+                                        onClick={() => {
+                                            setSelectedTopicIndex(index);
+                                            set_main_question_arr([item]);
+                                        }}
+                                        className={` p-2 m-2 rounded-lg text-center cursor-pointer transition-all duration-300
+          ${index == selectedTopicIndex ? "bg-green-400 shadow-2xl ring-4 ring-green-300" : "bg-gray-200"}
+          hover:shadow-lg active:shadow-xl`}
+                                    >
+                                        {item["Text"]}
+                                    </div>
+                                );
+                            })}
+                        </div>
+
+                        <div className='h-[10%]' ></div>
+                        <div className='text-left w-full' >
+
+                            {/* <ul className="list-disc pl-6">
+                                {instructionsArray.map((instruction, index) => (
+                                    <li key={index} className="text-gray-800 text-justify">{instruction}</li>
+                                ))}
+
+                            </ul> */}
+                            <div className='text-justify mt-12 '>
+                                Click on the &quot;Next&quot; button to view the guidelines for the above selected role.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div className="flex-grow"></div>
+                <button
+                    className={`bg-gray-500 hover:bg-green-500  text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4 `}
+                    onClick={updateQuestion}
+                >
+                    Next
+                </button>
+            </div>
+
+        </main>
+    )
+}

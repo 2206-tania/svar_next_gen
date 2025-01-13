@@ -1,27 +1,19 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react";
+import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { ToastContainer } from "react-toastify";
 import { toast } from "react-toastify"
 import 'react-toastify/dist/ReactToastify.css';
 
 
-export default function NewSystemRequirements({ setSection }) {
+export default function NewSystemRequirements({ setSection  }:{setSection:Dispatch<SetStateAction<string>>}) {
     const [micPermission, setMicPermission] = useState<boolean | null>(null)
     const [isAudioTestDone, setIsAudioTestDone] = useState(false);
     const [isChrome, setIsChrome] = useState<boolean | null>(null);
     useEffect(() => {
         navigator.mediaDevices.getUserMedia({ audio: true }).then(() => { setMicPermission(true); })
     }, []);
-    const handleMicrophoneTest = () => {
-        navigator.mediaDevices.getUserMedia({ audio: true }).then(() => { setMicPermission(true); })
-    }
-    // const handleAudioTest = () => {
-    //     const audio = new Audio('/t1/LR/LR_1.mp3'); // Specify the path to your audio file
-    //     audio.play().then(() => { setIsAudioTestDone(true) }).catch(error => {
-    //         console.error("Error playing audio:", error);
-    //     })
-    // }
+
     const handleAudioTest = () => {
         const audioPlayer = document.getElementById("audioPlayer") as HTMLAudioElement; // Get the hidden audio player
         audioPlayer.play().then(() => { setIsAudioTestDone(true) }).catch(error => {
@@ -144,7 +136,7 @@ export default function NewSystemRequirements({ setSection }) {
 
 
                         <div className="flex-grow"></div>
-                        <div className="w-full p-4 bg-gray-100 rounded-lg mt-4">
+                        <div className="w-full p-4 bg-gray-100 rounded-lg mt-8">
                             <h3 className="text-lg font-semibold mb-2">Tips</h3>
                             <ul className="list-disc list-inside">
                                 <li>Make sure your surrounding are quiet.</li>

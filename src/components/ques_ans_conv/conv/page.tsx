@@ -1,5 +1,5 @@
 "use client"
-import { useEffect, useRef, useState } from "react";
+import { Dispatch, MutableRefObject, SetStateAction, useEffect, useRef, useState } from "react";
 import * as SpeechSDK from "microsoft-cognitiveservices-speech-sdk";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
 import Success_Circle from "../../fs_new/success_circle/page";
@@ -7,6 +7,14 @@ import Speaking_Circle from "../../fs_new/speaking_circle/page";
 import { ToastContainer } from "react-toastify";
 // import {toast} from "react-toastify"
 import 'react-toastify/dist/ReactToastify.css';
+
+interface conversationQuesAnsInterface {
+    session_id: MutableRefObject<string | null>,
+    main_question_arr: any,
+    setSection: Dispatch<SetStateAction<string>>,
+    total_time: number,
+    sectionString: string
+}
 
 const ContextInfo = ({ context }: { context: string }) => {
     return (
@@ -17,7 +25,7 @@ const ContextInfo = ({ context }: { context: string }) => {
     )
 }
 
-const SpeakingCircleOrInfo = ({ current_state, context = "" }) => {
+const SpeakingCircleOrInfo = ({ current_state, context = "" }: { context: string, current_state: string }) => {
     if (current_state == "THINKING") {
         return <ContextInfo context={context} />
     }
@@ -26,7 +34,7 @@ const SpeakingCircleOrInfo = ({ current_state, context = "" }) => {
     }
 }
 
-export default function ConversationQuesAns({ session_id, main_question_arr, setSection, total_time }) {
+export default function ConversationQuesAns({ session_id, main_question_arr, setSection, total_time, sectionString }: conversationQuesAnsInterface) {
     const moduleId = "1234"
     const [timeLeft, setTimeLeft] = useState(-10);
     const [current_state, set_current_state] = useState<string>("");
@@ -55,6 +63,16 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     const total_audio_generated = useRef<number>(0);
 
     const has_handle_microphone_called = useRef(false);
+
+    const instructionsArray = [
+        { "title": "Verify the guest's reservation", "description": ["Ask for their full name", "Confirm the details of their stay (number of nights, planned check-out time)"] },
+        { "title": "Enquire about room preferences", "description": ["Room type, Room location"] },
+        { "title": "Ask about hotel amenities (Gym, Restaurant, Other services)", "description": [] },
+        { "title": "Gather food preferences", "description": [] },
+        { "title": "Check transportation service requirements", "description": [] },
+        { "title": "Ask for valid ID they are carrying for check-in", "description": [] },
+        // {"title":"Maintain order and flow, avoiding merging questions and staying on context","description":[]}
+    ]
 
     const [showReadInstructions, setShowReadInstructions] = useState(true);
     const [showExitConversation, setShowExitConversation] = useState(true);
@@ -126,7 +144,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
             // consoleLog('Logs sent to backend:' + logBatch);
             return await response.json();
-        } catch (error) {
+        } catch (error: any) {
             consoleLog('Error sending logs to backend:' + JSON.stringify(error));
             return { success: false, message: error.message };
         }
@@ -150,6 +168,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     class AzureSpeechSynthesis {
         constructor() {
+            if (!process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY) {
+                return;
+            }
             this.player = new SpeechSDK.SpeakerAudioDestination();
 
             this.speechConfig = SpeechSDK.SpeechConfig.fromSubscription(process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY, 'eastus');
@@ -217,7 +238,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             consoleLog("Audio completed");
 
             if (audioPlayerQueue.current.length > 0) {
-                let firstElement = ""
+                let firstElement: string | undefined = ""
 
                 while (audioPlayerQueue.current.length > 0 && (audioPlayerQueue.current[0] == "true" || audioPlayerQueue.current[0] == "false")) {
                     firstElement = audioPlayerQueue.current.shift();
@@ -225,6 +246,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 if (firstElement == "false") {
                     if (audioPlayerQueue.current.length > 0) {
                         const audioText = audioPlayerQueue.current.shift();
+                        if (!audioText) {
+                            return;
+                        }
                         // playAudio(audioText, "" , true );
                         azureSpeechSynthesisRef.current?.speakText(audioText);
                     }
@@ -238,7 +262,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             if (isTestEnded.current == true) {
                 consoleLog("Test ended and audio completed");
                 setShowReadInstructions(false);
-                recognizer.current.stopContinuousRecognitionAsync();
+                recognizer?.current?.stopContinuousRecognitionAsync();
                 set_microphone_state(false);
                 pauseAudio();
                 clearTimeout(turn_timeout_id.current);
@@ -262,7 +286,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 //     turnChange_to_listening();
                 // }
                 turnChange_to_listening();
-                
+
 
 
                 // if (thinking_timer == 0) {
@@ -969,12 +993,12 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     const formatTime = (seconds: number) => {
 
-        if (seconds < 0 || current_state == "SPEAKING" || current_state == "Test Ended") {
-            return ""
-        }
-        if (current_state != "THINKING") {
-            return "";
-        }
+        // if (seconds < 0 || current_state == "SPEAKING" || current_state == "Test Ended") {
+        //     return ""
+        // }
+        // if (current_state != "THINKING") {
+        //     return "";
+        // }
         const minutes = Math.floor(seconds / 60);
         const remainingSeconds = seconds % 60;
         return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
@@ -990,7 +1014,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             return "Waiting to Start..."
         }
         if (current_state == "SPEAKING") {
-            return "SYSTEM SPEAKING"
+            return "CUSTOMER SPEAKING"
         }
         else if (current_state == "THINKING") {
             return "USER THINKING"
@@ -1002,26 +1026,57 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     }
 
     return (
-        <main className="flex-grow flex h-full flex-col justify-center items-center p-4 gap-2" onClick={()=>{setIsInstructionsVisible(false);}}>
-            <div className=" w-[100%] lg:w-[60%] h-full bg-white rounded-lg  p-4 flex flex-col justify-between items-center relative">
-                {/* Info Icon */}
-                <div>
-                    {showReadInstructions &&  <div className="absolute top-2  right-2 group">
-                        <div onClick={(e) => {e.preventDefault(); e.stopPropagation(); setIsInstructionsVisible((val) => { return (!val); });  }} className="flex items-center justify-center bg-green-300 hover:bg-green-500 cursor-pointer  p-2 rounded-lg">
-                            <span className="  text-md " > {isInstructionsVisible ? "Hide Instructions ▲" : "Read Instructions ▼"}</span>
-                        </div>
-                        {/* Info Tooltip Box */}
-                        {isInstructionsVisible && <div onClick={(e)=>{e.preventDefault(); }} className="absolute top-10 right-0 w-64 max-h-72 overflow-y-auto p-2 bg-gray-800 text-white text-sm rounded-lg  transition-opacity duration-300 shadow-lg">
-                            {main_question_arr[0]["candidate_description"]}
-                        </div>}
+        <main className="flex-grow flex  h-full flex-col justify-center items-center p-4 gap-2" onClick={() => { setIsInstructionsVisible(false); }}>
+            <div className='w-full '>
+                {/* <h2 className="text-2xl font-semibold  text-left ">{sectionString}</h2> */}
+                <div className="w-full flex justify-between items-center mb-1 relative">
+                    {/* <div> */}
+                    <span className="text-2xl font-semibold  text-left max-w-[40%] ">{sectionString}</span>
+
+                    {/* <span className='text-center text-2xl text-black-500 m-2 font-semibold' >0{formatTime(0)}</span> */}
+                    <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTime(9)}</span>
+                    <button
+                    onClick={()=>{setSection("PostInterview")}}
+                        className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
+                    > Exit Test </button>
+                </div>
+                <hr className=' border-slate-600 border-1	'></hr>
+            </div>
+            <div className="ml-auto max-h-[5%]  z-10 max-w-[30%] ">
+                {showReadInstructions && <div className=" flex-col items-end inline-flex ">
+                    <div onClick={(e) => { e.preventDefault(); e.stopPropagation(); setIsInstructionsVisible((val) => { return (!val); }); }} className=" flex items-center justify-center bg-green-300 hover:bg-green-500 cursor-pointer  p-2 rounded-lg">
+                        <span className="  text-md text-wrap" > {isInstructionsVisible ? "Hide Instructions ▲" : "Read Instructions ▼"}</span>
                     </div>
+                    {/* Info Tooltip Box */}
+                    {isInstructionsVisible && <div onClick={(e) => { e.preventDefault(); }} className="   max-h-96 overflow-y-auto p-2 bg-gray-800 text-white text-sm rounded-lg  transition-opacity duration-300 shadow-lg">
+                        {/* {main_question_arr[0]["candidate_description"]} */}
+                        <ul className='list-disc pl-6'>
+                                {instructionsArray.map((instruction, index) => (
+
+                                    <li key={index}>
+                                        <p className='' >{instruction["title"]}</p>
+                                        <ul className='list-disc pl-6 ' key={index}>
+                                            {instruction["description"].map((item_description, new_index) => {
+                                                return <li key={new_index} className='text-semibold' >{item_description}</li>
+
+                                            })}
+                                        </ul>
+                                    </li>
+                                ))}
+                            </ul>
+                    </div>}
+                </div>
                 }
-                </div>
+            </div>
+
+            <div className=" w-[100%] lg:w-[60%] h-full bg-white rounded-lg   flex flex-col justify-between items-center relative">
+                {/* Info Icon */}
 
 
-                <div className="text-2xl font-bold mb-4  ">
+
+                {/* <div className="text-2xl font-bold mb-4  ">
                     {formatTime(timeLeft)}
-                </div>
+                </div> */}
 
                 <div className="text-lg font-bold text-gray-700 mb-4">
                     {/* {current_state || "Waiting to start..."} */}
@@ -1042,21 +1097,20 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
                 {/* <Speaking_Circle current_state={current_state} /> */}
 
+                <div className="flex-grow" ></div>
 
+                {/* <div className="flex gap-4 mt-8"> */}
 
-                <div className="flex gap-4 mt-8">
+                {<button
+                    onClick={() => { consoleLog("Clicked on exit interview button"); handle_microphone(); }}
+                    // onClick = {onOpen}
+                    // disabled={isTestEnded.current}
+                    className={`bg-gray-500 hover:bg-green-500  text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-3 `}
+                >
+                    {microphone_state ? "Exit Conversation" : "Next"}
+                </button>}
 
-                    { <button
-                        onClick={() => { consoleLog("Clicked on exit interview button"); handle_microphone(); }}
-                        // onClick = {onOpen}
-                        // disabled={isTestEnded.current}
-                        className="px-6 py-2 bg-gray-500 hover:bg-green-500  text-white rounded-lg transition-colors "
-                    >
-                        {microphone_state ? "Exit Conversation" : "Next"}
-                    </button>}
-
-                    <>
-                        {/* <Button onPress={onOpen}>Open Modal</Button> */}
+                {/* <>
                         <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
                             <ModalContent>
                                 {(onClose) => (
@@ -1079,9 +1133,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                                 )}
                             </ModalContent>
                         </Modal>
-                    </>
+                    </> */}
 
-                </div>
+                {/* </div> */}
 
 
             </div>

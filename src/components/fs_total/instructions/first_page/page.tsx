@@ -1,0 +1,64 @@
+"use client"
+
+import { Button } from "@nextui-org/react";
+import { Dispatch, SetStateAction } from "react";
+
+export default function FirstFSInstructions({ sectionString, next_part, set_next_part, setSection }: { sectionString: string, next_part: string, set_next_part: Dispatch<SetStateAction<string>>, setSection: Dispatch<SetStateAction<string>> }) {
+
+    const guidelines = [
+        "You will need to select 2 topics to enable longer and more meaningful conversations.",
+        "You will be given 30 seconds of preparation time before the conversation begins.",
+        "You will have 1 minute to speak about each topic. Try to provide as much depth and clarity as possible.",
+        "There will be a couple of follow-up questions on the respective topics.",
+        "Avoid long pauses and irrelevant questions to perform better.",
+        "There will be a maximum of 10 minutes to complete this section."
+      ]
+
+
+    const updateQuestion = () => {
+
+        set_next_part(next_part)
+    };
+
+    return (
+        <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
+            <div className="w-[100%] h-full bg-white rounded-lg flex flex-col justify-between items-center">
+                <div className='w-full'>
+                    <div className="w-full flex justify-between items-center mb-1 ">
+                        {/* <div> */}
+                        <span className="text-2xl font-semibold  text-left ">{sectionString}</span>
+                        {/* </div> */}
+                        <button
+                            className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
+                        > Exit Test </button>
+                    </div>
+                    <hr className='mb-2 border-slate-600 border-1 	'></hr>
+                    <div className='flex-grow w-[100%] lg:w-[60%] mx-auto flex-col  '>
+
+                    <div className='text-lg mb-4 font-bold text-center' >Instructions</div>
+                        <div className='text-left w-full' >
+
+                            <ul className="list-disc pl-6">
+                                {guidelines.map((guideline, index) => (
+                                    <li key={index} className="text-gray-800 text-justify">{guideline}</li>
+                                ))}
+
+                            </ul>
+                            <div className='text-justify mt-8 ml-2'>
+                                Please click &quot;Next&quot; below to move ahead and select topics.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div className="flex-grow"></div>
+                <button
+                    className={`bg-gray-500 hover:bg-green-500  text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4 `}
+                    onClick={updateQuestion}
+                >
+                    Next
+                </button>
+            </div>
+
+        </main>
+    )
+}

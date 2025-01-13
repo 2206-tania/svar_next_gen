@@ -1,5 +1,5 @@
 "use client"
-import { useEffect, useRef, useState } from "react";
+import { Dispatch, MutableRefObject, SetStateAction, useEffect, useRef, useState } from "react";
 import * as SpeechSDK from "microsoft-cognitiveservices-speech-sdk";
 import Speaking_Circle from "../speaking_circle/page";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
@@ -7,8 +7,18 @@ import Success_Circle from "../success_circle/page";
 import { ToastContainer } from "react-toastify";
 // import {toast} from "react-toastify"
 import 'react-toastify/dist/ReactToastify.css';
+interface Custom_ConversationInterface{
+    session_id:MutableRefObject<string | null>
+     setSection:Dispatch<SetStateAction<string>>
+     main_question_arr : {
+        value: number;
+        sID: string;
+        Text: string;
+        question_text: string;
+    }[]
+}
 
-export default function Custom_Conversation({ session_id, main_question_arr, setSection }) {
+export default function Custom_Conversation({ session_id, main_question_arr, setSection }:Custom_ConversationInterface) {
     const moduleId = "1234";
     const [timeLeft, setTimeLeft] = useState(-10);
     const [current_state, set_current_state] = useState<string>("");
@@ -182,7 +192,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             }
         }
         onStart() {
-          
+
             if (isbargein_started.current == true) {
                 this.stopSpeech.call(this);
             }
@@ -192,7 +202,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             }
 
             this.botSpeechTime = this.player.internalAudio.currentTime;
-           
+
 
             consoleLog(`PLAYER - AUDIO STARTED - ${this.player.internalAudio.readyState}`);
             this.audioPlayed = true;
@@ -240,17 +250,18 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             }
             else {
 
-                const thinking_timer = configRef.current['thinking_time'][flowArr.current[stageIndexRef.current]['question_type']];
-                if (isInstructionsTurn.current == true) {
-                    isInstructionsTurn.current = false;
-                    turnChange_to_listening();
-                }
-                else if (thinking_timer > 0 && numberOfTurns.current == 1) {
-                    turnChange_to_user_thinking(thinking_timer);
-                }
-                else {
-                    turnChange_to_listening();
-                }
+                // const thinking_timer = configRef.current['thinking_time'][flowArr.current[stageIndexRef.current]['question_type']];
+                // if (isInstructionsTurn.current == true) {
+                //     isInstructionsTurn.current = false;
+                //     turnChange_to_listening();
+                // }
+                // else if (thinking_timer > 0 && numberOfTurns.current == 1) {
+                //     turnChange_to_user_thinking(thinking_timer);
+                // }
+                // else {
+                //     turnChange_to_listening();
+                // }
+                turnChange_to_listening();
 
             }
 
@@ -360,7 +371,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         }
     }, [])
     useEffect(() => {
-        consoleLog("Selected topics are: "+ JSON.stringify(main_question_arr))
+        consoleLog("Selected topics are: " + JSON.stringify(main_question_arr))
     }, [])
 
 
@@ -400,9 +411,9 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
                 if (response.ok) {
                     consoleLog('Audio uploaded successfully');
                     const resJson = await response.json();
-                    consoleLog(JSON.stringify(resJson) )
-                    if (resJson.message.includes('Chunk processed') ) {
-                        current_count =4;
+                    consoleLog(JSON.stringify(resJson))
+                    if (resJson.message.includes('Chunk processed')) {
+                        current_count = 4;
                     }
                 } else {
                     consoleLog('Failed to upload audio');
@@ -629,7 +640,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         if (is_first_quest_Ref.current == true) {
             isbargein_enabled.current = false;
 
-           
+
             playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] + thinking_time_start_speech, "Hello, my name is Emily, and I will be your examiner for this part of the test. Please make sure to follow the given instructions carefully throughout the test. " + "Now, I will ask you the first question.");
             // playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "", true);
 
@@ -948,7 +959,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             return "Waiting to Start..."
         }
         if (current_state == "SPEAKING") {
-            return "SYSTEM SPEAKING"
+            return "CUSTOMER SPEAKING"
         }
         else if (current_state == "THINKING") {
             return "USER THINKING"
@@ -960,11 +971,26 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
     }
 
     return (
-        <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
-            <div className=" w-[100%] lg:w-[60%] h-full bg-white rounded-lg shadow-lg p-4 flex flex-col justify-between items-center">
-                <div className="text-2xl font-bold mb-4 h-[5%]  ">
-                    {formatTime(timeLeft)}
+        <main className="flex-grow flex h-full flex-col justify-center items-center p-4 gap-2">
+            <div className='w-full '>
+                {/* <h2 className="text-2xl font-semibold  text-left ">{sectionString}</h2> */}
+                <div className="w-full flex justify-between items-center mb-1 relative">
+                    {/* <div> */}
+                    <span className="text-2xl font-semibold  text-left max-w-[40%] ">Section B: Dialogue Discovery</span>
+
+                    {/* <span className='text-center text-2xl text-black-500 m-2 font-semibold' >0{formatTime(0)}</span> */}
+                    <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTime(9)}</span>
+                    <button
+                     onClick={()=>{setSection("PostInterview")}}
+                        className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
+                    > Exit Test </button>
                 </div>
+                <hr className=' border-slate-600 border-1	'></hr>
+            </div>
+            <div className=" w-[100%] lg:w-[60%] h-full bg-white rounded-lg flex flex-col justify-between items-center">
+                {/* <div className="text-2xl font-bold mb-4 h-[5%]  ">
+                    {formatTime(timeLeft)}
+                </div> */}
 
                 <div className="text-lg font-bold text-gray-700 mb-4">
                     {stateMappingFunction()}
@@ -984,12 +1010,12 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
 
 
 
-                <div className="flex gap-4 mt-8">
-                    {showExitConversation && <button
-                        onClick={()=>{ consoleLog("Clicked on exit interview button"); handle_microphone(); }}
+                <div className="flex  mt-8">
+                    { <button
+                        onClick={() => { consoleLog("Clicked on exit interview button"); handle_microphone(); }}
                         // onClick = {onOpen}
                         // disabled={isTestEnded.current}
-                        className="px-6 py-2 bg-red-400 text-white rounded-lg hover:bg-red-600 transition-colors"
+                        className="px-6 py-2 text-white rounded-lg bg-gray-500 hover:bg-green-500 transition-colors"
                     >
                         {microphone_state ? "Exit Conversation" : "Next"}
                     </button>}

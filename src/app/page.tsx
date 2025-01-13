@@ -1,21 +1,29 @@
 'use client'
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 // import Fs from "./components/fs/page";
-import RS from "../components/rs/page";
-import LR from "../components/lr/page";
+// import LR from "../components/lr/page";
 // import RetellComponent from "./components/retell_ai/page";
 // import NewRetell from "./components/temp_retell_ai/page";
 // import FS_New from "./components/fs_new/page";
-import LS from "../components/ls/page";
+// import LS from "../components/ls/page";
 // import FS_Conversation from "./components/fs_new/conversation/page";
 import FS_Main from "../components/fs_total/page";
 import QuesAnsConversational from "../components/ques_ans_conv/page";
-import Login from "../components/login/page";
-import SystemRequirements from "../components/sysReq/page";
+// import Login from "../components/login/page";
+// import SystemRequirements from "../components/sysReq/page";
 import PostInterview from "../components/post_interview/page";
 import MasterPage from "../components/master_page/page";
 import NewLogin from "@/components/new_login/page";
 import NewSystemRequirements from "@/components/sysReq/new_page";
+import NavBar from "@/components/navBar/page";
+// import RSInstructions from "@/components/rs/instructions";
+// import RS_Main from "@/components/rs/new_page";
+// import LRInstructions from "@/components/lr/instructions";
+// import LR_Main from "@/components/lr/new_page";
+import RS from "@/components/rs/total";
+import LR from "@/components/lr/total";
+import LS from "@/components/ls/total";
+import SS from "@/components/scene_speaks/total";
 
 
 
@@ -25,6 +33,20 @@ export default function Home() {
   const [total_time, set_total_time] = useState(300);
   const mainTimerIntervalId = useRef();
   const userNameRef = useRef<string>("")
+  const [isNavBarOpen , setIsNavBarOpen] = useState<boolean>(true);
+  const [isMobile , setIsMobile] = useState<boolean>(false);
+  useEffect(()=>{
+    if (window){
+      if (window.innerWidth < 786){
+
+        setIsMobile(true);
+        setIsNavBarOpen(false);
+      }
+      else {
+        setIsNavBarOpen(true);
+      }
+    }
+  },[])
   const formatTime = (seconds: number) => {
     if (section != "QuesAnsConversational" || fs_part != "ConversationQuesAns") {
       return ""
@@ -36,14 +58,16 @@ export default function Home() {
     const remainingSeconds = seconds % 60;
     return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
   };
-  const session_id = useRef<string>();
+  const session_id = useRef<string|null>(null);
 
   useEffect(() => {
     if (sessionStorage.getItem("section") == null) {
-      setSection("NewLogin");
+      setSection("RS");
     }
     else {
-      setSection(sessionStorage.getItem("section"));
+      if (sessionStorage.getItem("section") != null){
+        setSection(sessionStorage.getItem("section"));
+      }
     }
     if (sessionStorage.getItem("sessionID") == null) {
       const timestampPart = String(Date.now()).slice(-5);
@@ -52,7 +76,11 @@ export default function Home() {
       sessionStorage.setItem('sessionID', session_id.current)
     }
     else {
-      session_id.current = sessionStorage.getItem("sessionID")
+      if (sessionStorage.getItem("sessionID")){
+      session_id.current = sessionStorage.getItem("sessionID")}
+      else {
+        session_id.current = null;
+      }
     }
   }, [])
 
@@ -71,6 +99,24 @@ export default function Home() {
       navigator.clipboard.writeText(session_id.current)
     }
   };
+
+  
+    
+    const widthOfMainEle =useMemo(()=>{
+    if (section == "NewLogin" || section == "Login" || section == "SystemRequirements"){
+      return 'w-full';
+    }
+    if (isMobile == true){
+      return "w-full"
+    }
+    else if (isNavBarOpen){
+      return 'w-[80%]';
+    }
+    else {
+      return "w-[95%]"
+    }
+  },[isNavBarOpen, section , isMobile])
+
 
   return (
 
@@ -110,17 +156,24 @@ export default function Home() {
           {/* <div className="text-gray-700">{formatTime(total_time)}</div> */}
         </div>
       </div>
-      <div className=" w-full h-[93%] bg-white ">
-        <div className="h-full w-full ">
+      <div className=" w-full h-[93%] bg-white flex flex-row">
+        {((section != "NewLogin" && section != "SystemRequirements" && section!="PostInterview" ) && isMobile==false) && <NavBar currentState={section} isNavBarOpen={isNavBarOpen} setIsNavBarOpen={setIsNavBarOpen} isMobile={isMobile} />}
+        <div className={`h-full ${widthOfMainEle}`}>
           {section == "NewLogin" && <NewLogin setSection={setSection} session_id={session_id} userNameRef={userNameRef} />}
-          {section == "Login" && <Login setSection={setSection} session_id={session_id} userNameRef={userNameRef} />}
+          {/* {section == "Login" && <Login setSection={setSection} session_id={session_id} userNameRef={userNameRef} />} */}
           {section == "SystemRequirements" && <NewSystemRequirements setSection={setSection} />}
           {/* Realtimer */}
           {/* {section == "FS" && <Fs section={section} setSection={setSection} />} */}
-          {section == "RS" && <RS setSection={setSection} session_id={session_id} />}
-          {section == "LR" && <LR setSection={setSection} session_id={session_id} />}
+          {/* {section == "RS" && <RS setSection={setSection} session_id={session_id} />} */}
+          {section == "RS" && <RS setSection={setSection} session_id ={session_id} />}
+
+          {/* {section == "LR" && <LR setSection={setSection} session_id={session_id} />} */}
+          {section == 'LR' && <LR setSection={setSection} session_id ={session_id}  />}
+
           {/* {section == "RR" && <NewRetell />} */}
-          {section == 'LS' && <LS setSection={setSection} session_id={session_id} />}
+          {section == 'LS' && <LS setSection={setSection}  session_id ={session_id} />}
+          
+
           {/* {section == "FS_New" && <FS_New section={section} setSection={setSection} session_id ={session_id} /> } */}
           {/* Retell */}
           {/* {section == "FS_Conversation" && <FS_Conversation  section={section} setSection={setSection}  /> } */}
@@ -130,6 +183,7 @@ export default function Home() {
           {section == "QuesAnsConversational" && <QuesAnsConversational session_id={session_id} setSection={setSection} fs_part={fs_part} set_fs_part={set_fs_part} total_time={total_time} />}
           {section == "PostInterview" && <PostInterview />}
           {section == "MasterPage" && <MasterPage setSection={setSection} />}
+          {section == "SS" && <SS  setSection={setSection} session_id ={session_id} />}
         </div>
       </div>
     </>

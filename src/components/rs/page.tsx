@@ -1,10 +1,10 @@
 "use client"
 import { Play } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react';
+import { Dispatch, MutableRefObject, SetStateAction, useEffect, useRef, useState } from 'react';
 import AudioVisualizer from '../audio_visualiser/page';
 import TimerVisualizer from '../time_left/page';
 
-export default function Component({ setSection, session_id }) {
+export default function Component({ setSection, session_id }:{setSection:Dispatch<SetStateAction<string>> , session_id :MutableRefObject<string | null> }) {
   const moduleId = "1234";
   const [questionNo, setQuestionNo] = useState<number>(0);
   const [timeLeft, setTimeLeft] = useState(10);
