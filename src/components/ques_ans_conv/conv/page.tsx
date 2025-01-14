@@ -92,16 +92,11 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     const [isInstructionsVisible, setIsInstructionsVisible] = useState(false);
 
-    // const flowArr = useRef([
-    //     { "question_type": "main", "question": "First free speech question" },
-    //     { "question_type": "followup", "question": "follow up 1 for question 1" },
-    //     { "question_type": "followup", "question": "follow up 2 for question 1" }
-    // ]);
+
 
     const flowArr = useRef(["conversational.1.question.1", "conversational.1.question.2", "conversational.1.question.3", "conversational.1.question.4", "conversational.1.question.5", "conversational.1.question.6", "conversational.1.question.7", "conversational.1.question.8"])
 
     const last_request = useRef<any>(null);
-    // const last_response_remaining_time = useRef<number>(0);
     const last_recognizing = useRef<string>("");
 
     const audioPlayerQueue = useRef<string[]>([]);
@@ -722,7 +717,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
             const question_typeee = "main_question";
             
-            const current_stage = flowArr.current[stageIndexRef.current];
+            // const current_stage = flowArr.current[stageIndexRef.current];
+            const current_stage = 'conversational.' + questionNumberRef.current + '.question.' + stageIndexRef.current
 
             const section = "conversational.1";
             let is_last = "false";
@@ -803,48 +799,54 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 main_response = ""
             }
 
-
-            if (response["final_status"] == "conclusive") {
-                // playAudio("", "This concludes this section of the test. Thank you for your responses.", true);
-                playAudio(main_response, "", true);
-                isTestEnded.current = true;
+            if (response["final_status"] == "ended"){
+                playAudio(main_response);
+                isTestEnded.current = true ; 
             }
-            else if (response["final_status"] == "valid") {
-                // move to the next stage or move to the next question and reset the stage or end the test
-                // move to the next question or end the test 
+            else{
 
-                if (stageIndexRef.current >= flowArr.current.length - 1) {
-                    // end the interview on audio end 
+                playAudio(main_response);
+                stageIndexRef.current += 1;
+            }
 
-                    playAudio("", "This concludes this section of the test. Thank you for your responses.", true);
-                    isTestEnded.current = true;
-                }
+            // if (response["final_status"] == "conclusive") {
+            //     playAudio(main_response, "", true);
+            //     isTestEnded.current = true;
+            // }
+            // else if (response["final_status"] == "valid") {
                 
-                else {
-                    playAudio(response["output"], "", true);
-                    stageIndexRef.current += 1;
-                }
-            }
-            else if (response["final_status"] == "invalid") {
 
-                const main_response = response["output"]
-                let partial_res = ""
+            //     if (stageIndexRef.current >= flowArr.current.length - 1) {
 
-                if ((!partial_res) || partial_res == null) {
-                    partial_res = ""
-                }
-
-
-                if (numberOfTurns.current < maxInvalidAttempts) {
-                    playAudio(main_response, "", true);
-                    numberOfTurns.current = numberOfTurns.current + 1;
-                }
+            //         playAudio("", "This concludes this section of the test. Thank you for your responses.", true);
+            //         isTestEnded.current = true;
+            //     }
                 
-                else {
-                    playAudio(main_response, "", true);
-                    isTestEnded.current = true;
-                }
-            }
+            //     else {
+            //         playAudio(response["output"], "", true);
+            //         stageIndexRef.current += 1;
+            //     }
+            // }
+            // else if (response["final_status"] == "invalid") {
+
+            //     const main_response = response["output"]
+            //     let partial_res = ""
+
+            //     if ((!partial_res) || partial_res == null) {
+            //         partial_res = ""
+            //     }
+
+
+            //     if (numberOfTurns.current < maxInvalidAttempts) {
+            //         playAudio(main_response, "", true);
+            //         numberOfTurns.current = numberOfTurns.current + 1;
+            //     }
+                
+            //     else {
+            //         playAudio(main_response, "", true);
+            //         isTestEnded.current = true;
+            //     }
+            // }
 
         }
     }
