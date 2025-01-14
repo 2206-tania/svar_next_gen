@@ -688,7 +688,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             isbargein_enabled.current = false;
 
 
-            playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] + thinking_time_start_speech, "Hello, my name is Emily, and I will be your examiner for this part of the test. Please make sure to follow the given instructions carefully throughout the test. " + "Now, I will ask you the first question.");
+            playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] , "Hello, my name is Emily, and I will be your examiner for this part of the test. Please make sure to follow the given instructions carefully throughout the test. " + "Now, I will ask you the first question.");
             // playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "", true);
 
             is_first_quest_Ref.current = false;
