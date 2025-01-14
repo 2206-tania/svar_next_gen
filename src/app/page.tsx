@@ -52,7 +52,7 @@ export default function Home() {
 
   useEffect(() => {
     if (sessionStorage.getItem("section") == null) {
-      setSection("NewLogin");
+      setSection("SS");
     }
     else {
       const tempSection = sessionStorage.getItem("section")
@@ -81,7 +81,6 @@ export default function Home() {
 
   useEffect(() => {
     if (section == "QuesAnsConversational" && fs_part == "ConversationQuesAns" && ((!mainTimerIntervalId.current) || mainTimerIntervalId.current == null)) {
-      // mainTimerIntervalId.current = setInterval(() => { if (total_time <= 0) { clearInterval(mainTimerIntervalId.current); } else { set_total_time((time) => (time - 1)); } }, 1000)
     }
   }, [section, fs_part])
 
@@ -94,7 +93,7 @@ export default function Home() {
   
     
     const widthOfMainEle =useMemo(()=>{
-    if (section == "NewLogin" || section == "Login" || section == "SystemRequirements"){
+    if (section == "NewLogin" || section == "Login" || section == "SystemRequirements" || section == "PostInterview"){
       return 'w-full';
     }
     if (isMobile == true){
@@ -116,8 +115,7 @@ export default function Home() {
         <img src="/t1/SHL-LOGO-1.png" alt="SHL" className="h-6" />
 
         <div className="h-full flex flex-row items-center ">
-          {/* <div className=" text-md font-semibold" >
-            {session_id.current} </div> */}
+
 
           {(section != "Login" && section != "NewLogin") && <div className="flex flex-row font-normal text-sm">
 
@@ -137,38 +135,21 @@ export default function Home() {
           </div>
           }
 
-          {/* <Snippet symbol="" size="sm" variant="bordered" tooltipProps={{
-            color: "foreground",
-            content: "",
-            disableAnimation: true,
-            // placement: "right",
-            closeDelay: 0,
-          }} classNames={{ base: "mr-2 flex flex-row p-0 ", copyButton: "" }} ></Snippet> */}
-          {/* <div className="text-gray-700">{formatTime(total_time)}</div> */}
         </div>
       </div>
       <div className=" w-full h-[93%] bg-white flex flex-row">
-        {((section != "NewLogin" && section != "SystemRequirements" && section!="PostInterview" ) && isMobile==false) && <NavBar currentState={section} isNavBarOpen={isNavBarOpen} setIsNavBarOpen={setIsNavBarOpen} isMobile={isMobile} />}
+        {((section && section!= "" &&section != "NewLogin" && section != "SystemRequirements" && section!="PostInterview" ) && isMobile==false) && <NavBar currentState={section} isNavBarOpen={isNavBarOpen} setIsNavBarOpen={setIsNavBarOpen} isMobile={isMobile} />}
         <div className={`h-full ${widthOfMainEle}`}>
           {section == "NewLogin" && <NewLogin setSection={setSection} session_id={session_id} userNameRef={userNameRef} />}
-          {/* {section == "Login" && <Login setSection={setSection} session_id={session_id} userNameRef={userNameRef} />} */}
           {section == "SystemRequirements" && <NewSystemRequirements setSection={setSection} />}
-          {/* Realtimer */}
-          {/* {section == "FS" && <Fs section={section} setSection={setSection} />} */}
-          {/* {section == "RS" && <RS setSection={setSection} session_id={session_id} />} */}
+          
           {section == "RS" && <RS setSection={setSection} session_id ={session_id} />}
 
-          {/* {section == "LR" && <LR setSection={setSection} session_id={session_id} />} */}
           {section == 'LR' && <LR setSection={setSection} session_id ={session_id}  />}
 
-          {/* {section == "RR" && <NewRetell />} */}
           {section == 'LS' && <LS setSection={setSection}  session_id ={session_id} />}
           
 
-          {/* {section == "FS_New" && <FS_New section={section} setSection={setSection} session_id ={session_id} /> } */}
-          {/* Retell */}
-          {/* {section == "FS_Conversation" && <FS_Conversation  section={section} setSection={setSection}  /> } */}
-          {/* {section == "Custom_Conversation" && <Custom_Conversation  section={section} setSection={setSection} session_id ={session_id} /> } */}
           {section == "FS_Main" && <FS_Main session_id={session_id} setSection={setSection} />}
 
           {section == "QuesAnsConversational" && <QuesAnsConversational session_id={session_id} setSection={setSection} fs_part={fs_part} set_fs_part={set_fs_part} total_time={total_time} />}

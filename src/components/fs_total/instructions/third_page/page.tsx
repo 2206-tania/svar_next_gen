@@ -1,6 +1,8 @@
 "use client"
 
 import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
+import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
+
 
 interface thirdPageInterface {
     next_part: string,
@@ -11,7 +13,9 @@ interface thirdPageInterface {
 
 export default function ThirdFSInstructions({ set_next_part, next_part, sectionString, setSection }: thirdPageInterface) {
 
-    const thinking_time = 540;
+    const { isOpen, onOpen , onOpenChange } = useDisclosure();
+
+    const thinking_time = 60;
     const [timeLeft, setTimeLeft] = useState(thinking_time);
     const timerIntervalId = useRef<NodeJS.Timeout | null>(null)
     const formatTime = (seconds: number) => {
@@ -61,7 +65,7 @@ export default function ThirdFSInstructions({ set_next_part, next_part, sectionS
 
                         <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTime(9)}</span>
                         <button
-                        onClick={()=>{setSection("PostInterview")}}
+                        onClick={onOpen}
                             className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
                         > Exit Test </button>
                     </div>
@@ -111,6 +115,29 @@ export default function ThirdFSInstructions({ set_next_part, next_part, sectionS
                     Start Conversation
                 </button>
             </div>
+
+            <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
+                            <ModalContent>
+                                {(onClose) => (
+                                    <>
+                                        <ModalHeader className="flex flex-col gap-1">Exit Interview</ModalHeader>
+                                        <ModalBody>
+                                            <p>
+                                                Are you sure you wants to exit the interview
+                                            </p>
+                                        </ModalBody>
+                                        <ModalFooter>
+                                            <Button color="danger" variant="light" onPress={onClose}>
+                                                Close
+                                            </Button>
+                                            <Button color="primary" onPress={onClose} onClick={() => { setSection("PostInterview") }}  >
+                                                Exit Interview
+                                            </Button>
+                                        </ModalFooter>
+                                    </>
+                                )}
+                            </ModalContent>
+                        </Modal>
 
         </main>
     )

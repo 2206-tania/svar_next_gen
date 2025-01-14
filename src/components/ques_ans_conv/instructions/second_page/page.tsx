@@ -1,6 +1,8 @@
 "use client"
-import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
+import { Dispatch, SetStateAction, useState } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
+import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
+
 
 interface secondInstructionsInterface {
     sectionString: string,
@@ -13,7 +15,7 @@ interface secondInstructionsInterface {
         bot_description: string;
         bot_role: string;
         candidate_description: string;
-        
+
     }[], set_main_question_arr: Dispatch<SetStateAction<{
         value: number;
         sID: number;
@@ -22,7 +24,7 @@ interface secondInstructionsInterface {
         bot_role: string;
         candidate_description: string;
     }[]>>;
-    setSection : Dispatch<SetStateAction<string>>;
+    setSection: Dispatch<SetStateAction<string>>;
 }
 
 export default function SecondInstructions({ sectionString, next_part, set_next_part, topics, set_main_question_arr, setSection }: secondInstructionsInterface) {
@@ -30,7 +32,7 @@ export default function SecondInstructions({ sectionString, next_part, set_next_
 
     const [selectedTopicIndex, setSelectedTopicIndex] = useState<number | null>(null);
 
-
+    const { isOpen, onOpen , onOpenChange } = useDisclosure();
 
     const updateQuestion = () => {
         if (selectedTopicIndex == null) {
@@ -59,9 +61,9 @@ export default function SecondInstructions({ sectionString, next_part, set_next_
                         <span className="text-2xl font-semibold  text-left max-w-[40%] ">{sectionString}</span>
 
                         {/* <span className='text-center text-2xl text-black-500 m-2 font-semibold' >0{formatTime(0)}</span> */}
-                        <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTime(9)}</span>                        
+                        <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTime(9)}</span>
                         <button
-                        onClick={()=>{setSection("PostInterview")}}
+                            onClick={onOpen}
                             className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
                         > Exit Test </button>
                     </div>
@@ -94,12 +96,7 @@ export default function SecondInstructions({ sectionString, next_part, set_next_
                         <div className='h-[10%]' ></div>
                         <div className='text-left w-full' >
 
-                            {/* <ul className="list-disc pl-6">
-                                {instructionsArray.map((instruction, index) => (
-                                    <li key={index} className="text-gray-800 text-justify">{instruction}</li>
-                                ))}
-
-                            </ul> */}
+                           
                             <div className='text-justify mt-12 '>
                                 Click on the &quot;Next&quot; button to view the guidelines for the above selected role.
                             </div>
@@ -114,6 +111,28 @@ export default function SecondInstructions({ sectionString, next_part, set_next_
                     Next
                 </button>
             </div>
+            <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
+                            <ModalContent>
+                                {(onClose) => (
+                                    <>
+                                        <ModalHeader className="flex flex-col gap-1">Exit Interview</ModalHeader>
+                                        <ModalBody>
+                                            <p>
+                                                Are you sure you wants to exit the interview
+                                            </p>
+                                        </ModalBody>
+                                        <ModalFooter>
+                                            <Button color="danger" variant="light" onPress={onClose}>
+                                                Close
+                                            </Button>
+                                            <Button color="primary" onPress={onClose} onClick={() => { setSection("PostInterview") }}  >
+                                                Exit Interview
+                                            </Button>
+                                        </ModalFooter>
+                                    </>
+                                )}
+                            </ModalContent>
+                        </Modal>
 
         </main>
     )

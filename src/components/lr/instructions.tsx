@@ -1,9 +1,10 @@
 "use client"
 
 import { Dispatch, SetStateAction } from "react";
+import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
 
 export default function LRInstructions({ sectionString, setCurrentPart, setSection }: { sectionString: string, setCurrentPart: Dispatch<SetStateAction<string>>, setSection: Dispatch<SetStateAction<string>> }) {
-
+    const { isOpen, onOpen , onOpenChange } = useDisclosure();
     const guidelines = [
         "In this section, you will listen to a sentence and then record yourself repeating the sentence.",
         "Once the test begins, there will be a speaker icon on the screen that you can press to listen to the sentence.",
@@ -30,7 +31,7 @@ export default function LRInstructions({ sectionString, setCurrentPart, setSecti
                         <span className="text-2xl font-semibold  text-left ">{sectionString}</span>
                         {/* </div> */}
                         <button
-                         onClick={()=>{setSection("PostInterview")}}
+                         onClick={onOpen}
                             className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
                         > Exit Test </button>
                     </div>
@@ -61,6 +62,28 @@ export default function LRInstructions({ sectionString, setCurrentPart, setSecti
                 </button>
             </div>
 
+            <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
+                            <ModalContent>
+                                {(onClose) => (
+                                    <>
+                                        <ModalHeader className="flex flex-col gap-1">Exit Interview</ModalHeader>
+                                        <ModalBody>
+                                            <p>
+                                                Are you sure you wants to exit the interview
+                                            </p>
+                                        </ModalBody>
+                                        <ModalFooter>
+                                            <Button color="danger" variant="light" onPress={onClose}>
+                                                Close
+                                            </Button>
+                                            <Button color="primary" onPress={onClose} onClick={() => { setSection("PostInterview") }}  >
+                                                Exit Interview
+                                            </Button>
+                                        </ModalFooter>
+                                    </>
+                                )}
+                            </ModalContent>
+                        </Modal>
         </main>
     )
 }

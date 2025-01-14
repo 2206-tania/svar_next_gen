@@ -88,7 +88,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     const isInstructionsTurn = useRef<boolean>(false);
 
 
-    const { isOpen, onOpenChange } = useDisclosure();
+    const { isOpen, onOpen , onOpenChange } = useDisclosure();
 
     const [isInstructionsVisible, setIsInstructionsVisible] = useState(false);
 
@@ -329,9 +329,6 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             this.audioPlayed = false;
             this.currentDuration = 0;
 
-
-
-
         }
         onRunning() {
             consoleLog("SYNTHESIS - RUNNING");
@@ -356,20 +353,10 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 consoleLog(`System - TimeUpdated`);
                 this.isSynthesisComplete = false;
 
-                // let currTime = this.botSpeechTime
-                // consoleLog("player current time before speech stopped", this.player.internalAudio.currentTime);
-                // for (let time in this.botSpeechTimeArr){
-                //     currTime += time ;
-                // }
-
-                // this.player.internalAudio.currentTime = currTime - 0.1;
                 if(this.player && this.botSpeechTime){
                 this.player.internalAudio.currentTime = this.botSpeechTime + this.currentDuration;
                 } 
-                // consoleLog("player current after speech stopped", this.player.internalAudio.currentTime);
-                // this.player.internalAudio.currentTime = this.botSpeechTime + this.currentDuration - 0.1;
-            }
-            // this.player.internalAudio.currentTime = total_audio_generated.current ; 
+                 }
             if (this.player){
             consoleLog(`System - {'currentTTSTime': ${this.player.internalAudio.currentTime}, "botSpeechTime": ${this.botSpeechTime}, "currentDuration": ${this.currentDuration}}`)
             }
@@ -388,10 +375,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             if (result) {
 
                 consoleLog(`Bot - speechSynthesis - {"audioToSpeak": ${JSON.stringify({ result })}}`);
-                // if (result.audioDuration)
-                // {
-                //     console.log("audio durationnnnn", result.audioDuration ,result.privAudioDuration / 10000000 );
-                // }
+                
                 const curDuration = result.audioDuration / 10000000;
                 total_audio_generated.current += curDuration;
 
@@ -449,15 +433,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         const file_name = "realtime_1"
         const formData = new FormData();
 
-        // const audioBlob = new Blob(audio_chunks.current, { type: 'audio/wav' });
-        // if (audio_chunks.current.length == 0) {
-        //     return;
-        // }
-
-        // formData.append('file', audioBlob);
-        // formData.append('session_id', session_id.current);
-        // formData.append('file_name', file_name)
-        // formData.append('moduleId', moduleId)
+        
         formData.append("file", audioBlob, file_name + '.webm');
         if (session_id.current != null){
         formData.append('session_id', session_id.current);
@@ -661,11 +637,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
         last_recognizing.current = "";
 
-        // let speaking_timer = configRef.current['speaking_time']
-
-        // if (last_response_remaining_time.current > 2000 && isbargein_started.current == true) {
-        //     speaking_timer = last_response_remaining_time.current;
-        // }
+        
 
         isbargein_enabled.current = false;
 
@@ -721,19 +693,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         }
         clearTimeout(silence_timeout_id.current);
 
-        // setTimeLeft((a) => { last_response_remaining_time.current = a * 1000; return a; });
-
-
-        // if (stageIndexRef.current == flowArr.current.length && questionNumberRef.current == maxQuestionRef.current) {
-        //     recognizer.current.stopContinuousRecognitionAsync();
-        //     set_microphone_state(false);
-        //     pauseAudio();
-        //     clearTimeout(turn_timeout_id.current);
-        //     set_current_state("Test Ended");
-        //     stopRecording();
-        //     return;
-        // }
-
+        
 
         set_current_state("SPEAKING")
 
@@ -761,16 +721,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             const bot_question = conversationRef.current[length_of_arr - 2]["question"]
 
             const question_typeee = "main_question";
-            // if (stageIndexRef.current > 0) {
-            //     question_typeee = "followup_question"
-            // }
-            // let current_stage = "freeSpeech."
-            // if (question_typeee == "main_question") {
-            //     current_stage = current_stage + questionNumberRef.current + ".question." + String(questionNumberRef.current)
-            // }
-            // else {
-            //     current_stage = current_stage + questionNumberRef.current + ".followup." + String(stageIndexRef.current);
-            // }
+            
             const current_stage = flowArr.current[stageIndexRef.current];
 
             const section = "conversational.1";
@@ -799,21 +750,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             };
 
             audioPlayerQueue.current = [];
-            // console.log("Last Response Remaining Time is : " , last_response_remaining_time)
-            // if (last_response_remaining_time.current <= 2000 ){
-            //     playAudio("", "Alright, your time to speak is up. lets move to a another question", false);
-            // }
-            // else if (last_response_remaining_time.current < 20000) {
-            //     const partial_options = ['All right! Thank you for responding.', 'Okay, Thank you for reply.', "All right!! I appreciate your response", "All right!! your response is noted"];
-            //     const randomIndex = Math.floor(Math.random() * 4);
-            //     playAudio("", partial_options[randomIndex], false);
-            // }
-
-            // else if (question_typeee == "follow_up" && last_response_remaining_time.current < 13) {
-            //     const partial_options = ['All right! Thank you for responding.', 'Okay, Thank you for reply.', "All right!! I appreciate your response", "All right!! your response is noted"];
-            //     const randomIndex = Math.floor(Math.random() * 4);
-            //     playAudio("", partial_options[randomIndex], false);
-            // }
+            
 
 
             consoleLog("api request sent: " + JSON.stringify(inputData))
@@ -882,16 +819,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                     playAudio("", "This concludes this section of the test. Thank you for your responses.", true);
                     isTestEnded.current = true;
                 }
-                // else if (response["is_last"] == "true") {
-                //     questionNumberRef.current += 1;
-                //     if (partial_response != "") {
-                //         playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], partial_response, true)
-                //     }
-                //     else {
-                //         playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "Let's move on the next question.", true);
-                //     }
-                //     stageIndexRef.current = 0;
-                // }
+                
                 else {
                     playAudio(response["output"], "", true);
                     stageIndexRef.current += 1;
@@ -901,8 +829,6 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
                 const main_response = response["output"]
                 let partial_res = ""
-                // const is_last = response["is_last"]
-                // const questionType = response["question_type"];
 
                 if ((!partial_res) || partial_res == null) {
                     partial_res = ""
@@ -913,25 +839,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                     playAudio(main_response, "", true);
                     numberOfTurns.current = numberOfTurns.current + 1;
                 }
-                // else {
-                //     numberOfTurns.current = 1;
-                //     // for last followup or question_type == main question
-                //     if (is_last == "true" || is_last == true || stageIndexRef.current == 0) {
-                //         questionNumberRef.current += 1;
-                //         stageIndexRef.current = 0;
-                //         if (questionNumberRef.current > maxQuestionRef.current) {
-                //             playAudio("", "Thanks for your time, your test has been completed.", true);
-                //             isTestEnded.current = true;
-                //         }
-                //         else {
-                //             playAudio(main_question_arr[questionNumberRef.current - 1]["text"], partial_res, true);
-                //         }
-                //     }
-                //     else {
-                //         playAudio(main_response, partial_res, true);
-                //         stageIndexRef.current += 1;
-                //     }
-                // }
+                
                 else {
                     playAudio(main_response, "", true);
                     isTestEnded.current = true;
@@ -1108,7 +1016,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                     {/* <span className='text-center text-2xl text-black-500 m-2 font-semibold' >0{formatTime(0)}</span> */}
                     <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTime(9)}</span>
                     <button
-                    onClick={()=>{setSection("PostInterview")}}
+                    onClick={onOpen}
                         className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
                     > Exit Test </button>
                 </div>
@@ -1174,7 +1082,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 {/* <div className="flex gap-4 mt-8"> */}
 
                 {<button
-                    onClick={() => { consoleLog("Clicked on exit interview button"); handle_microphone(); }}
+                    onClick={() => { consoleLog("Clicked on exit interview button");
+                         handle_microphone();  }}
                     // onClick = {onOpen}
                     // disabled={isTestEnded.current}
                     className={`bg-gray-500 hover:bg-green-500  text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-3 `}
@@ -1182,7 +1091,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                     {microphone_state ? "Exit Conversation" : "Next"}
                 </button>}
 
-                {/* <>
+                <>
                         <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
                             <ModalContent>
                                 {(onClose) => (
@@ -1197,7 +1106,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                                             <Button color="danger" variant="light" onPress={onClose}>
                                                 Close
                                             </Button>
-                                            <Button color="primary" onPress={onClose} onClick={() => { exit_interview(); }}  >
+                                            <Button color="primary" onPress={onClose} onClick={() => { exit_interview(); setSection("PostInterview"); }}  >
                                                 Exit Interview
                                             </Button>
                                         </ModalFooter>
@@ -1205,7 +1114,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                                 )}
                             </ModalContent>
                         </Modal>
-                    </> */}
+                    </>
 
                 {/* </div> */}
 

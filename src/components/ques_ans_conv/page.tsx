@@ -2,7 +2,7 @@
 import {  Dispatch, MutableRefObject, SetStateAction, useState } from "react";
 import ConversationQuesAns from "./conv/page";
 import SecondInstructions from "./instructions/second_page/page";
-import ThinkingPage from "./instructions/thinking_page/page";
+import ThinkingPage from "./instructions/third_page/page";
 import FirstInstructions from "./instructions/first_page/page";
 
 export default function QuesAnsConversational({ session_id, setSection, fs_part, set_fs_part, total_time }:{ session_id:MutableRefObject<string | null>, setSection:Dispatch<SetStateAction<string>>, fs_part:string, set_fs_part:Dispatch<SetStateAction<string>>, total_time : number }) {

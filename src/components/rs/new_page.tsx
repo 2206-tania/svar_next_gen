@@ -1,50 +1,56 @@
 "use client"
 
 import { Dispatch, MutableRefObject, SetStateAction, useRef, useState } from "react";
+import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
 
-export default function RS_Main({ sectionString , setSection , session_id}: { sectionString: string, setSection: Dispatch<SetStateAction<string>>,  session_id :MutableRefObject<string | null> }) {
 
+export default function RS_Main({ sectionString, setSection, session_id }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null> }) {
 
-    const [isRecording, setIsRecording] = useState(false);
-    const mediaRecorderRef = useRef<MediaRecorder | null>(null);
-    const moduleId = "1234";
-    const audioChunks = useRef<Blob[]>([])
-    const questionsList = ["Let's relax before we start working again.",
-        "By what time will you submit the assignment?",
-        "Would you like to book the aisle seat?",
-      ]
-    const [currentQuestion , setCurrentQuestion] = useState(0);
+  const { isOpen, onOpen , onOpenChange } = useDisclosure();
+  const [isRecording, setIsRecording] = useState(false);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const moduleId = "1234";
+  const audioChunks = useRef<Blob[]>([]);
+  const isDataSent = useRef<boolean>(false);
+  const questionsList = ["Let's relax before we start working again.",
+    "By what time will you submit the assignment?",
+    "Would you like to book the aisle seat?",
+  ]
+  const [currentQuestion, setCurrentQuestion] = useState(0);
 
-    const [isNextDisabled, setIsNextDisabled] = useState<boolean>(true);
+  const [isNextDisabled, setIsNextDisabled] = useState<boolean>(true);
 
-    const handleRecord = ()=>{
-        if (isRecording ==false){
-            startRecording();
-        }
-        else {
-            stopRecording();
-        }
-        setIsRecording((temp)=>{ if(isNextDisabled ==false&& temp == false){return temp;}  return(!temp);});
-        setIsNextDisabled(false);
+  const handleRecord = () => {
+    if (isRecording == false) {
+      startRecording();
     }
-    const handleUpdate = ()=>{
-        if (currentQuestion == questionsList.length -1){
-            setSection("LR")
-        }
-        else {
-            setCurrentQuestion((ind)=>(ind+1));
-        }
+    else {
+      stopRecording();
     }
+    setIsRecording(!isRecording);
+    setIsNextDisabled(false);
+  }
+  const handleUpdate = () => {
+    if (currentQuestion == questionsList.length - 1) {
+      setSection("LR");
+    }
+    else {
+      setIsNextDisabled(true);
+      setIsRecording(false);
+      setCurrentQuestion((ind) => (ind + 1));
+    }
+  }
 
-    
-  async function sendAudioToServer(audioBlob :Blob) {
+
+  async function sendAudioToServer(audioBlob: Blob) {
     const formData = new FormData();
 
 
 
     formData.append('file', audioBlob);
-    if (session_id.current){
-    formData.append('session_id', session_id.current);}
+    if (session_id.current) {
+      formData.append('session_id', session_id.current);
+    }
     formData.append('file_name', "rs_" + String(currentQuestion));
     formData.append('moduleId', moduleId);
 
@@ -97,63 +103,104 @@ export default function RS_Main({ sectionString , setSection , session_id}: { se
       setIsRecording(false);
     }
   };
-    
-    return (
-        <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
-            <div className="w-[100%] h-full bg-white rounded-lg flex flex-col justify-between items-center">
-                <div className='w-full h-full flex flex-col'>
-                    
-                    <div className="w-full flex justify-between items-center mb-1 ">
-                        <span className="text-2xl font-semibold  text-left ">{sectionString}</span>
-                        <button
-                         onClick={()=>{setSection("PostInterview")}}
-                            className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
-                        > Exit Test </button>
-                    </div>
-                    <hr className='mb-2 border-slate-600 border-1 	'></hr>
-                    <div className='flex-1 flex w-[100%] lg:w-[60%]  mx-auto flex-col  justify-between '>
 
 
-                        <div className="w-full bg-gray-200 h-4 rounded-md mb-6 mt-8">
+  return (
+    <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
+      <div className="w-[100%] h-full bg-white rounded-lg flex flex-col justify-between items-center">
+        <div className='w-full h-full flex flex-col'>
+
+          <div className="w-full flex justify-between items-center mb-1 ">
+            <span className="text-2xl font-semibold  text-left ">{sectionString}</span>
+            <button
+              onClick={onOpen}
+              className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
+            > Exit Test </button>
+          </div>
+          <hr className='mb-2 border-slate-600 border-1 	'></hr>
+          <div className='flex-1 flex w-[100%] lg:w-[60%]  mx-auto flex-col  justify-between '>
+
+
+            {/* <div className="w-full bg-gray-200 h-4 rounded-md mb-6 mt-8">
                             <div className="bg-blue-500 h-full rounded-md" style={{ width: `${(((currentQuestion )*100)/questionsList.length)}%` }}></div>
-                        </div>
-                        <div className="flex items-center justify-center space-x-4 mb-8  ">
-                            <div className="w-20 h-20   flex items-center justify-center">
-                                <img
-                                    src="/t1/speaking.png" 
-                                    alt="Man"
-                                    className="w-16 h-16"
-                                />
-                            </div>
-                            <p className="text-2xl font-medium text-center">
-                                {questionsList[currentQuestion]}
-                            </p>
-                        </div>
-                        <div className="flex-1 " ></div>
-                        <div className="flex  space-x-4 justify-center ">
-                            <button
-                                onClick={handleRecord}
-                                className={`mr-4 w-32 flex items-center space-x-2 px-6 py-2 rounded-md text-white  text-center font-medium bg-gray-500 hover:bg-green-500`}
-                            >
-                                {isRecording ==false && <span className="material-icons"><img
-                                    src="/t1/mic.png" 
-                                    alt="Mic"
-                                    className="w-6 h-6 invert mr-2"
-                                /> </span> }
-                                <span className="mx-auto "> {isRecording ? "Recording" : "Record"}</span>
-                            </button>
-                            <button 
-                            onClick={handleUpdate}
-                            disabled={isNextDisabled}
-                            className="ml-4 px-6 py-2 w-32 bg-gray-500 hover:bg-green-500 text-white rounded-md font-medium">
-                                Next
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                
+                        </div> */}
+            <div className="flex justify-center items-center w-full mb-6 mt-8">
+              <div className="text-lg font-medium text-gray-700">
+                Sentence: {currentQuestion+1}/{questionsList.length}
+              </div>
             </div>
+            <div className="flex items-center justify-center space-x-4 mb-8  ">
+              <div className="w-20 h-20   flex items-center justify-center">
+                <img
+                  src="/t1/speaking.png"
+                  alt="Man"
+                  className="w-16 h-16"
+                />
+              </div>
+              <p className="text-2xl font-medium text-center">
+                {questionsList[currentQuestion]}
+              </p>
+            </div>
+            <div className="flex-1" ></div>
+            <div className="flex  space-x-4 justify-center ">
+              <button
+                onClick={handleRecord}
+                disabled={isNextDisabled==false && isRecording ==false }
+                className={`mr-4 w-32 flex items-center space-x-2 px-6 py-2 rounded-md text-center font-medium ${
+                  isNextDisabled === false && isRecording === false
+                    ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+                    : "bg-gray-500 text-white hover:bg-green-500"
+                }`}
+              >
+                {isRecording == false && <span className="material-icons"><img
+                  src="/t1/mic.png"
+                  alt="Mic"
+                  className="w-6 h-6 invert mr-2"
+                /> </span>}
+                <span className="mx-auto "> {isRecording ? "Recording" : "Record"}</span>
+              </button>
+              <button
+                onClick={handleUpdate}
+                disabled={isNextDisabled}
+                className={`ml-4 px-6 py-2 w-32 text-white rounded-md font-medium ${
+                  isNextDisabled
+                    ? "bg-gray-300 cursor-not-allowed"
+                    : "bg-gray-500 hover:bg-green-500"
+                }`}>
+                Next
+              </button>
+            </div>
+            
+            <div className="h-[20%]" ></div>
 
-        </main>
-    )
+          </div>
+        </div>
+
+      </div>
+
+      <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
+                            <ModalContent>
+                                {(onClose) => (
+                                    <>
+                                        <ModalHeader className="flex flex-col gap-1">Exit Interview</ModalHeader>
+                                        <ModalBody>
+                                            <p>
+                                                Are you sure you wants to exit the interview
+                                            </p>
+                                        </ModalBody>
+                                        <ModalFooter>
+                                            <Button color="danger" variant="light" onPress={onClose}>
+                                                Close
+                                            </Button>
+                                            <Button color="primary" onPress={onClose} onClick={() => { setSection("PostInterview") }}  >
+                                                Exit Interview
+                                            </Button>
+                                        </ModalFooter>
+                                    </>
+                                )}
+                            </ModalContent>
+                        </Modal>
+
+    </main>
+  )
 }

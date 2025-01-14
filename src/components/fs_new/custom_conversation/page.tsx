@@ -61,7 +61,8 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
     const [showExitConversation, setShowExitConversation] = useState(false);
 
 
-    const { isOpen, onOpenChange } = useDisclosure();
+    const { isOpen, onOpen , onOpenChange } = useDisclosure();
+
 
     const flowArr = useRef<{
         question_type: string;
@@ -1050,7 +1051,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
                     {/* <span className='text-center text-2xl text-black-500 m-2 font-semibold' >0{formatTime(0)}</span> */}
                     <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTime(9)}</span>
                     <button
-                     onClick={()=>{setSection("PostInterview")}}
+                     onClick={onOpen}
                         className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
                     > Exit Test </button>
                 </div>
@@ -1089,9 +1090,13 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
                         {microphone_state ? "Exit Conversation" : "Next"}
                     </button>}
 
-                    <>
-                        {/* <Button onPress={onOpen}>Open Modal</Button> */}
-                        <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
+                    
+
+                </div>
+
+
+            </div>
+            <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
                             <ModalContent>
                                 {(onClose) => (
                                     <>
@@ -1105,7 +1110,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
                                             <Button color="danger" variant="light" onPress={onClose}>
                                                 Close
                                             </Button>
-                                            <Button color="primary" onPress={onClose} onClick={() => { exit_interview(); }}  >
+                                            <Button color="primary" onPress={onClose} onClick={() => { exit_interview(); setSection("PostInterview"); }}  >
                                                 Exit Interview
                                             </Button>
                                         </ModalFooter>
@@ -1113,12 +1118,6 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
                                 )}
                             </ModalContent>
                         </Modal>
-                    </>
-
-                </div>
-
-
-            </div>
         </main>
     )
 }

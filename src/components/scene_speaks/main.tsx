@@ -1,10 +1,11 @@
 "use client"
 
 import { Dispatch, MutableRefObject, SetStateAction, useRef, useState } from "react";
+import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
 
-export default function SS_Main({ sectionString, setSection, session_id }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>,  session_id :MutableRefObject<string | null> }) {
+export default function SS_Main({ sectionString, setSection, session_id }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null> }) {
 
-
+    const { isOpen, onOpen, onOpenChange } = useDisclosure();
     const [isRecording, setIsRecording] = useState(false);
     const totalQuestions = 5;
     const [currentQuestion, setCurrentQuestion] = useState(0);
@@ -108,7 +109,7 @@ export default function SS_Main({ sectionString, setSection, session_id }: { sec
                         <span className="text-2xl font-semibold  text-left ">{sectionString}</span>
                         {/* </div> */}
                         <button
-                            onClick={() => { setSection("PostInterview") }}
+                            onClick={onOpen}
                             className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
                         > Exit Test </button>
                     </div>
@@ -161,14 +162,30 @@ export default function SS_Main({ sectionString, setSection, session_id }: { sec
                     </div>
                 </div>
                 <div className="flex-grow"></div>
-                {/* <button
-                    className={`bg-gray-500 hover:bg-green-500  text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4 `}
-                // onClick={updateQuestion}
-                >
-                    Next
-                </button> */}
-            </div>
 
+            </div>
+            <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
+                <ModalContent>
+                    {(onClose) => (
+                        <>
+                            <ModalHeader className="flex flex-col gap-1">Exit Interview</ModalHeader>
+                            <ModalBody>
+                                <p>
+                                    Are you sure you wants to exit the interview
+                                </p>
+                            </ModalBody>
+                            <ModalFooter>
+                                <Button color="danger" variant="light" onPress={onClose}>
+                                    Close
+                                </Button>
+                                <Button color="primary" onPress={onClose} onClick={() => { setSection("PostInterview") }}  >
+                                    Exit Interview
+                                </Button>
+                            </ModalFooter>
+                        </>
+                    )}
+                </ModalContent>
+            </Modal>
         </main>
     )
 }
