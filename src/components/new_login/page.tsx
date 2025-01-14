@@ -59,6 +59,7 @@ export default function NewLogin({ setSection , session_id, userNameRef}:{setSec
             return ; 
         }
         try {
+            sessionStorage.setItem('userName', userName.trim());
             const message = `[${new Date().toISOString()}] ` + "candidate details are : " + JSON.stringify({ "name": userName.trim(), "email": email.trim() });
             console.log(message)
             const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_logs', {

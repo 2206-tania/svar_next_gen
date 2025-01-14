@@ -146,7 +146,7 @@ export default function RS_Main({ sectionString, setSection, session_id }: { sec
               <button
                 onClick={handleRecord}
                 disabled={isNextDisabled==false && isRecording ==false }
-                className={`mr-4 w-32 flex items-center space-x-2 px-6 py-2 rounded-md text-center font-medium ${
+                className={`mr-4 w-32 flex items-center space-x-2 px-2 py-2 rounded-md text-center font-medium ${
                   isNextDisabled === false && isRecording === false
                     ? "bg-gray-300 text-gray-500 cursor-not-allowed"
                     : "bg-gray-500 text-white hover:bg-green-500"
@@ -155,7 +155,7 @@ export default function RS_Main({ sectionString, setSection, session_id }: { sec
                 {isRecording == false && <span className="material-icons"><img
                   src="/t1/mic.png"
                   alt="Mic"
-                  className="w-6 h-6 invert mr-2"
+                  className="w-6 h-6 invert mr-2 ml-0"
                 /> </span>}
                 <span className="mx-auto "> {isRecording ? "Recording" : "Record"}</span>
               </button>

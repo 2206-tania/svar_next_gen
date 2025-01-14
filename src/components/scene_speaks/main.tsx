@@ -143,7 +143,7 @@ export default function SS_Main({ sectionString, setSection, session_id }: { sec
                         <div className="flex space-x-4 justify-center ">
                             <button
                                 onClick={handleRecord}
-                                className={`mr-4 w-32 flex items-center space-x-2 px-6 py-2 rounded-md text-white  text-center font-medium bg-gray-500 hover:bg-green-500`}
+                                className={`mr-4 w-32 flex items-center space-x-2 px-2 py-2 rounded-md text-white  text-center font-medium bg-gray-500 hover:bg-green-500`}
                             >
                                 {isRecording == false && <span className="material-icons"><img
                                     src="/t1/mic.png"

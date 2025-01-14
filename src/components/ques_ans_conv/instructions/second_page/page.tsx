@@ -54,13 +54,11 @@ export default function SecondInstructions({ sectionString, next_part, set_next_
         <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
             <div className="w-[100%] h-full bg-white rounded-lg flex flex-col justify-between items-center">
                 <div className='w-full'>
-                    {/* <h2 className="text-2xl font-semibold  text-left ">{sectionString}</h2> */}
 
                     <div className="w-full flex justify-between items-center mb-1 relative">
                         {/* <div> */}
                         <span className="text-2xl font-semibold  text-left max-w-[40%] ">{sectionString}</span>
 
-                        {/* <span className='text-center text-2xl text-black-500 m-2 font-semibold' >0{formatTime(0)}</span> */}
                         <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTime(9)}</span>
                         <button
                             onClick={onOpen}
@@ -80,12 +78,17 @@ export default function SecondInstructions({ sectionString, next_part, set_next_
                                     <div
                                         key={index}
                                         onClick={() => {
+                                            if (index!=0){
+                                                return;
+                                            }
                                             setSelectedTopicIndex(index);
                                             set_main_question_arr([item]);
                                         }}
                                         className={` p-2 m-2 rounded-lg text-center cursor-pointer transition-all duration-300
           ${index == selectedTopicIndex ? "bg-green-400 shadow-2xl ring-4 ring-green-300" : "bg-gray-200"}
+          ${index != 0 ? "cursor-not-allowed opacity-50" : ""}
           hover:shadow-lg active:shadow-xl`}
+          
                                     >
                                         {item["Text"]}
                                     </div>

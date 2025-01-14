@@ -52,7 +52,7 @@ export default function Home() {
 
   useEffect(() => {
     if (sessionStorage.getItem("section") == null) {
-      setSection("SS");
+      setSection("NewLogin");
     }
     else {
       const tempSection = sessionStorage.getItem("section")
@@ -72,6 +72,10 @@ export default function Home() {
       else {
         session_id.current = null;
       }
+    }
+    const tempUserName:string|null = sessionStorage.getItem("userName")
+    if (tempUserName != null){
+      userNameRef.current = tempUserName;
     }
   }, [])
 
