@@ -697,8 +697,6 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
             consoleLog("FIRST QUESTION");
             playAudio("Hi, i am here to check-in ")
-            // playAudio("You will have 30 seconds to frame the questions. You can make notes if you wish. I will tell you when to start speaking. Your thinking time starts now. ", "", true);
-            // playAudio("Assessment has been started")
             is_first_quest_Ref.current = false;
         }
         else {
@@ -853,6 +851,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     function create_new_tts_object() {
         pauseAudio();
+        return; 
+        
         azureSpeechSynthesisRef.current?.speechSynthesizer?.close();
         // if (azureSpeechSynthesisRef.current?.player){
         // azureSpeechSynthesisRef.current.player = null;
