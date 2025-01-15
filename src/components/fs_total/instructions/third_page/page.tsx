@@ -7,11 +7,12 @@ import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDi
 interface thirdPageInterface {
     next_part: string,
     set_next_part: Dispatch<SetStateAction<string>>,
-    sectionString: string
-    setSection: Dispatch<SetStateAction<string>>
+    sectionString: string,
+    setSection: Dispatch<SetStateAction<string>>,
+    totalTimeLeft: number
 }
 
-export default function ThirdFSInstructions({ set_next_part, next_part, sectionString, setSection }: thirdPageInterface) {
+export default function ThirdFSInstructions({ set_next_part, next_part, sectionString, setSection , totalTimeLeft }: thirdPageInterface) {
 
     const { isOpen, onOpen , onOpenChange } = useDisclosure();
 
@@ -54,7 +55,12 @@ export default function ThirdFSInstructions({ set_next_part, next_part, sectionS
     }, [timeLeft])
     const instructionsArray = [
         { "title": "Your chosen topics: ", "description": ["Memorable Meal", "Skill to Master"] },
-    ]
+    ];
+    useEffect(()=>{
+        if(totalTimeLeft < 0){
+            setSection("RS");
+        }
+    },[totalTimeLeft])
 
     return (
         <main className="flex h-full flex-col justify-center items-center p-4 ">
@@ -63,7 +69,7 @@ export default function ThirdFSInstructions({ set_next_part, next_part, sectionS
                     <div className="w-full flex justify-between items-center mb-1 relative">
                         <span className="text-2xl font-semibold  text-left max-w-[40%] ">{sectionString}</span>
 
-                        <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTime(9)}</span>
+                        <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTime(totalTimeLeft)}</span>
                         <button
                         onClick={onOpen}
                             className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}

@@ -9,16 +9,16 @@ export default function Speaking_Circle({current_state}:{current_state: string})
     const mediaStreamRef = useRef<MediaStream | null>(null);
 
     useEffect(() => {
-        if (current_state != "LISTENING") {
-            if (mediaStreamRef.current) {
-                mediaStreamRef.current.getTracks().forEach(track => track.stop());
-            }
-            if (audioContextRef.current) {
-                audioContextRef.current.close();
-            }
-            setPulseScale(1);
-            return;
-        }
+        // if (current_state != "LISTENING") {
+        //     if (mediaStreamRef.current) {
+        //         mediaStreamRef.current.getTracks().forEach(track => track.stop());
+        //     }
+        //     if (audioContextRef.current) {
+        //         audioContextRef.current.close();
+        //     }
+        //     setPulseScale(1);
+        //     return;
+        // }
 
         const initAudio = async () => {
             try {
@@ -42,7 +42,7 @@ export default function Speaking_Circle({current_state}:{current_state: string})
 
 
                 const analyzeAudio = () => {
-                    if (current_state != "LISTENING") return;
+                    // if (current_state != "LISTENING") return;
 
                     analyser.getByteFrequencyData(dataArray);
 

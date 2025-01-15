@@ -8,15 +8,17 @@ interface thirdPageInterface {
     next_part: string,
     set_next_part: Dispatch<SetStateAction<string>>,
     sectionString: string,
-    setSection : Dispatch<SetStateAction<string>>
+    setSection: Dispatch<SetStateAction<string>>,
+    timeLeft: number
 }
 
-export default function ThinkingPage({ set_next_part, next_part, sectionString, setSection }: thirdPageInterface) {
+export default function ThinkingPage({ set_next_part, next_part, sectionString, setSection, timeLeft }: thirdPageInterface) {
 
-    const { isOpen, onOpen , onOpenChange } = useDisclosure();
+    const { isOpen, onOpen, onOpenChange } = useDisclosure();
+    const moduleID = "1234"
 
     const thinking_time = 60;
-    const [timeLeft, setTimeLeft] = useState(thinking_time);
+    const [thinkingTimeLeft, setThinkingTimeLeft] = useState(thinking_time);
     const timerIntervalId = useRef<NodeJS.Timeout | null>(null)
     const formatTime = (seconds: number) => {
 
@@ -27,7 +29,18 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
         const remainingSeconds = seconds % 60;
         return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
     };
+    const sendLogsToBackend = async (message: string[]) => {
 
+        console.log(message);
+        const session_id = sessionStorage.getItem("sessionID")
+        const response =  fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_logs', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ logs: message, session_id: session_id, moduleId: moduleID }),
+        });
+    }
     const updateQuestion = () => {
         set_next_part(next_part)
     };
@@ -35,23 +48,33 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
         if (timerIntervalId.current != null) {
             return;
         }
+        const message = `[${new Date().toISOString()}] ` + "Candidate entered in Realtime Conversation Thinking Page ";
+        sendLogsToBackend([message]);
         timerIntervalId.current = setInterval(() => {
-
-
-            setTimeLeft((time) => {
+            setThinkingTimeLeft((time) => {
                 return time - 1
             });
         }, 1000)
     }, [])
     useEffect(() => {
-        if (timeLeft <= 0) {
+        if (thinkingTimeLeft <= 0) {
             if (timerIntervalId.current != null) {
                 clearInterval(timerIntervalId.current);
             }
             set_next_part(next_part);
 
         }
-    }, [timeLeft])
+    }, [thinkingTimeLeft]);
+    useEffect(() => {
+        if (timeLeft < 0) {
+
+            const messageArr = [`[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page",
+            `[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page by Assessment Page Time Up"];
+            sendLogsToBackend(messageArr);
+            setSection("FS_Main");
+
+        }
+    }, [timeLeft]);
     const instructionsArray = [
         { "title": "Verify the guest's reservation", "description": ["Ask for their full name", "Confirm the details of their stay (number of nights, planned check-out time)"] },
         { "title": "Enquire about room preferences", "description": ["Room type, Room location"] },
@@ -72,9 +95,9 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
                         <span className="text-2xl font-semibold  text-left max-w-[40%] ">{sectionString}</span>
 
                         {/* <span className='text-center text-2xl text-black-500 m-2 font-semibold' >0{formatTime(0)}</span> */}
-                        <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTime(9)}</span>
+                        <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTime(timeLeft)}</span>
                         <button
-                        onClick={onOpen}
+                            onClick={onOpen}
                             className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
                         > Exit Test </button>
                     </div>
@@ -87,7 +110,7 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
                             Your Conversation will automatically begin in:
                         </div>
 
-                        <div className=' text-center text-2xl text-orange-500 m-2 font-semibold ml-6'  > 0{formatTime(timeLeft)}</div>
+                        <div className=' text-center text-2xl text-orange-500 m-2 font-semibold ml-6'  > 0{formatTime(thinkingTimeLeft)}</div>
 
 
                         {/* <div className='h-[10%]' ></div> */}
@@ -124,27 +147,33 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
                 </button>
             </div>
             <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
-                            <ModalContent>
-                                {(onClose) => (
-                                    <>
-                                        <ModalHeader className="flex flex-col gap-1">Exit Interview</ModalHeader>
-                                        <ModalBody>
-                                            <p>
-                                                Are you sure you wants to exit the interview
-                                            </p>
-                                        </ModalBody>
-                                        <ModalFooter>
-                                            <Button color="danger" variant="light" onPress={onClose}>
-                                                Close
-                                            </Button>
-                                            <Button color="primary" onPress={onClose} onClick={() => { setSection("PostInterview") }}  >
-                                                Exit Interview
-                                            </Button>
-                                        </ModalFooter>
-                                    </>
-                                )}
-                            </ModalContent>
-                        </Modal>
+                <ModalContent>
+                    {(onClose) => (
+                        <>
+                            <ModalHeader className="flex flex-col gap-1">Exit Interview</ModalHeader>
+                            <ModalBody>
+                                <p>
+                                    Are you sure you wants to exit the interview
+                                </p>
+                            </ModalBody>
+                            <ModalFooter>
+                                <Button color="danger" variant="light" onPress={onClose}>
+                                    Close
+                                </Button>
+                                <Button color="primary" onPress={onClose}
+                                    onClick={() => {
+
+                                        const messageArr = [`[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page",
+                                        `[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page by CLICKING EXIT INTERVIEW"];
+                                        sendLogsToBackend(messageArr); sendLogsToBackend(messageArr); setSection("PostInterview")
+                                    }}  >
+                                    Exit Interview
+                                </Button>
+                            </ModalFooter>
+                        </>
+                    )}
+                </ModalContent>
+            </Modal>
         </main>
     )
 }

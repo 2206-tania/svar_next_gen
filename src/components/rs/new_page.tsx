@@ -1,6 +1,6 @@
 "use client"
 
-import { Dispatch, MutableRefObject, SetStateAction, useRef, useState } from "react";
+import { Dispatch, MutableRefObject, SetStateAction, useEffect, useRef, useState } from "react";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
 
 
@@ -12,6 +12,7 @@ export default function RS_Main({ sectionString, setSection, session_id }: { sec
   const moduleId = "1234";
   const audioChunks = useRef<Blob[]>([]);
   const isDataSent = useRef<boolean>(false);
+  const [questionTimeLeft, setQuestionTimeLeft] = useState(10);
   const questionsList = ["Let's relax before we start working again.",
     "By what time will you submit the assignment?",
     "Would you like to book the aisle seat?",
@@ -19,10 +20,12 @@ export default function RS_Main({ sectionString, setSection, session_id }: { sec
   const [currentQuestion, setCurrentQuestion] = useState(0);
 
   const [isNextDisabled, setIsNextDisabled] = useState<boolean>(true);
+  const questionTimerIntervalId = useRef<NodeJS.Timeout>(null);
 
   const handleRecord = () => {
     if (isRecording == false) {
       startRecording();
+
     }
     else {
       stopRecording();
@@ -37,6 +40,7 @@ export default function RS_Main({ sectionString, setSection, session_id }: { sec
     else {
       setIsNextDisabled(true);
       setIsRecording(false);
+      setQuestionTimeLeft(10);
       setCurrentQuestion((ind) => (ind + 1));
     }
   }
@@ -70,6 +74,15 @@ export default function RS_Main({ sectionString, setSection, session_id }: { sec
       console.log('Failed to upload audio');
     }
   }
+  const formatTime = (seconds: number) => {
+    
+    if (seconds < 0) {
+      seconds = 0;
+    }
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+    return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
+  };
   const startRecording = async () => {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -104,6 +117,12 @@ export default function RS_Main({ sectionString, setSection, session_id }: { sec
     }
   };
 
+  useEffect(()=>{
+    if(questionTimeLeft<=0){
+      stopRecording();
+      handleUpdate();
+    }
+  },[questionTimeLeft])
 
   return (
     <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
@@ -124,9 +143,14 @@ export default function RS_Main({ sectionString, setSection, session_id }: { sec
             {/* <div className="w-full bg-gray-200 h-4 rounded-md mb-6 mt-8">
                             <div className="bg-blue-500 h-full rounded-md" style={{ width: `${(((currentQuestion )*100)/questionsList.length)}%` }}></div>
                         </div> */}
-            <div className="flex justify-center items-center w-full mb-6 mt-8">
+            <div className="flex justify-end items-center w-full mb-6 mt-8">
               <div className="text-lg font-medium text-gray-700">
                 Sentence: {currentQuestion+1}/{questionsList.length}
+              </div>
+            </div>
+            <div className="flex justify-center items-center w-full mb-6 mt-2">
+              <div className="text-xl font-semibold text-gray-700">
+                0{formatTime(questionTimeLeft)}
               </div>
             </div>
             <div className="flex items-center justify-center space-x-4 mb-8  ">

@@ -20,7 +20,6 @@ import SS from "@/components/scene_speaks/total";
 export default function Home() {
   const [section, setSection] = useState("");
   const [fs_part, set_fs_part] = useState("first_instructions");
-  const [total_time, set_total_time] = useState(300);
   const mainTimerIntervalId = useRef();
   const userNameRef = useRef<string>("")
   const [isNavBarOpen , setIsNavBarOpen] = useState<boolean>(true);
@@ -52,7 +51,7 @@ export default function Home() {
 
   useEffect(() => {
     if (sessionStorage.getItem("section") == null) {
-      setSection("NewLogin");
+      setSection("QuesAnsConversational");
     }
     else {
       const tempSection = sessionStorage.getItem("section")
@@ -156,7 +155,7 @@ export default function Home() {
 
           {section == "FS_Main" && <FS_Main session_id={session_id} setSection={setSection} />}
 
-          {section == "QuesAnsConversational" && <QuesAnsConversational session_id={session_id} setSection={setSection} fs_part={fs_part} set_fs_part={set_fs_part} total_time={total_time} />}
+          {section == "QuesAnsConversational" && <QuesAnsConversational session_id={session_id} setSection={setSection} fs_part={fs_part} set_fs_part={set_fs_part}  />}
           {section == "PostInterview" && <PostInterview />}
           {section == "MasterPage" && <MasterPage setSection={setSection} />}
           {section == "SS" && <SS  setSection={setSection} session_id ={session_id} />}

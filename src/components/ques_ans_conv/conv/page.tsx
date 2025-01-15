@@ -12,8 +12,8 @@ interface conversationQuesAnsInterface {
     session_id: MutableRefObject<string | null>,
     main_question_arr: any,
     setSection: Dispatch<SetStateAction<string>>,
-    total_time: number,
-    sectionString: string
+    sectionString: string,
+    timeLeft : number
 }
 
 const ContextInfo = ({ context }: { context: string }) => {
@@ -34,9 +34,11 @@ const SpeakingCircleOrInfo = ({ current_state, context = "" }: { context: string
     }
 }
 
-export default function ConversationQuesAns({ session_id, main_question_arr, setSection, total_time, sectionString }: conversationQuesAnsInterface) {
+export default function ConversationQuesAns({ session_id, main_question_arr, setSection, sectionString, timeLeft }: conversationQuesAnsInterface) {
     const moduleId = "1234"
-    const [timeLeft, setTimeLeft] = useState(-10);
+    // const [timeLeft, setTimeLeft] = useState(-10);
+
+    const instructionsClickRef = useRef<number>(0);
     const [current_state, set_current_state] = useState<string>("");
     const timerIntervalId = useRef<NodeJS.Timeout|null>(null);
     const turn_timeout_id = useRef<NodeJS.Timeout|null>(null);
@@ -114,12 +116,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         "bargein_threshold": 5000,
     });
 
-    useEffect(() => {
-        if (total_time <= 0) {
-            consoleLog("EXITING INTERVIEW BECAUSE OF TIME UP")
-            exit_interview();
-        }
-    }, [total_time])
+   
     async function sendLogs(logBatch: string[]) {
         // const logBatch = [...allLogsArr.current];
         // allLogsArr.current = [];
@@ -649,7 +646,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         if (timerIntervalId.current){
         clearInterval(timerIntervalId.current);
         }
-        timerIntervalId.current = setInterval(() => { setTimeLeft((a) => (a - 1)); }, 1000)
+        // timerIntervalId.current = setInterval(() => { setTimeLeft((a) => (a - 1)); }, 1000)
 
 
         // startRecording()
@@ -663,11 +660,11 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         }
         turn_timeout_id.current = setTimeout(() => { isInstructionsTurn.current = true; azureSpeechSynthesisRef.current?.speakText(thinking_ended_speech_text); }, timer);
 
-        setTimeLeft(() => (timer / 1000))
+        // setTimeLeft(() => (timer / 1000))
         if (timerIntervalId.current){
         clearInterval(timerIntervalId.current);
         }
-        timerIntervalId.current = setInterval(() => { setTimeLeft((a) => (a - 1)) }, 1000);
+        // timerIntervalId.current = setInterval(() => { setTimeLeft((a) => (a - 1)) }, 1000);
     }
     async function turnChange_to_speaking(){
         isbargein_started.current = false;
@@ -878,7 +875,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         if(timerIntervalId.current){
         clearInterval(timerIntervalId.current);}
         clearTimeout(silence_timeout_id.current);
-        setTimeLeft(0);
+        // setTimeLeft(0);
 
         stopRecording();
     }
@@ -886,6 +883,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     function handle_microphone() {
 
         if (isTestEnded.current == true) {
+            
             setSection("FS_Main");
             return;
         }
@@ -966,7 +964,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             clearInterval(timerIntervalId.current);
             }
             clearTimeout(silence_timeout_id.current);
-            setTimeLeft(0);
+            // setTimeLeft(0);
             set_current_state("Test Ended");
             stopRecording();
         }
@@ -981,6 +979,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         // if (current_state != "THINKING") {
         //     return "";
         // }
+        if(seconds < 0){
+            seconds =0;
+        }
         const minutes = Math.floor(seconds / 60);
         const remainingSeconds = seconds % 60;
         return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
@@ -990,6 +991,12 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     //     const words = sentence.trim().split(/\s+/);
     //     return words.length;
     // }
+
+    useEffect(()=>{
+        if(timeLeft<=0){
+        exit_interview();
+        setSection("FS_Main");}
+    },[timeLeft])
 
     const stateMappingFunction = () => {
         if (!current_state || current_state == "") {
@@ -1016,7 +1023,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                     <span className="text-2xl font-semibold  text-left max-w-[40%] ">{sectionString}</span>
 
                     {/* <span className='text-center text-2xl text-black-500 m-2 font-semibold' >0{formatTime(0)}</span> */}
-                    <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTime(9)}</span>
+                    <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTime(timeLeft)}</span>
                     <button
                     onClick={onOpen}
                         className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
@@ -1026,7 +1033,15 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             </div>
             <div className="ml-auto max-h-[5%]  z-10 max-w-[30%] ">
                 {showReadInstructions && <div className=" flex-col items-end inline-flex ">
-                    <div onClick={(e) => { e.preventDefault(); e.stopPropagation(); setIsInstructionsVisible((val) => { return (!val); }); }} className=" flex items-center justify-center bg-green-300 hover:bg-green-500 cursor-pointer  p-2 rounded-lg">
+                    <div onClick={(e) => { e.preventDefault(); e.stopPropagation();
+                    if(isInstructionsVisible == false){
+                        instructionsClickRef.current +=1; 
+                        consoleLog("Candidate clicked on Read Instructions " +instructionsClickRef.current );
+                    }
+                    
+                     setIsInstructionsVisible((val) => { return (!val); });
+                
+                }} className=" flex items-center justify-center bg-green-300 hover:bg-green-500 cursor-pointer  p-2 rounded-lg">
                         <span className="  text-md text-wrap" > {isInstructionsVisible ? "Hide Instructions ▲" : "Read Instructions ▼"}</span>
                     </div>
                     {/* Info Tooltip Box */}
@@ -1084,7 +1099,13 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 {/* <div className="flex gap-4 mt-8"> */}
 
                 {<button
-                    onClick={() => { consoleLog("Clicked on exit interview button");
+                    onClick={() => {
+                        if (microphone_state){
+                            consoleLog("Candidate ending Conversation by CLICKING EXIT CONVERSATION");
+                        }
+                        else {
+                            consoleLog( "Candidate exiting from Realtime Conversation Conversation Page by CLICKING NEXT");
+                        }
                          handle_microphone();  }}
                     // onClick = {onOpen}
                     // disabled={isTestEnded.current}
@@ -1108,7 +1129,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                                             <Button color="danger" variant="light" onPress={onClose}>
                                                 Close
                                             </Button>
-                                            <Button color="primary" onPress={onClose} onClick={() => { exit_interview(); setSection("PostInterview"); }}  >
+                                            <Button color="primary" onPress={onClose} onClick={() => {consoleLog("Candidate exiting from Realtime Conversation Conversation Page by CLICKING EXIT INTERVIEW"); exit_interview(); setSection("PostInterview"); }}  >
                                                 Exit Interview
                                             </Button>
                                         </ModalFooter>

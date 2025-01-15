@@ -7,12 +7,13 @@ import Success_Circle from "../success_circle/page";
 
 import 'react-toastify/dist/ReactToastify.css';
 interface Custom_ConversationInterface{
-    session_id:MutableRefObject<string | null>
-     setSection:Dispatch<SetStateAction<string>>
-     main_question_arr :any[]
+    session_id:MutableRefObject<string | null>;
+     setSection:Dispatch<SetStateAction<string>>;
+     main_question_arr :any[];
+     totalTimeLeft:number;
 }
 
-export default function Custom_Conversation({ session_id, main_question_arr, setSection }:Custom_ConversationInterface) {
+export default function Custom_Conversation({ session_id, main_question_arr, setSection, totalTimeLeft }:Custom_ConversationInterface) {
     const moduleId = "1234";
     const [timeLeft, setTimeLeft] = useState(-10);
     const [current_state, set_current_state] = useState<string>("");
@@ -83,9 +84,11 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
 
     const recordingStartTime = useRef<number>();
 
-    // useEffect(()=>{
-    //     maxQuestionRef.current = main_question_arr.length;
-    // },[])
+   useEffect(()=>{
+    if(totalTimeLeft<=0){
+    exit_interview();
+    setSection("RS");}
+   },[totalTimeLeft])
 
 
 
@@ -836,10 +839,10 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
                 else if (response["is_last"] == "true") {
                     questionNumberRef.current += 1;
                     if (partial_response != "") {
-                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] + thinking_time_start_speech, partial_response, true)
+                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] , partial_response, true)
                     }
                     else {
-                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] + thinking_time_start_speech, "Let's move on the next question.", true);
+                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] , "Let's move on the next question.", true);
                     }
                     stageIndexRef.current = 0;
                 }
@@ -1018,6 +1021,16 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         const remainingSeconds = seconds % 60;
         return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
     };
+
+    const formatTotalTime = (seconds: number) => {
+        if (seconds < 0 ) {
+            seconds = 0;
+        }
+        const minutes = Math.floor(seconds / 60);
+        const remainingSeconds = seconds % 60;
+        return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
+    };
+
     // function countWords(sentence: string) {
     //     // Split the sentence into words based on spaces and filter out empty strings
     //     const words = sentence.trim().split(/\s+/);
@@ -1049,7 +1062,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
                     <span className="text-2xl font-semibold  text-left max-w-[40%] ">Section B: Dialogue Discovery</span>
 
                     {/* <span className='text-center text-2xl text-black-500 m-2 font-semibold' >0{formatTime(0)}</span> */}
-                    <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTime(9)}</span>
+                    <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTotalTime(totalTimeLeft)}</span>
                     <button
                      onClick={onOpen}
                         className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}

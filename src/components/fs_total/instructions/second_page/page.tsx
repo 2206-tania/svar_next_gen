@@ -20,10 +20,11 @@ interface secondInstructionsInterface {
         sID: string;
         Text: string;
         question_text: string;
-    }[]>>
+    }[]>>,
+    totalTimeLeft: number
 }
 
-export default function SecondFSInstructions({ sectionString, next_part, set_next_part, topics, set_main_question_arr, setSection }: secondInstructionsInterface) {
+export default function SecondFSInstructions({ sectionString, next_part, set_next_part, topics, set_main_question_arr, setSection, totalTimeLeft }: secondInstructionsInterface) {
 
 
     const [selectedTopicsArray, setSelectedTopicsArray] = useState<number[]>([]);
@@ -51,6 +52,12 @@ export default function SecondFSInstructions({ sectionString, next_part, set_nex
         set_main_question_arr(selectedTopicsArray.map((ind)=>{return topics[ind];}))
     },[selectedTopicsArray])
 
+    useEffect(()=>{
+        if(totalTimeLeft< 0){
+            setSection("RS");
+        }
+    },[totalTimeLeft]);
+
     return (
         <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
             <div className="w-[100%] h-full bg-white rounded-lg flex flex-col justify-between items-center">
@@ -62,7 +69,7 @@ export default function SecondFSInstructions({ sectionString, next_part, set_nex
                         <span className="text-2xl font-semibold  text-left max-w-[40%] ">{sectionString}</span>
 
                         {/* <span className='text-center text-2xl text-black-500 m-2 font-semibold' >0{formatTime(0)}</span> */}
-                        <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTime(9)}</span>                        
+                        <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTime(totalTimeLeft)}</span>                        
                         <button
                         onClick={onOpen}
                             className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
