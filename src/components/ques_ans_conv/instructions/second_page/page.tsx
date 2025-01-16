@@ -26,9 +26,10 @@ interface secondInstructionsInterface {
     }[]>>;
     setSection: Dispatch<SetStateAction<string>>;
     timeLeft : number;
+    consoleLog : (msg: string) => void
 }
 
-export default function SecondInstructions({ sectionString, next_part, set_next_part, topics, set_main_question_arr, setSection , timeLeft }: secondInstructionsInterface) {
+export default function SecondInstructions({ sectionString, next_part, set_next_part, topics, set_main_question_arr, setSection , timeLeft , consoleLog}: secondInstructionsInterface) {
 
 
     const [selectedTopicIndex, setSelectedTopicIndex] = useState<number | null>(null);
@@ -41,12 +42,14 @@ export default function SecondInstructions({ sectionString, next_part, set_next_
             toast("Choose a role first.")
             return;
         }
-        const messageArr:string[] = [
-            `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation Second Instructions Page ",
-            `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation Second Instructions Page by CLICKING NEXT"
+        // const messageArr:string[] = [
+        //     `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation Second Instructions Page ",
+        //     `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation Second Instructions Page by CLICKING NEXT"
 
-         ]
-         await sendLogsToBackend(messageArr);
+        //  ]
+         consoleLog("Candidate exiting from Realtime Conversation Second Instructions Page ");
+         consoleLog("Candidate exiting from Realtime Conversation Second Instructions Page by CLICKING NEXT")
+        //  await sendLogsToBackend(messageArr);
         set_next_part(next_part);
     };
     const formatTime = (seconds: number) => {
@@ -59,23 +62,23 @@ export default function SecondInstructions({ sectionString, next_part, set_next_
         return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
     };
 
-    const sendLogsToBackend = async (message: string[]) => {
+    // const sendLogsToBackend = async (message: string[]) => {
 
-        console.log(message);
-        const session_id = sessionStorage.getItem("sessionID")
-        try{
-        const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_logs', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ logs: message, session_id: session_id, moduleId: moduleID }),
-        });
-    }
-    catch(err){
-        console.log("unable to send logs "+ JSON.stringify(err));
-    }
-    }
+    //     console.log(message);
+    //     const session_id = sessionStorage.getItem("sessionID")
+    //     try{
+    //     const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_logs', {
+    //         method: 'POST',
+    //         headers: {
+    //             'Content-Type': 'application/json',
+    //         },
+    //         body: JSON.stringify({ logs: message, session_id: session_id, moduleId: moduleID }),
+    //     });
+    // }
+    // catch(err){
+    //     console.log("unable to send logs "+ JSON.stringify(err));
+    // }
+    // }
 
     useEffect(()=>{
         if(timeLeft <0){
@@ -85,14 +88,17 @@ export default function SecondInstructions({ sectionString, next_part, set_next_
                 `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation Second Instructions Page by Assessment Page Time Up"
 
              ]
-             sendLogsToBackend(messageArr).then(()=>{setSection("FS_Main")});
+             consoleLog("Candidate exiting from Realtime Conversation Second Instructions Page ")
+             consoleLog("Candidate exiting from Realtime Conversation Second Instructions Page by Assessment Page Time Up")
+            //  sendLogsToBackend(messageArr).then(()=>{setSection("FS_Main")});
 
             //  setSection("FS_Main");
         }
     },[timeLeft]);
     useEffect(()=>{
         const message =`[${new Date().toISOString()}] ` + "Candidate entered in Realtime Conversation Second Instructions Page Choosing Topics ";
-        sendLogsToBackend([message]);
+        consoleLog("Candidate entered in Realtime Conversation Second Instructions Page Choosing Topics ");
+        // sendLogsToBackend([message]);
     },[])
     return (
         <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
@@ -177,7 +183,11 @@ export default function SecondInstructions({ sectionString, next_part, set_next_
                                                    `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation Second Instructions Page by CLICKING EXIT INTERVIEW"
 
                                                 ]
-                                                await sendLogsToBackend(messageArr); setSection("PostInterview"); }}  >
+                                                consoleLog("Candidate exiting from Realtime Conversation Second Instructions Page ");
+                                                consoleLog("Candidate exiting from Realtime Conversation Second Instructions Page by CLICKING EXIT INTERVIEW")
+                                                // await sendLogsToBackend(messageArr); setSection("PostInterview");
+                                             }}
+                                                  >
                                                 Exit Interview
                                             </Button>
                                         </ModalFooter>

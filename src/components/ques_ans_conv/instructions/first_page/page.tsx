@@ -3,10 +3,9 @@ import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDi
 
 import { Dispatch, SetStateAction, useEffect } from "react";
 
-export default function FirstInstructions({ sectionString, next_part, set_next_part , setSection ,timeLeft}: { sectionString: string, next_part: string, set_next_part: Dispatch<SetStateAction<string>>, setSection : Dispatch<SetStateAction<string>> , timeLeft : number }) {
+export default function FirstInstructions({ sectionString, next_part, set_next_part , setSection ,timeLeft, consoleLog}: { sectionString: string, next_part: string, set_next_part: Dispatch<SetStateAction<string>>, setSection : Dispatch<SetStateAction<string>> , timeLeft : number, consoleLog : (msg: string) => void }) {
 
     const { isOpen, onOpen , onOpenChange } = useDisclosure();
-    const moduleID = "1234"
 
     const guidelines = [
         "In this section, you will choose a role that you prefer. The conversation will be based on the role you pick.",
@@ -19,36 +18,39 @@ export default function FirstInstructions({ sectionString, next_part, set_next_p
 
 
     const updateQuestion = async() => {
-        const messageArr:string[] = [
-            `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation First Instructions Page ",
-            `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation First Instructions Page by CLICKING NEXT"
+        // const messageArr:string[] = [
+        //     `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation First Instructions Page ",
+        //     `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation First Instructions Page by CLICKING NEXT"
 
-         ]
-        await sendLogsToBackend(messageArr);
+        //  ]
+        // await sendLogsToBackend(messageArr);
+        consoleLog("Candidate exiting from Realtime Conversation First Instructions Page ")
+        consoleLog("Candidate exiting from Realtime Conversation First Instructions Page by CLICKING NEXT")
         set_next_part(next_part);
     };
 
-    const sendLogsToBackend = async (message: string[]) => {
+    // const sendLogsToBackend = async (message: string[]) => {
 
-        console.log(message);
-        const session_id = sessionStorage.getItem("sessionID");
-        try{
-        const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_logs', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ logs: message, session_id: session_id, moduleId: moduleID }),
-        });
-    }
-    catch(err){
-        console.log("unable to send logs "+ JSON.stringify(err));
-    }
-    }
+    //     console.log(message);
+    //     const session_id = sessionStorage.getItem("sessionID");
+    //     try{
+    //     const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_logs', {
+    //         method: 'POST',
+    //         headers: {
+    //             'Content-Type': 'application/json',
+    //         },
+    //         body: JSON.stringify({ logs: message, session_id: session_id, moduleId: moduleID }),
+    //     });
+    // }
+    // catch(err){
+    //     console.log("unable to send logs "+ JSON.stringify(err));
+    // }
+    // }
 
     useEffect(()=>{
-        const message =`[${new Date().toISOString()}] ` + "Candidate entered in Realtime Conversation First Instructions Page ";
-        sendLogsToBackend([message]);
+        // const message =`[${new Date().toISOString()}] ` + "Candidate entered in Realtime Conversation First Instructions Page ";
+        consoleLog("Candidate entered in Realtime Conversation First Instructions Page ")
+        // sendLogsToBackend([message]);
     },[])
 
     return (
@@ -107,12 +109,14 @@ export default function FirstInstructions({ sectionString, next_part, set_next_p
                                                 Close
                                             </Button>
                                             <Button color="primary" onPress={onClose} onClick={async() => {
-                                                const messageArr:string[] = [
-                                                   `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation First Instructions Page ",
-                                                   `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation First Instructions Page by CLICKING EXIT INTERVIEW"
+                                                // const messageArr:string[] = [
+                                                //    `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation First Instructions Page ",
+                                                //    `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation First Instructions Page by CLICKING EXIT INTERVIEW"
 
-                                                ]
-                                                await sendLogsToBackend(messageArr);
+                                                // ]
+                                                consoleLog("Candidate exiting from Realtime Conversation First Instructions Page ");
+                                                consoleLog("Candidate exiting from Realtime Conversation First Instructions Page by CLICKING EXIT INTERVIEW")
+                                                // await sendLogsToBackend(messageArr);
                                                   setSection("PostInterview"); }}  >
                                                 Exit Interview
                                             </Button>

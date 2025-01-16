@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { Dispatch, MutableRefObject, SetStateAction, useEffect, useRef, useState } from "react";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
 
-export default function SS_Main({ sectionString, setSection, session_id }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null> }) {
+export default function SS_Main({ sectionString, setSection, session_id , consoleLog}: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null>, consoleLog : (msg: string) => void }) {
 
     const { isOpen, onOpen, onOpenChange } = useDisclosure();
     const [isRecording, setIsRecording] = useState(false);

@@ -4,7 +4,7 @@ import { Dispatch, MutableRefObject, SetStateAction, useEffect, useRef, useState
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
 
 
-export default function RS_Main({ sectionString, setSection, session_id }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null> }) {
+export default function RS_Main({ sectionString, setSection, session_id, consoleLog }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null>, consoleLog : (msg: string) => void }) {
 
   const { isOpen, onOpen , onOpenChange } = useDisclosure();
   const [isRecording, setIsRecording] = useState(false);
@@ -39,11 +39,15 @@ export default function RS_Main({ sectionString, setSection, session_id }: { sec
   }
   const handleUpdate = () => {
     stopRecording();
+    
     if (currentQuestion == questionsList.length - 1) {
+      consoleLog("Candidate exiting from Read and Speak Main Page");
+        consoleLog(" Candidate exiting from Read and Speak Main Page by CLICKING NEXT")
       setSection("LR");
 
     }
     else {
+      consoleLog("Read and Speak: Moving on to the next question" + (currentQuestion +1))
       if (questionTimerIntervalId.current){
       clearInterval(questionTimerIntervalId.current);
       }
@@ -104,7 +108,6 @@ export default function RS_Main({ sectionString, setSection, session_id }: { sec
 
       mediaRecorder.ondataavailable = (event) => {
         // Handle the recorded audio data here
-        console.log("Audio data:", event.data);
         audioChunks.current.push(event.data)
         // You can send this data to a server or process it as needed
       };
@@ -135,7 +138,11 @@ export default function RS_Main({ sectionString, setSection, session_id }: { sec
       if (questionTimerIntervalId.current){
       clearInterval(questionTimerIntervalId.current);}
     }
-  },[questionTimeLeft])
+  },[questionTimeLeft]);
+
+  useEffect(()=>{
+    consoleLog("Candidate entered in Read and Speak Main Page");
+    },[])
 
   return (
     <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
@@ -229,7 +236,10 @@ export default function RS_Main({ sectionString, setSection, session_id }: { sec
                                             <Button color="danger" variant="light" onPress={onClose}>
                                                 Close
                                             </Button>
-                                            <Button color="primary" onPress={onClose} onClick={() => { setSection("PostInterview") }}  >
+                                            <Button color="primary" onPress={onClose} onClick={() => {
+                                              consoleLog("Candidate exiting from Read and Speak Main Page");
+                                              consoleLog(" Candidate exiting from Read and Speak Main Page by CLICKING EXIT INTERVIEW");
+                                               setSection("PostInterview") }}  >
                                                 Exit Interview
                                             </Button>
                                         </ModalFooter>

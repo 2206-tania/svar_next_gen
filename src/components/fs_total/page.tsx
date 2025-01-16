@@ -5,7 +5,7 @@ import FirstFSInstructions from "./instructions/first_page/page";
 import SecondFSInstructions from "./instructions/second_page/page";
 import ThirdFSInstructions from "./instructions/third_page/page";
 
-export default function FS_Main({ session_id, setSection }:{session_id : MutableRefObject<string | null> , setSection: Dispatch<SetStateAction<string>>}) {
+export default function FS_Main({ session_id, setSection , consoleLog}:{session_id : MutableRefObject<string | null> , setSection: Dispatch<SetStateAction<string>>, consoleLog : (msg: string) => void}) {
 
     const [totalTimeLeft, setTotalTimeLeft] = useState(300);
     const mainTimerIntervalId = useRef<NodeJS.Timeout|null>(null);
@@ -46,16 +46,16 @@ export default function FS_Main({ session_id, setSection }:{session_id : Mutable
     },[fs_part])
 
     if (fs_part == "first_instructions") {
-        return <FirstFSInstructions setSection={setSection} sectionString={sectionString} next_part="second_instructions" set_next_part={set_fs_part}  />
+        return <FirstFSInstructions setSection={setSection} sectionString={sectionString} next_part="second_instructions" set_next_part={set_fs_part} consoleLog={consoleLog}  />
     }
     if (fs_part == "second_instructions") {
-        return <SecondFSInstructions setSection={setSection} sectionString={sectionString} next_part="third_instructions" set_next_part={set_fs_part} topics={randomTopicsRef.current} set_main_question_arr={set_main_question_arr} totalTimeLeft={totalTimeLeft} />
+        return <SecondFSInstructions setSection={setSection} sectionString={sectionString} next_part="third_instructions" set_next_part={set_fs_part} topics={randomTopicsRef.current} set_main_question_arr={set_main_question_arr} totalTimeLeft={totalTimeLeft} consoleLog={consoleLog}  />
     }
     else if (fs_part == "third_instructions"){
-        return <ThirdFSInstructions setSection={setSection} set_next_part={set_fs_part} next_part="Custom_Conversation" sectionString={sectionString} totalTimeLeft={totalTimeLeft}/>
+        return <ThirdFSInstructions setSection={setSection} set_next_part={set_fs_part} next_part="Custom_Conversation" sectionString={sectionString} totalTimeLeft={totalTimeLeft} consoleLog={consoleLog} />
     }
     else if (fs_part == "Custom_Conversation") {
-        return <Custom_Conversation session_id={session_id} main_question_arr={main_question_arr} setSection={setSection} totalTimeLeft={totalTimeLeft} />
+        return <Custom_Conversation session_id={session_id} main_question_arr={main_question_arr} setSection={setSection} totalTimeLeft={totalTimeLeft} consoleLog={consoleLog}  />
     }
 
 }

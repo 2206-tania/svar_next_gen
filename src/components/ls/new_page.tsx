@@ -3,7 +3,7 @@
 import { Dispatch, MutableRefObject, SetStateAction, useEffect, useRef, useState } from "react";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
 
-export default function LS_Main({ sectionString, setSection, session_id }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null> }) {
+export default function LS_Main({ sectionString, setSection, session_id, consoleLog }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null>, consoleLog : (msg: string) => void }) {
 
     const { isOpen, onOpen, onOpenChange } = useDisclosure();
     const [isRecording, setIsRecording] = useState(false);
@@ -12,12 +12,12 @@ export default function LS_Main({ sectionString, setSection, session_id }: { sec
     const audioChunks = useRef<Blob[]>([]);
     const [isNextDisabled, setIsNextDisabled] = useState<boolean>(true);
     const questionTimerIntervalId = useRef<NodeJS.Timeout | null>(null);
-    const maxTime = 10;
+    const maxTime = 30;
     const maxPlays =2;
     const [questionTimeLeft, setQuestionTimeLeft] = useState(maxTime);
     const [playsLeft, setPlaysLeft] = useState(maxPlays);
 
-    const totalQuestions = 3;
+    const totalQuestions = 1;
     
 
     const [currentQuestion, setCurrentQuestion] = useState(0);
@@ -41,6 +41,8 @@ export default function LS_Main({ sectionString, setSection, session_id }: { sec
     };
     const handleRecord = () => {
         if (isRecording == false) {
+            const audio = document.getElementById("audio-element") as HTMLAudioElement;
+            audio.pause();
             startRecording();
             questionTimerIntervalId.current = setInterval(() => {
                 setQuestionTimeLeft((time) => (time - 1));
@@ -131,10 +133,11 @@ export default function LS_Main({ sectionString, setSection, session_id }: { sec
         }
         if (audio.paused) {
             audio.play();
-        }
-        audio.onended = () => {
             setPlaysLeft((plays) => (plays - 1));
         }
+        // audio.onended = () => {
+            
+        // }
     }
 
     useEffect(() => {
@@ -185,7 +188,7 @@ export default function LS_Main({ sectionString, setSection, session_id }: { sec
                                     alt="Speaker"
                                     className="w-24 h-24"
                                 />
-                                <audio id="audio-element" src={`/t1/LR/LR_${currentQuestion+1}.mp3`}></audio>
+                                <audio id="audio-element" src={`/t1/LS/LS_${currentQuestion+1}.mp3`}></audio>
                             </div>
                             <p className="text-xl font-medium text-center mt-4">
                                 Plays Left: {playsLeft}

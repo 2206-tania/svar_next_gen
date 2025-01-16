@@ -3,7 +3,7 @@
 import { Dispatch, SetStateAction } from "react";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
 
-export default function SSInstructions({ sectionString, setCurrentPart, setSection }: { sectionString: string, setCurrentPart: Dispatch<SetStateAction<string>>, setSection: Dispatch<SetStateAction<string>> }) {
+export default function SSInstructions({ sectionString, setCurrentPart, setSection, consoleLog }: { sectionString: string, setCurrentPart: Dispatch<SetStateAction<string>>, setSection: Dispatch<SetStateAction<string>>, consoleLog : (msg: string) => void }) {
 
     const guidelines : string[] = [
         "In this section, you will be shown an image depicting a situation.",

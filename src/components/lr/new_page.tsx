@@ -3,7 +3,7 @@
 import { Dispatch, MutableRefObject, SetStateAction, useEffect, useRef, useState } from "react";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
 
-export default function LR_Main({ sectionString, setSection, session_id }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null> }) {
+export default function LR_Main({ sectionString, setSection, session_id, consoleLog }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null>, consoleLog : (msg: string) => void }) {
 
     const { isOpen, onOpen, onOpenChange } = useDisclosure();
     const [isRecording, setIsRecording] = useState(false);
@@ -41,6 +41,8 @@ export default function LR_Main({ sectionString, setSection, session_id }: { sec
     };
     const handleRecord = () => {
         if (isRecording == false) {
+            const audio = document.getElementById("audio-element") as HTMLAudioElement;
+            audio.pause();
             startRecording();
             questionTimerIntervalId.current = setInterval(() => {
                 setQuestionTimeLeft((time) => (time - 1));
@@ -131,9 +133,10 @@ export default function LR_Main({ sectionString, setSection, session_id }: { sec
         }
         if (audio.paused) {
             audio.play();
+            setPlaysLeft((plays) => (plays - 1));
         }
         audio.onended = () => {
-            setPlaysLeft((plays) => (plays - 1));
+           
         }
     }
 

@@ -3,13 +3,13 @@ import { Dispatch, MutableRefObject, SetStateAction, useState } from "react";
 import RSInstructions from "./instructions";
 import RS_Main from "./new_page";
 
-export default function RS({setSection , session_id}:{setSection :Dispatch<SetStateAction<string>>, session_id :MutableRefObject<string | null>}){
+export default function RS({setSection , session_id, consoleLog}:{setSection :Dispatch<SetStateAction<string>>, session_id :MutableRefObject<string | null>, consoleLog : (msg: string) => void}){
     const [currentPart , setCurrentPart] = useState("instructions");
     const sectionString = "Section C: Read and Speak"
     if (currentPart == "instructions"){
-        return  <RSInstructions sectionString={sectionString} setCurrentPart={setCurrentPart} setSection={setSection} />
+        return  <RSInstructions sectionString={sectionString} setCurrentPart={setCurrentPart} setSection={setSection} consoleLog={consoleLog}  />
     }
     else {
-        return <RS_Main sectionString={sectionString} setSection={setSection} session_id={session_id} />
+        return <RS_Main sectionString={sectionString} setSection={setSection} session_id={session_id} consoleLog={consoleLog} />
     }
 }

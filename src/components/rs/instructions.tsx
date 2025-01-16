@@ -1,11 +1,11 @@
 "use client"
 
-import { Dispatch, SetStateAction } from "react";
+import { Dispatch, SetStateAction, useEffect } from "react";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
 
-export default function RSInstructions({ sectionString, setCurrentPart, setSection}: { sectionString: string, setCurrentPart:Dispatch<SetStateAction<string>>, setSection: Dispatch<SetStateAction<string>>}) {
+export default function RSInstructions({ sectionString, setCurrentPart, setSection, consoleLog }: { sectionString: string, setCurrentPart: Dispatch<SetStateAction<string>>, setSection: Dispatch<SetStateAction<string>>, consoleLog: (msg: string) => void }) {
 
-    const { isOpen, onOpen , onOpenChange } = useDisclosure();
+    const { isOpen, onOpen, onOpenChange } = useDisclosure();
 
     const guidelines = [
         "In this section, you will read a sentence shown on the screen and then record yourself repeating that sentence.",
@@ -14,13 +14,17 @@ export default function RSInstructions({ sectionString, setCurrentPart, setSecti
         "There are a total of 5 sentences in this section.",
         "Once you are done recording, click Next to move to the next sentence.",
         "You are required to complete this section within 3 minutes."
-      ];
+    ];
 
 
     const updateQuestion = () => {
-
+        consoleLog("Candidate exiting from Read and Speak Instructions Page");
+        consoleLog(" Candidate exiting from Read and Speak Instructions Page by CLICKING NEXT")
         setCurrentPart("questions")
     };
+    useEffect(() => {
+        consoleLog("Candidate entered in Read and Speak Instructions Page");
+    }, [])
 
     return (
         <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
@@ -31,7 +35,7 @@ export default function RSInstructions({ sectionString, setCurrentPart, setSecti
                         <span className="text-2xl font-semibold  text-left ">{sectionString}</span>
                         {/* </div> */}
                         <button
-                         onClick={onOpen}
+                            onClick={onOpen}
                             className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
                         > Exit Test </button>
                     </div>
@@ -63,27 +67,31 @@ export default function RSInstructions({ sectionString, setCurrentPart, setSecti
             </div>
 
             <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
-                            <ModalContent>
-                                {(onClose) => (
-                                    <>
-                                        <ModalHeader className="flex flex-col gap-1">Exit Interview</ModalHeader>
-                                        <ModalBody>
-                                            <p>
-                                                Are you sure you wants to exit the interview
-                                            </p>
-                                        </ModalBody>
-                                        <ModalFooter>
-                                            <Button color="danger" variant="light" onPress={onClose}>
-                                                Close
-                                            </Button>
-                                            <Button color="primary" onPress={onClose} onClick={() => { setSection("PostInterview") }}  >
-                                                Exit Interview
-                                            </Button>
-                                        </ModalFooter>
-                                    </>
-                                )}
-                            </ModalContent>
-                        </Modal>
+                <ModalContent>
+                    {(onClose) => (
+                        <>
+                            <ModalHeader className="flex flex-col gap-1">Exit Interview</ModalHeader>
+                            <ModalBody>
+                                <p>
+                                    Are you sure you wants to exit the interview
+                                </p>
+                            </ModalBody>
+                            <ModalFooter>
+                                <Button color="danger" variant="light" onPress={onClose}>
+                                    Close
+                                </Button>
+                                <Button color="primary" onPress={onClose} onClick={() => {
+                                    consoleLog("Candidate exiting from Read and Speak Instructions Page");
+                                    consoleLog(" Candidate exiting from Read and Speak Instructions Page by CLICKING EXIT INTERVIEW")
+                                    setSection("PostInterview")
+                                }}  >
+                                    Exit Interview
+                                </Button>
+                            </ModalFooter>
+                        </>
+                    )}
+                </ModalContent>
+            </Modal>
 
         </main>
     )

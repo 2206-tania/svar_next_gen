@@ -3,7 +3,7 @@
 import { Dispatch, SetStateAction } from "react";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
 
-export default function LRInstructions({ sectionString, setCurrentPart, setSection }: { sectionString: string, setCurrentPart: Dispatch<SetStateAction<string>>, setSection: Dispatch<SetStateAction<string>> }) {
+export default function LRInstructions({ sectionString, setCurrentPart, setSection , consoleLog}: { sectionString: string, setCurrentPart: Dispatch<SetStateAction<string>>, setSection: Dispatch<SetStateAction<string>>, consoleLog : (msg: string) => void }) {
     const { isOpen, onOpen , onOpenChange } = useDisclosure();
     const guidelines = [
         "In this section, you will listen to a sentence and then record yourself repeating the sentence.",

@@ -21,10 +21,11 @@ interface secondInstructionsInterface {
         Text: string;
         question_text: string;
     }[]>>,
-    totalTimeLeft: number
+    totalTimeLeft: number,
+    consoleLog : (msg: string) => void
 }
 
-export default function SecondFSInstructions({ sectionString, next_part, set_next_part, topics, set_main_question_arr, setSection, totalTimeLeft }: secondInstructionsInterface) {
+export default function SecondFSInstructions({ sectionString, next_part, set_next_part, topics, set_main_question_arr, setSection, totalTimeLeft, consoleLog }: secondInstructionsInterface) {
 
 
     const [selectedTopicsArray, setSelectedTopicsArray] = useState<number[]>([]);

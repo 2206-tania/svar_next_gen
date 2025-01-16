@@ -4,13 +4,13 @@ import SSInstructions from "./instructions";
 import SS_Main from "./main";
 
 
-export default function SS({setSection, session_id}:{setSection :Dispatch<SetStateAction<string>>, session_id :MutableRefObject<string | null>}){
+export default function SS({setSection, session_id, consoleLog}:{setSection :Dispatch<SetStateAction<string>>, session_id :MutableRefObject<string | null>, consoleLog : (msg: string) => void}){
     const [currentPart , setCurrentPart] = useState("instructions");
     const sectionString = "Section F: Scene Speaks"
     if (currentPart == "instructions"){
-        return  <SSInstructions sectionString={sectionString} setCurrentPart={setCurrentPart} setSection={setSection} />
+        return  <SSInstructions sectionString={sectionString} setCurrentPart={setCurrentPart} setSection={setSection} consoleLog={consoleLog}/>
     }
     else {
-        return <SS_Main sectionString={sectionString} setSection={setSection} session_id={session_id} />
+        return <SS_Main sectionString={sectionString} setSection={setSection} session_id={session_id} consoleLog={consoleLog}/>
     }
 }

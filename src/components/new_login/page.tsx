@@ -27,7 +27,7 @@ import 'react-toastify/dist/ReactToastify.css';
 //     );
 // };
 
-export default function NewLogin({ setSection , session_id, userNameRef}:{setSection:Dispatch<SetStateAction<string>> , session_id:MutableRefObject<string | null> , userNameRef:MutableRefObject<string>}) {
+export default function NewLogin({ setSection , session_id, userNameRef, consoleLog}:{setSection:Dispatch<SetStateAction<string>> , session_id:MutableRefObject<string | null> , userNameRef:MutableRefObject<string>, consoleLog : (msg: string) => void}) {
     const [userName, setUserName] = useState('');
     const [email, setEmail] = useState('');
     const moduleID = "1234"
@@ -60,22 +60,24 @@ export default function NewLogin({ setSection , session_id, userNameRef}:{setSec
         }
         try {
             sessionStorage.setItem('userName', userName.trim());
-            const message = `[${new Date().toISOString()}] ` + "candidate details are : " + JSON.stringify({ "name": userName.trim(), "email": email.trim() });
-            console.log(message)
-            const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_logs', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ logs: [message], session_id: session_id.current, moduleId: moduleID }),
-            });
+            const message =  "candidate details are : " + JSON.stringify({ "name": userName.trim(), "email": email.trim() });
+            consoleLog(message)
+            // const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_logs', {
+            //     method: 'POST',
+            //     headers: {
+            //         'Content-Type': 'application/json',
+            //     },
+            //     body: JSON.stringify({ logs: [message], session_id: session_id.current, moduleId: moduleID }),
+            // });
 
-            if (!response.ok) {
-                throw new Error(`Failed to send logs: ${response.statusText}`);
-            }
-            else {
-                setSection("SystemRequirements");
-            }
+            // if (!response.ok) {
+            //     throw new Error(`Failed to send logs: ${response.statusText}`);
+            // }
+            // else {
+            //     setSection("SystemRequirements");
+            // }
+
+            setSection("SystemRequirements")
 
             
 
@@ -85,7 +87,7 @@ export default function NewLogin({ setSection , session_id, userNameRef}:{setSec
             console.log('Error sending logs to backend:' + JSON.stringify(error));
             // return { success: false, message: error.message };
         }
-        setSection("SystemRequirements")
+        // setSection("SystemRequirements")
         
     }
 

@@ -9,10 +9,11 @@ interface thirdPageInterface {
     set_next_part: Dispatch<SetStateAction<string>>,
     sectionString: string,
     setSection: Dispatch<SetStateAction<string>>,
-    timeLeft: number
+    timeLeft: number,
+    consoleLog : (msg: string) => void
 }
 
-export default function ThinkingPage({ set_next_part, next_part, sectionString, setSection, timeLeft }: thirdPageInterface) {
+export default function ThinkingPage({ set_next_part, next_part, sectionString, setSection, timeLeft, consoleLog }: thirdPageInterface) {
 
     const { isOpen, onOpen, onOpenChange } = useDisclosure();
     const moduleID = "1234"
@@ -29,23 +30,23 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
         const remainingSeconds = seconds % 60;
         return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
     };
-    const sendLogsToBackend = async (message: string[]) => {
+    // const sendLogsToBackend = async (message: string[]) => {
 
-        console.log(message);
-        const session_id = sessionStorage.getItem("sessionID");
-        try{
-        const response =  fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_logs', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ logs: message, session_id: session_id, moduleId: moduleID }),
-        });
-    }
-    catch(err){
-        console.log("unable to send logs "+ JSON.stringify(err));
-    }
-    }
+    //     console.log(message);
+    //     const session_id = sessionStorage.getItem("sessionID");
+    //     try{
+    //     const response =  fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_logs', {
+    //         method: 'POST',
+    //         headers: {
+    //             'Content-Type': 'application/json',
+    //         },
+    //         body: JSON.stringify({ logs: message, session_id: session_id, moduleId: moduleID }),
+    //     });
+    // }
+    // catch(err){
+    //     console.log("unable to send logs "+ JSON.stringify(err));
+    // }
+    // }
     const updateQuestion = () => {
         set_next_part(next_part)
     };
@@ -53,8 +54,9 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
         if (timerIntervalId.current != null) {
             return;
         }
-        const message = `[${new Date().toISOString()}] ` + "Candidate entered in Realtime Conversation Thinking Page ";
-        sendLogsToBackend([message]);
+        // const message = `[${new Date().toISOString()}] ` + "Candidate entered in Realtime Conversation Thinking Page ";
+        // sendLogsToBackend([message]);
+        consoleLog("Candidate entered in Realtime Conversation Thinking Page ")
         timerIntervalId.current = setInterval(() => {
             setThinkingTimeLeft((time) => {
                 return time - 1
@@ -68,7 +70,9 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
             }
             const messageArr = [`[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page",
             `[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page by THINKING TIME UP"];
-            sendLogsToBackend(messageArr).then(()=>{set_next_part(next_part);});
+            consoleLog(" Candidate exiting from Realtime Conversation Thinking Page")
+            consoleLog(" Candidate exiting from Realtime Conversation Thinking Page by THINKING TIME UP")
+            // sendLogsToBackend(messageArr).then(()=>{set_next_part(next_part);});
             
 
         }
@@ -78,7 +82,9 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
 
             const messageArr = [`[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page",
             `[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page by Total Assessment Page Time Up"];
-            sendLogsToBackend(messageArr).then(()=>{setSection("FS_Main");});
+            // sendLogsToBackend(messageArr).then(()=>{setSection("FS_Main");});
+            consoleLog(" Candidate exiting from Realtime Conversation Thinking Page")
+            consoleLog("Candidate exiting from Realtime Conversation Thinking Page by Total Assessment Page Time Up")
             
 
         }
@@ -173,7 +179,11 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
 
                                         const messageArr = [`[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page",
                                         `[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page by CLICKING EXIT INTERVIEW"];
-                                        await sendLogsToBackend(messageArr);  setSection("PostInterview")
+                                        // await sendLogsToBackend(messageArr); 
+                                        consoleLog("Candidate exiting from Realtime Conversation Thinking Page");
+                                        consoleLog(" Candidate exiting from Realtime Conversation Thinking Page by CLICKING EXIT INTERVIEW")
+                                        
+                                        setSection("PostInterview")
                                     }}  >
                                     Exit Interview
                                 </Button>

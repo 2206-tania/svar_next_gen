@@ -9,10 +9,11 @@ interface thirdPageInterface {
     set_next_part: Dispatch<SetStateAction<string>>,
     sectionString: string,
     setSection: Dispatch<SetStateAction<string>>,
-    totalTimeLeft: number
+    totalTimeLeft: number,
+    consoleLog : (msg: string) => void
 }
 
-export default function ThirdFSInstructions({ set_next_part, next_part, sectionString, setSection , totalTimeLeft }: thirdPageInterface) {
+export default function ThirdFSInstructions({ set_next_part, next_part, sectionString, setSection , totalTimeLeft, consoleLog }: thirdPageInterface) {
 
     const { isOpen, onOpen , onOpenChange } = useDisclosure();
 

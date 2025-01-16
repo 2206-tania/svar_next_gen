@@ -4,7 +4,7 @@ import { Dispatch, SetStateAction } from "react";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
 
 
-export default function FirstFSInstructions({ sectionString, next_part, set_next_part, setSection }: { sectionString: string, next_part: string, set_next_part: Dispatch<SetStateAction<string>>, setSection: Dispatch<SetStateAction<string>> }) {
+export default function FirstFSInstructions({ sectionString, next_part, set_next_part, setSection , consoleLog }: { sectionString: string, next_part: string, set_next_part: Dispatch<SetStateAction<string>>, setSection: Dispatch<SetStateAction<string>>, consoleLog : (msg: string) => void }) {
 
     const guidelines = [
         "You will need to select 2 topics to enable longer and more meaningful conversations.",

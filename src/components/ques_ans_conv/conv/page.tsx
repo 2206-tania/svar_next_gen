@@ -13,7 +13,8 @@ interface conversationQuesAnsInterface {
     main_question_arr: any,
     setSection: Dispatch<SetStateAction<string>>,
     sectionString: string,
-    timeLeft : number
+    timeLeft : number,
+    consoleLog : (msg: string) => void
 }
 
 const ContextInfo = ({ context }: { context: string }) => {
@@ -34,7 +35,7 @@ const SpeakingCircleOrInfo = ({ current_state, context = "" }: { context: string
     }
 }
 
-export default function ConversationQuesAns({ session_id, main_question_arr, setSection, sectionString, timeLeft }: conversationQuesAnsInterface) {
+export default function ConversationQuesAns({ session_id, main_question_arr, setSection, sectionString, timeLeft, consoleLog }: conversationQuesAnsInterface) {
     const moduleId = "1234"
     // const [timeLeft, setTimeLeft] = useState(-10);
 
@@ -117,46 +118,46 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     });
 
    
-    async function sendLogs(logBatch: string[]) {
-        // const logBatch = [...allLogsArr.current];
-        // allLogsArr.current = [];
+    // async function sendLogs(logBatch: string[]) {
+    //     // const logBatch = [...allLogsArr.current];
+    //     // allLogsArr.current = [];
 
-        try {
-            const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_logs', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ logs: logBatch, session_id: session_id.current, moduleId: moduleId }),
-            });
+    //     try {
+    //         const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_logs', {
+    //             method: 'POST',
+    //             headers: {
+    //                 'Content-Type': 'application/json',
+    //             },
+    //             body: JSON.stringify({ logs: logBatch, session_id: session_id.current, moduleId: moduleId }),
+    //         });
 
-            if (!response.ok) {
-                throw new Error(`Failed to send logs: ${response.statusText}`);
-            }
+    //         if (!response.ok) {
+    //             throw new Error(`Failed to send logs: ${response.statusText}`);
+    //         }
 
-            // consoleLog('Logs sent to backend:' + logBatch);
-            return await response.json();
-        } catch (error: any) {
-            consoleLog('Error sending logs to backend:' + JSON.stringify(error));
-            return { success: false, message: error.message };
-        }
+    //         // consoleLog('Logs sent to backend:' + logBatch);
+    //         return await response.json();
+    //     } catch (error: any) {
+    //         consoleLog('Error sending logs to backend:' + JSON.stringify(error));
+    //         return { success: false, message: error.message };
+    //     }
 
 
-    }
-    const consoleLog = (msg: string) => {
-        const timestampedLog = `[${new Date().toISOString()}] ${msg}`;
-        // const timestampedLog = msg
-        console.log(timestampedLog);
-        allLogsArr.current.push(timestampedLog);
+    // }
+    // const consoleLog = (msg: string) => {
+    //     const timestampedLog = `[${new Date().toISOString()}] ${msg}`;
+    //     // const timestampedLog = msg
+    //     console.log(timestampedLog);
+    //     allLogsArr.current.push(timestampedLog);
 
-        if (allLogsArr.current.length > maxLogsLimit) {
-            // save logs to backend 
-            const logBatch = [...allLogsArr.current];
-            allLogsArr.current = [];
-            sendLogs(logBatch);
+    //     if (allLogsArr.current.length > maxLogsLimit) {
+    //         // save logs to backend 
+    //         const logBatch = [...allLogsArr.current];
+    //         allLogsArr.current = [];
+    //         sendLogs(logBatch);
 
-        }
-    }
+    //     }
+    // }
 
     class AzureSpeechSynthesis {
         player: SpeechSDK.SpeakerAudioDestination | undefined;
@@ -409,10 +410,10 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         if (azureSpeechSynthesisRef.current == null) {
             azureSpeechSynthesisRef.current = new AzureSpeechSynthesis();
             if (has_handle_microphone_called.current == false) { handle_microphone(); has_handle_microphone_called.current = true; }
-            window.addEventListener('beforeunload', () => {
-                const logBatch = [...allLogsArr.current];
-                allLogsArr.current = []; sendLogs(logBatch);
-            });
+            // window.addEventListener('beforeunload', () => {
+            //     const logBatch = [...allLogsArr.current];
+            //     allLogsArr.current = []; sendLogs(logBatch);
+            // });
         }
     }, [])
     useEffect(() => {
@@ -1132,8 +1133,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                                             <Button color="primary" onPress={onClose} onClick={() => {
                                                 
                                                 const msg = ("Candidate exiting from Realtime Conversation Conversation Page by CLICKING EXIT INTERVIEW");
-                                                const timestampedLog = `[${new Date().toISOString()}] ${msg}`;
-                                                sendLogs([timestampedLog]);
+                                                // const timestampedLog = `[${new Date().toISOString()}] ${msg}`;
+                                                // sendLogs([timestampedLog]);
+                                                consoleLog(msg)
                                                 exit_interview(); setSection("PostInterview"); }}  >
                                                 Exit Interview
                                             </Button>

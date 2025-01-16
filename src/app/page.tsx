@@ -22,11 +22,16 @@ export default function Home() {
   const [fs_part, set_fs_part] = useState("first_instructions");
   const mainTimerIntervalId = useRef();
   const userNameRef = useRef<string>("")
-  const [isNavBarOpen , setIsNavBarOpen] = useState<boolean>(true);
-  const [isMobile , setIsMobile] = useState<boolean>(false);
-  useEffect(()=>{
-    if (window){
-      if (window.innerWidth < 786){
+  const [isNavBarOpen, setIsNavBarOpen] = useState<boolean>(true);
+  const [isMobile, setIsMobile] = useState<boolean>(false);
+  const allLogsArr = useRef<string[]>([]);
+  const moduleID = "1234";
+  const maxLogsLimit =5;
+  const max_logs_retries = 3;
+
+  useEffect(() => {
+    if (window) {
+      if (window.innerWidth < 786) {
 
         setIsMobile(true);
         setIsNavBarOpen(false);
@@ -34,8 +39,14 @@ export default function Home() {
       else {
         setIsNavBarOpen(true);
       }
+
+      window.onbeforeunload =()=>{
+        const logBatch = [...allLogsArr.current];
+        allLogsArr.current = [];
+        sendLogsToBackend(logBatch);
+      }
     }
-  },[])
+  }, [])
   const formatTime = (seconds: number) => {
     if (section != "QuesAnsConversational" || fs_part != "ConversationQuesAns") {
       return ""
@@ -47,7 +58,7 @@ export default function Home() {
     const remainingSeconds = seconds % 60;
     return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
   };
-  const session_id = useRef<string|null>(null);
+  const session_id = useRef<string | null>(null);
 
   useEffect(() => {
     if (sessionStorage.getItem("section") == null) {
@@ -55,7 +66,7 @@ export default function Home() {
     }
     else {
       const tempSection = sessionStorage.getItem("section")
-      if (tempSection != null){
+      if (tempSection != null) {
         setSection(tempSection);
       }
     }
@@ -66,14 +77,15 @@ export default function Home() {
       sessionStorage.setItem('sessionID', session_id.current)
     }
     else {
-      if (sessionStorage.getItem("sessionID")){
-      session_id.current = sessionStorage.getItem("sessionID")}
+      if (sessionStorage.getItem("sessionID")) {
+        session_id.current = sessionStorage.getItem("sessionID")
+      }
       else {
         session_id.current = null;
       }
     }
-    const tempUserName:string|null = sessionStorage.getItem("userName")
-    if (tempUserName != null){
+    const tempUserName: string | null = sessionStorage.getItem("userName")
+    if (tempUserName != null) {
       userNameRef.current = tempUserName;
     }
   }, [])
@@ -93,22 +105,66 @@ export default function Home() {
     }
   };
 
+  const sendLogsToBackend = async (message: string[]) => {
+
+    console.log(message);
+    const session_id = sessionStorage.getItem("sessionID");
+    let retries_count =0;
+    while(retries_count < max_logs_retries){
+    try {
+      console.log("sending logs with retries count: ", retries_count)
+      const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_logs', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ logs: message, session_id: session_id, moduleId: moduleID }),
+      });
+      if (response.ok){
+        retries_count = max_logs_retries;
+      }
+      else {
+        retries_count += 1; 
+      }
+    }
+    catch (err) {
+      retries_count +=1;
+      console.log("unable to send logs " + JSON.stringify(err));
+    }
+  }
+  }
+
+  const consoleLog = (msg: string) => {
+    const timestampedLog = `[${new Date().toISOString()}] ${msg}`;
+    // const timestampedLog = msg
+    console.log(timestampedLog);
+    allLogsArr.current.push(timestampedLog);
+
+    if (allLogsArr.current.length > maxLogsLimit) {
+        const logBatch = [...allLogsArr.current];
+        allLogsArr.current = [];
+        sendLogsToBackend(logBatch);
+    }
+}
+
   
-    
-    const widthOfMainEle =useMemo(()=>{
-    if (section == "NewLogin" || section == "Login" || section == "SystemRequirements" || section == "PostInterview"){
+
+  const widthOfMainEle = useMemo(() => {
+    if (section == "NewLogin" || section == "Login" || section == "SystemRequirements" || section == "PostInterview") {
       return 'w-full';
     }
-    if (isMobile == true){
+    if (isMobile == true) {
       return "w-full"
     }
-    else if (isNavBarOpen){
+    else if (isNavBarOpen) {
       return 'w-[80%]';
     }
     else {
       return "w-[95%]"
     }
-  },[isNavBarOpen, section , isMobile])
+  }, [isNavBarOpen, section, isMobile]);
+
+
 
 
   return (
@@ -141,24 +197,24 @@ export default function Home() {
         </div>
       </div>
       <div className=" w-full h-[93%] bg-white flex flex-row">
-        {((section && section!= "" &&section != "NewLogin" && section != "SystemRequirements" && section!="PostInterview" ) && isMobile==false) && <NavBar currentState={section} isNavBarOpen={isNavBarOpen} setIsNavBarOpen={setIsNavBarOpen} isMobile={isMobile} />}
+        {((section && section != "" && section != "NewLogin" && section != "SystemRequirements" && section != "PostInterview") && isMobile == false) && <NavBar currentState={section} isNavBarOpen={isNavBarOpen} setIsNavBarOpen={setIsNavBarOpen} isMobile={isMobile} />}
         <div className={`h-full ${widthOfMainEle}`}>
-          {section == "NewLogin" && <NewLogin setSection={setSection} session_id={session_id} userNameRef={userNameRef} />}
+          {section == "NewLogin" && <NewLogin setSection={setSection} session_id={session_id} userNameRef={userNameRef} consoleLog={consoleLog} />}
           {section == "SystemRequirements" && <NewSystemRequirements setSection={setSection} />}
-          
-          {section == "RS" && <RS setSection={setSection} session_id ={session_id} />}
 
-          {section == 'LR' && <LR setSection={setSection} session_id ={session_id}  />}
+          {section == "RS" && <RS setSection={setSection} session_id={session_id} consoleLog={consoleLog} />}
 
-          {section == 'LS' && <LS setSection={setSection}  session_id ={session_id} />}
-          
+          {section == 'LR' && <LR setSection={setSection} session_id={session_id} consoleLog={consoleLog} />}
 
-          {section == "FS_Main" && <FS_Main session_id={session_id} setSection={setSection} />}
+          {section == 'LS' && <LS setSection={setSection} session_id={session_id} consoleLog={consoleLog} />}
 
-          {section == "QuesAnsConversational" && <QuesAnsConversational session_id={session_id} setSection={setSection} fs_part={fs_part} set_fs_part={set_fs_part}  />}
+
+          {section == "FS_Main" && <FS_Main session_id={session_id} setSection={setSection} consoleLog={consoleLog} />}
+
+          {section == "QuesAnsConversational" && <QuesAnsConversational session_id={session_id} setSection={setSection} fs_part={fs_part} set_fs_part={set_fs_part} consoleLog={consoleLog} />}
           {section == "PostInterview" && <PostInterview />}
           {section == "MasterPage" && <MasterPage setSection={setSection} />}
-          {section == "SS" && <SS  setSection={setSection} session_id ={session_id} />}
+          {section == "SS" && <SS setSection={setSection} session_id={session_id} consoleLog={consoleLog} />}
         </div>
       </div>
     </>
