@@ -32,7 +32,8 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
     const sendLogsToBackend = async (message: string[]) => {
 
         console.log(message);
-        const session_id = sessionStorage.getItem("sessionID")
+        const session_id = sessionStorage.getItem("sessionID");
+        try{
         const response =  fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_logs', {
             method: 'POST',
             headers: {
@@ -40,6 +41,10 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
             },
             body: JSON.stringify({ logs: message, session_id: session_id, moduleId: moduleID }),
         });
+    }
+    catch(err){
+        console.log("unable to send logs "+ JSON.stringify(err));
+    }
     }
     const updateQuestion = () => {
         set_next_part(next_part)

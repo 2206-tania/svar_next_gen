@@ -32,6 +32,7 @@ export default function FirstInstructions({ sectionString, next_part, set_next_p
 
         console.log(message);
         const session_id = sessionStorage.getItem("sessionID");
+        try{
         const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_logs', {
             method: 'POST',
             headers: {
@@ -39,6 +40,10 @@ export default function FirstInstructions({ sectionString, next_part, set_next_p
             },
             body: JSON.stringify({ logs: message, session_id: session_id, moduleId: moduleID }),
         });
+    }
+    catch(err){
+        console.log("unable to send logs "+ JSON.stringify(err));
+    }
     }
 
     useEffect(()=>{
