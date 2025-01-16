@@ -94,8 +94,8 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
 
     const configRef: any = useRef({
         "speaking_time": {
-            "main": 45000,
-            "followup": 30000,
+            "main": 600000,
+            "followup": 600000,
         },
         "thinking_time": {
             "main": 45000,

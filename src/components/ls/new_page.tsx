@@ -1,46 +1,61 @@
 "use client"
 
-import { Dispatch, MutableRefObject, SetStateAction, useRef, useState } from "react";
+import { Dispatch, MutableRefObject, SetStateAction, useEffect, useRef, useState } from "react";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
-
 
 export default function LS_Main({ sectionString, setSection, session_id }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null> }) {
 
     const { isOpen, onOpen, onOpenChange } = useDisclosure();
-
     const [isRecording, setIsRecording] = useState(false);
-    const totalQuestions = 5;
-    const [currentQuestion, setCurrentQuestion] = useState(0);
     const mediaRecorderRef = useRef<MediaRecorder | null>(null);
     const moduleId = "1234";
     const audioChunks = useRef<Blob[]>([]);
-
     const [isNextDisabled, setIsNextDisabled] = useState<boolean>(true);
+    const questionTimerIntervalId = useRef<NodeJS.Timeout | null>(null);
+    const maxTime = 10;
+    const maxPlays =2;
+    const [questionTimeLeft, setQuestionTimeLeft] = useState(maxTime);
+    const [playsLeft, setPlaysLeft] = useState(maxPlays);
+
+    const totalQuestions = 3;
+    
+
+    const [currentQuestion, setCurrentQuestion] = useState(0);
 
     const updateQuestion = () => {
+        stopRecording();
         if (currentQuestion == totalQuestions - 1) {
             setSection("SS")
         }
         else {
             setCurrentQuestion((que) => (que + 1));
+            if (questionTimerIntervalId.current) {
+                clearInterval(questionTimerIntervalId.current);
+            }
+            setQuestionTimeLeft(maxTime);
+            setIsNextDisabled(true);
+            setIsRecording(false);
+            setPlaysLeft(maxPlays);
+            
         }
     };
     const handleRecord = () => {
         if (isRecording == false) {
             startRecording();
+            questionTimerIntervalId.current = setInterval(() => {
+                setQuestionTimeLeft((time) => (time - 1));
+            }, 1000);
+            setIsNextDisabled(false);
+            setIsRecording(true);
         }
         else {
-            stopRecording();
+            return;
         }
-        setIsRecording((temp) => { if (isNextDisabled == false && temp == false) { return temp; } return (!temp); });
-        setIsNextDisabled(false);
-    }
 
+    }
 
     async function sendAudioToServer(audioBlob: Blob) {
         const formData = new FormData();
-
-
 
         formData.append('file', audioBlob);
         if (session_id.current) {
@@ -98,7 +113,38 @@ export default function LS_Main({ sectionString, setSection, session_id }: { sec
             setIsRecording(false);
         }
     };
+    const formatTime = (seconds: number) => {
 
+        if (seconds < 0) {
+            seconds = 0;
+        }
+        const minutes = Math.floor(seconds / 60);
+        const remainingSeconds = seconds % 60;
+        return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
+    };
+
+    const handleSpeaker = () => {
+        const audio = document.getElementById("audio-element") as HTMLAudioElement;
+        if (playsLeft <= 0) {
+            // add an alert/toast
+            return;
+        }
+        if (audio.paused) {
+            audio.play();
+        }
+        audio.onended = () => {
+            setPlaysLeft((plays) => (plays - 1));
+        }
+    }
+
+    useEffect(() => {
+        if (questionTimeLeft <= 0) {
+            updateQuestion();
+            if (questionTimerIntervalId.current) {
+                clearInterval(questionTimerIntervalId.current);
+            }
+        }
+    }, [questionTimeLeft]);
 
     return (
         <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
@@ -119,31 +165,41 @@ export default function LS_Main({ sectionString, setSection, session_id }: { sec
 
 
 
-                        <div className='min-h-[10%] mt-10' ></div>
-                        <div className="w-full bg-gray-200 h-4 rounded-md mb-6">
-                            <div className="bg-blue-500 h-full rounded-md" style={{ width: `${(((currentQuestion) * 100) / totalQuestions)}%` }}></div>
+                        <div className="flex justify-end items-center w-full mb-6 mt-2">
+                            <div className="text-lg font-medium text-gray-700">
+                                Sentence: {currentQuestion + 1}/{totalQuestions}
+                            </div>
                         </div>
-                        <div className="" >  </div>
+                        <div className="flex justify-center items-center w-full mb-6 mt-2">
+                            <div className="text-xl font-semibold text-gray-700">
+                                0{formatTime(questionTimeLeft)}
+                            </div>
+                        </div>
                         <div className="flex flex-col items-center justify-center space-x-4 mb-8">
-                            <p className="text-2xl font-medium text-center">
+                            <p className="text-xl font-medium text-center">
                                 Click on Speaker Icon to listen to the sentence
                             </p>
-                            <div className="mt-4 w-32 h-32 border-black border-2 rounded-full flex items-center justify-center">
+                            <div className="mt-4 w-32 h-32 border-black border-2 rounded-full flex items-center justify-center cursor-pointer " onClick={handleSpeaker}>
                                 <img
                                     src="/t1/speaker.png"
                                     alt="Speaker"
                                     className="w-24 h-24"
                                 />
+                                <audio id="audio-element" src={`/t1/LR/LR_${currentQuestion+1}.mp3`}></audio>
                             </div>
-                            <p className="text-2xl font-medium text-center mt-4">
-                                Replay Left: 1
+                            <p className="text-xl font-medium text-center mt-4">
+                                Plays Left: {playsLeft}
                             </p>
 
                         </div>
                         <div className="flex space-x-4 justify-center ">
                             <button
                                 onClick={handleRecord}
-                                className={`mr-4 w-32 flex items-center space-x-2 px-2 py-2 rounded-md text-white  text-center font-medium bg-gray-500 hover:bg-green-500`}
+                                disabled={isNextDisabled == false || playsLeft == maxPlays}
+                                className={`mr-4 w-32 flex items-center space-x-2 px-2 py-2 rounded-md text-center font-medium ${isNextDisabled === false || playsLeft == maxPlays
+                                    ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+                                    : "bg-gray-500 text-white hover:bg-green-500"
+                                    }`}
                             >
                                 {isRecording == false && <span className="material-icons"><img
                                     src="/t1/mic.png"
@@ -154,7 +210,12 @@ export default function LS_Main({ sectionString, setSection, session_id }: { sec
                             </button>
                             <button
                                 onClick={updateQuestion}
-                                className="ml-4 px-6 py-2 w-32 bg-gray-500 hover:bg-green-500 text-white rounded-md font-medium">
+                                disabled={isNextDisabled}
+                                className={`ml-4 px-6 py-2 w-32 text-white rounded-md font-medium ${isNextDisabled
+                                        ? "bg-gray-300 cursor-not-allowed"
+                                        : "bg-gray-500 hover:bg-green-500"
+                                    }`}
+                            >
                                 Next
                             </button>
                         </div>

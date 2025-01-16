@@ -7,7 +7,7 @@ import ThirdFSInstructions from "./instructions/third_page/page";
 
 export default function FS_Main({ session_id, setSection }:{session_id : MutableRefObject<string | null> , setSection: Dispatch<SetStateAction<string>>}) {
 
-    const [totalTimeLeft, setTotalTimeLeft] = useState(90);
+    const [totalTimeLeft, setTotalTimeLeft] = useState(300);
     const mainTimerIntervalId = useRef<NodeJS.Timeout|null>(null);
     
     const [fs_part, set_fs_part] = useState("first_instructions");

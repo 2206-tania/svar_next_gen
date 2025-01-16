@@ -73,6 +73,11 @@ export default function NewLogin({ setSection , session_id, userNameRef}:{setSec
             if (!response.ok) {
                 throw new Error(`Failed to send logs: ${response.statusText}`);
             }
+            else {
+                setSection("SystemRequirements");
+            }
+
+            
 
             // consoleLog('Logs sent to backend:' + logBatch);
             // return await response.json();
@@ -80,7 +85,8 @@ export default function NewLogin({ setSection , session_id, userNameRef}:{setSec
             console.log('Error sending logs to backend:' + JSON.stringify(error));
             // return { success: false, message: error.message };
         }
-        setSection("SystemRequirements");
+        setSection("SystemRequirements")
+        
     }
 
 

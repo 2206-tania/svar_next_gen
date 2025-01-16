@@ -20,24 +20,34 @@ export default function RS_Main({ sectionString, setSection, session_id }: { sec
   const [currentQuestion, setCurrentQuestion] = useState(0);
 
   const [isNextDisabled, setIsNextDisabled] = useState<boolean>(true);
-  const questionTimerIntervalId = useRef<NodeJS.Timeout>(null);
+  const questionTimerIntervalId = useRef<NodeJS.Timeout|null>(null);
 
   const handleRecord = () => {
     if (isRecording == false) {
       startRecording();
+      questionTimerIntervalId.current = setInterval(()=>{
+        setQuestionTimeLeft((time)=>(time-1));
+      }, 1000);
+      setIsNextDisabled(false);
+      setIsRecording(true);
+    }
+    else {
+      return;
+      // stopRecording();
+    }
+    
+  }
+  const handleUpdate = () => {
+    stopRecording();
+    if (currentQuestion == questionsList.length - 1) {
+      setSection("LR");
 
     }
     else {
-      stopRecording();
-    }
-    setIsRecording(!isRecording);
-    setIsNextDisabled(false);
-  }
-  const handleUpdate = () => {
-    if (currentQuestion == questionsList.length - 1) {
-      setSection("LR");
-    }
-    else {
+      if (questionTimerIntervalId.current){
+      clearInterval(questionTimerIntervalId.current);
+      }
+      
       setIsNextDisabled(true);
       setIsRecording(false);
       setQuestionTimeLeft(10);
@@ -105,6 +115,8 @@ export default function RS_Main({ sectionString, setSection, session_id }: { sec
         sendAudioToServer(audioBlob);
       };
 
+     
+
     } catch (error) {
       console.error("Error starting recording:", error);
     }
@@ -119,8 +131,9 @@ export default function RS_Main({ sectionString, setSection, session_id }: { sec
 
   useEffect(()=>{
     if(questionTimeLeft<=0){
-      stopRecording();
       handleUpdate();
+      if (questionTimerIntervalId.current){
+      clearInterval(questionTimerIntervalId.current);}
     }
   },[questionTimeLeft])
 
@@ -169,9 +182,9 @@ export default function RS_Main({ sectionString, setSection, session_id }: { sec
             <div className="flex  space-x-4 justify-center ">
               <button
                 onClick={handleRecord}
-                disabled={isNextDisabled==false && isRecording ==false }
+                disabled={isNextDisabled == false  }
                 className={`mr-4 w-32 flex items-center space-x-2 px-2 py-2 rounded-md text-center font-medium ${
-                  isNextDisabled === false && isRecording === false
+                  isNextDisabled === false
                     ? "bg-gray-300 text-gray-500 cursor-not-allowed"
                     : "bg-gray-500 text-white hover:bg-green-500"
                 }`}

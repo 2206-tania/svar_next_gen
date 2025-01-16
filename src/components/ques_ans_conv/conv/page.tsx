@@ -1129,7 +1129,12 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                                             <Button color="danger" variant="light" onPress={onClose}>
                                                 Close
                                             </Button>
-                                            <Button color="primary" onPress={onClose} onClick={() => {consoleLog("Candidate exiting from Realtime Conversation Conversation Page by CLICKING EXIT INTERVIEW"); exit_interview(); setSection("PostInterview"); }}  >
+                                            <Button color="primary" onPress={onClose} onClick={() => {
+                                                
+                                                const msg = ("Candidate exiting from Realtime Conversation Conversation Page by CLICKING EXIT INTERVIEW");
+                                                const timestampedLog = `[${new Date().toISOString()}] ${msg}`;
+                                                sendLogs([timestampedLog]);
+                                                exit_interview(); setSection("PostInterview"); }}  >
                                                 Exit Interview
                                             </Button>
                                         </ModalFooter>
