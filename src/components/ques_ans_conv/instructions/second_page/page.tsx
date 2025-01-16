@@ -57,7 +57,7 @@ export default function SecondInstructions({ sectionString, next_part, set_next_
 
         console.log(message);
         const session_id = sessionStorage.getItem("sessionID")
-        const response =  fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_logs', {
+        const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_logs', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -74,9 +74,9 @@ export default function SecondInstructions({ sectionString, next_part, set_next_
                 `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation Second Instructions Page by Assessment Page Time Up"
 
              ]
-             sendLogsToBackend(messageArr);
+             sendLogsToBackend(messageArr).then(()=>{setSection("FS_Main")});
 
-             setSection("FS_Main");
+            //  setSection("FS_Main");
         }
     },[timeLeft]);
     useEffect(()=>{
@@ -161,12 +161,12 @@ export default function SecondInstructions({ sectionString, next_part, set_next_
                                             <Button color="danger" variant="light" onPress={onClose}>
                                                 Close
                                             </Button>
-                                            <Button color="primary" onPress={onClose} onClick={() => {const messageArr:string[] = [
+                                            <Button color="primary" onPress={onClose} onClick={async() => {const messageArr:string[] = [
                                                    `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation Second Instructions Page ",
                                                    `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation Second Instructions Page by CLICKING EXIT INTERVIEW"
 
                                                 ]
-                                                sendLogsToBackend(messageArr); setSection("PostInterview"); }}  >
+                                                await sendLogsToBackend(messageArr); setSection("PostInterview"); }}  >
                                                 Exit Interview
                                             </Button>
                                         </ModalFooter>

@@ -70,8 +70,8 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
 
             const messageArr = [`[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page",
             `[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page by Assessment Page Time Up"];
-            sendLogsToBackend(messageArr);
-            setSection("FS_Main");
+            sendLogsToBackend(messageArr).then(()=>{setSection("FS_Main");});
+            
 
         }
     }, [timeLeft]);
@@ -161,11 +161,11 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
                                     Close
                                 </Button>
                                 <Button color="primary" onPress={onClose}
-                                    onClick={() => {
+                                    onClick={async() => {
 
                                         const messageArr = [`[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page",
                                         `[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page by CLICKING EXIT INTERVIEW"];
-                                        sendLogsToBackend(messageArr); sendLogsToBackend(messageArr); setSection("PostInterview")
+                                        await sendLogsToBackend(messageArr);  setSection("PostInterview")
                                     }}  >
                                     Exit Interview
                                 </Button>

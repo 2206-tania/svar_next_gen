@@ -19,5 +19,7 @@ COPY . .
 # Expose the port the app runs on
 EXPOSE 2601
 
+RUN ["npm", "run", "build"]
+
 # Start the Next.js application
-CMD ["npm", "run","dev"]
+CMD ["npm", "run","start"]

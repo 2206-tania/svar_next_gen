@@ -27,7 +27,7 @@ export default function FirstInstructions({ sectionString, next_part, set_next_p
 
         console.log(message);
         const session_id = sessionStorage.getItem("sessionID");
-        const response =  fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_logs', {
+        const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_logs', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -96,13 +96,13 @@ export default function FirstInstructions({ sectionString, next_part, set_next_p
                                             <Button color="danger" variant="light" onPress={onClose}>
                                                 Close
                                             </Button>
-                                            <Button color="primary" onPress={onClose} onClick={() => {
+                                            <Button color="primary" onPress={onClose} onClick={async() => {
                                                 const messageArr:string[] = [
                                                    `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation First Instructions Page ",
                                                    `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation First Instructions Page by CLICKING EXIT INTERVIEW"
 
                                                 ]
-                                                sendLogsToBackend(messageArr);
+                                                await sendLogsToBackend(messageArr);
                                                   setSection("PostInterview"); }}  >
                                                 Exit Interview
                                             </Button>
