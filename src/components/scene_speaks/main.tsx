@@ -25,9 +25,12 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
     const updateQuestion = () => {
         stopRecording();
         if (currentQuestion == totalQuestions - 1) {
+            consoleLog("Candidate exiting from Scene Speaks Main Page");
+        consoleLog(" Candidate exiting from Scene Speaks Main Page by CLICKING NEXT")
             setSection("PostInterview")
         }
         else {
+            consoleLog("Scene Speaks: Moving on to the next question" + (currentQuestion +1))
             setCurrentQuestion((que) => (que + 1));
             if (questionTimerIntervalId.current) {
                 clearInterval(questionTimerIntervalId.current);
@@ -75,13 +78,14 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
 
 
         if (response.ok) {
-            console.log('Audio uploaded successfully');
+            consoleLog('Audio uploaded successfully');
         } else {
-            console.log('Failed to upload audio');
+            consoleLog('Failed to upload audio');
         }
     }
     const startRecording = async () => {
         try {
+            consoleLog("Scene Speaks: Started Recoding");
             const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
             const mediaRecorder = new MediaRecorder(stream);
             mediaRecorderRef.current = mediaRecorder;
@@ -91,7 +95,6 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
 
             mediaRecorder.ondataavailable = (event) => {
                 // Handle the recorded audio data here
-                console.log("Audio data:", event.data);
                 audioChunks.current.push(event.data)
                 // You can send this data to a server or process it as needed
             };
@@ -108,6 +111,7 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
     };
 
     const stopRecording = () => {
+        consoleLog("Scene Speaks: Stopped Recoding");
         if (mediaRecorderRef.current && isRecording) {
             mediaRecorderRef.current.stop();
             setIsRecording(false);
@@ -123,19 +127,7 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
         return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
     };
 
-    const handleSpeaker = () => {
-        const audio = document.getElementById("audio-element") as HTMLAudioElement;
-        if (playsLeft <= 0) {
-            // add an alert/toast
-            return;
-        }
-        if (audio.paused) {
-            audio.play();
-        }
-        audio.onended = () => {
-            setPlaysLeft((plays) => (plays - 1));
-        }
-    }
+   
 
     useEffect(() => {
         if (questionTimeLeft <= 0) {
@@ -145,6 +137,10 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
             }
         }
     }, [questionTimeLeft]);
+
+    useEffect(()=>{
+        consoleLog("Candidate entered in Scene Speaks Main Page");
+    },[])
 
     return (
         <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
@@ -233,7 +229,10 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
                                 <Button color="danger" variant="light" onPress={onClose}>
                                     Close
                                 </Button>
-                                <Button color="primary" onPress={onClose} onClick={() => { setSection("PostInterview") }}  >
+                                <Button color="primary" onPress={onClose} onClick={() => {
+                                              consoleLog("Candidate exiting from Scene Speaks Main Page");
+                                              consoleLog(" Candidate exiting from Scene Speaks Main Page by CLICKING EXIT INTERVIEW");
+                                               setSection("PostInterview") }}  >
                                     Exit Interview
                                 </Button>
                             </ModalFooter>

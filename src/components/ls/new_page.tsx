@@ -25,9 +25,12 @@ export default function LS_Main({ sectionString, setSection, session_id, console
     const updateQuestion = () => {
         stopRecording();
         if (currentQuestion == totalQuestions - 1) {
+            consoleLog("Candidate exiting from Listen and Summarize Main Page");
+            consoleLog(" Candidate exiting from Listen and Summarize Main Page by CLICKING NEXT")
             setSection("SS")
         }
         else {
+            consoleLog("Listen and Summarize: Moving on to the next question" + (currentQuestion +1))
             setCurrentQuestion((que) => (que + 1));
             if (questionTimerIntervalId.current) {
                 clearInterval(questionTimerIntervalId.current);
@@ -84,6 +87,7 @@ export default function LS_Main({ sectionString, setSection, session_id, console
     }
     const startRecording = async () => {
         try {
+            consoleLog("Listen and Summarize: Started Recoding");
             const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
             const mediaRecorder = new MediaRecorder(stream);
             mediaRecorderRef.current = mediaRecorder;
@@ -110,6 +114,7 @@ export default function LS_Main({ sectionString, setSection, session_id, console
     };
 
     const stopRecording = () => {
+        consoleLog("Listen and Summarize: Stopped Recoding");
         if (mediaRecorderRef.current && isRecording) {
             mediaRecorderRef.current.stop();
             setIsRecording(false);
@@ -127,17 +132,20 @@ export default function LS_Main({ sectionString, setSection, session_id, console
 
     const handleSpeaker = () => {
         const audio = document.getElementById("audio-element") as HTMLAudioElement;
+        
         if (playsLeft <= 0) {
             // add an alert/toast
+            
             return;
         }
         if (audio.paused) {
-            audio.play();
+            consoleLog("Listen and Summarize: Audio started"+ (maxPlays - playsLeft +1) );
+                        audio.play();
             setPlaysLeft((plays) => (plays - 1));
         }
-        // audio.onended = () => {
-            
-        // }
+        audio.onended = () => {
+            consoleLog("Listen and Repeat: Audio ended"+ (maxPlays - playsLeft ) );
+        }
     }
 
     useEffect(() => {
@@ -148,6 +156,10 @@ export default function LS_Main({ sectionString, setSection, session_id, console
             }
         }
     }, [questionTimeLeft]);
+
+    useEffect(()=>{
+        consoleLog("Candidate entered in Listen and Summarize Main Page");
+    },[])
 
     return (
         <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
@@ -243,7 +255,10 @@ export default function LS_Main({ sectionString, setSection, session_id, console
                                 <Button color="danger" variant="light" onPress={onClose}>
                                     Close
                                 </Button>
-                                <Button color="primary" onPress={onClose} onClick={() => { setSection("PostInterview") }}  >
+                                <Button color="primary" onPress={onClose} onClick={() => {
+                                              consoleLog("Candidate exiting from Listen and Summarize Main Page");
+                                              consoleLog(" Candidate exiting from Listen and Summarize Main Page by CLICKING EXIT INTERVIEW");
+                                               setSection("PostInterview") }}  >
                                     Exit Interview
                                 </Button>
                             </ModalFooter>

@@ -3,7 +3,7 @@
 import { Dispatch, MutableRefObject, SetStateAction, useEffect, useRef, useState } from "react";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
 
-export default function LR_Main({ sectionString, setSection, session_id, consoleLog }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null>, consoleLog : (msg: string) => void }) {
+export default function LR_Main({ sectionString, setSection, session_id, consoleLog }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null>, consoleLog: (msg: string) => void }) {
 
     const { isOpen, onOpen, onOpenChange } = useDisclosure();
     const [isRecording, setIsRecording] = useState(false);
@@ -13,21 +13,24 @@ export default function LR_Main({ sectionString, setSection, session_id, console
     const [isNextDisabled, setIsNextDisabled] = useState<boolean>(true);
     const questionTimerIntervalId = useRef<NodeJS.Timeout | null>(null);
     const maxTime = 10;
-    const maxPlays =2;
+    const maxPlays = 2;
     const [questionTimeLeft, setQuestionTimeLeft] = useState(maxTime);
     const [playsLeft, setPlaysLeft] = useState(maxPlays);
 
     const totalQuestions = 3;
-    
+
 
     const [currentQuestion, setCurrentQuestion] = useState(0);
 
     const updateQuestion = () => {
         stopRecording();
         if (currentQuestion == totalQuestions - 1) {
+            consoleLog("Candidate exiting from Listen and Repeat Main Page");
+        consoleLog(" Candidate exiting from Listen and Repeat Main Page by CLICKING NEXT")
             setSection("LS")
         }
         else {
+            consoleLog("Listen and Repeat: Moving on to the next question")
             setCurrentQuestion((que) => (que + 1));
             if (questionTimerIntervalId.current) {
                 clearInterval(questionTimerIntervalId.current);
@@ -36,7 +39,7 @@ export default function LR_Main({ sectionString, setSection, session_id, console
             setIsNextDisabled(true);
             setIsRecording(false);
             setPlaysLeft(maxPlays);
-            
+
         }
     };
     const handleRecord = () => {
@@ -83,7 +86,8 @@ export default function LR_Main({ sectionString, setSection, session_id, console
         }
     }
     const startRecording = async () => {
-        try {
+        consoleLog("Listen and Repeat: Started Recoding");
+                try {
             const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
             const mediaRecorder = new MediaRecorder(stream);
             mediaRecorderRef.current = mediaRecorder;
@@ -110,6 +114,8 @@ export default function LR_Main({ sectionString, setSection, session_id, console
     };
 
     const stopRecording = () => {
+        consoleLog("Listen and Repeat: Stopped Recoding");
+
         if (mediaRecorderRef.current && isRecording) {
             mediaRecorderRef.current.stop();
             setIsRecording(false);
@@ -132,17 +138,19 @@ export default function LR_Main({ sectionString, setSection, session_id, console
             return;
         }
         if (audio.paused) {
+            consoleLog("Listen and Repeat: Audio started"+ (maxPlays - playsLeft +1) )
             audio.play();
             setPlaysLeft((plays) => (plays - 1));
         }
         audio.onended = () => {
-           
+            consoleLog("Listen and Repeat: Audio ended"+ (maxPlays - playsLeft ) )
         }
     }
 
     useEffect(() => {
         if (questionTimeLeft <= 0) {
             updateQuestion();
+            consoleLog("Listen and Repeat: Moving to next question"+ (currentQuestion+1 ));
             if (questionTimerIntervalId.current) {
                 clearInterval(questionTimerIntervalId.current);
             }
@@ -188,7 +196,7 @@ export default function LR_Main({ sectionString, setSection, session_id, console
                                     alt="Speaker"
                                     className="w-24 h-24"
                                 />
-                                <audio id="audio-element" src={`/t1/LR/LR_${currentQuestion+1}.mp3`}></audio>
+                                <audio id="audio-element" src={`/t1/LR/LR_${currentQuestion + 1}.mp3`}></audio>
                             </div>
                             <p className="text-xl font-medium text-center mt-4">
                                 Plays Left: {playsLeft}
@@ -212,11 +220,14 @@ export default function LR_Main({ sectionString, setSection, session_id, console
                                 <span className="mx-auto "> {isRecording ? "Recording" : "Record"}</span>
                             </button>
                             <button
-                                onClick={updateQuestion}
+                                onClick={() => {
+                                    
+                                    updateQuestion();
+                                }}
                                 disabled={isNextDisabled}
                                 className={`ml-4 px-6 py-2 w-32 text-white rounded-md font-medium ${isNextDisabled
-                                        ? "bg-gray-300 cursor-not-allowed"
-                                        : "bg-gray-500 hover:bg-green-500"
+                                    ? "bg-gray-300 cursor-not-allowed"
+                                    : "bg-gray-500 hover:bg-green-500"
                                     }`}
                             >
                                 Next
@@ -243,7 +254,10 @@ export default function LR_Main({ sectionString, setSection, session_id, console
                                 <Button color="danger" variant="light" onPress={onClose}>
                                     Close
                                 </Button>
-                                <Button color="primary" onPress={onClose} onClick={() => { setSection("PostInterview") }}  >
+                                <Button color="primary" onPress={onClose} onClick={() => {
+                                    consoleLog("Candidate exiting from Listen and Repeat Main Page");
+                                    consoleLog(" Candidate exiting from Listen and Repeat Main Page by CLICKING EXIT INTERVIEW");
+                                    setSection("PostInterview"); }}  >
                                     Exit Interview
                                 </Button>
                             </ModalFooter>

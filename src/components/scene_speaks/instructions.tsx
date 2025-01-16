@@ -1,6 +1,6 @@
 "use client"
 
-import { Dispatch, SetStateAction } from "react";
+import { Dispatch, SetStateAction, useEffect } from "react";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
 
 export default function SSInstructions({ sectionString, setCurrentPart, setSection, consoleLog }: { sectionString: string, setCurrentPart: Dispatch<SetStateAction<string>>, setSection: Dispatch<SetStateAction<string>>, consoleLog : (msg: string) => void }) {
@@ -18,9 +18,13 @@ export default function SSInstructions({ sectionString, setCurrentPart, setSecti
 
 
     const updateQuestion = () => {
-        // set_next_part(next_part);
+        consoleLog("Candidate exiting from Scene Speaks Instructions Page");
+        consoleLog(" Candidate exiting from Scene Speaks Instructions Page by CLICKING NEXT");
         setCurrentPart("question")
     };
+    useEffect(()=>{
+        consoleLog("Candidate entered in Scene Speaks Instructions Page");
+    },[])
 
     return (
         <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
@@ -75,7 +79,10 @@ export default function SSInstructions({ sectionString, setCurrentPart, setSecti
                                             <Button color="danger" variant="light" onPress={onClose}>
                                                 Close
                                             </Button>
-                                            <Button color="primary" onPress={onClose} onClick={() => { setSection("PostInterview") }}  >
+                                            <Button color="primary" onPress={onClose} onClick={() => { 
+                                                consoleLog("Candidate exiting from Scene Speaks Instructions Page");
+                                                consoleLog(" Candidate exiting from Scene Speaks Instructions Page by CLICKING EXIT INTERVIEW");
+                                                setSection("PostInterview") }}  >
                                                 Exit Interview
                                             </Button>
                                         </ModalFooter>

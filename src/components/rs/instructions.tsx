@@ -82,7 +82,7 @@ export default function RSInstructions({ sectionString, setCurrentPart, setSecti
                                 </Button>
                                 <Button color="primary" onPress={onClose} onClick={() => {
                                     consoleLog("Candidate exiting from Read and Speak Instructions Page");
-                                    consoleLog(" Candidate exiting from Read and Speak Instructions Page by CLICKING EXIT INTERVIEW")
+                                    consoleLog(" Candidate exiting from Read and Speak Instructions Page by CLICKING EXIT INTERVIEW");
                                     setSection("PostInterview")
                                 }}  >
                                     Exit Interview

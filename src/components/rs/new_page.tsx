@@ -23,7 +23,9 @@ export default function RS_Main({ sectionString, setSection, session_id, console
   const questionTimerIntervalId = useRef<NodeJS.Timeout|null>(null);
 
   const handleRecord = () => {
+
     if (isRecording == false) {
+      
       startRecording();
       questionTimerIntervalId.current = setInterval(()=>{
         setQuestionTimeLeft((time)=>(time-1));
@@ -98,6 +100,7 @@ export default function RS_Main({ sectionString, setSection, session_id, console
     return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
   };
   const startRecording = async () => {
+    consoleLog("Read and Speak: Started Recoding");
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const mediaRecorder = new MediaRecorder(stream);
@@ -126,6 +129,7 @@ export default function RS_Main({ sectionString, setSection, session_id, console
   };
 
   const stopRecording = () => {
+    consoleLog("Read and Speak: Stopped Recoding");
     if (mediaRecorderRef.current && isRecording) {
       mediaRecorderRef.current.stop();
       setIsRecording(false);
@@ -134,6 +138,7 @@ export default function RS_Main({ sectionString, setSection, session_id, console
 
   useEffect(()=>{
     if(questionTimeLeft<=0){
+      
       handleUpdate();
       if (questionTimerIntervalId.current){
       clearInterval(questionTimerIntervalId.current);}
