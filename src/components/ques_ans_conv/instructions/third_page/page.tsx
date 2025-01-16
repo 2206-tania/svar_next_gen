@@ -61,7 +61,10 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
             if (timerIntervalId.current != null) {
                 clearInterval(timerIntervalId.current);
             }
-            set_next_part(next_part);
+            const messageArr = [`[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page",
+            `[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page by THINKING TIME UP"];
+            sendLogsToBackend(messageArr).then(()=>{set_next_part(next_part);});
+            
 
         }
     }, [thinkingTimeLeft]);
@@ -69,7 +72,7 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
         if (timeLeft < 0) {
 
             const messageArr = [`[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page",
-            `[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page by Assessment Page Time Up"];
+            `[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page by Total Assessment Page Time Up"];
             sendLogsToBackend(messageArr).then(()=>{setSection("FS_Main");});
             
 

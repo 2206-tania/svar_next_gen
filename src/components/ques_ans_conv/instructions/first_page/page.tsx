@@ -18,8 +18,13 @@ export default function FirstInstructions({ sectionString, next_part, set_next_p
     ];
 
 
-    const updateQuestion = () => {
+    const updateQuestion = async() => {
+        const messageArr:string[] = [
+            `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation First Instructions Page ",
+            `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation First Instructions Page by CLICKING NEXT"
 
+         ]
+        await sendLogsToBackend(messageArr);
         set_next_part(next_part);
     };
 

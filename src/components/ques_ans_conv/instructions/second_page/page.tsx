@@ -36,12 +36,18 @@ export default function SecondInstructions({ sectionString, next_part, set_next_
 
     const { isOpen, onOpen , onOpenChange } = useDisclosure();
 
-    const updateQuestion = () => {
+    const updateQuestion = async() => {
         if (selectedTopicIndex == null) {
             toast("Choose a role first.")
             return;
         }
-        set_next_part(next_part)
+        const messageArr:string[] = [
+            `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation Second Instructions Page ",
+            `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation Second Instructions Page by CLICKING NEXT"
+
+         ]
+         await sendLogsToBackend(messageArr);
+        set_next_part(next_part);
     };
     const formatTime = (seconds: number) => {
 
