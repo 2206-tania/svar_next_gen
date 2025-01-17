@@ -195,7 +195,7 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
                                {isRecording && "0" + formatTime(questionTimeLeft)}
                             </div>
                         </div>
-                        <Image 
+                        <img 
                         className='mx-auto my-2'
                         src="/t1/SS/Image1.png"
                         height={300} 
