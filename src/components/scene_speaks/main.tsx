@@ -144,8 +144,8 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
     
 
     useEffect(()=>{
-        consoleLog("Candidate entered in Scene Speaks Main Page");
         if (assessmentIntervalId.current == null){
+            consoleLog("Candidate entered in Scene Speaks Main Page");
             assessmentIntervalId.current = setInterval(()=>{
                 setTotalTime((time)=>(time-1));
             },1000);
@@ -197,9 +197,8 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
                         </div>
                         <img 
                         className='mx-auto my-2'
-                        src="/t1/SS/Image1.png"
-                        height={300} 
-                        width={300}
+                        src="/t1/SS/img1.png"
+                        
                         alt="Image"
                          />
                         <div className="flex space-x-4 justify-center mt-4">
