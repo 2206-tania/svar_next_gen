@@ -13,9 +13,10 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
     const [isNextDisabled, setIsNextDisabled] = useState<boolean>(true);
     const questionTimerIntervalId = useRef<NodeJS.Timeout | null>(null);
     const maxTime = 40;
-    const maxPlays =2;
     const [questionTimeLeft, setQuestionTimeLeft] = useState(maxTime);
-    const [playsLeft, setPlaysLeft] = useState(maxPlays);
+    const totalAssessmentTime =120; 
+  const [totalTime, setTotalTime ] = useState(totalAssessmentTime);
+  const assessmentIntervalId = useRef<NodeJS.Timeout | null>(null);
 
     const totalQuestions = 1;
     
@@ -38,7 +39,6 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
             setQuestionTimeLeft(maxTime);
             setIsNextDisabled(true);
             setIsRecording(false);
-            setPlaysLeft(maxPlays);
             
         }
     };
@@ -138,17 +138,33 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
         }
     }, [questionTimeLeft]);
 
+    
+
     useEffect(()=>{
         consoleLog("Candidate entered in Scene Speaks Main Page");
-    },[])
+        if (assessmentIntervalId.current == null){
+            assessmentIntervalId.current = setInterval(()=>{
+                setTotalTime((time)=>(time-1));
+            },1000)
+        }
+    });
+    useEffect(()=>{
+        if(totalTime <=0 ){
+            consoleLog("Candidate exiting from Scene Speaks Main Page");
+        consoleLog(" Candidate exiting from Scene Speaks Main Page by Assessment Time Up");
+        setSection("PostInterview");
+        }
+    },[totalTime])
 
     return (
         <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
             <div className="w-[100%] h-full bg-white rounded-lg flex flex-col justify-between items-center">
                 <div className='w-full'>
-                    <div className="w-full flex justify-between items-center mb-1 ">
+                    <div className="w-full flex justify-between items-center mb-1 relative ">
                         {/* <div> */}
                         <span className="text-2xl font-semibold  text-left ">{sectionString}</span>
+ <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500  font-semibold">0{formatTime(totalTime)}</span>
+
                         {/* </div> */}
                         <button
                             onClick={onOpen}
@@ -169,9 +185,9 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
                         <p className="text-lg font-medium text-center">
                                 Please describe the image
                             </p>
-                        <div className="flex justify-center items-center w-full mb-6 mt-2">
+                        <div className="h-4 flex justify-center items-center w-full mb-6 mt-2">
                             <div className="text-xl font-semibold text-gray-700">
-                                0{formatTime(questionTimeLeft)}
+                               { isRecording && "0" + formatTime(questionTimeLeft)}
                             </div>
                         </div>
                         <Image 
@@ -195,7 +211,7 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
                                     alt="Mic"
                                     className="w-6 h-6 invert mr-2"
                                 /> </span>}
-                                <span className="mx-auto "> {isRecording ? "Recording" : "Record"}</span>
+                                <span className="mx-auto text-white"> {isRecording ? "Recording" : "Record"}</span>
                             </button>
                             <button
                                 onClick={updateQuestion}

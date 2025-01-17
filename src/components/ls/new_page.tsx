@@ -3,7 +3,7 @@
 import { Dispatch, MutableRefObject, SetStateAction, useEffect, useRef, useState } from "react";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
 
-export default function LS_Main({ sectionString, setSection, session_id, consoleLog }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null>, consoleLog : (msg: string) => void }) {
+export default function LS_Main({ sectionString, setSection, session_id, consoleLog }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null>, consoleLog: (msg: string) => void }) {
 
     const { isOpen, onOpen, onOpenChange } = useDisclosure();
     const [isRecording, setIsRecording] = useState(false);
@@ -13,12 +13,16 @@ export default function LS_Main({ sectionString, setSection, session_id, console
     const [isNextDisabled, setIsNextDisabled] = useState<boolean>(true);
     const questionTimerIntervalId = useRef<NodeJS.Timeout | null>(null);
     const maxTime = 30;
-    const maxPlays =2;
+    const maxPlays = 2;
     const [questionTimeLeft, setQuestionTimeLeft] = useState(maxTime);
     const [playsLeft, setPlaysLeft] = useState(maxPlays);
 
+    const totalAssessmentTime = 120;
+    const [totalTime, setTotalTime] = useState(totalAssessmentTime);
+    const assessmentIntervalId = useRef<NodeJS.Timeout | null>(null);
+
     const totalQuestions = 1;
-    
+
 
     const [currentQuestion, setCurrentQuestion] = useState(0);
 
@@ -30,7 +34,7 @@ export default function LS_Main({ sectionString, setSection, session_id, console
             setSection("SS")
         }
         else {
-            consoleLog("Listen and Summarize: Moving on to the next question" + (currentQuestion +1))
+            consoleLog("Listen and Summarize: Moving on to the next question" + (currentQuestion + 1))
             setCurrentQuestion((que) => (que + 1));
             if (questionTimerIntervalId.current) {
                 clearInterval(questionTimerIntervalId.current);
@@ -39,12 +43,15 @@ export default function LS_Main({ sectionString, setSection, session_id, console
             setIsNextDisabled(true);
             setIsRecording(false);
             setPlaysLeft(maxPlays);
-            
+
         }
     };
     const handleRecord = () => {
         if (isRecording == false) {
             const audio = document.getElementById("audio-element") as HTMLAudioElement;
+            if(!audio.paused){
+                setPlaysLeft((plays)=>(plays-1));
+            }
             audio.pause();
             startRecording();
             questionTimerIntervalId.current = setInterval(() => {
@@ -132,19 +139,20 @@ export default function LS_Main({ sectionString, setSection, session_id, console
 
     const handleSpeaker = () => {
         const audio = document.getElementById("audio-element") as HTMLAudioElement;
-        
+
         if (playsLeft <= 0) {
             // add an alert/toast
-            
+
             return;
         }
         if (audio.paused) {
-            consoleLog("Listen and Summarize: Audio started"+ (maxPlays - playsLeft +1) );
-                        audio.play();
-            setPlaysLeft((plays) => (plays - 1));
+            consoleLog("Listen and Summarize: Audio started" + (maxPlays - playsLeft + 1));
+            audio.play();
+            
         }
         audio.onended = () => {
-            consoleLog("Listen and Repeat: Audio ended"+ (maxPlays - playsLeft ) );
+            setPlaysLeft((plays) => (plays - 1));
+            consoleLog("Listen and Repeat: Audio ended" + (maxPlays - playsLeft));
         }
     }
 
@@ -157,18 +165,32 @@ export default function LS_Main({ sectionString, setSection, session_id, console
         }
     }, [questionTimeLeft]);
 
-    useEffect(()=>{
+
+
+    useEffect(() => {
         consoleLog("Candidate entered in Listen and Summarize Main Page");
-    },[])
+        if (assessmentIntervalId.current == null) {
+            assessmentIntervalId.current = setInterval(() => {
+                setTotalTime((time) => (time - 1));
+            }, 1000)
+        }
+    });
+    useEffect(() => {
+        if (totalTime <= 0) {
+            consoleLog("Candidate exiting from Listen and Summarize Main Page");
+            consoleLog(" Candidate exiting from Listen and Summarize Main Page by Assessment Time Up");
+            setSection("SS");
+        }
+    }, [totalTime])
 
     return (
         <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
             <div className="w-[100%] h-full bg-white rounded-lg flex flex-col justify-between items-center">
                 <div className='w-full'>
-                    <div className="w-full flex justify-between items-center mb-1 ">
-                        {/* <div> */}
+                    <div className="w-full flex justify-between items-center mb-1 relative ">
                         <span className="text-2xl font-semibold  text-left ">{sectionString}</span>
-                        {/* </div> */}
+                            <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500  font-semibold">0{formatTime(totalTime)}</span>
+                                    
                         <button
                             onClick={onOpen}
                             className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
@@ -185,9 +207,9 @@ export default function LS_Main({ sectionString, setSection, session_id, console
                                 Sentence: {currentQuestion + 1}/{totalQuestions}
                             </div>
                         </div>
-                        <div className="flex justify-center items-center w-full mb-6 mt-2">
+                        <div className="h-4 flex justify-center items-center w-full mb-6 mt-2">
                             <div className="text-xl font-semibold text-gray-700">
-                                0{formatTime(questionTimeLeft)}
+                                { isRecording && "0" + formatTime(questionTimeLeft)}
                             </div>
                         </div>
                         <div className="flex flex-col items-center justify-center space-x-4 mb-8">
@@ -200,7 +222,7 @@ export default function LS_Main({ sectionString, setSection, session_id, console
                                     alt="Speaker"
                                     className="w-24 h-24"
                                 />
-                                <audio id="audio-element" src={`/t1/LS/LS_${currentQuestion+1}.mp3`}></audio>
+                                <audio id="audio-element" src={`/t1/LS/LS_${currentQuestion + 1}.mp3`}></audio>
                             </div>
                             <p className="text-xl font-medium text-center mt-4">
                                 Plays Left: {playsLeft}
@@ -216,19 +238,19 @@ export default function LS_Main({ sectionString, setSection, session_id, console
                                     : "bg-gray-500 text-white hover:bg-green-500"
                                     }`}
                             >
-                                {isRecording == false && <span className="material-icons"><img
+                                {playsLeft < maxPlays && <span className="material-icons"><img
                                     src="/t1/mic.png"
                                     alt="Mic"
                                     className="w-6 h-6 invert mr-2"
                                 /> </span>}
-                                <span className="mx-auto "> {isRecording ? "Recording" : "Record"}</span>
+                                <span className="mx-auto text-white "> {isRecording ? "Recording" : "Record"}</span>
                             </button>
                             <button
                                 onClick={updateQuestion}
                                 disabled={isNextDisabled}
                                 className={`ml-4 px-6 py-2 w-32 text-white rounded-md font-medium ${isNextDisabled
-                                        ? "bg-gray-300 cursor-not-allowed"
-                                        : "bg-gray-500 hover:bg-green-500"
+                                    ? "bg-gray-300 cursor-not-allowed"
+                                    : "bg-gray-500 hover:bg-green-500"
                                     }`}
                             >
                                 Next
@@ -256,9 +278,10 @@ export default function LS_Main({ sectionString, setSection, session_id, console
                                     Close
                                 </Button>
                                 <Button color="primary" onPress={onClose} onClick={() => {
-                                              consoleLog("Candidate exiting from Listen and Summarize Main Page");
-                                              consoleLog(" Candidate exiting from Listen and Summarize Main Page by CLICKING EXIT INTERVIEW");
-                                               setSection("PostInterview") }}  >
+                                    consoleLog("Candidate exiting from Listen and Summarize Main Page");
+                                    consoleLog(" Candidate exiting from Listen and Summarize Main Page by CLICKING EXIT INTERVIEW");
+                                    setSection("PostInterview")
+                                }}  >
                                     Exit Interview
                                 </Button>
                             </ModalFooter>

@@ -17,6 +17,10 @@ export default function LR_Main({ sectionString, setSection, session_id, console
     const [questionTimeLeft, setQuestionTimeLeft] = useState(maxTime);
     const [playsLeft, setPlaysLeft] = useState(maxPlays);
 
+    const totalAssessmentTime = 120;
+    const [totalTime, setTotalTime] = useState(totalAssessmentTime);
+    const assessmentIntervalId = useRef<NodeJS.Timeout | null>(null);
+
     const totalQuestions = 3;
 
 
@@ -26,7 +30,7 @@ export default function LR_Main({ sectionString, setSection, session_id, console
         stopRecording();
         if (currentQuestion == totalQuestions - 1) {
             consoleLog("Candidate exiting from Listen and Repeat Main Page");
-        consoleLog(" Candidate exiting from Listen and Repeat Main Page by CLICKING NEXT")
+            consoleLog(" Candidate exiting from Listen and Repeat Main Page by CLICKING NEXT")
             setSection("LS")
         }
         else {
@@ -45,6 +49,9 @@ export default function LR_Main({ sectionString, setSection, session_id, console
     const handleRecord = () => {
         if (isRecording == false) {
             const audio = document.getElementById("audio-element") as HTMLAudioElement;
+            if(!audio.paused){
+                setPlaysLeft((plays)=>(plays-1));
+            }
             audio.pause();
             startRecording();
             questionTimerIntervalId.current = setInterval(() => {
@@ -87,7 +94,7 @@ export default function LR_Main({ sectionString, setSection, session_id, console
     }
     const startRecording = async () => {
         consoleLog("Listen and Repeat: Started Recoding");
-                try {
+        try {
             const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
             const mediaRecorder = new MediaRecorder(stream);
             mediaRecorderRef.current = mediaRecorder;
@@ -138,33 +145,51 @@ export default function LR_Main({ sectionString, setSection, session_id, console
             return;
         }
         if (audio.paused) {
-            consoleLog("Listen and Repeat: Audio started"+ (maxPlays - playsLeft +1) )
+            consoleLog("Listen and Repeat: Audio started" + (maxPlays - playsLeft + 1))
             audio.play();
-            setPlaysLeft((plays) => (plays - 1));
+            
         }
         audio.onended = () => {
-            consoleLog("Listen and Repeat: Audio ended"+ (maxPlays - playsLeft ) )
+            setPlaysLeft((plays) => (plays - 1));
+            consoleLog("Listen and Repeat: Audio ended" + (maxPlays - playsLeft))
         }
     }
 
     useEffect(() => {
         if (questionTimeLeft <= 0) {
             updateQuestion();
-            consoleLog("Listen and Repeat: Moving to next question"+ (currentQuestion+1 ));
+            consoleLog("Listen and Repeat: Moving to next question" + (currentQuestion + 1));
             if (questionTimerIntervalId.current) {
                 clearInterval(questionTimerIntervalId.current);
             }
         }
     }, [questionTimeLeft]);
 
+    useEffect(() => {
+        consoleLog("Candidate entered in Listen and Repeat Main Page");
+        if (assessmentIntervalId.current == null) {
+            assessmentIntervalId.current = setInterval(() => {
+                setTotalTime((time) => (time - 1));
+            }, 1000)
+        }
+    });
+    useEffect(() => {
+        if (totalTime <= 0) {
+            consoleLog("Candidate exiting from Listen and Repeat Main Page");
+            consoleLog(" Candidate exiting from Listen and Repeat Main Page by Assessment Time Up");
+            setSection("LS");
+        }
+    }, [totalTime])
+
     return (
         <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
             <div className="w-[100%] h-full bg-white rounded-lg flex flex-col justify-between items-center">
                 <div className='w-full'>
-                    <div className="w-full flex justify-between items-center mb-1 ">
-                        {/* <div> */}
+                    <div className="w-full flex justify-between items-center mb-1 relative ">
+
                         <span className="text-2xl font-semibold  text-left ">{sectionString}</span>
-                        {/* </div> */}
+                            <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500  font-semibold">0{formatTime(totalTime)}</span>
+                        
                         <button
                             onClick={onOpen}
                             className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
@@ -181,9 +206,9 @@ export default function LR_Main({ sectionString, setSection, session_id, console
                                 Sentence: {currentQuestion + 1}/{totalQuestions}
                             </div>
                         </div>
-                        <div className="flex justify-center items-center w-full mb-6 mt-2">
+                        <div className="flex h-4 justify-center items-center w-full mb-6 mt-2">
                             <div className="text-xl font-semibold text-gray-700">
-                                0{formatTime(questionTimeLeft)}
+                               { isRecording && "0"+ formatTime(questionTimeLeft)}
                             </div>
                         </div>
                         <div className="flex flex-col items-center justify-center space-x-4 mb-8">
@@ -212,16 +237,16 @@ export default function LR_Main({ sectionString, setSection, session_id, console
                                     : "bg-gray-500 text-white hover:bg-green-500"
                                     }`}
                             >
-                                {isRecording == false && <span className="material-icons"><img
+                                {playsLeft < maxPlays && <span className="material-icons"><img
                                     src="/t1/mic.png"
                                     alt="Mic"
                                     className="w-6 h-6 invert mr-2"
                                 /> </span>}
-                                <span className="mx-auto "> {isRecording ? "Recording" : "Record"}</span>
+                                <span className="mx-auto text-white"> {isRecording ? "Recording" : "Record"}</span>
                             </button>
                             <button
                                 onClick={() => {
-                                    
+
                                     updateQuestion();
                                 }}
                                 disabled={isNextDisabled}
@@ -257,7 +282,8 @@ export default function LR_Main({ sectionString, setSection, session_id, console
                                 <Button color="primary" onPress={onClose} onClick={() => {
                                     consoleLog("Candidate exiting from Listen and Repeat Main Page");
                                     consoleLog(" Candidate exiting from Listen and Repeat Main Page by CLICKING EXIT INTERVIEW");
-                                    setSection("PostInterview"); }}  >
+                                    setSection("PostInterview");
+                                }}  >
                                     Exit Interview
                                 </Button>
                             </ModalFooter>

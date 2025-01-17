@@ -4,31 +4,33 @@ import { Dispatch, MutableRefObject, SetStateAction, useEffect, useRef, useState
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
 
 
-export default function RS_Main({ sectionString, setSection, session_id, consoleLog }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null>, consoleLog : (msg: string) => void }) {
+export default function RS_Main({ sectionString, setSection, session_id, consoleLog }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null>, consoleLog: (msg: string) => void }) {
 
-  const { isOpen, onOpen , onOpenChange } = useDisclosure();
+  const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [isRecording, setIsRecording] = useState(false);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const moduleId = "1234";
   const audioChunks = useRef<Blob[]>([]);
-  const isDataSent = useRef<boolean>(false);
   const [questionTimeLeft, setQuestionTimeLeft] = useState(10);
   const questionsList = ["Let's relax before we start working again.",
     "By what time will you submit the assignment?",
     "Would you like to book the aisle seat?",
   ]
   const [currentQuestion, setCurrentQuestion] = useState(0);
+  const totalAssessmentTime = 120;
+  const [totalTime, setTotalTime] = useState(totalAssessmentTime);
+  const assessmentIntervalId = useRef<NodeJS.Timeout | null>(null);
 
   const [isNextDisabled, setIsNextDisabled] = useState<boolean>(true);
-  const questionTimerIntervalId = useRef<NodeJS.Timeout|null>(null);
+  const questionTimerIntervalId = useRef<NodeJS.Timeout | null>(null);
 
   const handleRecord = () => {
 
     if (isRecording == false) {
-      
+
       startRecording();
-      questionTimerIntervalId.current = setInterval(()=>{
-        setQuestionTimeLeft((time)=>(time-1));
+      questionTimerIntervalId.current = setInterval(() => {
+        setQuestionTimeLeft((time) => (time - 1));
       }, 1000);
       setIsNextDisabled(false);
       setIsRecording(true);
@@ -37,23 +39,23 @@ export default function RS_Main({ sectionString, setSection, session_id, console
       return;
       // stopRecording();
     }
-    
+
   }
   const handleUpdate = () => {
     stopRecording();
-    
+
     if (currentQuestion == questionsList.length - 1) {
       consoleLog("Candidate exiting from Read and Speak Main Page");
-        consoleLog(" Candidate exiting from Read and Speak Main Page by CLICKING NEXT")
+      consoleLog(" Candidate exiting from Read and Speak Main Page by CLICKING NEXT")
       setSection("LR");
 
     }
     else {
-      consoleLog("Read and Speak: Moving on to the next question" + (currentQuestion +1))
-      if (questionTimerIntervalId.current){
-      clearInterval(questionTimerIntervalId.current);
+      consoleLog("Read and Speak: Moving on to the next question" + (currentQuestion + 1))
+      if (questionTimerIntervalId.current) {
+        clearInterval(questionTimerIntervalId.current);
       }
-      
+
       setIsNextDisabled(true);
       setIsRecording(false);
       setQuestionTimeLeft(10);
@@ -91,7 +93,7 @@ export default function RS_Main({ sectionString, setSection, session_id, console
     }
   }
   const formatTime = (seconds: number) => {
-    
+
     if (seconds < 0) {
       seconds = 0;
     }
@@ -121,7 +123,7 @@ export default function RS_Main({ sectionString, setSection, session_id, console
         sendAudioToServer(audioBlob);
       };
 
-     
+
 
     } catch (error) {
       console.error("Error starting recording:", error);
@@ -136,26 +138,42 @@ export default function RS_Main({ sectionString, setSection, session_id, console
     }
   };
 
-  useEffect(()=>{
-    if(questionTimeLeft<=0){
-      
-      handleUpdate();
-      if (questionTimerIntervalId.current){
-      clearInterval(questionTimerIntervalId.current);}
-    }
-  },[questionTimeLeft]);
+  useEffect(() => {
+    if (questionTimeLeft <= 0) {
 
-  useEffect(()=>{
+      handleUpdate();
+      if (questionTimerIntervalId.current) {
+        clearInterval(questionTimerIntervalId.current);
+      }
+    }
+  }, [questionTimeLeft]);
+
+  useEffect(() => {
     consoleLog("Candidate entered in Read and Speak Main Page");
-    },[])
+    if (assessmentIntervalId.current == null) {
+      assessmentIntervalId.current = setInterval(() => {
+        setTotalTime((time) => (time - 1));
+      }, 1000)
+    }
+  }, []);
+
+  useEffect(() => {
+    if (totalTime <= 0) {
+      consoleLog("Candidate exiting from Read and Speak Main Page");
+      consoleLog(" Candidate exiting from Read and Speak Main Page by Assessment Time Up");
+      setSection("LR");
+    }
+  }, [totalTime])
 
   return (
     <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
       <div className="w-[100%] h-full bg-white rounded-lg flex flex-col justify-between items-center">
         <div className='w-full h-full flex flex-col'>
 
-          <div className="w-full flex justify-between items-center mb-1 ">
-            <span className="text-2xl font-semibold  text-left ">{sectionString}</span>
+          <div className="w-full flex justify-between items-center mb-1 relative">
+            <span className="text-2xl font-semibold  text-left max-w-[40%] ">{sectionString}</span>
+            <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500  font-semibold">0{formatTime(totalTime)}</span>
+
             <button
               onClick={onOpen}
               className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
@@ -170,12 +188,12 @@ export default function RS_Main({ sectionString, setSection, session_id, console
                         </div> */}
             <div className="flex justify-end items-center w-full mb-6 mt-8">
               <div className="text-lg font-medium text-gray-700">
-                Sentence: {currentQuestion+1}/{questionsList.length}
+                Sentence: {currentQuestion + 1}/{questionsList.length}
               </div>
             </div>
-            <div className="flex justify-center items-center w-full mb-6 mt-2">
-              <div className="text-xl font-semibold text-gray-700">
-                0{formatTime(questionTimeLeft)}
+            <div className="h-4 flex justify-center items-center w-full mb-6 mt-2">
+              <div className="text-xl font-semibold text-gray-700  ">
+                {isRecording && "0" + formatTime(questionTimeLeft)}
               </div>
             </div>
             <div className="flex items-center justify-center space-x-4 mb-8  ">
@@ -194,32 +212,30 @@ export default function RS_Main({ sectionString, setSection, session_id, console
             <div className="flex  space-x-4 justify-center ">
               <button
                 onClick={handleRecord}
-                disabled={isNextDisabled == false  }
-                className={`mr-4 w-32 flex items-center space-x-2 px-2 py-2 rounded-md text-center font-medium ${
-                  isNextDisabled === false
-                    ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                    : "bg-gray-500 text-white hover:bg-green-500"
-                }`}
+                disabled={isNextDisabled == false}
+                className={`mr-4 w-32 flex items-center space-x-2 px-2 py-2 rounded-md text-center font-medium ${isNextDisabled === false
+                  ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+                  : "bg-gray-500 text-white hover:bg-green-500"
+                  }`}
               >
                 {isRecording == false && <span className="material-icons"><img
                   src="/t1/mic.png"
                   alt="Mic"
                   className="w-6 h-6 invert mr-2 ml-0"
                 /> </span>}
-                <span className="mx-auto "> {isRecording ? "Recording" : "Record"}</span>
+                <span className="mx-auto text-white "> {isRecording ? "Recording" : "Record"}</span>
               </button>
               <button
                 onClick={handleUpdate}
                 disabled={isNextDisabled}
-                className={`ml-4 px-6 py-2 w-32 text-white rounded-md font-medium ${
-                  isNextDisabled
-                    ? "bg-gray-300 cursor-not-allowed"
-                    : "bg-gray-500 hover:bg-green-500"
-                }`}>
+                className={`ml-4 px-6 py-2 w-32 text-white rounded-md font-medium ${isNextDisabled
+                  ? "bg-gray-300 cursor-not-allowed"
+                  : "bg-gray-500 hover:bg-green-500"
+                  }`}>
                 Next
               </button>
             </div>
-            
+
             <div className="h-[20%]" ></div>
 
           </div>
@@ -228,30 +244,31 @@ export default function RS_Main({ sectionString, setSection, session_id, console
       </div>
 
       <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
-                            <ModalContent>
-                                {(onClose) => (
-                                    <>
-                                        <ModalHeader className="flex flex-col gap-1">Exit Interview</ModalHeader>
-                                        <ModalBody>
-                                            <p>
-                                                Are you sure you wants to exit the interview
-                                            </p>
-                                        </ModalBody>
-                                        <ModalFooter>
-                                            <Button color="danger" variant="light" onPress={onClose}>
-                                                Close
-                                            </Button>
-                                            <Button color="primary" onPress={onClose} onClick={() => {
-                                              consoleLog("Candidate exiting from Read and Speak Main Page");
-                                              consoleLog(" Candidate exiting from Read and Speak Main Page by CLICKING EXIT INTERVIEW");
-                                               setSection("PostInterview") }}  >
-                                                Exit Interview
-                                            </Button>
-                                        </ModalFooter>
-                                    </>
-                                )}
-                            </ModalContent>
-                        </Modal>
+        <ModalContent>
+          {(onClose) => (
+            <>
+              <ModalHeader className="flex flex-col gap-1">Exit Interview</ModalHeader>
+              <ModalBody>
+                <p>
+                  Are you sure you wants to exit the interview
+                </p>
+              </ModalBody>
+              <ModalFooter>
+                <Button color="danger" variant="light" onPress={onClose}>
+                  Close
+                </Button>
+                <Button color="primary" onPress={onClose} onClick={() => {
+                  consoleLog("Candidate exiting from Read and Speak Main Page");
+                  consoleLog(" Candidate exiting from Read and Speak Main Page by CLICKING EXIT INTERVIEW");
+                  setSection("PostInterview")
+                }}  >
+                  Exit Interview
+                </Button>
+              </ModalFooter>
+            </>
+          )}
+        </ModalContent>
+      </Modal>
 
     </main>
   )
