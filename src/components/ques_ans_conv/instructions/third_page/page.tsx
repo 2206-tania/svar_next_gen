@@ -68,8 +68,6 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
             if (timerIntervalId.current != null) {
                 clearInterval(timerIntervalId.current);
             }
-            const messageArr = [`[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page",
-            `[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page by THINKING TIME UP"];
             consoleLog(" Candidate exiting from Realtime Conversation Thinking Page")
             consoleLog(" Candidate exiting from Realtime Conversation Thinking Page by THINKING TIME UP")
             // sendLogsToBackend(messageArr).then(()=>{set_next_part(next_part);});
@@ -80,9 +78,6 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
     useEffect(() => {
         if (timeLeft < 0) {
 
-            const messageArr = [`[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page",
-            `[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page by Total Assessment Page Time Up"];
-            // sendLogsToBackend(messageArr).then(()=>{setSection("FS_Main");});
             consoleLog(" Candidate exiting from Realtime Conversation Thinking Page")
             consoleLog("Candidate exiting from Realtime Conversation Thinking Page by Total Assessment Page Time Up")
             
@@ -177,9 +172,6 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
                                 <Button color="primary" onPress={onClose}
                                     onClick={async() => {
 
-                                        const messageArr = [`[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page",
-                                        `[${new Date().toISOString()}] ` + " Candidate exiting from Realtime Conversation Thinking Page by CLICKING EXIT INTERVIEW"];
-                                        // await sendLogsToBackend(messageArr); 
                                         consoleLog("Candidate exiting from Realtime Conversation Thinking Page");
                                         consoleLog(" Candidate exiting from Realtime Conversation Thinking Page by CLICKING EXIT INTERVIEW")
                                         

@@ -37,6 +37,9 @@ export default function SecondFSInstructions({ sectionString, next_part, set_nex
             toast("Choose 2 topics first.")
             return;
         }
+        consoleLog("Candidate exiting from Dialogue Discovery Second Instructions Page ");
+         consoleLog("Candidate exiting from Dialogue Discovery Second Instructions Page by CLICKING NEXT");
+         consoleLog("Dialogue Discovery: Selected topics are: "+ JSON.stringify(selectedTopicsArray));
         set_next_part(next_part)
     };
     const formatTime = (seconds: number) => {
@@ -55,9 +58,15 @@ export default function SecondFSInstructions({ sectionString, next_part, set_nex
 
     useEffect(()=>{
         if(totalTimeLeft< 0){
+            consoleLog("Candidate exiting from Dialogue Discovery Second Instructions Page ");
+             consoleLog("Candidate exiting from Dialogue Discovery Second Instructions Page by Assessment Page Time Up");
             setSection("RS");
         }
     },[totalTimeLeft]);
+
+    useEffect(()=>{
+        consoleLog("Candidate entered in Dialogue Discovery Second Instructions Page Choosing Topics ");
+    },[])
 
     return (
         <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
@@ -144,7 +153,10 @@ export default function SecondFSInstructions({ sectionString, next_part, set_nex
                                             <Button color="danger" variant="light" onPress={onClose}>
                                                 Close
                                             </Button>
-                                            <Button color="primary" onPress={onClose} onClick={() => { setSection("PostInterview") }}  >
+                                            <Button color="primary" onPress={onClose} onClick={() => {
+                                                consoleLog("Candidate exiting from Dialogue Discovery Second Instructions Page ");
+                                                consoleLog("Candidate exiting from Dialogue Discovery Second Instructions Page by CLICKING EXIT INTERVIEW");
+                                                 setSection("PostInterview") }}  >
                                                 Exit Interview
                                             </Button>
                                         </ModalFooter>

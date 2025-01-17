@@ -48,8 +48,9 @@ export default function SecondInstructions({ sectionString, next_part, set_next_
 
         //  ]
          consoleLog("Candidate exiting from Realtime Conversation Second Instructions Page ");
-         consoleLog("Candidate exiting from Realtime Conversation Second Instructions Page by CLICKING NEXT")
-        //  await sendLogsToBackend(messageArr);
+         consoleLog("Candidate exiting from Realtime Conversation Second Instructions Page by CLICKING NEXT");
+         consoleLog("Dialogue Discovery: Selected topics are: "+ JSON.stringify(topics[selectedTopicIndex]));
+                 //  await sendLogsToBackend(messageArr);
         set_next_part(next_part);
     };
     const formatTime = (seconds: number) => {
@@ -83,20 +84,15 @@ export default function SecondInstructions({ sectionString, next_part, set_next_
     useEffect(()=>{
         if(timeLeft <0){
             
-            const messageArr:string[] = [
-                `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation Second Instructions Page ",
-                `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation Second Instructions Page by Assessment Page Time Up"
-
-             ]
+           
              consoleLog("Candidate exiting from Realtime Conversation Second Instructions Page ")
              consoleLog("Candidate exiting from Realtime Conversation Second Instructions Page by Assessment Page Time Up")
             //  sendLogsToBackend(messageArr).then(()=>{setSection("FS_Main")});
 
-            //  setSection("FS_Main");
+             setSection("FS_Main");
         }
     },[timeLeft]);
     useEffect(()=>{
-        const message =`[${new Date().toISOString()}] ` + "Candidate entered in Realtime Conversation Second Instructions Page Choosing Topics ";
         consoleLog("Candidate entered in Realtime Conversation Second Instructions Page Choosing Topics ");
         // sendLogsToBackend([message]);
     },[])
@@ -178,14 +174,10 @@ export default function SecondInstructions({ sectionString, next_part, set_next_
                                             <Button color="danger" variant="light" onPress={onClose}>
                                                 Close
                                             </Button>
-                                            <Button color="primary" onPress={onClose} onClick={async() => {const messageArr:string[] = [
-                                                   `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation Second Instructions Page ",
-                                                   `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation Second Instructions Page by CLICKING EXIT INTERVIEW"
-
-                                                ]
+                                            <Button color="primary" onPress={onClose} onClick={async() => {
                                                 consoleLog("Candidate exiting from Realtime Conversation Second Instructions Page ");
                                                 consoleLog("Candidate exiting from Realtime Conversation Second Instructions Page by CLICKING EXIT INTERVIEW")
-                                                // await sendLogsToBackend(messageArr); setSection("PostInterview");
+                                                 setSection("PostInterview");
                                              }}
                                                   >
                                                 Exit Interview

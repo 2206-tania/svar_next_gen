@@ -10,10 +10,11 @@ interface thirdPageInterface {
     sectionString: string,
     setSection: Dispatch<SetStateAction<string>>,
     totalTimeLeft: number,
-    consoleLog : (msg: string) => void
+    consoleLog : (msg: string) => void,
+    main_question_arr :any[]
 }
 
-export default function ThirdFSInstructions({ set_next_part, next_part, sectionString, setSection , totalTimeLeft, consoleLog }: thirdPageInterface) {
+export default function ThirdFSInstructions({ set_next_part, next_part, sectionString, setSection , totalTimeLeft, consoleLog, main_question_arr }: thirdPageInterface) {
 
     const { isOpen, onOpen , onOpenChange } = useDisclosure();
 
@@ -37,9 +38,8 @@ export default function ThirdFSInstructions({ set_next_part, next_part, sectionS
         if (timerIntervalId.current != null) {
             return;
         }
+        consoleLog("Candidate entered in Dialogue Discovery Thinking Page ")
         timerIntervalId.current = setInterval(() => {
-
-
             setTimeLeft((time) => {
                 return time - 1
             });
@@ -47,6 +47,8 @@ export default function ThirdFSInstructions({ set_next_part, next_part, sectionS
     }, [])
     useEffect(() => {
         if (timeLeft <= 0) {
+            consoleLog(" Candidate exiting from Dialogue Discovery Thinking Page")
+            consoleLog(" Candidate exiting from Dialogue Discovery Thinking Page by THINKING TIME UP")
             if (timerIntervalId.current != null) {
                 clearInterval(timerIntervalId.current);
             }
@@ -55,10 +57,13 @@ export default function ThirdFSInstructions({ set_next_part, next_part, sectionS
         }
     }, [timeLeft])
     const instructionsArray = [
-        { "title": "Your chosen topics: ", "description": ["Memorable Meal", "Skill to Master"] },
+        { "title": "Your chosen topics: ", "description": [main_question_arr[0]["Text"], main_question_arr[1]["Text"] ] },
     ];
     useEffect(()=>{
         if(totalTimeLeft < 0){
+            consoleLog(" Candidate exiting from Dialogue Discovery Thinking Page")
+            consoleLog("Candidate exiting from Dialogue Discovery Thinking Page by Total Assessment Page Time Up")
+            
             setSection("RS");
         }
     },[totalTimeLeft])
@@ -137,7 +142,10 @@ export default function ThirdFSInstructions({ set_next_part, next_part, sectionS
                                             <Button color="danger" variant="light" onPress={onClose}>
                                                 Close
                                             </Button>
-                                            <Button color="primary" onPress={onClose} onClick={() => { setSection("PostInterview") }}  >
+                                            <Button color="primary" onPress={onClose} onClick={() => {
+                                                consoleLog("Candidate exiting from Dialogue Discovery Thinking Page");
+                                        consoleLog(" Candidate exiting from Dialogue Discovery Thinking Page by CLICKING EXIT INTERVIEW")
+                                         setSection("PostInterview") }}  >
                                                 Exit Interview
                                             </Button>
                                         </ModalFooter>

@@ -52,7 +52,7 @@ export default function FS_Main({ session_id, setSection , consoleLog}:{session_
         return <SecondFSInstructions setSection={setSection} sectionString={sectionString} next_part="third_instructions" set_next_part={set_fs_part} topics={randomTopicsRef.current} set_main_question_arr={set_main_question_arr} totalTimeLeft={totalTimeLeft} consoleLog={consoleLog}  />
     }
     else if (fs_part == "third_instructions"){
-        return <ThirdFSInstructions setSection={setSection} set_next_part={set_fs_part} next_part="Custom_Conversation" sectionString={sectionString} totalTimeLeft={totalTimeLeft} consoleLog={consoleLog} />
+        return <ThirdFSInstructions setSection={setSection} set_next_part={set_fs_part} next_part="Custom_Conversation" sectionString={sectionString} totalTimeLeft={totalTimeLeft} consoleLog={consoleLog} main_question_arr={main_question_arr} />
     }
     else if (fs_part == "Custom_Conversation") {
         return <Custom_Conversation session_id={session_id} main_question_arr={main_question_arr} setSection={setSection} totalTimeLeft={totalTimeLeft} consoleLog={consoleLog}  />

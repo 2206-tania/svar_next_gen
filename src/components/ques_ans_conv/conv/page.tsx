@@ -271,6 +271,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
             if (isTestEnded.current == true) {
                 consoleLog("Test ended and audio completed");
+                consoleLog("Realtime Conversation: Candidate ending Conversation smoothly on audio complete");
                 setShowReadInstructions(false);
                 if (recognizer.current){
                 recognizer?.current?.stopContinuousRecognitionAsync();
@@ -995,7 +996,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     useEffect(()=>{
         if(timeLeft<=0){
-        exit_interview();
+            consoleLog("Candidate exiting from Realtime Conversation Conversation Page ")
+            consoleLog("Candidate exiting from Realtime Conversation Conversation Page by Assessment Time Up");
+            exit_interview();
         setSection("FS_Main");}
     },[timeLeft])
 
@@ -1132,10 +1135,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                                             </Button>
                                             <Button color="primary" onPress={onClose} onClick={() => {
                                                 
-                                                const msg = ("Candidate exiting from Realtime Conversation Conversation Page by CLICKING EXIT INTERVIEW");
-                                                // const timestampedLog = `[${new Date().toISOString()}] ${msg}`;
-                                                // sendLogs([timestampedLog]);
-                                                consoleLog(msg)
+                                                consoleLog("Candidate exiting from Realtime Conversation Conversation Page ")
+                                                consoleLog("Candidate exiting from Realtime Conversation Conversation Page by CLICKING EXIT INTERVIEW")
                                                 exit_interview(); setSection("PostInterview"); }}  >
                                                 Exit Interview
                                             </Button>

@@ -6,27 +6,27 @@ import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDi
 import Success_Circle from "../success_circle/page";
 
 import 'react-toastify/dist/ReactToastify.css';
-interface Custom_ConversationInterface{
-    session_id:MutableRefObject<string | null>;
-     setSection:Dispatch<SetStateAction<string>>;
-     main_question_arr :any[];
-     totalTimeLeft:number;
-     consoleLog : (msg: string) => void;
+interface Custom_ConversationInterface {
+    session_id: MutableRefObject<string | null>;
+    setSection: Dispatch<SetStateAction<string>>;
+    main_question_arr: any[];
+    totalTimeLeft: number;
+    consoleLog: (msg: string) => void;
 }
 
-export default function Custom_Conversation({ session_id, main_question_arr, setSection, totalTimeLeft, consoleLog }:Custom_ConversationInterface) {
+export default function Custom_Conversation({ session_id, main_question_arr, setSection, totalTimeLeft, consoleLog }: Custom_ConversationInterface) {
     const moduleId = "1234";
     const [timeLeft, setTimeLeft] = useState(-10);
     const [current_state, set_current_state] = useState<string>("");
-    const timerIntervalId = useRef<NodeJS.Timeout|null>(null);
-    const turn_timeout_id = useRef<NodeJS.Timeout|null>(null);
-    const bargein_timeout_id = useRef<NodeJS.Timeout|null>(null);
+    const timerIntervalId = useRef<NodeJS.Timeout | null>(null);
+    const turn_timeout_id = useRef<NodeJS.Timeout | null>(null);
+    const bargein_timeout_id = useRef<NodeJS.Timeout | null>(null);
     const silence_timeout_id = useRef<NodeJS.Timeout | null>(null);
     const conversationRef = useRef<any[]>([]);
 
     const audio_chunks = useRef([]);
-    const mediaRecorderRef = useRef<MediaRecorder |null >(null);
-    const recognizer = useRef<SpeechSDK.SpeechRecognizer|null>(null);
+    const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+    const recognizer = useRef<SpeechSDK.SpeechRecognizer | null>(null);
     const [microphone_state, set_microphone_state] = useState<boolean>(false);
 
     const azureSpeechSynthesisRef = useRef<AzureSpeechSynthesis | null>(null);
@@ -37,10 +37,10 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
     const maxQuestionRef = useRef<number>(2);
     const stageIndexRef = useRef<number>(0);
     const numberOfTurns = useRef<number>(1);
-    const max_turn_config:any = useRef({
+    const max_turn_config: any = useRef({
         main_question: 3,
         followup_question: 2
-      });
+    });
     const is_first_quest_Ref = useRef<boolean>(true);
     const isTestEnded = useRef<boolean>(false);
 
@@ -63,14 +63,14 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
     const [showExitConversation, setShowExitConversation] = useState(false);
 
 
-    const { isOpen, onOpen , onOpenChange } = useDisclosure();
+    const { isOpen, onOpen, onOpenChange } = useDisclosure();
 
 
     const flowArr = useRef<{
         question_type: string;
         question: string;
     }[]>([
-        { "question_type": "main", "question": "First free speech question"},
+        { "question_type": "main", "question": "First free speech question" },
         { "question_type": "followup", "question": "follow up 1 for question 1" },
         { "question_type": "followup", "question": "follow up 2 for question 1" },
     ]);
@@ -85,11 +85,14 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
 
     const recordingStartTime = useRef<number>();
 
-   useEffect(()=>{
-    if(totalTimeLeft<=0){
-    exit_interview();
-    setSection("RS");}
-   },[totalTimeLeft])
+    useEffect(() => {
+        if (totalTimeLeft <= 0) {
+            consoleLog("Candidate exiting from Dialogue Discovery Conversation Page ")
+            consoleLog("Candidate exiting from Dialogue Discovery Page by Assessment Time Up");
+            exit_interview();
+            setSection("RS");
+        }
+    }, [totalTimeLeft])
 
 
 
@@ -160,20 +163,20 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         speechSynthesizer: SpeechSDK.SpeechSynthesizer | undefined;
         handleResult: ((result: SpeechSDK.SpeechSynthesisResult) => any) | undefined;
         handleError: ((err: any) => void) | undefined;
-        botSpeechTimeArr: number[]= [];
-        botSpeechTime: number|null =0;
+        botSpeechTimeArr: number[] = [];
+        botSpeechTime: number | null = 0;
         audioPlayed: boolean = false;
-        currentDuration: number =0;
+        currentDuration: number = 0;
         isSynthesisComplete: boolean = false;
-        isSpeechPaused: boolean= false;
+        isSpeechPaused: boolean = false;
         constructor() {
             this.player = new SpeechSDK.SpeakerAudioDestination();
 
-            if (!process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY){
+            if (!process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY) {
                 return;
             }
             this.speechConfig = SpeechSDK.SpeechConfig.fromSubscription(process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY, 'eastus');
-            
+
             this.speechConfig.speechSynthesisLanguage = "en-IN";
             this.speechConfig.speechSynthesisVoiceName = "en-IN-NeerjaNeural";
 
@@ -240,7 +243,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
 
             // audio_chunks.current = [];
             if (audioPlayerQueue.current.length > 0) {
-                let firstElement:string|undefined = ""
+                let firstElement: string | undefined = ""
 
                 while (audioPlayerQueue.current.length > 0 && (audioPlayerQueue.current[0] == "true" || audioPlayerQueue.current[0] == "false")) {
                     firstElement = audioPlayerQueue.current.shift();
@@ -249,8 +252,8 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
                     if (audioPlayerQueue.current.length > 0) {
                         const audioText = audioPlayerQueue.current.shift();
                         // playAudio(audioText, "" , true );
-                        if (audioText){
-                        azureSpeechSynthesisRef.current?.speakText(audioText);
+                        if (audioText) {
+                            azureSpeechSynthesisRef.current?.speakText(audioText);
                         }
                     }
                     return;
@@ -263,11 +266,12 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
 
             if (isTestEnded.current == true) {
                 consoleLog("Test ended and audio completed")
+                consoleLog("Dialogue Discovery: Candidate ending Conversation smoothly on audio complete");
                 recognizer.current?.stopContinuousRecognitionAsync();
                 set_microphone_state(false);
                 pauseAudio();
-                if (turn_timeout_id.current){
-                clearTimeout(turn_timeout_id.current);
+                if (turn_timeout_id.current) {
+                    clearTimeout(turn_timeout_id.current);
                 }
                 set_current_state("Test Ended");
                 stopRecording();
@@ -328,8 +332,8 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
                 // }
 
                 // this.player.internalAudio.currentTime = currTime - 0.1;
-                if(this.botSpeechTime){
-                this.player.internalAudio.currentTime = this.botSpeechTime + this.currentDuration;
+                if (this.botSpeechTime) {
+                    this.player.internalAudio.currentTime = this.botSpeechTime + this.currentDuration;
                 }
                 // consoleLog("player current after speech stopped", this.player.internalAudio.currentTime);
                 // this.player.internalAudio.currentTime = this.botSpeechTime + this.currentDuration - 0.1;
@@ -352,7 +356,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
 
                 consoleLog(`Bot - speechSynthesis - {"audioToSpeak": ${JSON.stringify({ result })}}`);
 
-                const curDuration =result.audioDuration  / 10000000;
+                const curDuration = result.audioDuration / 10000000;
                 total_audio_generated.current += curDuration;
 
                 this.botSpeechTimeArr.push(curDuration);
@@ -378,7 +382,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             }
         }
 
-        onError(err:any) {
+        onError(err: any) {
             consoleLog(`ERROR: ${JSON.stringify(err)}`);
             this.speechSynthesizer?.close();
         }
@@ -414,8 +418,8 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         // audio_chunks.current = [];
 
         formData.append("file", audioBlob, file_name + '.webm');
-        if (session_id.current){
-        formData.append('session_id', session_id.current);
+        if (session_id.current) {
+            formData.append('session_id', session_id.current);
         }
         formData.append('file_name', file_name);
         formData.append('moduleId', moduleId);
@@ -488,8 +492,8 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             recognizer.current.recognizing = (s, e) => {
                 last_recognizing.current = e.result.text;
                 consoleLog(`Recognizing: ${e.result.text}`);
-                if (silence_timeout_id.current){
-                clearTimeout(silence_timeout_id.current);
+                if (silence_timeout_id.current) {
+                    clearTimeout(silence_timeout_id.current);
                 }
                 if (current_state == "LISTENING") {
                     silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['silence_threshold'][flowArr.current[stageIndexRef.current]['question_type']])
@@ -571,11 +575,11 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
 
     function bargedIn() {
         consoleLog("****USER BARGED IN****");
-        if (turn_timeout_id.current){
-        clearTimeout(turn_timeout_id.current);
+        if (turn_timeout_id.current) {
+            clearTimeout(turn_timeout_id.current);
         }
-        if (bargein_timeout_id.current){
-        clearTimeout(bargein_timeout_id.current);
+        if (bargein_timeout_id.current) {
+            clearTimeout(bargein_timeout_id.current);
         }
 
         questionNumberRef.current = last_request.current["questionNumberRef"];
@@ -621,14 +625,14 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         isbargein_enabled.current = false;
 
         turn_timeout_id.current = setTimeout(() => { disable_bargein(); turnChange_to_speaking(); }, speaking_timer);
-        if (silence_timeout_id.current){
-        clearTimeout(silence_timeout_id.current);
+        if (silence_timeout_id.current) {
+            clearTimeout(silence_timeout_id.current);
         }
         silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['no_speech_threshold'][flowArr.current[stageIndexRef.current]['question_type']])
 
         setTimeLeft(() => (speaking_timer / 1000));
-        if (timerIntervalId.current){
-        clearInterval(timerIntervalId.current);
+        if (timerIntervalId.current) {
+            clearInterval(timerIntervalId.current);
         }
         timerIntervalId.current = setInterval(() => { setTimeLeft((a) => { last_response_remaining_time.current = (a - 1) * 1000; return (a - 1); }); }, 1000)
 
@@ -637,23 +641,23 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
     }
     const turnChange_to_user_thinking = (timer: number) => {
         consoleLog("TURN : ****THINKING****");
-        if (silence_timeout_id.current){
-        clearTimeout(silence_timeout_id.current);
+        if (silence_timeout_id.current) {
+            clearTimeout(silence_timeout_id.current);
         }
         set_current_state("THINKING");
-        if (turn_timeout_id.current){
-        clearTimeout(turn_timeout_id.current);
+        if (turn_timeout_id.current) {
+            clearTimeout(turn_timeout_id.current);
         }
         turn_timeout_id.current = setTimeout(() => { isInstructionsTurn.current = true; azureSpeechSynthesisRef.current?.speakText(thinking_ended_speech_text); setShowExitConversation(true); }, timer);
         // turn_timeout_id.current = setTimeout(() => {turnChange_to_listening(); }, timer);
 
         setTimeLeft(() => (timer / 1000));
-        if (timerIntervalId.current){
-        clearInterval(timerIntervalId.current);
+        if (timerIntervalId.current) {
+            clearInterval(timerIntervalId.current);
         }
         timerIntervalId.current = setInterval(() => { setTimeLeft((a) => { return a - 1; }) }, 1000);
     }
-    async function turnChange_to_speaking(){
+    async function turnChange_to_speaking() {
         isbargein_started.current = false;
         turnChange_to_speaking_helper();
     }
@@ -664,14 +668,14 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         audioPlayerQueue.current = [];
 
         isTestEnded.current = false;
-        if (turn_timeout_id.current){
-        clearTimeout(turn_timeout_id.current);
+        if (turn_timeout_id.current) {
+            clearTimeout(turn_timeout_id.current);
         }
-        if(timerIntervalId.current){
-        clearInterval(timerIntervalId.current);
+        if (timerIntervalId.current) {
+            clearInterval(timerIntervalId.current);
         }
-        if (silence_timeout_id.current){
-        clearTimeout(silence_timeout_id.current);
+        if (silence_timeout_id.current) {
+            clearTimeout(silence_timeout_id.current);
         }
 
 
@@ -692,7 +696,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             isbargein_enabled.current = false;
 
 
-            playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] , "Hello, my name is Emily, and I will be your examiner for this part of the test. Please make sure to follow the given instructions carefully throughout the test. " + "Now, I will ask you the first question.");
+            playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "Hello, my name is Emily, and I will be your examiner for this part of the test. Please make sure to follow the given instructions carefully throughout the test. " + "Now, I will ask you the first question.");
             // playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "", true);
 
             is_first_quest_Ref.current = false;
@@ -840,10 +844,10 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
                 else if (response["is_last"] == "true") {
                     questionNumberRef.current += 1;
                     if (partial_response != "") {
-                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] , partial_response, true)
+                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], partial_response, true)
                     }
                     else {
-                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"] , "Let's move on the next question.", true);
+                        playAudio(main_question_arr[questionNumberRef.current - 1]["question_text"], "Let's move on the next question.", true);
                     }
                     stageIndexRef.current = 0;
                 }
@@ -864,7 +868,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
                     partial_res = ""
                 }
 
-                if ( number_of_turns < max_turn_config.current[questionType]) {
+                if (number_of_turns < max_turn_config.current[questionType]) {
                     playAudio(main_response, partial_res, true);
                     numberOfTurns.current = number_of_turns + 1;
                 }
@@ -906,14 +910,14 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         recognizer.current?.stopContinuousRecognitionAsync();
         azureSpeechSynthesisRef.current?.speechSynthesizer?.close();
         set_microphone_state(false);
-        if (turn_timeout_id.current){
-        clearTimeout(turn_timeout_id.current);
+        if (turn_timeout_id.current) {
+            clearTimeout(turn_timeout_id.current);
         }
-        if (timerIntervalId.current){
-        clearInterval(timerIntervalId.current);
+        if (timerIntervalId.current) {
+            clearInterval(timerIntervalId.current);
         }
-        if (silence_timeout_id.current){
-        clearTimeout(silence_timeout_id.current);
+        if (silence_timeout_id.current) {
+            clearTimeout(silence_timeout_id.current);
         }
         setTimeLeft(0);
 
@@ -933,7 +937,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             consoleLog("Interview started for sessionId : " + session_id.current)
             startRecording();
             if (recognizer.current == null) {
-                if (!process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY){
+                if (!process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY) {
                     return;
                 }
                 // if (process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY){
@@ -948,8 +952,8 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
 
             recognizer.current.recognizing = (s, e) => {
                 consoleLog(`Recognizing: ${e.result.text}`);
-                if (silence_timeout_id.current){
-                clearTimeout(silence_timeout_id.current);
+                if (silence_timeout_id.current) {
+                    clearTimeout(silence_timeout_id.current);
                 }
 
                 if (current_state == "LISTENING") {
@@ -984,8 +988,8 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             recognizer.current.startContinuousRecognitionAsync();
             set_microphone_state(true);
             turnChange_to_speaking();
-            if (timerIntervalId.current){
-            clearInterval(timerIntervalId.current);
+            if (timerIntervalId.current) {
+                clearInterval(timerIntervalId.current);
             }
             // clearTimeout(turn_timeout_id.current);
         }
@@ -998,14 +1002,14 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             recognizer.current?.stopContinuousRecognitionAsync();
             azureSpeechSynthesisRef.current?.speechSynthesizer?.close();
             set_microphone_state(false);
-            if(turn_timeout_id.current){
-            clearTimeout(turn_timeout_id.current);
+            if (turn_timeout_id.current) {
+                clearTimeout(turn_timeout_id.current);
             }
-            if (timerIntervalId.current){
-            clearInterval(timerIntervalId.current);
+            if (timerIntervalId.current) {
+                clearInterval(timerIntervalId.current);
             }
-            if (silence_timeout_id.current){
-            clearTimeout(silence_timeout_id.current);
+            if (silence_timeout_id.current) {
+                clearTimeout(silence_timeout_id.current);
             }
             setTimeLeft(0);
             set_current_state("Test Ended");
@@ -1024,7 +1028,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
     };
 
     const formatTotalTime = (seconds: number) => {
-        if (seconds < 0 ) {
+        if (seconds < 0) {
             seconds = 0;
         }
         const minutes = Math.floor(seconds / 60);
@@ -1065,7 +1069,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
                     {/* <span className='text-center text-2xl text-black-500 m-2 font-semibold' >0{formatTime(0)}</span> */}
                     <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTotalTime(totalTimeLeft)}</span>
                     <button
-                     onClick={onOpen}
+                        onClick={onOpen}
                         className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
                     > Exit Test </button>
                 </div>
@@ -1095,43 +1099,59 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
 
 
                 <div className="flex  mt-8">
-                    { <button
-                        onClick={() => { consoleLog("Clicked on exit interview button"); handle_microphone(); }}
+                    {<button
+                        onClick={() => {
+                            consoleLog("Clicked on exit interview button");
+                            if (microphone_state) {
+                                consoleLog("Dialogue Discovery: Candidate ending Conversation by CLICKING EXIT CONVERSATION");
+                            }
+                            else {
+                                consoleLog("Dialogue Discovery: Candidate exiting from Realtime Conversation Conversation Page ");
+                                consoleLog("Dialogue Discovery: Candidate exiting from Realtime Conversation Conversation Page by CLICKING NEXT");
+                            } 
+                            handle_microphone();
+                        }}
                         // onClick = {onOpen}
                         // disabled={isTestEnded.current}
+
                         className="px-6 py-2 text-white rounded-lg bg-gray-500 hover:bg-green-500 transition-colors"
                     >
                         {microphone_state ? "Exit Conversation" : "Next"}
                     </button>}
 
-                    
+
 
                 </div>
 
 
             </div>
             <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
-                            <ModalContent>
-                                {(onClose) => (
-                                    <>
-                                        <ModalHeader className="flex flex-col gap-1">Exit Interview</ModalHeader>
-                                        <ModalBody>
-                                            <p>
-                                                Are you sure you wants to exit the interview
-                                            </p>
-                                        </ModalBody>
-                                        <ModalFooter>
-                                            <Button color="danger" variant="light" onPress={onClose}>
-                                                Close
-                                            </Button>
-                                            <Button color="primary" onPress={onClose} onClick={() => { exit_interview(); setSection("PostInterview"); }}  >
-                                                Exit Interview
-                                            </Button>
-                                        </ModalFooter>
-                                    </>
-                                )}
-                            </ModalContent>
-                        </Modal>
+                <ModalContent>
+                    {(onClose) => (
+                        <>
+                            <ModalHeader className="flex flex-col gap-1">Exit Interview</ModalHeader>
+                            <ModalBody>
+                                <p>
+                                    Are you sure you wants to exit the interview
+                                </p>
+                            </ModalBody>
+                            <ModalFooter>
+                                <Button color="danger" variant="light" onPress={onClose}>
+                                    Close
+                                </Button>
+                                <Button color="primary" onPress={onClose} onClick={() => {
+                                    consoleLog("Candidate exiting from Dialogue Discovery Conversation Page ")
+
+                                    consoleLog("Candidate exiting from Dialogue Discovery Conversation Page by CLICKING EXIT INTERVIEW")
+                                    exit_interview(); setSection("PostInterview");
+                                }}  >
+                                    Exit Interview
+                                </Button>
+                            </ModalFooter>
+                        </>
+                    )}
+                </ModalContent>
+            </Modal>
         </main>
     )
 }
