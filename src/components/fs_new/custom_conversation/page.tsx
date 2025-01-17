@@ -178,7 +178,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             this.speechConfig = SpeechSDK.SpeechConfig.fromSubscription(process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY, 'eastus');
 
             this.speechConfig.speechSynthesisLanguage = "en-IN";
-            this.speechConfig.speechSynthesisVoiceName = "en-IN-NeerjaNeural";
+            this.speechConfig.speechSynthesisVoiceName = "en-IN-AnanyaNeural";
 
             this.audioConfig = SpeechSDK.AudioConfig.fromSpeakerOutput(this.player);
 
