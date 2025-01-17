@@ -25,6 +25,9 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
 
     const updateQuestion = () => {
         stopRecording();
+        if(questionTimerIntervalId.current){
+            clearInterval(questionTimerIntervalId.current);
+        }
         if (currentQuestion == totalQuestions - 1) {
             consoleLog("Candidate exiting from Scene Speaks Main Page");
         consoleLog(" Candidate exiting from Scene Speaks Main Page by CLICKING NEXT")
@@ -44,10 +47,11 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
     };
     const handleRecord = () => {
         if (isRecording == false) {
+            questionTimerIntervalId.current = setInterval(()=>{
+                setQuestionTimeLeft((time)=>(time-1));
+            },1000)
             startRecording();
-            questionTimerIntervalId.current = setInterval(() => {
-                setQuestionTimeLeft((time) => (time - 1));
-            }, 1000);
+            
             setIsNextDisabled(false);
             setIsRecording(true);
         }
@@ -127,7 +131,6 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
         return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
     };
 
-   
 
     useEffect(() => {
         if (questionTimeLeft <= 0) {
@@ -145,9 +148,11 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
         if (assessmentIntervalId.current == null){
             assessmentIntervalId.current = setInterval(()=>{
                 setTotalTime((time)=>(time-1));
-            },1000)
+            },1000);
+
+            
         }
-    });
+    },[]);
     useEffect(()=>{
         if(totalTime <=0 ){
             consoleLog("Candidate exiting from Scene Speaks Main Page");
@@ -187,7 +192,7 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
                             </p>
                         <div className="h-4 flex justify-center items-center w-full mb-6 mt-2">
                             <div className="text-xl font-semibold text-gray-700">
-                               { isRecording && "0" + formatTime(questionTimeLeft)}
+                               {isRecording && "0" + formatTime(questionTimeLeft)}
                             </div>
                         </div>
                         <Image 

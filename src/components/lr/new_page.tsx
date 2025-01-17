@@ -172,7 +172,7 @@ export default function LR_Main({ sectionString, setSection, session_id, console
                 setTotalTime((time) => (time - 1));
             }, 1000)
         }
-    });
+    },[]);
     useEffect(() => {
         if (totalTime <= 0) {
             consoleLog("Candidate exiting from Listen and Repeat Main Page");

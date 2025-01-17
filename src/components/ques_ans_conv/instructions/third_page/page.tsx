@@ -54,8 +54,7 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
         if (timerIntervalId.current != null) {
             return;
         }
-        // const message = `[${new Date().toISOString()}] ` + "Candidate entered in Realtime Conversation Thinking Page ";
-        // sendLogsToBackend([message]);
+        
         consoleLog("Candidate entered in Realtime Conversation Thinking Page ")
         timerIntervalId.current = setInterval(() => {
             setThinkingTimeLeft((time) => {

@@ -48,9 +48,7 @@ export default function FirstInstructions({ sectionString, next_part, set_next_p
     // }
 
     useEffect(()=>{
-        // const message =`[${new Date().toISOString()}] ` + "Candidate entered in Realtime Conversation First Instructions Page ";
         consoleLog("Candidate entered in Realtime Conversation First Instructions Page ")
-        // sendLogsToBackend([message]);
     },[])
 
     return (
