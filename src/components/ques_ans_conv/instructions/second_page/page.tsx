@@ -124,7 +124,7 @@ export default function SecondInstructions({ sectionString, next_part, set_next_
                                     <div
                                         key={index}
                                         onClick={() => {
-                                            if (index!=0 ){
+                                            if (index != 0 && index != 1 ){
                                                 return;
                                             }
                                             setSelectedTopicIndex(index);
@@ -132,7 +132,7 @@ export default function SecondInstructions({ sectionString, next_part, set_next_
                                         }}
                                         className={` p-2 m-2 rounded-lg text-center cursor-pointer transition-all duration-300
           ${index == selectedTopicIndex ? "bg-green-400 shadow-2xl ring-4 ring-green-300" : "bg-gray-200"}
-          ${index != 0 ? "cursor-not-allowed opacity-50" : ""}
+          ${index != 0 && index != 1 ? "cursor-not-allowed opacity-50" : ""}
           hover:shadow-lg active:shadow-xl`}
           
                                     >
