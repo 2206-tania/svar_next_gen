@@ -27,7 +27,7 @@ import 'react-toastify/dist/ReactToastify.css';
 //     );
 // };
 
-export default function NewLogin({ setSection , session_id, userNameRef, consoleLog}:{setSection:Dispatch<SetStateAction<string>> , session_id:MutableRefObject<string | null> , userNameRef:MutableRefObject<string>, consoleLog : (msg: string) => void}) {
+export default function NewLogin({ setSection , session_id, userNameRef, consoleLog, transitionMap}:{setSection:Dispatch<SetStateAction<string>> , session_id:MutableRefObject<string | null> , userNameRef:MutableRefObject<string>, consoleLog : (msg: string) => void ,  transitionMap:any} ) {
     const [userName, setUserName] = useState('');
     const [email, setEmail] = useState('');
     const moduleID = "1234"
@@ -77,7 +77,9 @@ export default function NewLogin({ setSection , session_id, userNameRef, console
             //     setSection("SystemRequirements");
             // }
 
-            setSection("SystemRequirements")
+            // setSection("SystemRequirements")
+            console.log("aaaa", transitionMap)
+            setSection(transitionMap["NewLogin"]);
 
             
 

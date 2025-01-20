@@ -4,7 +4,7 @@ import { Dispatch, MutableRefObject, SetStateAction, useEffect, useRef, useState
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
 
 
-export default function RS_Main({ sectionString, setSection, session_id, consoleLog }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null>, consoleLog: (msg: string) => void }) {
+export default function RS_Main({ sectionString, setSection, session_id, consoleLog, transitionMap }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null>, consoleLog: (msg: string) => void , transitionMap:any}) {
 
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [isRecording, setIsRecording] = useState(false);
@@ -47,7 +47,8 @@ export default function RS_Main({ sectionString, setSection, session_id, console
     if (currentQuestion == questionsList.length - 1) {
       consoleLog("Candidate exiting from Read and Speak Main Page");
       consoleLog(" Candidate exiting from Read and Speak Main Page by CLICKING NEXT")
-      setSection("LR");
+      // setSection("LR");
+      setSection(transitionMap["RS"]);
 
     }
     else {
@@ -161,7 +162,8 @@ export default function RS_Main({ sectionString, setSection, session_id, console
     if (totalTime <= 0) {
       consoleLog("Candidate exiting from Read and Speak Main Page");
       consoleLog(" Candidate exiting from Read and Speak Main Page by Assessment Time Up");
-      setSection("LR");
+      // setSection("LR");
+      setSection(transitionMap["RS"]);
     }
   }, [totalTime])
 

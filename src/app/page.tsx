@@ -29,6 +29,16 @@ export default function Home() {
   const maxLogsLimit =5;
   const max_logs_retries = 3;
 
+  const sectionNameMap = {
+    "QuesAnsConversational": "Realtime",
+    "FS_Main": "Dialogue Discovery",
+    "RS": "Read and Speak",
+    "LR": "Listen and Repeat",
+    "LS": "Listen and Summarize",
+    "SS": "Scene Speaks"
+}
+
+
   useEffect(() => {
     if (window) {
       if (window.innerWidth < 786) {
@@ -47,22 +57,31 @@ export default function Home() {
       }
     }
   }, [])
-  const formatTime = (seconds: number) => {
-    if (section != "QuesAnsConversational" || fs_part != "ConversationQuesAns") {
-      return ""
-    }
-    if (seconds < 0) {
-      seconds = 0;
-    }
-    const minutes = Math.floor(seconds / 60);
-    const remainingSeconds = seconds % 60;
-    return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
-  };
+  const [transitionMap, setTransitionMap] = useState<any|null>(null);
+  const sectionStringMapRef = useRef<any>({});
+  const sectionIndexingNavBarRef = useRef<any[]>([]);
+  useEffect(()=>{
+    if (!process.env.NEXT_PUBLIC_Transition_Arr) {
+      return;
+  }
+  const transition_Arr:string[] = process.env.NEXT_PUBLIC_Transition_Arr.split(",")
+  const temp:any = {"start":transition_Arr[0]}
+
+  for (let i=0;i<transition_Arr.length-1;i++ ){
+   
+    // sectionIndexingNavBarRef.current.push({ label: sectionNameMap?.transition_Arr[i]  , section: transition_Arr[i] },)
+    temp[transition_Arr[i]] =transition_Arr[i+1];
+  }
+  setTransitionMap(temp);
+  },[]);
   const session_id = useRef<string | null>(null);
 
   useEffect(() => {
     if (sessionStorage.getItem("section") == null) {
-      setSection("NewLogin");
+      
+      if (transitionMap){
+        setSection(transitionMap["start"])
+      }
     }
     else {
       const tempSection = sessionStorage.getItem("section")
@@ -88,10 +107,12 @@ export default function Home() {
     if (tempUserName != null) {
       userNameRef.current = tempUserName;
     }
-  }, [])
+  }, [transitionMap])
 
   useEffect(() => {
+    if(section){
     sessionStorage.setItem('section', (section));
+    }
   }, [section])
 
   useEffect(() => {
@@ -164,8 +185,8 @@ export default function Home() {
     }
   }, [isNavBarOpen, section, isMobile]);
 
-
-
+ 
+  
 
   return (
 
@@ -196,26 +217,26 @@ export default function Home() {
 
         </div>
       </div>
-      <div className=" w-full h-[93%] bg-white flex flex-row">
+      { transitionMap && <div className=" w-full h-[93%] bg-white flex flex-row">
         {((section && section != "" && section != "NewLogin" && section != "SystemRequirements" && section != "PostInterview") && isMobile == false) && <NavBar currentState={section} isNavBarOpen={isNavBarOpen} setIsNavBarOpen={setIsNavBarOpen} isMobile={isMobile} />}
         <div className={`h-full ${widthOfMainEle}`}>
-          {section == "NewLogin" && <NewLogin setSection={setSection} session_id={session_id} userNameRef={userNameRef} consoleLog={consoleLog} />}
-          {section == "SystemRequirements" && <NewSystemRequirements setSection={setSection} />}
+          {section == "NewLogin" && <NewLogin setSection={setSection} session_id={session_id} userNameRef={userNameRef} consoleLog={consoleLog} transitionMap={transitionMap} />}
+          {section == "SystemRequirements" && <NewSystemRequirements setSection={setSection} transitionMap={transitionMap} />}
 
-          {section == "RS" && <RS setSection={setSection} session_id={session_id} consoleLog={consoleLog} />}
+          {section == "RS" && <RS setSection={setSection} session_id={session_id} consoleLog={consoleLog} transitionMap={transitionMap} />}
 
-          {section == 'LR' && <LR setSection={setSection} session_id={session_id} consoleLog={consoleLog} />}
+          {section == 'LR' && <LR setSection={setSection} session_id={session_id} consoleLog={consoleLog} transitionMap={transitionMap}  />}
 
-          {section == 'LS' && <LS setSection={setSection} session_id={session_id} consoleLog={consoleLog} />}
+          {section == 'LS' && <LS setSection={setSection} session_id={session_id} consoleLog={consoleLog} transitionMap={transitionMap}  />}
 
-          {section == "FS_Main" && <FS_Main session_id={session_id} setSection={setSection} consoleLog={consoleLog} />}
+          {section == "FS_Main" && <FS_Main session_id={session_id} setSection={setSection} consoleLog={consoleLog} transitionMap={transitionMap} />}
 
-          {section == "QuesAnsConversational" && <QuesAnsConversational session_id={session_id} setSection={setSection} fs_part={fs_part} set_fs_part={set_fs_part} consoleLog={consoleLog} />}
+          {section == "QuesAnsConversational" && <QuesAnsConversational session_id={session_id} setSection={setSection} fs_part={fs_part} set_fs_part={set_fs_part} consoleLog={consoleLog} transitionMap={transitionMap} />}
           {section == "PostInterview" && <PostInterview />}
           {section == "MasterPage" && <MasterPage setSection={setSection} />}
-          {section == "SS" && <SS setSection={setSection} session_id={session_id} consoleLog={consoleLog} />}
+          {section == "SS" && <SS setSection={setSection} session_id={session_id} consoleLog={consoleLog} transitionMap={transitionMap}  />}
         </div>
-      </div>
+      </div>}
     </>
   );
 }

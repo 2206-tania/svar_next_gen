@@ -5,7 +5,7 @@ import SecondInstructions from "./instructions/second_page/page";
 import ThinkingPage from "./instructions/third_page/page";
 import FirstInstructions from "./instructions/first_page/page";
 
-export default function QuesAnsConversational({ session_id, setSection, fs_part, set_fs_part, consoleLog }:{ session_id:MutableRefObject<string | null>, setSection:Dispatch<SetStateAction<string>>, fs_part:string, set_fs_part:Dispatch<SetStateAction<string>>, consoleLog : (msg: string) => void }) {
+export default function QuesAnsConversational({ session_id, setSection, fs_part, set_fs_part, consoleLog , transitionMap}:{ session_id:MutableRefObject<string | null>, setSection:Dispatch<SetStateAction<string>>, fs_part:string, set_fs_part:Dispatch<SetStateAction<string>>, consoleLog : (msg: string) => void , transitionMap:any }) {
 
     const [main_question_arr, set_main_question_arr] = useState<{
         value: number;
@@ -48,7 +48,7 @@ const topics = [
         return <ThinkingPage set_next_part={set_fs_part} next_part="ConversationQuesAns"  sectionString={sectionString} setSection={setSection} timeLeft={timeLeft} consoleLog={consoleLog}/>
     }
     else if (fs_part == "ConversationQuesAns") {
-        return <ConversationQuesAns session_id={session_id} sectionString={sectionString} main_question_arr={main_question_arr} setSection={setSection}  timeLeft={timeLeft} consoleLog={consoleLog} />
+        return <ConversationQuesAns session_id={session_id} sectionString={sectionString} main_question_arr={main_question_arr} setSection={setSection}  timeLeft={timeLeft} consoleLog={consoleLog} transitionMap={transitionMap} />
     }
 
 }

@@ -12,9 +12,10 @@ interface Custom_ConversationInterface {
     main_question_arr: any[];
     totalTimeLeft: number;
     consoleLog: (msg: string) => void;
+    transitionMap:any;
 }
 
-export default function Custom_Conversation({ session_id, main_question_arr, setSection, totalTimeLeft, consoleLog }: Custom_ConversationInterface) {
+export default function Custom_Conversation({ session_id, main_question_arr, setSection, totalTimeLeft, consoleLog, transitionMap }: Custom_ConversationInterface) {
     const moduleId = "1234";
     const [timeLeft, setTimeLeft] = useState(-10);
     const [current_state, set_current_state] = useState<string>("");
@@ -90,7 +91,8 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
             consoleLog("Candidate exiting from Dialogue Discovery Conversation Page ")
             consoleLog("Candidate exiting from Dialogue Discovery Page by Assessment Time Up");
             exit_interview();
-            setSection("RS");
+            // setSection("RS");
+            setSection(transitionMap("FS_Main"));
         }
     }, [totalTimeLeft])
 
@@ -929,7 +931,8 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
     function handle_microphone() {
 
         if (isTestEnded.current == true) {
-            setSection("RS");
+            // setSection("RS");
+            setSection(transitionMap["FS_Main"])
             return;
         }
 

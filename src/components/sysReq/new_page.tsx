@@ -6,7 +6,7 @@ import { toast } from "react-toastify"
 import 'react-toastify/dist/ReactToastify.css';
 
 
-export default function NewSystemRequirements({ setSection  }:{setSection:Dispatch<SetStateAction<string>>}) {
+export default function NewSystemRequirements({ setSection , transitionMap }:{setSection:Dispatch<SetStateAction<string>>,  transitionMap:any}) {
     const [micPermission, setMicPermission] = useState<boolean | null>(null)
     const [isAudioTestDone, setIsAudioTestDone] = useState(false);
     const [isChrome, setIsChrome] = useState<boolean | null>(null);
@@ -35,7 +35,8 @@ export default function NewSystemRequirements({ setSection  }:{setSection:Dispat
             toast("Please test audio first.");
         }
         else {
-            setSection("QuesAnsConversational");
+            // setSection("QuesAnsConversational");
+            setSection(transitionMap["SystemRequirements"])
         }
     }
 

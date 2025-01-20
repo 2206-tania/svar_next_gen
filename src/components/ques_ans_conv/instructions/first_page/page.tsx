@@ -9,13 +9,11 @@ export default function FirstInstructions({ sectionString, next_part, set_next_p
 
     const guidelines = [
         "In this section, you will choose a role that you prefer. The conversation will be based on the role you pick.",
-        "Guidelines for your chosen role will be shown to you. You will have 60 seconds to go through the guidelines.",
-        "Please ask relevant questions based on these guidelines to get the information from the system.",
-        "You should ask only one question at a time and wait for the system's response before asking the next question.",
-        "You can ask up to 8 questions to complete the assessment.",
-        "If you want to stop the conversation, you can click 'Exit Conversation' or say a closing statement to end it."
-    ];
-
+        "Guidelines for your chosen role will be shown to you. You will have a maximum of 60 seconds to go through the guidelines.",
+        "Please have a relevant conversation based on the guidelines.",
+        "You should exchange only one dialogue at a time and wait for the response before moving ahead.",
+        "You will be given a maximum of 4 minutes to complete this section."
+      ]
 
     const updateQuestion = async() => {
         // const messageArr:string[] = [

@@ -3,7 +3,7 @@
 import { Dispatch, MutableRefObject, SetStateAction, useEffect, useRef, useState } from "react";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
 
-export default function LS_Main({ sectionString, setSection, session_id, consoleLog }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null>, consoleLog: (msg: string) => void }) {
+export default function LS_Main({ sectionString, setSection, session_id, consoleLog, transitionMap }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null>, consoleLog: (msg: string) => void , transitionMap:any }) {
 
     const { isOpen, onOpen, onOpenChange } = useDisclosure();
     const [isRecording, setIsRecording] = useState(false);
@@ -31,7 +31,8 @@ export default function LS_Main({ sectionString, setSection, session_id, console
         if (currentQuestion == totalQuestions - 1) {
             consoleLog("Candidate exiting from Listen and Summarize Main Page");
             consoleLog(" Candidate exiting from Listen and Summarize Main Page by CLICKING NEXT")
-            setSection("SS")
+            // setSection("SS")
+            setSection(transitionMap["LS"]);
         }
         else {
             consoleLog("Listen and Summarize: Moving on to the next question" + (currentQuestion + 1))
@@ -179,7 +180,8 @@ export default function LS_Main({ sectionString, setSection, session_id, console
         if (totalTime <= 0) {
             consoleLog("Candidate exiting from Listen and Summarize Main Page");
             consoleLog(" Candidate exiting from Listen and Summarize Main Page by Assessment Time Up");
-            setSection("SS");
+            // setSection("SS");
+            setSection(transitionMap["LS"]);
         }
     }, [totalTime])
 
@@ -224,7 +226,7 @@ export default function LS_Main({ sectionString, setSection, session_id, console
                                 />
                                 <audio id="audio-element" src={`/t1/LS/LS_${currentQuestion + 1}.mp3`}></audio>
                             </div>
-                            <p className="text-xl font-medium text-center mt-4">
+                            <p className="text-md font-medium text-slate-600 italic text-center mt-4">
                                 Plays Left: {playsLeft}
                             </p>
 

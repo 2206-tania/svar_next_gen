@@ -3,7 +3,7 @@
 import { Dispatch, MutableRefObject, SetStateAction, useEffect, useRef, useState } from "react";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
 
-export default function LR_Main({ sectionString, setSection, session_id, consoleLog }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null>, consoleLog: (msg: string) => void }) {
+export default function LR_Main({ sectionString, setSection, session_id, consoleLog, transitionMap }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null>, consoleLog: (msg: string) => void , transitionMap:any}) {
 
     const { isOpen, onOpen, onOpenChange } = useDisclosure();
     const [isRecording, setIsRecording] = useState(false);
@@ -30,8 +30,10 @@ export default function LR_Main({ sectionString, setSection, session_id, console
         stopRecording();
         if (currentQuestion == totalQuestions - 1) {
             consoleLog("Candidate exiting from Listen and Repeat Main Page");
-            consoleLog(" Candidate exiting from Listen and Repeat Main Page by CLICKING NEXT")
-            setSection("LS")
+            consoleLog(" Candidate exiting from Listen and Repeat Main Page by CLICKING NEXT");
+
+            // setSection("LS")
+            setSection(transitionMap["LR"])
         }
         else {
             consoleLog("Listen and Repeat: Moving on to the next question")
@@ -177,7 +179,8 @@ export default function LR_Main({ sectionString, setSection, session_id, console
         if (totalTime <= 0) {
             consoleLog("Candidate exiting from Listen and Repeat Main Page");
             consoleLog(" Candidate exiting from Listen and Repeat Main Page by Assessment Time Up");
-            setSection("LS");
+            // setSection("LS");
+            setSection(transitionMap["LR"])
         }
     }, [totalTime])
 
@@ -223,7 +226,7 @@ export default function LR_Main({ sectionString, setSection, session_id, console
                                 />
                                 <audio id="audio-element" src={`/t1/LR/LR_${currentQuestion + 1}.mp3`}></audio>
                             </div>
-                            <p className="text-xl font-medium text-center mt-4">
+                            <p className="text-md font-medium text-center text-slate-600 italic mt-4">
                                 Plays Left: {playsLeft}
                             </p>
 

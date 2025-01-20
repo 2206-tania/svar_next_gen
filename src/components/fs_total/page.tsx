@@ -5,7 +5,7 @@ import FirstFSInstructions from "./instructions/first_page/page";
 import SecondFSInstructions from "./instructions/second_page/page";
 import ThirdFSInstructions from "./instructions/third_page/page";
 
-export default function FS_Main({ session_id, setSection , consoleLog}:{session_id : MutableRefObject<string | null> , setSection: Dispatch<SetStateAction<string>>, consoleLog : (msg: string) => void}) {
+export default function FS_Main({ session_id, setSection , consoleLog, transitionMap}:{session_id : MutableRefObject<string | null> , setSection: Dispatch<SetStateAction<string>>, consoleLog : (msg: string) => void , transitionMap:any}) {
 
     const [totalTimeLeft, setTotalTimeLeft] = useState(300);
     const mainTimerIntervalId = useRef<NodeJS.Timeout|null>(null);
@@ -55,7 +55,7 @@ export default function FS_Main({ session_id, setSection , consoleLog}:{session_
         return <ThirdFSInstructions setSection={setSection} set_next_part={set_fs_part} next_part="Custom_Conversation" sectionString={sectionString} totalTimeLeft={totalTimeLeft} consoleLog={consoleLog} main_question_arr={main_question_arr} />
     }
     else if (fs_part == "Custom_Conversation") {
-        return <Custom_Conversation session_id={session_id} main_question_arr={main_question_arr} setSection={setSection} totalTimeLeft={totalTimeLeft} consoleLog={consoleLog}  />
+        return <Custom_Conversation session_id={session_id} main_question_arr={main_question_arr} setSection={setSection} totalTimeLeft={totalTimeLeft} consoleLog={consoleLog}  transitionMap={transitionMap} />
     }
 
 }

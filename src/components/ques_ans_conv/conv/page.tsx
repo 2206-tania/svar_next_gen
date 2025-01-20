@@ -14,7 +14,8 @@ interface conversationQuesAnsInterface {
     setSection: Dispatch<SetStateAction<string>>,
     sectionString: string,
     timeLeft : number,
-    consoleLog : (msg: string) => void
+    consoleLog : (msg: string) => void,
+    transitionMap:any
 }
 
 const ContextInfo = ({ context }: { context: string }) => {
@@ -35,7 +36,7 @@ const SpeakingCircleOrInfo = ({ current_state, context = "" }: { context: string
     }
 }
 
-export default function ConversationQuesAns({ session_id, main_question_arr, setSection, sectionString, timeLeft, consoleLog }: conversationQuesAnsInterface) {
+export default function ConversationQuesAns({ session_id, main_question_arr, setSection, sectionString, timeLeft, consoleLog, transitionMap }: conversationQuesAnsInterface) {
     const moduleId = "1234"
     // const [timeLeft, setTimeLeft] = useState(-10);
 
@@ -886,7 +887,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
         if (isTestEnded.current == true) {
             
-            setSection("FS_Main");
+            // setSection("FS_Main");
+            setSection(transitionMap["QuesAnsConversational"])
             return;
         }
 
@@ -999,7 +1001,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             consoleLog("Candidate exiting from Realtime Conversation Conversation Page ")
             consoleLog("Candidate exiting from Realtime Conversation Conversation Page by Assessment Time Up");
             exit_interview();
-        setSection("FS_Main");}
+        // setSection("FS_Main");
+        setSection("QuesAnsConversational");
+    }
     },[timeLeft])
 
     const stateMappingFunction = () => {

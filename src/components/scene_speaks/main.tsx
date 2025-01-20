@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { Dispatch, MutableRefObject, SetStateAction, useEffect, useRef, useState } from "react";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
 
-export default function SS_Main({ sectionString, setSection, session_id , consoleLog}: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null>, consoleLog : (msg: string) => void }) {
+export default function SS_Main({ sectionString, setSection, session_id , consoleLog, transitionMap}: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null>, consoleLog : (msg: string) => void , transitionMap:any }) {
 
     const { isOpen, onOpen, onOpenChange } = useDisclosure();
     const [isRecording, setIsRecording] = useState(false);
@@ -31,7 +31,8 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
         if (currentQuestion == totalQuestions - 1) {
             consoleLog("Candidate exiting from Scene Speaks Main Page");
         consoleLog(" Candidate exiting from Scene Speaks Main Page by CLICKING NEXT")
-            setSection("PostInterview")
+            // setSection("PostInterview");
+            setSection(transitionMap["SS"])
         }
         else {
             consoleLog("Scene Speaks: Moving on to the next question" + (currentQuestion +1))
@@ -157,7 +158,8 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
         if(totalTime <=0 ){
             consoleLog("Candidate exiting from Scene Speaks Main Page");
         consoleLog(" Candidate exiting from Scene Speaks Main Page by Assessment Time Up");
-        setSection("PostInterview");
+        // setSection("PostInterview");
+        setSection(transitionMap["SS"]);
         }
     },[totalTime])
 
