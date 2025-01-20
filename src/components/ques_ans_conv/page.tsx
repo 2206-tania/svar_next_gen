@@ -49,10 +49,10 @@ const topics = [
     }
     else if (fs_part == "ConversationQuesAns") {
         const startLines:any = {
-            "0":"Hi, i am here to check-in ", 
-            "1":"Hello, can you please take my order."
+            "1":"Hi, i am here to check-in ", 
+            "2":"Hello, can you please take my order."
         }
-        return <ConversationQuesAns session_id={session_id} sectionString={sectionString} main_question_arr={main_question_arr} setSection={setSection}  timeLeft={timeLeft} consoleLog={consoleLog} transitionMap={transitionMap} />
+        return <ConversationQuesAns session_id={session_id} sectionString={sectionString} main_question_arr={main_question_arr} setSection={setSection}  timeLeft={timeLeft} consoleLog={consoleLog} transitionMap={transitionMap} startLines={startLines} />
     }
 
 }

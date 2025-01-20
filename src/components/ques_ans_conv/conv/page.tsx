@@ -16,6 +16,7 @@ interface conversationQuesAnsInterface {
     timeLeft : number,
     consoleLog : (msg: string) => void,
     transitionMap:any, 
+    startLines : any
 }
 
 const ContextInfo = ({ context }: { context: string }) => {
@@ -36,7 +37,7 @@ const SpeakingCircleOrInfo = ({ current_state, context = "" }: { context: string
     }
 }
 
-export default function ConversationQuesAns({ session_id, main_question_arr, setSection, sectionString, timeLeft, consoleLog, transitionMap }: conversationQuesAnsInterface) {
+export default function ConversationQuesAns({ session_id, main_question_arr, setSection, sectionString, timeLeft, consoleLog, transitionMap, startLines }: conversationQuesAnsInterface) {
     const moduleId = "1234"
     // const [timeLeft, setTimeLeft] = useState(-10);
 
@@ -696,7 +697,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             isbargein_enabled.current = false;
 
             consoleLog("FIRST QUESTION");
-            playAudio("Hi, i am here to check-in ")
+            let firstSentence = startLines[main_question_arr[0]["sID"]]
+            playAudio(firstSentence)
             is_first_quest_Ref.current = false;
         }
         else {
@@ -1002,7 +1004,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             consoleLog("Candidate exiting from Realtime Conversation Conversation Page by Assessment Time Up");
             exit_interview();
         // setSection("FS_Main");
-        setSection("QuesAnsConversational");
+        setSection(transitionMap["QuesAnsConversational"]);
     }
     },[timeLeft])
 
