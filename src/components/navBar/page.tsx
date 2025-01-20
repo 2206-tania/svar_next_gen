@@ -24,12 +24,18 @@ export default function NavBar({ currentState, isMobile, isNavBarOpen, setIsNavB
     const [currentStateIndex , setCurrentStateIndex] = useState<number>(20);
 
     const indexCss = (state: string, indexState: string, index: number) => {
-        
+        let ind = 20 ; 
+        for (let i=0;i<sectionsArr.length;i++){
+            if (sectionsArr[i]['section']==currentState){
+                ind = i;
+                break;
+            }
+        }
         if (state == indexState) {
 
             return 'bg-green-500 text-white border-green-500'
         }
-        else if (index < currentStateIndex) {
+        else if (index <= ind) {
             return 'bg-gray-200 text-gray-400 border-gray-400'
         }
         else {
