@@ -8,7 +8,7 @@ export default function FirstFSInstructions({ sectionString, next_part, set_next
 
     const guidelines = [
         "You will need to select 2 topics to enable longer and more meaningful conversations.",
-        "You will be given 30 seconds of preparation time before the conversation begins.",
+        "You will be given 60 seconds of preparation time before the conversation begins.",
         "You will have 1 minute to speak about each topic. Try to provide as much depth and clarity as possible.",
         "There will be a couple of follow-up questions on the respective topics.",
         "Avoid long pauses and irrelevant questions to perform better.",

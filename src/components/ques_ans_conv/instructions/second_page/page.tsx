@@ -124,7 +124,7 @@ export default function SecondInstructions({ sectionString, next_part, set_next_
                                     <div
                                         key={index}
                                         onClick={() => {
-                                            if (index!=0){
+                                            if (index!=0 ){
                                                 return;
                                             }
                                             setSelectedTopicIndex(index);

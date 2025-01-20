@@ -10,10 +10,11 @@ interface thirdPageInterface {
     sectionString: string,
     setSection: Dispatch<SetStateAction<string>>,
     timeLeft: number,
-    consoleLog : (msg: string) => void
+    consoleLog : (msg: string) => void,
+    main_question_arr: any,
 }
 
-export default function ThinkingPage({ set_next_part, next_part, sectionString, setSection, timeLeft, consoleLog }: thirdPageInterface) {
+export default function ThinkingPage({ set_next_part, next_part, sectionString, setSection, timeLeft, consoleLog, main_question_arr }: thirdPageInterface) {
 
     const { isOpen, onOpen, onOpenChange } = useDisclosure();
     const moduleID = "1234"
@@ -83,7 +84,7 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
 
         }
     }, [timeLeft]);
-    const instructionsArray = [
+    const instructionsArray :any= { "1": [
         { "title": "Verify the guest's reservation", "description": ["Ask for their full name", "Confirm the details of their stay (number of nights, planned check-out time)"] },
         { "title": "Enquire about room preferences", "description": ["Room type, Room location"] },
         { "title": "Ask about hotel amenities (Gym, Restaurant, Other services)", "description": [] },
@@ -91,7 +92,13 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
         { "title": "Check transportation service requirements", "description": [] },
         { "title": "Ask for valid ID they are carrying for check-in", "description": [] },
         // {"title":"Maintain order and flow, avoiding merging questions and staying on context","description":[]}
+    ],
+    "2":[
+        { "title": "Gather customer details", "description": ["Ask for the customer's name", "Inquire about the type of order (delivery or pick-up)", "Ask for the delivery address"] },
+        { "title": "Gather order specific details", "description": ["Type and size of the pizza", "Toppings for the pizza", "Ask if they would like to add any drinks"] },
+        { "title": "Clarify payment mode", "description": ["Clarify the payment method the customer will use"] }
     ]
+}
 
     return (
         <main className="flex h-full flex-col justify-center items-center p-4 ">
@@ -123,17 +130,17 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
 
                         {/* <div className='h-[10%]' ></div> */}
 
-                        <div className='font-semibold my-2' >Role: Hotel Receptionist{ }</div>
+                        <div className='font-semibold my-2' >Role: {main_question_arr[0]["Text"] }</div>
                         <div className='font-semibold' >Guidelines: { }</div>
 
                         <div>
                             <ul className='list-disc pl-6'>
-                                {instructionsArray.map((instruction, index) => (
+                                { instructionsArray[main_question_arr[0]["sID"]].map((instruction:any, index:number) => (
 
                                     <li key={index}>
                                         <p className='' >{instruction["title"]}</p>
                                         <ul className='list-disc pl-6 ' key={index}>
-                                            {instruction["description"].map((item_description, new_index) => {
+                                            {instruction["description"].map((item_description:any, new_index:number) => {
                                                 return <li key={new_index} className='text-semibold' >{item_description}</li>
 
                                             })}

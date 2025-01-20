@@ -10,10 +10,10 @@ export default function LRInstructions({ sectionString, setCurrentPart, setSecti
         "Once the test begins, there will be a speaker icon on the screen that you can press to listen to the sentence.",
         "You can listen to a sentence for maximum 2 times.",
         "You will only have one chance to record the sentence, so you can practice before you record it.",
-        "Once recording starts, you will have maximum of 15 seconds to repeat the sentence.",
-        "Click the Next button, once you are done recording to move to the next sentence.",
-        "There will be a total of 5 sentences in this section.",
-        // "You are required to complete this section within 3 minutes."
+        "Once recording starts, you will have maximum of 10 seconds to repeat the sentence.",
+        "There will be a total of 3 sentences in this section and you can listen a sentence for maximum 2 times.",
+        "You are required to complete this section within 2 minutes.",
+        // "Click Next button, once you are done recording to move to the next sentence.",
     ]
 
 

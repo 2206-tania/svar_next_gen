@@ -11,9 +11,9 @@ export default function RSInstructions({ sectionString, setCurrentPart, setSecti
         "In this section, you will read a sentence shown on the screen and then record yourself repeating that sentence.",
         "You can only record once, so you may speak the sentence out loud to practice before you press record.",
         "There will be a maximum of 10 seconds to record the sentence.",
-        "There are a total of 5 sentences in this section.",
+        "There are a total of 3 sentences in this section.",
         "Once you are done recording, click Next to move to the next sentence.",
-        "You are required to complete this section within 3 minutes."
+        "You are required to complete this section within 2 minutes."
     ];
 
 

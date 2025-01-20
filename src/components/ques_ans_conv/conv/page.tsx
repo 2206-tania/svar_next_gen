@@ -15,7 +15,7 @@ interface conversationQuesAnsInterface {
     sectionString: string,
     timeLeft : number,
     consoleLog : (msg: string) => void,
-    transitionMap:any
+    transitionMap:any, 
 }
 
 const ContextInfo = ({ context }: { context: string }) => {
