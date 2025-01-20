@@ -177,7 +177,7 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
                         > Exit Test </button>
                     </div>
                     <hr className='mb-2 border-slate-600 border-1 	'></hr>
-                    <div className='flex-grow w-[100%] lg:w-[60%]  mx-auto flex-col  '>
+                    <div className='flex flex-grow w-[100%] lg:w-[60%]  mx-auto flex-col  '>
 
 
 
@@ -190,14 +190,14 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
                         <p className="text-lg font-medium text-center">
                                 Please describe the image
                             </p>
-                        <div className="h-4 flex justify-center items-center w-full mb-6 mt-2">
+                        <div className="h-4 flex justify-center items-center w-full mb-2 mt-2">
                             <div className="text-xl font-semibold text-gray-700">
                                {isRecording && "0" + formatTime(questionTimeLeft)}
                             </div>
                         </div>
                         <img 
-                        className='mx-auto my-2'
-                        src="/t1/SS/img1.png"
+                        className='mx-auto max-h-64'
+                        src="/t1/SS/Image3.png"
                         
                         alt="Image"
                          />

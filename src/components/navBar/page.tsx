@@ -1,6 +1,6 @@
 "use client"
 
-import { Dispatch, SetStateAction, useMemo, useRef } from "react"
+import { Dispatch, SetStateAction, useEffect, useMemo, useRef, useState } from "react"
 
 export default function NavBar({ currentState, isMobile, isNavBarOpen, setIsNavBarOpen }: { currentState: string, isMobile: boolean, isNavBarOpen: boolean, setIsNavBarOpen: Dispatch<SetStateAction<boolean>> }) {
     const sectionsArr = [
@@ -21,20 +21,29 @@ export default function NavBar({ currentState, isMobile, isNavBarOpen, setIsNavB
         }
     }, [isNavBarOpen]);
 
-    const currentStateIndex = useRef<number>(20);
+    const [currentStateIndex , setCurrentStateIndex] = useState<number>(20);
 
     const indexCss = (state: string, indexState: string, index: number) => {
+        
         if (state == indexState) {
 
             return 'bg-green-500 text-white border-green-500'
         }
-        else if (index < currentStateIndex.current) {
+        else if (index < currentStateIndex) {
             return 'bg-gray-200 text-gray-400 border-gray-400'
         }
         else {
             return 'bg-white text-gray-400 border-gray-400'
         }
     }
+
+    useEffect(()=>{
+        for (let i =0;i < sectionsArr.length; i++){
+            if(sectionsArr[i]['section']==currentState){
+                setCurrentStateIndex(i);
+            }
+        }
+    },[currentState])
 
     return <div className={` ${navBarWidth} bg-gray-100 p-4 flex-col items-center  `}>
         <div className={` flex ${isNavBarOpen == true && "justify-end"} items-center`}>
@@ -52,7 +61,8 @@ export default function NavBar({ currentState, isMobile, isNavBarOpen, setIsNavB
         
             <ul className=" space-y-4 ">
                 {sectionsArr.map((state, index) => {
-                    if (currentState == state["section"]) { currentStateIndex.current = index; } return (
+                    
+                     return (
 
                         <li key={index} className={`flex items-center `}>
                              
