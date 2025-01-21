@@ -26,7 +26,8 @@ interface secondInstructionsInterface {
     }[]>>;
     setSection: Dispatch<SetStateAction<string>>;
     timeLeft : number;
-    consoleLog : (msg: string) => void
+    consoleLog : (msg: string) => void;
+    
 }
 
 export default function SecondInstructions({ sectionString, next_part, set_next_part, topics, set_main_question_arr, setSection , timeLeft , consoleLog}: secondInstructionsInterface) {

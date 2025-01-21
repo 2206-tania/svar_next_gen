@@ -16,6 +16,22 @@ export default function QuesAnsConversational({ session_id, setSection, fs_part,
         candidate_description: string;
     }[]>([]);
 
+    const instructionsArray :any= { "1": [
+        { "title": "Verify the guest's reservation", "description": ["Ask for their full name", "Confirm the details of their stay (number of nights, planned check-out time)"] },
+        { "title": "Enquire about room preferences", "description": ["Room type, Room location"] },
+        { "title": "Ask about hotel amenities (Gym, Restaurant, Other services)", "description": [] },
+        { "title": "Gather food preferences", "description": [] },
+        { "title": "Check transportation service requirements", "description": [] },
+        { "title": "Ask for valid ID they are carrying for check-in", "description": [] },
+        // {"title":"Maintain order and flow, avoiding merging questions and staying on context","description":[]}
+    ],
+    "2":[
+        { "title": "Gather customer details", "description": ["Ask for the customer's name", "Inquire about the type of order (delivery or pick-up)", "Ask for the delivery address"] },
+        { "title": "Gather order specific details", "description": ["Type and size of the pizza", "Toppings for the pizza", "Ask if they would like to add any drinks"] },
+        { "title": "Clarify payment mode", "description": ["Clarify the payment method the customer will use"] }
+    ]
+}
+
     const [timeLeft, setTimeLeft] = useState(240);
     const mainTimerIntervalId = useRef<NodeJS.Timeout|null>(null);
 
@@ -45,14 +61,14 @@ const topics = [
         return <SecondInstructions sectionString={sectionString} next_part="ThinkingPage" set_next_part={set_fs_part }  topics ={topics} set_main_question_arr={ set_main_question_arr} setSection={setSection} timeLeft={timeLeft} consoleLog={consoleLog}/>
     }
     else if (fs_part == "ThinkingPage"){
-        return <ThinkingPage set_next_part={set_fs_part} main_question_arr={main_question_arr} next_part="ConversationQuesAns"  sectionString={sectionString} setSection={setSection} timeLeft={timeLeft} consoleLog={consoleLog}/>
+        return <ThinkingPage set_next_part={set_fs_part} main_question_arr={main_question_arr} next_part="ConversationQuesAns"  sectionString={sectionString} setSection={setSection} timeLeft={timeLeft} consoleLog={consoleLog} instructionsArray={instructionsArray}/>
     }
     else if (fs_part == "ConversationQuesAns") {
         const startLines:any = {
             "1":"Hi, i am here to check-in ", 
             "2":"Hello, can you please take my order."
         }
-        return <ConversationQuesAns session_id={session_id} sectionString={sectionString} main_question_arr={main_question_arr} setSection={setSection}  timeLeft={timeLeft} consoleLog={consoleLog} transitionMap={transitionMap} startLines={startLines} />
+        return <ConversationQuesAns session_id={session_id} sectionString={sectionString} main_question_arr={main_question_arr} setSection={setSection}  timeLeft={timeLeft} consoleLog={consoleLog} transitionMap={transitionMap} startLines={startLines} instructionsArray={instructionsArray} />
     }
 
 }

@@ -3069,3 +3069,22 @@ unable to save the audio  Error: aborted
  POST /api/save_fs_audio 200 in 39945ms
  POST /api/save_logs 200 in 5ms
  POST /api/save_fs_audio 200 in 60736ms
+
+> new_svar_gen_2@0.1.0 start
+> next start --port 2601
+
+  ▲ Next.js 15.0.1
+  - Local:        http://localhost:2601
+
+ ✓ Starting...
+ ✓ Ready in 436ms
+Killed
+
+> new_svar_gen_2@0.1.0 start
+> next start --port 2601
+
+  ▲ Next.js 15.0.1
+  - Local:        http://localhost:2601
+
+ ✓ Starting...
+ ✓ Ready in 408ms

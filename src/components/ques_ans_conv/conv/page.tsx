@@ -16,7 +16,8 @@ interface conversationQuesAnsInterface {
     timeLeft : number,
     consoleLog : (msg: string) => void,
     transitionMap:any, 
-    startLines : any
+    startLines : any,
+    instructionsArray: any
 }
 
 const ContextInfo = ({ context }: { context: string }) => {
@@ -37,7 +38,7 @@ const SpeakingCircleOrInfo = ({ current_state, context = "" }: { context: string
     }
 }
 
-export default function ConversationQuesAns({ session_id, main_question_arr, setSection, sectionString, timeLeft, consoleLog, transitionMap, startLines }: conversationQuesAnsInterface) {
+export default function ConversationQuesAns({ session_id, main_question_arr, setSection, sectionString, timeLeft, consoleLog, transitionMap, startLines, instructionsArray }: conversationQuesAnsInterface) {
     const moduleId = "1234"
     // const [timeLeft, setTimeLeft] = useState(-10);
 
@@ -69,15 +70,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     const has_handle_microphone_called = useRef(false);
 
-    const instructionsArray = [
-        { "title": "Verify the guest's reservation", "description": ["Ask for their full name", "Confirm the details of their stay (number of nights, planned check-out time)"] },
-        { "title": "Enquire about room preferences", "description": ["Room type, Room location"] },
-        { "title": "Ask about hotel amenities (Gym, Restaurant, Other services)", "description": [] },
-        { "title": "Gather food preferences", "description": [] },
-        { "title": "Check transportation service requirements", "description": [] },
-        { "title": "Ask for valid ID they are carrying for check-in", "description": [] },
-        // {"title":"Maintain order and flow, avoiding merging questions and staying on context","description":[]}
-    ]
+    
 
     const [showReadInstructions, setShowReadInstructions] = useState(true);
     const [showExitConversation, setShowExitConversation] = useState(true);
@@ -1058,12 +1051,12 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                     {isInstructionsVisible && <div onClick={(e) => { e.preventDefault(); }} className="   max-h-96 overflow-y-auto p-2 bg-gray-800 text-white text-sm rounded-lg  transition-opacity duration-300 shadow-lg">
                         {/* {main_question_arr[0]["candidate_description"]} */}
                         <ul className='list-disc pl-6'>
-                                {instructionsArray.map((instruction, index) => (
+                                {instructionsArray[main_question_arr[0]["sID"]].map((instruction:any, index:number) => (
 
                                     <li key={index}>
                                         <p className='' >{instruction["title"]}</p>
                                         <ul className='list-disc pl-6 ' key={index}>
-                                            {instruction["description"].map((item_description, new_index) => {
+                                            {instruction["description"].map((item_description:any, new_index:number) => {
                                                 return <li key={new_index} className='text-semibold' >{item_description}</li>
 
                                             })}

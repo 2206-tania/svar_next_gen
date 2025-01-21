@@ -12,9 +12,10 @@ interface thirdPageInterface {
     timeLeft: number,
     consoleLog : (msg: string) => void,
     main_question_arr: any,
+    instructionsArray:any
 }
 
-export default function ThinkingPage({ set_next_part, next_part, sectionString, setSection, timeLeft, consoleLog, main_question_arr }: thirdPageInterface) {
+export default function ThinkingPage({ set_next_part, next_part, sectionString, setSection, timeLeft, consoleLog, main_question_arr, instructionsArray }: thirdPageInterface) {
 
     const { isOpen, onOpen, onOpenChange } = useDisclosure();
     const moduleID = "1234"
@@ -84,21 +85,7 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
 
         }
     }, [timeLeft]);
-    const instructionsArray :any= { "1": [
-        { "title": "Verify the guest's reservation", "description": ["Ask for their full name", "Confirm the details of their stay (number of nights, planned check-out time)"] },
-        { "title": "Enquire about room preferences", "description": ["Room type, Room location"] },
-        { "title": "Ask about hotel amenities (Gym, Restaurant, Other services)", "description": [] },
-        { "title": "Gather food preferences", "description": [] },
-        { "title": "Check transportation service requirements", "description": [] },
-        { "title": "Ask for valid ID they are carrying for check-in", "description": [] },
-        // {"title":"Maintain order and flow, avoiding merging questions and staying on context","description":[]}
-    ],
-    "2":[
-        { "title": "Gather customer details", "description": ["Ask for the customer's name", "Inquire about the type of order (delivery or pick-up)", "Ask for the delivery address"] },
-        { "title": "Gather order specific details", "description": ["Type and size of the pizza", "Toppings for the pizza", "Ask if they would like to add any drinks"] },
-        { "title": "Clarify payment mode", "description": ["Clarify the payment method the customer will use"] }
-    ]
-}
+
 
     return (
         <main className="flex h-full flex-col justify-center items-center p-4 ">
