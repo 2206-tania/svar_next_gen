@@ -72,6 +72,7 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
             consoleLog(" Candidate exiting from Realtime Conversation Thinking Page")
             consoleLog(" Candidate exiting from Realtime Conversation Thinking Page by THINKING TIME UP")
             // sendLogsToBackend(messageArr).then(()=>{set_next_part(next_part);});
+            set_next_part(next_part);
             
 
         }
@@ -103,7 +104,7 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
                             className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
                         > Exit Test </button>
                     </div>
-                    <hr className=' border-slate-600 border-1	'></hr>
+                    <hr className='mb-2 border-slate-600 border-1	'></hr>
                     <div className='w-[100%] lg:w-[60%] mx-auto flex-col '>
                         <div className='font-medium mt-2 w-full text-center '>
                             Please read the guidelines below carefully.
