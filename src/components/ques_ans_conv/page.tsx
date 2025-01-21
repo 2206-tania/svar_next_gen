@@ -60,6 +60,8 @@ const topics = [
 ]
         return <SecondInstructions sectionString={sectionString} next_part="ThinkingPage" set_next_part={set_fs_part }  topics ={topics} set_main_question_arr={ set_main_question_arr} setSection={setSection} timeLeft={timeLeft} consoleLog={consoleLog}/>
     }
+
+    
     else if (fs_part == "ThinkingPage"){
         return <ThinkingPage set_next_part={set_fs_part} main_question_arr={main_question_arr} next_part="ConversationQuesAns"  sectionString={sectionString} setSection={setSection} timeLeft={timeLeft} consoleLog={consoleLog} instructionsArray={instructionsArray}/>
     }
