@@ -133,7 +133,7 @@ export default function SecondFSInstructions({ sectionString, next_part, set_nex
 
                            
                             <div className='text-justify mt-12 '>
-                            Upon clicking &quot;Next&quot; you will have 30 seconds of preparation time before the conversation starts automatically
+                            Upon clicking &quot;Next&quot; you will have 60 seconds of preparation time before the conversation starts automatically
                             </div>
                         </div>
                     </div>

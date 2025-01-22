@@ -35,10 +35,11 @@ export default function NewLogin({ setSection , session_id, userNameRef, console
 
     const validateEmail = (value: string) => value.match(/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i);
     const isInvalidEmail = useMemo(() => {
-        if (clicked == false){
-            return false ;
-        }
-        if (email == "" && clicked == true) return true;
+        // if (clicked == false){
+        //     return false ;
+        // }
+        
+        // if (email == "" && clicked == true) return true;
         if (email === "") return false;
         
 
@@ -55,7 +56,13 @@ export default function NewLogin({ setSection , session_id, userNameRef, console
     const handleSubmit = async () => {
         userNameRef.current =userName;
         setClicked(true);
-        if (isInvalidEmail == true || isInvalidUserName == true || userName == "" || email == ""){
+        console.log("aaaaa", isInvalidEmail);
+        if (isInvalidEmail == true || email ==""){
+            toast("Please enter a valid email address");
+            return;
+        }
+        if ( isInvalidUserName == true || userName == "" ){
+            toast("Please enter a valid user name")
             return ; 
         }
         try {
@@ -97,6 +104,7 @@ export default function NewLogin({ setSection , session_id, userNameRef, console
 
     return (
         <div className="flex flex-col items-center justify-center h-full w-full bg-white">
+         <ToastContainer />
             <div className="text-2xl font-bold mb-4 text-center ">
                 Login
             </div>
