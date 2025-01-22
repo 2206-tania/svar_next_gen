@@ -25,6 +25,7 @@ export default function LS_Main({ sectionString, setSection, session_id, console
 
 
     const [currentQuestion, setCurrentQuestion] = useState(0);
+    const [isPlaying, setIsPlaying] = useState(false);
 
     const updateQuestion = () => {
         stopRecording();
@@ -50,9 +51,7 @@ export default function LS_Main({ sectionString, setSection, session_id, console
     const handleRecord = () => {
         if (isRecording == false) {
             const audio = document.getElementById("audio-element") as HTMLAudioElement;
-            if(!audio.paused){
-                setPlaysLeft((plays)=>(plays-1));
-            }
+            
             audio.pause();
             startRecording();
             questionTimerIntervalId.current = setInterval(() => {
@@ -149,10 +148,12 @@ export default function LS_Main({ sectionString, setSection, session_id, console
         if (audio.paused) {
             consoleLog("Listen and Summarize: Audio started" + (maxPlays - playsLeft + 1));
             audio.play();
+            setIsPlaying(true);
+            setPlaysLeft((plays) => (plays - 1));
             
         }
         audio.onended = () => {
-            setPlaysLeft((plays) => (plays - 1));
+            setIsPlaying(false);
             consoleLog("Listen and Repeat: Audio ended" + (maxPlays - playsLeft));
         }
     }
@@ -215,8 +216,8 @@ export default function LS_Main({ sectionString, setSection, session_id, console
                             </div>
                         </div>
                         <div className="flex flex-col items-center justify-center space-x-4 mb-8">
-                            <p className="text-xl font-medium text-center">
-                                Click on Speaker Icon to listen to the sentence
+                            <p className="text-xl font-medium text-center h-8">
+                               { playsLeft>0 && "Click on Speaker Icon to listen to the sentence"}
                             </p>
                             <div className="mt-4 w-32 h-32 border-black border-2 rounded-full flex items-center justify-center cursor-pointer " onClick={handleSpeaker}>
                                 <img
@@ -234,13 +235,13 @@ export default function LS_Main({ sectionString, setSection, session_id, console
                         <div className="flex space-x-4 justify-center ">
                             <button
                                 onClick={handleRecord}
-                                disabled={isNextDisabled == false || playsLeft == maxPlays}
-                                className={`mr-4 w-32 flex items-center space-x-2 px-2 py-2 rounded-md text-center font-medium ${isNextDisabled === false || playsLeft == maxPlays
+                                disabled={(isRecording == true || (playsLeft == maxPlays || (playsLeft==maxPlays-1 && isPlaying == true) ))}
+                                className={`mr-4 w-32 flex items-center space-x-2 px-2 py-2 rounded-md text-center font-medium ${(isRecording == true || (playsLeft == maxPlays || (playsLeft==maxPlays-1 && isPlaying == true) ))
                                     ? "bg-gray-300 text-gray-500 cursor-not-allowed"
                                     : "bg-gray-500 text-white hover:bg-green-500"
                                     }`}
                             >
-                                {playsLeft < maxPlays && <span className="material-icons"><img
+                                {isRecording == false && <span className="material-icons"><img
                                     src="/t1/mic.png"
                                     alt="Mic"
                                     className="w-6 h-6 invert mr-2"

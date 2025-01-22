@@ -122,14 +122,14 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
                         <div className='font-semibold' >Guidelines: { }</div>
 
                         <div>
-                            <ul className='list-disc pl-6'>
+                            <ul className=' pl-6'>
                                 { instructionsArray[main_question_arr[0]["sID"]].map((instruction:any, index:number) => (
 
                                     <li key={index}>
                                         <p className='' >{instruction["title"]}</p>
                                         <ul className='list-disc pl-6 ' key={index}>
                                             {instruction["description"].map((item_description:any, new_index:number) => {
-                                                return <li key={new_index} className='text-semibold' >{item_description}</li>
+                                                return <li key={new_index} className='font-semibold' >{item_description}</li>
 
                                             })}
                                         </ul>

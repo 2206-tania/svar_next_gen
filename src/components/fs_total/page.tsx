@@ -28,7 +28,7 @@ export default function FS_Main({ session_id, setSection , consoleLog, transitio
     useEffect(()=>{
         if (randomTopicsRef.current.length ==0){
         const topics = [
-            { 'value': 0, 'sID': '1', 'Text': 'Your hobby?', 'question_text': 'What is your hobby?' },
+            { 'value': 0, 'sID': '1', 'Text': 'Favourite Hobby', 'question_text': 'What is your hobby?' },
             { 'value': 1, 'sID': '2', 'Text': 'Favourite Weekend Activity', 'question_text': 'What is your favorite way to spend a weekend?' },
              { 'value': 2, 'sID': '3', 'Text': 'Recent Memorable Meal', 'question_text': 'Describe a memorable meal you had recently?' },
               { 'value': 3, 'sID': '4', 'Text': 'Impactful Book', 'question_text': 'What is a book that has influenced you?' },
@@ -58,8 +58,11 @@ export default function FS_Main({ session_id, setSection , consoleLog, transitio
         return <ThirdFSInstructions setSection={setSection} set_next_part={set_fs_part} next_part="Custom_Conversation" sectionString={sectionString} totalTimeLeft={totalTimeLeft} consoleLog={consoleLog} main_question_arr={main_question_arr} />
     }
     else if (fs_part == "Custom_Conversation") {
+        const startLines:any = {
+            "1":"Tell me about your favorite hobby or activity you enjoy in your free time.", 
+        }
         // return <Custom_Conversation session_id={session_id} main_question_arr={main_question_arr} setSection={setSection} totalTimeLeft={totalTimeLeft} consoleLog={consoleLog}  transitionMap={transitionMap} />
-        return <FS_Main_New sectionString={sectionString} session_id={session_id} main_question_arr={main_question_arr} setSection={setSection} timeLeft={totalTimeLeft} consoleLog={consoleLog}  transitionMap={transitionMap} />
+        return <FS_Main_New sectionString={sectionString} session_id={session_id} main_question_arr={main_question_arr} setSection={setSection} timeLeft={totalTimeLeft} consoleLog={consoleLog}  transitionMap={transitionMap} startLines={startLines} />
 
     }
 

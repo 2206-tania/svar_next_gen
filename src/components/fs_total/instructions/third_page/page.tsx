@@ -96,14 +96,14 @@ export default function ThirdFSInstructions({ set_next_part, next_part, sectionS
 
 
                         <div>
-                            <ul className='list-disc pl-6'>
+                            <ul className=' pl-6'>
                                 {instructionsArray.map((instruction, index) => (
 
                                     <li key={index}>
                                         <p className='' >{instruction["title"]}</p>
                                         <ul className='list-disc pl-6 ' key={index}>
                                             {instruction["description"].map((item_description, new_index) => {
-                                                return <li key={new_index} className='text-semibold' >{item_description}</li>
+                                                return <li key={new_index} className='font-semibold' >{item_description}</li>
 
                                             })}
                                         </ul>
