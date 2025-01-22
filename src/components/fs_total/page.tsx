@@ -8,7 +8,7 @@ import FS_Main_New from "../fs_new/custom_conversation/new_page";
 
 export default function FS_Main({ session_id, setSection , consoleLog, transitionMap}:{session_id : MutableRefObject<string | null> , setSection: Dispatch<SetStateAction<string>>, consoleLog : (msg: string) => void , transitionMap:any}) {
 
-    const [totalTimeLeft, setTotalTimeLeft] = useState(300);
+    const [totalTimeLeft, setTotalTimeLeft] = useState(180);
     const mainTimerIntervalId = useRef<NodeJS.Timeout|null>(null);
     
     const [fs_part, set_fs_part] = useState("first_instructions");
@@ -29,12 +29,11 @@ export default function FS_Main({ session_id, setSection , consoleLog, transitio
         if (randomTopicsRef.current.length ==0){
         const topics = [
             { 'value': 0, 'sID': '1', 'Text': 'Favourite Hobby', 'question_text': 'What is your hobby?' },
-            { 'value': 1, 'sID': '2', 'Text': 'Favourite Weekend Activity', 'question_text': 'What is your favorite way to spend a weekend?' },
-             { 'value': 2, 'sID': '3', 'Text': 'Recent Memorable Meal', 'question_text': 'Describe a memorable meal you had recently?' },
-              { 'value': 3, 'sID': '4', 'Text': 'Impactful Book', 'question_text': 'What is a book that has influenced you?' },
+            { 'value': 5, 'sID': '6', 'Text': 'Favourite Season', 'question_text': 'What is your favorite season?' },
+            { 'value': 1, 'sID': '2', 'Text': 'Favourite Weekend Activity', 'question_text': 'What is your favorite way to spend a weekend?' },  
+            { 'value': 3, 'sID': '4', 'Text': 'Impactful Book', 'question_text': 'What is a book that has influenced you?' },
                { 'value': 4, 'sID': '5', 'Text': 'Skill to Master', 'question_text': 'What is a skill you would like to learn?' },
-               { 'value': 5, 'sID': '6', 'Text': 'Favourite Season', 'question_text': 'What is your favorite season?' },
-               
+               { 'value': 2, 'sID': '3', 'Text': 'Recent Memorable Meal', 'question_text': 'Describe a memorable meal you had recently?' },
             ]
         // const randomTopics =  topics.sort(() => Math.random() - 0.5).slice(0, 6);
         randomTopicsRef.current = topics; 

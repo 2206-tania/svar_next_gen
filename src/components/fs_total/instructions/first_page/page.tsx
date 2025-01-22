@@ -7,13 +7,13 @@ import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDi
 export default function FirstFSInstructions({ sectionString, next_part, set_next_part, setSection , consoleLog }: { sectionString: string, next_part: string, set_next_part: Dispatch<SetStateAction<string>>, setSection: Dispatch<SetStateAction<string>>, consoleLog : (msg: string) => void }) {
 
     const guidelines = [
-        "You will need to select 2 topics to enable longer and more meaningful conversations.",
+        "In this section, we will try to get to know you better.",
+        "You will be selecting a topic of your choice.",
         "You will be given 60 seconds of preparation time before the conversation begins.",
-        "You will have 1 minute to speak about each topic. Try to provide as much depth and clarity as possible.",
-        "There will be a couple of follow-up questions on the respective topics.",
+        "There will be a couple of follow-up questions on the selected topic.",
         "Avoid long pauses and irrelevant questions to perform better.",
-        "There will be a maximum of 10 minutes to complete this section."
-      ];
+        "You will have a maximum of 3 minutes to complete this section."
+      ]
     
       const { isOpen, onOpen , onOpenChange } = useDisclosure();
 
