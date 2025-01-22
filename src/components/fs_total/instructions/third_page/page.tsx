@@ -112,7 +112,7 @@ export default function ThirdFSInstructions({ set_next_part, next_part, sectionS
                             </ul>
                             
                         </div>
-                        <div className='text-justify mt-8 '>
+                        <div className='text-justify mt-8 ml-6 '>
                             Click on &quot;Start Conversation&quot; to skip the preparation time.
                             </div>
 
