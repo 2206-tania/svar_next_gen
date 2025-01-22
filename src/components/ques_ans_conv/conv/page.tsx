@@ -43,6 +43,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     // const [timeLeft, setTimeLeft] = useState(-10);
 
     const instructionsClickRef = useRef<number>(0);
+    const last_request_id = useRef<number>(0);
     const [current_state, set_current_state] = useState<string>("");
     const [isThinking, setIsThinking] = useState(false);
     const timerIntervalId = useRef<NodeJS.Timeout|null>(null);
@@ -762,7 +763,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 current_state: current_stage,
                 is_last: is_last,
                 turn: emptyCounts,
-                test_form: "conversational"
+                test_form: "conversational", 
+                request_id : 0
             };
             last_request.current = {
                 "stageIndexRef": stageIndexRef.current,
@@ -780,6 +782,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             let retries_count = 0;
             while (retries_count < max_retries_limit["conversational_response"]) {
                 try {
+                    last_request_id.current += 1;
+                    inputData["request_id"] = last_request_id.current;
                     responseTemp = await fetch('https://labs.shl.com/svar-next-gen-backend/run_pipeline/', {
                         method: 'POST',
                         body: JSON.stringify(inputData),
@@ -813,6 +817,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
             if (isbargein_started.current == true) {
                 consoleLog('IGNORING API RESPONSE BECAUSE OF BARGEIN')
+                return;
+            }
+            if (last_request_id.current < Number(response["request_id"])){
                 return;
             }
 

@@ -42,6 +42,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
     // const [timeLeft, setTimeLeft] = useState(-10);
 
     const [current_state, set_current_state] = useState<string>("");
+    const last_request_id = useRef<number>(0);
     const [isThinking, setIsThinking] = useState(false);
     const timerIntervalId = useRef<NodeJS.Timeout|null>(null);
     const turn_timeout_id = useRef<NodeJS.Timeout|null>(null);
@@ -753,7 +754,8 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 current_state: current_stage,
                 is_last: is_last,
                 turn: emptyCounts,
-                test_form: "free_speech"
+                test_form: "free_speech",
+                request_id: 0
             };
             last_request.current = {
                 "stageIndexRef": stageIndexRef.current,
@@ -770,6 +772,8 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
             let responseTemp = null;
             let retries_count = 0;
             while (retries_count < max_retries_limit["conversational_response"]) {
+                last_request_id.current += 1;
+                inputData["request_id"] = last_request_id.current;
                 try {
                     responseTemp = await fetch('https://labs.shl.com/svar-next-gen-backend/run_pipeline/', {
                         method: 'POST',
@@ -804,6 +808,9 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
 
             if (isbargein_started.current == true) {
                 consoleLog('IGNORING API RESPONSE BECAUSE OF BARGEIN')
+                return;
+            }
+            if (last_request_id.current < Number(response["request_id"])){
                 return;
             }
 
