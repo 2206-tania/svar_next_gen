@@ -1062,10 +1062,10 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
     }
 
     return (
-        <main className="flex-grow flex h-full flex-col justify-center items-center p-4 gap-2">
+        <main className="flex-grow flex h-full flex-col justify-center items-center px-2 gap-2">
             <div className='w-full '>
                 {/* <h2 className="text-2xl font-semibold  text-left ">{sectionString}</h2> */}
-                <div className="w-full flex justify-between items-center mb-1 relative">
+                <div className="w-full flex justify-between items-center p-2 relative">
                     {/* <div> */}
                     <span className="text-2xl font-semibold  text-left max-w-[40%] ">Section B: Dialogue Discovery</span>
 
@@ -1117,7 +1117,7 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
                         // onClick = {onOpen}
                         // disabled={isTestEnded.current}
 
-                        className="px-6 py-2 text-white rounded-lg bg-gray-500 hover:bg-green-500 transition-colors"
+                        className="px-6 py-2 text-white rounded-lg bg-gray-500 hover:bg-green-500 transition-colors mb-4"
                     >
                         {microphone_state ? "Exit Conversation" : "Next"}
                     </button>}

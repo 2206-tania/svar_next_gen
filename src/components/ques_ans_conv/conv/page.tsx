@@ -44,6 +44,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     const instructionsClickRef = useRef<number>(0);
     const [current_state, set_current_state] = useState<string>("");
+    const [isThinking, setIsThinking] = useState(false);
     const timerIntervalId = useRef<NodeJS.Timeout|null>(null);
     const turn_timeout_id = useRef<NodeJS.Timeout|null>(null);
     const bargein_timeout_id = useRef<NodeJS.Timeout|null>(null);
@@ -219,6 +220,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             if (isbargein_started.current == true) {
                 this.stopSpeech.call(this);
             }
+
+            setIsThinking(false);
 
             if (this.botSpeechTime == null && this.player) {
                 this.botSpeechTime = this.player.internalAudio.currentTime;
@@ -496,6 +499,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     useEffect(() => {
         if (recognizer.current != null) {
             recognizer.current.recognizing = (s, e) => {
+                const temp = last_recognizing.current;
                 last_recognizing.current = e.result.text;
                 consoleLog(`Recognizing: ${e.result.text}`);
                 clearTimeout(silence_timeout_id.current);
@@ -504,7 +508,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
                 }
                 if (current_state == "SPEAKING" && isbargein_enabled.current == true) {
-                    bargedIn();
+                    bargedIn(temp);
                 }
             };
             recognizer.current.recognized = (s, e) => {
@@ -574,8 +578,14 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         bargein_timeout_id.current = null;
 
     }
+    function removeWordFromEnd(total_res: string, partial_res: string){
+        if (total_res.endsWith(partial_res)) {
+            return total_res.slice(0, -partial_res.length).trim(); // Remove the word and trim extra spaces
+        }
+        return total_res;
+    }
 
-    function bargedIn() {
+    function bargedIn(text_to_remove : string) {
         consoleLog("****USER BARGED IN****");
         // clearTimeout(turn_timeout_id.current);
         if (bargein_timeout_id.current){
@@ -592,6 +602,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         while (conversationRef.current.length > 0 && conversationRef.current[conversationRef.current.length - 1]["turn"] == "assistant") {
             conversationRef.current.pop();
         }
+        conversationRef.current[conversationRef.current.length - 1]["answer"] = removeWordFromEnd(conversationRef.current[conversationRef.current.length - 1]["answer"], text_to_remove)
 
         isbargein_started.current = true;
 
@@ -609,6 +620,22 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     }
 
+    const countEmptyResponses =()=>{
+        const length_of_arr = conversationRef.current.length;
+        let count =0;
+        for (let i=length_of_arr-1;i>=0;i--){
+            if (conversationRef.current[i]["turn"] == "user"  ){
+                if (conversationRef.current[i]["answer"].trim()== ""){
+                    count +=1;
+                }
+                else {
+                    break;
+                }
+            }
+        }
+        return count;
+    }
+
     function turnChange_to_listening() {
 
         consoleLog("TURN : ****LISTENING****");
@@ -622,6 +649,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
 
         set_current_state("LISTENING");
+        setIsThinking(false);
         audioPlayerQueue.current = [];
 
         last_recognizing.current = "";
@@ -684,7 +712,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
         
 
-        set_current_state("SPEAKING")
+        set_current_state("SPEAKING");
+        setIsThinking(true);
 
         if (is_first_quest_Ref.current == true) {
             isbargein_enabled.current = false;
@@ -718,6 +747,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             if (stageIndexRef.current == flowArr.current.length - 1) {
                 is_last = "true";
             }
+            const emptyCounts = countEmptyResponses();
 
             const inputData = {
                 CandidateID: session_id.current,
@@ -729,7 +759,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 question_type: question_typeee,
                 current_state: current_stage,
                 is_last: is_last,
-                turn: numberOfTurns.current,
+                turn: emptyCounts,
                 test_form: "conversational"
             };
             last_request.current = {
@@ -902,7 +932,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
             recognizer.current.recognizing = (s, e) => {
                 consoleLog(`Recognizing: ${e.result.text}`);
-
+                const temp = last_recognizing.current;
+                last_recognizing.current = e.result.text;
                 clearTimeout(silence_timeout_id.current);
 
                 if (current_state == "LISTENING") {
@@ -910,7 +941,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 }
 
                 if (current_state == "SPEAKING" && isbargein_enabled.current == true) {
-                    bargedIn();
+                    bargedIn(temp);
                 }
             };
 
@@ -1005,7 +1036,10 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         if (!current_state || current_state == "") {
             return "Waiting to Start..."
         }
-        if (current_state == "SPEAKING") {
+        if (current_state == "SPEAKING" && isThinking == true){
+            return "CUSTOMER THINKING"
+        }
+        else if (current_state == "SPEAKING") {
             return "CUSTOMER SPEAKING"
         }
         else if (current_state == "THINKING") {
@@ -1018,10 +1052,10 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     }
 
     return (
-        <main className="flex-grow flex  h-full flex-col justify-center items-center p-4 gap-2" onClick={() => { setIsInstructionsVisible(false); }}>
+        <main className="flex-grow flex  h-full flex-col justify-center items-center px-2 gap-2" onClick={() => { setIsInstructionsVisible(false); }}>
             <div className='w-full '>
                 {/* <h2 className="text-2xl font-semibold  text-left ">{sectionString}</h2> */}
-                <div className="w-full flex justify-between items-center mb-1 relative">
+                <div className="w-full flex justify-between items-center p-2 relative">
                     {/* <div> */}
                     <span className="text-2xl font-semibold  text-left max-w-[40%] ">{sectionString}</span>
 
@@ -1034,7 +1068,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 </div>
                 <hr className=' border-slate-600 border-1	'></hr>
             </div>
-            <div className="ml-auto max-h-[5%]  z-10 max-w-[30%] ">
+            <div className="ml-auto h-[5%]  z-10 max-w-[30%] ">
                 {showReadInstructions && <div className=" flex-col items-end inline-flex ">
                     <div onClick={(e) => { e.preventDefault(); e.stopPropagation();
                     if(isInstructionsVisible == false){
@@ -1112,7 +1146,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                          handle_microphone();  }}
                     // onClick = {onOpen}
                     // disabled={isTestEnded.current}
-                    className={`bg-gray-500 hover:bg-green-500  text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-3 `}
+                    className={`bg-gray-500 hover:bg-green-500  text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-3 mb-4 `}
                 >
                     {microphone_state ? "Exit Conversation" : "Next"}
                 </button>}

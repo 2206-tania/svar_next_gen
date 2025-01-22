@@ -89,11 +89,11 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
 
 
     return (
-        <main className="flex h-full flex-col justify-center items-center p-4 ">
+        <main className="flex h-full flex-col justify-center items-center px-2 ">
             <div className="w-[100%] flex-grow bg-white rounded-lg flex flex-col justify-between items-center ">
                 <div className='w-full '>
                     {/* <h2 className="text-2xl font-semibold  text-left ">{sectionString}</h2> */}
-                    <div className="w-full flex justify-between items-center mb-1 relative">
+                    <div className="w-full flex justify-between items-center p-2 relative">
                         {/* <div> */}
                         <span className="text-2xl font-semibold  text-left max-w-[40%] ">{sectionString}</span>
 
@@ -143,7 +143,7 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
                 </div>
                 <div className="flex-grow"></div>
                 <button
-                    className={`bg-gray-500 hover:bg-green-500  text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-3 `}
+                    className={`bg-gray-500 hover:bg-green-500  text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-3 mb-4`}
                     onClick={updateQuestion}
                 >
                     Start Conversation

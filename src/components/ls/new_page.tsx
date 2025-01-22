@@ -12,7 +12,7 @@ export default function LS_Main({ sectionString, setSection, session_id, console
     const audioChunks = useRef<Blob[]>([]);
     const [isNextDisabled, setIsNextDisabled] = useState<boolean>(true);
     const questionTimerIntervalId = useRef<NodeJS.Timeout | null>(null);
-    const maxTime = 30;
+    const maxTime = 20;
     const maxPlays = 2;
     const [questionTimeLeft, setQuestionTimeLeft] = useState(maxTime);
     const [playsLeft, setPlaysLeft] = useState(maxPlays);
@@ -21,7 +21,7 @@ export default function LS_Main({ sectionString, setSection, session_id, console
     const [totalTime, setTotalTime] = useState(totalAssessmentTime);
     const assessmentIntervalId = useRef<NodeJS.Timeout | null>(null);
 
-    const totalQuestions = 1;
+    const totalQuestions = 2;
 
 
     const [currentQuestion, setCurrentQuestion] = useState(0);
@@ -186,10 +186,10 @@ export default function LS_Main({ sectionString, setSection, session_id, console
     }, [totalTime])
 
     return (
-        <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
+        <main className="flex-grow flex h-full flex-col justify-center items-center px-2">
             <div className="w-[100%] h-full bg-white rounded-lg flex flex-col justify-between items-center">
                 <div className='w-full'>
-                    <div className="w-full flex justify-between items-center mb-1 relative ">
+                    <div className="w-full flex justify-between items-center p-2 relative ">
                         <span className="text-2xl font-semibold  text-left ">{sectionString}</span>
                             <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500  font-semibold">0{formatTime(totalTime)}</span>
                                     
@@ -250,7 +250,7 @@ export default function LS_Main({ sectionString, setSection, session_id, console
                             <button
                                 onClick={updateQuestion}
                                 disabled={isNextDisabled}
-                                className={`ml-4 px-6 py-2 w-32 text-white rounded-md font-medium ${isNextDisabled
+                                className={`ml-4 px-6 py-2  w-32 text-white rounded-md font-medium ${isNextDisabled
                                     ? "bg-gray-300 cursor-not-allowed"
                                     : "bg-gray-500 hover:bg-green-500"
                                     }`}

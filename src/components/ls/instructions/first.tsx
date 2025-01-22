@@ -10,9 +10,9 @@ export default function LSInstructions({ sectionString, setCurrentPart, setSecti
         "Please refrain from repeating the story as it is heard.",
         "You can listen to a story for a maximum of 2 times.",
         "You can only record once and there will be a maximum of 20 seconds to narrate the story. Press Record button to start recording.",
-        "There will be a total of 3 stories in this section.",
+        "There will be a total of 2 stories in this section.",
         "Once you are done narrating a story, click Next to move ahead or the test will automatically move after 20 seconds.",
-        "You are required to complete this section within 5 minutes."
+        "You are required to complete this section within 2 minutes."
       ];
       
     const { isOpen, onOpen , onOpenChange } = useDisclosure();
@@ -29,10 +29,10 @@ export default function LSInstructions({ sectionString, setCurrentPart, setSecti
         },[])
 
     return (
-        <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
+        <main className="flex-grow flex h-full flex-col justify-center items-center px-2">
             <div className="w-[100%] h-full bg-white rounded-lg flex flex-col justify-between items-center">
                 <div className='w-full'>
-                    <div className="w-full flex justify-between items-center mb-1 ">
+                    <div className="w-full flex justify-between items-center p-2 ">
                         {/* <div> */}
                         <span className="text-2xl font-semibold  text-left ">{sectionString}</span>
                         {/* </div> */}
@@ -44,7 +44,7 @@ export default function LSInstructions({ sectionString, setCurrentPart, setSecti
                     <hr className='mb-2 border-slate-600 border-1 	'></hr>
                     <div className='flex-grow w-[100%] lg:w-[60%] mx-auto flex-col  '>
 
-                        <div className='text-lg mb-4 font-bold text-center' >Instructions</div>
+                        <div className='text-lg my-2 font-bold text-center' >Instructions</div>
                         <div className='text-left w-full' >
 
                             <ul className="list-disc pl-6">
@@ -54,14 +54,14 @@ export default function LSInstructions({ sectionString, setCurrentPart, setSecti
 
                             </ul>
                             <div className='text-justify mt-8 ml-2 '>
-                                Click on the &quot;Next&quot; button to select your preferred role.
+                                Click on the &quot;Next&quot; button to proceed.
                             </div>
                         </div>
                     </div>
                 </div>
                 <div className="flex-grow"></div>
                 <button
-                    className={`bg-gray-500 hover:bg-green-500  text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4 `}
+                    className={`bg-gray-500 hover:bg-green-500  text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4 mb-4`}
                     onClick={updateQuestion}
                 >
                     Next

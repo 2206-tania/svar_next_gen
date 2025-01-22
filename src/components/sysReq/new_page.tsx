@@ -66,9 +66,9 @@ export default function NewSystemRequirements({ setSection , transitionMap }:{se
 
     return (
 
-        <main className="flex-grow flex h-full flex-col justify-center items-center p-4 overflow-y-auto">
+        <main className="flex-grow flex h-full flex-col justify-center items-center px-2 overflow-y-auto">
             <div className="w-[100%] h-full bg-white rounded-lg flex flex-col justify-between items-center">
-                <div className='w-full flex-grow'>
+                <div className='w-full flex-grow px-2'>
                     <ToastContainer />
                     <h2 className="text-2xl font-semibold  text-left ">Device compatibility check</h2>
                     <hr className='mb-2 border-slate-600 border-1 	'></hr>
@@ -137,7 +137,7 @@ export default function NewSystemRequirements({ setSection , transitionMap }:{se
 
 
                         <div className="flex-grow"></div>
-                        <div className="w-full p-4 bg-gray-100 rounded-lg mt-8">
+                        <div className="w-full px-4 py-2 bg-gray-100 rounded-lg mt-8">
                             <h3 className="text-lg font-semibold mb-2">Tips</h3>
                             <ul className="list-disc list-inside">
                                 <li>Make sure your surrounding are quiet.</li>
@@ -149,7 +149,7 @@ export default function NewSystemRequirements({ setSection , transitionMap }:{se
                     </div>
                 </div>
                 <button
-                    className={`bg-gray-500 hover:bg-green-500  text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4 `}
+                    className={`bg-gray-500 hover:bg-green-500  text-white font-semibold py-2 px-6 mb-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4 `}
                     onClick={handleSubmit}
                 >
                     Next

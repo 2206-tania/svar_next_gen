@@ -50,10 +50,10 @@ export default function FirstInstructions({ sectionString, next_part, set_next_p
     },[])
 
     return (
-        <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
+        <main className="flex-grow flex h-full flex-col justify-center items-center px-2">
             <div className="w-[100%] h-full bg-white rounded-lg flex flex-col justify-between items-center">
                 <div className='w-full'>
-                    <div className="w-full flex justify-between items-center mb-1 ">
+                    <div className="w-full flex justify-between items-center p-2 ">
                         {/* <div> */}
                         <span className="text-2xl font-semibold  text-left ">{sectionString}</span>
                         {/* </div> */}
@@ -64,7 +64,7 @@ export default function FirstInstructions({ sectionString, next_part, set_next_p
                     </div>
                     <hr className='mb-2 border-slate-600 border-1 	'></hr>
                     <div className='flex-grow w-[100%] lg:w-[60%] mx-auto flex-col  '>
-                    <div className='text-lg mb-4 font-bold text-center' >Instructions</div>
+                    <div className='text-lg my-2 font-bold text-center' >Instructions</div>
 
                         
                         <div className='text-left w-full' >
@@ -83,7 +83,7 @@ export default function FirstInstructions({ sectionString, next_part, set_next_p
                 </div>
                 <div className="flex-grow"></div>
                 <button
-                    className={`bg-gray-500 hover:bg-green-500  text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4 `}
+                    className={`bg-gray-500 hover:bg-green-500  text-white font-semibold py-2 px-6 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 mt-4 mb-4 `}
                     onClick={updateQuestion}
                 >
                     Next

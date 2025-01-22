@@ -191,7 +191,7 @@ export default function Home() {
   return (
 
     <>
-      <div className="box-border text-xl bg-green-400 font-bold h-[7%]  p-1 border-black flex justify-between items-center">
+      <div className="box-border text-xl bg-green-400 font-bold h-[8%]  p-1 border-black flex justify-between items-center">
         <img src="/t1/SHL-LOGO-1.png" alt="SHL" className="h-6" />
 
         <div className="h-full flex flex-row items-center ">
@@ -217,7 +217,7 @@ export default function Home() {
 
         </div>
       </div>
-      { transitionMap && <div className=" w-full h-[93%] bg-white flex flex-row">
+      { transitionMap && <div className=" w-full h-[92%] bg-white flex flex-row">
         {((section && section != "" && section != "NewLogin" && section != "SystemRequirements" && section != "PostInterview") && isMobile == false) && <NavBar currentState={section} isNavBarOpen={isNavBarOpen} setIsNavBarOpen={setIsNavBarOpen} isMobile={isMobile} />}
         <div className={`h-full ${widthOfMainEle}`}>
           {section == "NewLogin" && <NewLogin setSection={setSection} session_id={session_id} userNameRef={userNameRef} consoleLog={consoleLog} transitionMap={transitionMap} />}

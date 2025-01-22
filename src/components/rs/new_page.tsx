@@ -168,11 +168,11 @@ export default function RS_Main({ sectionString, setSection, session_id, console
   }, [totalTime])
 
   return (
-    <main className="flex-grow flex h-full flex-col justify-center items-center p-4">
+    <main className="flex-grow flex h-full flex-col justify-center items-center px-2">
       <div className="w-[100%] h-full bg-white rounded-lg flex flex-col justify-between items-center">
         <div className='w-full h-full flex flex-col'>
 
-          <div className="w-full flex justify-between items-center mb-1 relative">
+          <div className="w-full flex justify-between items-center p-2 relative">
             <span className="text-2xl font-semibold  text-left max-w-[40%] ">{sectionString}</span>
             <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500  font-semibold">0{formatTime(totalTime)}</span>
 
