@@ -28,7 +28,7 @@ export default function FS_Main({ session_id, setSection , consoleLog, transitio
     useEffect(()=>{
         if (randomTopicsRef.current.length ==0){
         const topics = [
-            { 'value': 0, 'sID': '2', 'Text': 'Your hobby?', 'question_text': 'What is your hobby?' },
+            { 'value': 0, 'sID': '1', 'Text': 'Your hobby?', 'question_text': 'What is your hobby?' },
             { 'value': 1, 'sID': '2', 'Text': 'Favourite Weekend Activity', 'question_text': 'What is your favorite way to spend a weekend?' },
              { 'value': 2, 'sID': '3', 'Text': 'Recent Memorable Meal', 'question_text': 'Describe a memorable meal you had recently?' },
               { 'value': 3, 'sID': '4', 'Text': 'Impactful Book', 'question_text': 'What is a book that has influenced you?' },
