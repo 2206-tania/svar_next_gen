@@ -555,7 +555,8 @@ export default function Custom_Conversation({ session_id, main_question_arr, set
         length_of_arr += 1;
 
         if (is_last == true) {
-            const temp_ques = question.split(thinking_time_start_speech)[0];
+            // const temp_ques = question.split(thinking_time_start_speech)[0];
+            const temp_ques = question;
             conversationRef.current[conversationRef.current.length - 1]["question"] += (temp_ques);
         }
         else {

@@ -33,8 +33,8 @@ export default function SecondFSInstructions({ sectionString, next_part, set_nex
 
 
     const updateQuestion = () => {
-        if (selectedTopicsArray.length <2) {
-            toast("Choose 2 topics first.")
+        if (selectedTopicsArray.length <1) {
+            toast("Choose a topic first.")
             return;
         }
         consoleLog("Candidate exiting from Dialogue Discovery Second Instructions Page ");
@@ -90,28 +90,36 @@ export default function SecondFSInstructions({ sectionString, next_part, set_nex
                         <ToastContainer />
                         {/* <div ></div> */}
                         <div className=' my-2 pt-2 font-semibold text-center'>
-                            Please select 2 topics of interest for you conversation.
+                            Please select a topic of interest for conversation.
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2  ">
                             {topics.map((item, index) => {
                                 return (
                                     <div
                                         key={index}
-                                        onClick={() => {
-                                            if (selectedTopicsArray.includes(index)){
-                                                setSelectedTopicsArray((arr)=>(arr.filter((item)=>{return item!=index})))
-                                                return ;
-                                            }
-                                            else if( selectedTopicsArray.length >=2 ){
-                                                toast("Unselect any topic among selected topics first.");
+                                        // onClick={() => {
+                                        //     if (selectedTopicsArray.includes(index)){
+                                        //         setSelectedTopicsArray((arr)=>(arr.filter((item)=>{return item!=index})))
+                                        //         return ;
+                                        //     }
+                                        //     else if( selectedTopicsArray.length >=2 ){
+                                        //         toast("Unselect any topic among selected topics first.");
+                                        //         return;
+                                        //     }
+                                        //     else {
+                                        //         setSelectedTopicsArray((arr)=>([...arr, index]));
+                                        //     }
+                                        // }}
+                                        onClick ={()=>{
+                                            if(index !=0){
                                                 return;
                                             }
-                                            else {
-                                                setSelectedTopicsArray((arr)=>([...arr, index]));
-                                            }
+                                            setSelectedTopicsArray([index]);
+                                            // set_main_question_arr([item]);
                                         }}
                                         className={` p-2 m-2  rounded-lg text-center cursor-pointer transition-all duration-300
           ${selectedTopicsArray.includes(index) ? "bg-green-400 shadow-2xl ring-4 ring-green-300" : "bg-gray-200"}
+          ${index != 0 ? "cursor-not-allowed opacity-50" : ""}
           hover:shadow-lg active:shadow-xl`}
                                     >
                                         {item["Text"]}

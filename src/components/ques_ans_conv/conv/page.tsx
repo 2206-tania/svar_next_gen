@@ -621,6 +621,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     }
 
     const countEmptyResponses =()=>{
+       
         const length_of_arr = conversationRef.current.length;
         let count =0;
         for (let i=length_of_arr-1;i>=0;i--){
@@ -633,6 +634,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 }
             }
         }
+        console.log("countttttt", count);
         return count;
     }
 

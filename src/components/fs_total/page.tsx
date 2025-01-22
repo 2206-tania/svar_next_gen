@@ -4,6 +4,7 @@ import Custom_Conversation from "../fs_new/custom_conversation/page";
 import FirstFSInstructions from "./instructions/first_page/page";
 import SecondFSInstructions from "./instructions/second_page/page";
 import ThirdFSInstructions from "./instructions/third_page/page";
+import FS_Main_New from "../fs_new/custom_conversation/new_page";
 
 export default function FS_Main({ session_id, setSection , consoleLog, transitionMap}:{session_id : MutableRefObject<string | null> , setSection: Dispatch<SetStateAction<string>>, consoleLog : (msg: string) => void , transitionMap:any}) {
 
@@ -26,15 +27,17 @@ export default function FS_Main({ session_id, setSection , consoleLog, transitio
     }[]>([]);
     useEffect(()=>{
         if (randomTopicsRef.current.length ==0){
-        const topics = [{ 'value': 0, 'sID': '1', 'Text': 'Favourite Weekend Activity', 'question_text': 'What is your favorite way to spend a weekend?' },
-             { 'value': 1, 'sID': '2', 'Text': 'Recent Memorable Meal', 'question_text': 'Describe a memorable meal you had recently?' },
-              { 'value': 2, 'sID': '3', 'Text': 'Impactful Book', 'question_text': 'What is a book that has influenced you?' },
-               { 'value': 3, 'sID': '4', 'Text': 'Skill to Master', 'question_text': 'What is a skill you would like to learn?' },
-               { 'value': 4, 'sID': '5', 'Text': 'Favourite Season', 'question_text': 'What is your favorite season?' },
-                { 'value': 5, 'sID': '6', 'Text': 'Dream Travel Destination', 'question_text': 'If you could travel anywhere in the world, where would you go?' }, 
+        const topics = [
+            { 'value': 0, 'sID': '2', 'Text': 'Your hobby?', 'question_text': 'What is your hobby?' },
+            { 'value': 1, 'sID': '2', 'Text': 'Favourite Weekend Activity', 'question_text': 'What is your favorite way to spend a weekend?' },
+             { 'value': 2, 'sID': '3', 'Text': 'Recent Memorable Meal', 'question_text': 'Describe a memorable meal you had recently?' },
+              { 'value': 3, 'sID': '4', 'Text': 'Impactful Book', 'question_text': 'What is a book that has influenced you?' },
+               { 'value': 4, 'sID': '5', 'Text': 'Skill to Master', 'question_text': 'What is a skill you would like to learn?' },
+               { 'value': 5, 'sID': '6', 'Text': 'Favourite Season', 'question_text': 'What is your favorite season?' },
+               
             ]
-        const randomTopics =  topics.sort(() => Math.random() - 0.5).slice(0, 6);
-        randomTopicsRef.current = randomTopics; 
+        // const randomTopics =  topics.sort(() => Math.random() - 0.5).slice(0, 6);
+        randomTopicsRef.current = topics; 
     }
     },[]);
     useEffect(()=>{
@@ -55,7 +58,9 @@ export default function FS_Main({ session_id, setSection , consoleLog, transitio
         return <ThirdFSInstructions setSection={setSection} set_next_part={set_fs_part} next_part="Custom_Conversation" sectionString={sectionString} totalTimeLeft={totalTimeLeft} consoleLog={consoleLog} main_question_arr={main_question_arr} />
     }
     else if (fs_part == "Custom_Conversation") {
-        return <Custom_Conversation session_id={session_id} main_question_arr={main_question_arr} setSection={setSection} totalTimeLeft={totalTimeLeft} consoleLog={consoleLog}  transitionMap={transitionMap} />
+        // return <Custom_Conversation session_id={session_id} main_question_arr={main_question_arr} setSection={setSection} totalTimeLeft={totalTimeLeft} consoleLog={consoleLog}  transitionMap={transitionMap} />
+        return <FS_Main_New sectionString={sectionString} session_id={session_id} main_question_arr={main_question_arr} setSection={setSection} timeLeft={totalTimeLeft} consoleLog={consoleLog}  transitionMap={transitionMap} />
+
     }
 
 }

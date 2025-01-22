@@ -57,7 +57,7 @@ export default function ThirdFSInstructions({ set_next_part, next_part, sectionS
         }
     }, [timeLeft])
     const instructionsArray = [
-        { "title": "Your chosen topics: ", "description": [main_question_arr[0]["Text"], main_question_arr[1]["Text"] ] },
+        { "title": "Your chosen topics: ", "description": [main_question_arr[0]["Text"] ] },
     ];
     useEffect(()=>{
         if(totalTimeLeft < 0){

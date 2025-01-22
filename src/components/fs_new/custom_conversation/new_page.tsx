@@ -16,7 +16,6 @@ interface conversationQuesAnsInterface {
     timeLeft : number,
     consoleLog : (msg: string) => void,
     transitionMap:any, 
-    startLines : any,
 }
 
 const ContextInfo = ({ context }: { context: string }) => {
@@ -37,7 +36,7 @@ const SpeakingCircleOrInfo = ({ current_state, context = "" }: { context: string
     }
 }
 
-export default function ConversationQuesAns({ session_id, main_question_arr, setSection, sectionString, timeLeft, consoleLog, transitionMap, startLines }: conversationQuesAnsInterface) {
+export default function FS_Main_New({ session_id, main_question_arr, setSection, sectionString, timeLeft, consoleLog, transitionMap }: conversationQuesAnsInterface) {
     const moduleId = "1234"
     // const [timeLeft, setTimeLeft] = useState(-10);
 
@@ -626,6 +625,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 }
             }
         }
+        console.log("countttttt", count);
         return count;
     }
 
@@ -712,7 +712,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             isbargein_enabled.current = false;
 
             consoleLog("FIRST QUESTION");
-            let firstSentence = startLines[main_question_arr[0]["sID"]]
+            let firstSentence = "This is you first question"
             playAudio(firstSentence)
             is_first_quest_Ref.current = false;
         }
@@ -905,7 +905,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         if (isTestEnded.current == true) {
             
             // setSection("FS_Main");
-            setSection(transitionMap["QuesAnsConversational"])
+            setSection(transitionMap["FS_Main"])
             return;
         }
 
@@ -1020,7 +1020,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             consoleLog("Candidate exiting from Realtime Conversation Conversation Page by Assessment Time Up");
             exit_interview();
         // setSection("FS_Main");
-        setSection(transitionMap["QuesAnsConversational"]);
+        setSection(transitionMap["FS_Main"]);
     }
     },[timeLeft])
 
