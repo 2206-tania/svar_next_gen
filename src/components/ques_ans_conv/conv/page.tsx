@@ -693,7 +693,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 consoleLog('IGNORING API RESPONSE BECAUSE OF BARGEIN')
                 return;
             }
-            if (last_request_id.current < Number(response["request_id"])){
+            if (last_request_id.current > Number(response["request_id"])){
                 return;
             }
 

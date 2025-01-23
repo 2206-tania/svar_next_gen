@@ -686,7 +686,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 consoleLog('IGNORING API RESPONSE BECAUSE OF BARGEIN')
                 return;
             }
-            if (last_request_id.current < Number(response["request_id"])){
+            if (last_request_id.current > Number(response["request_id"])){
                 return;
             }
 
