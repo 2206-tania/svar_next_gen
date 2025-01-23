@@ -46,8 +46,6 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     const last_request_id = useRef<number>(0);
     const [current_state, set_current_state] = useState<string>("");
     const [isThinking, setIsThinking] = useState(false);
-    const timerIntervalId = useRef<NodeJS.Timeout|null>(null);
-    const turn_timeout_id = useRef<NodeJS.Timeout|null>(null);
     const bargein_timeout_id = useRef<NodeJS.Timeout|null>(null);
     const silence_timeout_id = useRef<NodeJS.Timeout>();
     const conversationRef = useRef<any[]>([]);
@@ -63,7 +61,6 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     const questionNumberRef = useRef<number>(1);
     const stageIndexRef = useRef<number>(0);
     const numberOfTurns = useRef<number>(1);
-    const maxInvalidAttempts = 3;
     const is_first_quest_Ref = useRef<boolean>(true);
     const isTestEnded = useRef<boolean>(false);
 
@@ -75,33 +72,21 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     
 
     const [showReadInstructions, setShowReadInstructions] = useState(true);
-    const [showExitConversation, setShowExitConversation] = useState(true);
-
-
-    const allLogsArr = useRef<string[]>([]);
-    const maxLogsLimit = 10;
+  
     const max_retries_limit = {
         "conversational_response": 3,
     }
 
-    const thinking_ended_speech_text = "You can start the conversation now";
-    const isInstructionsTurn = useRef<boolean>(false);
 
 
     const { isOpen, onOpen , onOpenChange } = useDisclosure();
 
     const [isInstructionsVisible, setIsInstructionsVisible] = useState(false);
 
-
-
-    const flowArr = useRef(["conversational.1.question.1", "conversational.1.question.2", "conversational.1.question.3", "conversational.1.question.4", "conversational.1.question.5", "conversational.1.question.6", "conversational.1.question.7", "conversational.1.question.8"])
-
     const last_request = useRef<any>(null);
     const last_recognizing = useRef<string>("");
 
     const audioPlayerQueue = useRef<string[]>([]);
-
-    const recordingIntervalId = useRef();
 
     const recordingStartTime = useRef<number>();
 
@@ -115,47 +100,6 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     });
 
    
-    // async function sendLogs(logBatch: string[]) {
-    //     // const logBatch = [...allLogsArr.current];
-    //     // allLogsArr.current = [];
-
-    //     try {
-    //         const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_logs', {
-    //             method: 'POST',
-    //             headers: {
-    //                 'Content-Type': 'application/json',
-    //             },
-    //             body: JSON.stringify({ logs: logBatch, session_id: session_id.current, moduleId: moduleId }),
-    //         });
-
-    //         if (!response.ok) {
-    //             throw new Error(`Failed to send logs: ${response.statusText}`);
-    //         }
-
-    //         // consoleLog('Logs sent to backend:' + logBatch);
-    //         return await response.json();
-    //     } catch (error: any) {
-    //         consoleLog('Error sending logs to backend:' + JSON.stringify(error));
-    //         return { success: false, message: error.message };
-    //     }
-
-
-    // }
-    // const consoleLog = (msg: string) => {
-    //     const timestampedLog = `[${new Date().toISOString()}] ${msg}`;
-    //     // const timestampedLog = msg
-    //     console.log(timestampedLog);
-    //     allLogsArr.current.push(timestampedLog);
-
-    //     if (allLogsArr.current.length > maxLogsLimit) {
-    //         // save logs to backend 
-    //         const logBatch = [...allLogsArr.current];
-    //         allLogsArr.current = [];
-    //         sendLogs(logBatch);
-
-    //     }
-    // }
-
     class AzureSpeechSynthesis {
         player: SpeechSDK.SpeakerAudioDestination | undefined;
         speechConfig: SpeechSDK.SpeechConfig | undefined;
@@ -188,7 +132,6 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
 
             this.player.internalAudio.onwaiting = this.onAudioComplete.bind(this);
-            // this.player.interalAudio.oncomplete = this.onAudioComplete.bind(this);
 
             this.player.internalAudio.onplaying = this.onStart.bind(this);
 
@@ -218,7 +161,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             }
         }
         onStart() {
+            consoleLog("Audio started Playing")
             if (isbargein_started.current == true) {
+                consoleLog("Stopping the audio because of bargein")
                 this.stopSpeech.call(this);
             }
 
@@ -277,38 +222,14 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 }
                 set_microphone_state(false);
                 pauseAudio();
-                if (turn_timeout_id.current){
-                clearTimeout(turn_timeout_id.current);
-                }
+                
                 set_current_state("Test Ended");
                 stopRecording();
             }
             else {
 
-                // const thinking_timer = configRef.current['thinking_time'];
-                // if (isInstructionsTurn.current == true) {
-
-                //     isInstructionsTurn.current = false;
-                //     turnChange_to_listening();
-                //     setShowExitConversation(true);
-                //     setShowReadInstructions(true);
-                // }
-                // else if (thinking_timer > 0 && numberOfTurns.current == 1 && stageIndexRef.current == 0) {
-                //     turnChange_to_user_thinking(thinking_timer);
-                // }
-                // else {
-                //     turnChange_to_listening();
-                // }
                 turnChange_to_listening();
 
-
-
-                // if (thinking_timer == 0) {
-                //     turnChange_to_listening();
-                // }
-                // else {
-                //     turnChange_to_user_thinking(thinking_timer);
-                // }
 
             }
             if(this.player){
@@ -410,10 +331,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         if (azureSpeechSynthesisRef.current == null) {
             azureSpeechSynthesisRef.current = new AzureSpeechSynthesis();
             if (has_handle_microphone_called.current == false) { handle_microphone(); has_handle_microphone_called.current = true; }
-            // window.addEventListener('beforeunload', () => {
-            //     const logBatch = [...allLogsArr.current];
-            //     allLogsArr.current = []; sendLogs(logBatch);
-            // });
+           
         }
     }, [])
     useEffect(() => {
@@ -484,12 +402,10 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         consoleLog("STARTED RECORDING");
         recordingStartTime.current = Date.now();
         consoleLog("recording started at " + recordingStartTime.current)
-        // recordingIntervalId.current = setInterval(sendAudioChunks, 5000);
     };
 
     const stopRecording = () => {
         consoleLog("Asked to Stop Recording")
-        clearInterval(recordingIntervalId.current);
         if (mediaRecorderRef.current){
         mediaRecorderRef.current.stop();
         }
@@ -588,7 +504,6 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     function bargedIn(text_to_remove : string) {
         consoleLog("****USER BARGED IN****");
-        // clearTimeout(turn_timeout_id.current);
         if (bargein_timeout_id.current){
         clearTimeout(bargein_timeout_id.current);
         }
@@ -614,12 +529,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         create_new_tts_object();
     }
 
-    function noSpeechWarning() {
-        isInstructionsTurn.current = true;
-        const warningText = "You can speak now"
-        azureSpeechSynthesisRef.current?.speakText(warningText);
-
-    }
+    
 
     const countEmptyResponses =()=>{
        
@@ -661,39 +571,14 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
         isbargein_enabled.current = false;
 
-        // turn_timeout_id.current = setTimeout(() => { disable_bargein(); turnChange_to_speaking(); }, speaking_timer);
 
         clearTimeout(silence_timeout_id.current);
 
 
         silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['no_speech_threshold'])
-        // silence_timeout_id.current = setTimeout(noSpeechWarning, configRef.current['no_speech_threshold']);
-
-
-        // setTimeLeft(() => (speaking_timer / 1000));
-        if (timerIntervalId.current){
-        clearInterval(timerIntervalId.current);
-        }
-        // timerIntervalId.current = setInterval(() => { setTimeLeft((a) => (a - 1)); }, 1000)
-
-
-        // startRecording()
+        
     }
-    const turnChange_to_user_thinking = (timer: number) => {
-        consoleLog("TURN : ****THINKING****");
-        clearTimeout(silence_timeout_id.current);
-        set_current_state("THINKING");
-        if (turn_timeout_id.current){
-        clearTimeout(turn_timeout_id.current);
-        }
-        turn_timeout_id.current = setTimeout(() => { isInstructionsTurn.current = true; azureSpeechSynthesisRef.current?.speakText(thinking_ended_speech_text); }, timer);
-
-        // setTimeLeft(() => (timer / 1000))
-        if (timerIntervalId.current){
-        clearInterval(timerIntervalId.current);
-        }
-        // timerIntervalId.current = setInterval(() => { setTimeLeft((a) => (a - 1)) }, 1000);
-    }
+   
     async function turnChange_to_speaking(){
         isbargein_started.current = false;
         turnChange_to_speaking_helper();
@@ -706,11 +591,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
         
         isTestEnded.current = false;
-
-        // clearTimeout(turn_timeout_id.current);
-        if (timerIntervalId.current){
-        clearInterval(timerIntervalId.current);
-        }
+        
         clearTimeout(silence_timeout_id.current);
 
         
@@ -742,14 +623,11 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
             const question_typeee = "main_question";
             
-            // const current_stage = flowArr.current[stageIndexRef.current];
             const current_stage = 'conversational.' + questionNumberRef.current + '.question.' + stageIndexRef.current
 
             const section = "conversational.1";
             let is_last = "false";
-            if (stageIndexRef.current == flowArr.current.length - 1) {
-                is_last = "true";
-            }
+           
             const emptyCounts = countEmptyResponses();
 
             const inputData = {
@@ -807,11 +685,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             }
             // Change here
             const response = await responseTemp.json();
-            // const response = {
-            //     "output":"Dumy response output",
-            //     "final_status" :"Dummy partial speech",
-            //     "time_taken" : "" 
-            // }
+           
 
             consoleLog("api response is : " + JSON.stringify(response))
 
@@ -823,7 +697,6 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 return;
             }
 
-            let partial_response = ""
 
             let main_response = response["output"]
 
@@ -841,56 +714,18 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 stageIndexRef.current += 1;
             }
 
-            // if (response["final_status"] == "conclusive") {
-            //     playAudio(main_response, "", true);
-            //     isTestEnded.current = true;
-            // }
-            // else if (response["final_status"] == "valid") {
-                
-
-            //     if (stageIndexRef.current >= flowArr.current.length - 1) {
-
-            //         playAudio("", "This concludes this section of the test. Thank you for your responses.", true);
-            //         isTestEnded.current = true;
-            //     }
-                
-            //     else {
-            //         playAudio(response["output"], "", true);
-            //         stageIndexRef.current += 1;
-            //     }
-            // }
-            // else if (response["final_status"] == "invalid") {
-
-            //     const main_response = response["output"]
-            //     let partial_res = ""
-
-            //     if ((!partial_res) || partial_res == null) {
-            //         partial_res = ""
-            //     }
-
-
-            //     if (numberOfTurns.current < maxInvalidAttempts) {
-            //         playAudio(main_response, "", true);
-            //         numberOfTurns.current = numberOfTurns.current + 1;
-            //     }
-                
-            //     else {
-            //         playAudio(main_response, "", true);
-            //         isTestEnded.current = true;
-            //     }
-            // }
+           
 
         }
     }
 
     function create_new_tts_object() {
         pauseAudio();
-        return; 
-        
+        // return; 
+        if (azureSpeechSynthesisRef.current){
         azureSpeechSynthesisRef.current?.speechSynthesizer?.close();
-        // if (azureSpeechSynthesisRef.current?.player){
-        // azureSpeechSynthesisRef.current.player = null;
-        // }
+        }
+       
         azureSpeechSynthesisRef.current = new AzureSpeechSynthesis()
     }
 
@@ -906,11 +741,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             consoleLog("unable to close the azureSpeechSynthesisRef")
         }
         set_microphone_state(false);
-        if (turn_timeout_id.current){
-        clearTimeout(turn_timeout_id.current);
-        }
-        if(timerIntervalId.current){
-        clearInterval(timerIntervalId.current);}
+       
+        
         clearTimeout(silence_timeout_id.current);
         // setTimeLeft(0);
 
@@ -977,12 +809,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             recognizer.current.startContinuousRecognitionAsync();
             set_microphone_state(true);
             turnChange_to_speaking();
-            if (timerIntervalId.current){
-            clearInterval(timerIntervalId.current);
-            }
-            if (turn_timeout_id.current){
-            clearTimeout(turn_timeout_id.current);
-            }
+            
+            
         }
         else {
             //    exit_interview();
@@ -996,12 +824,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             }
             azureSpeechSynthesisRef.current?.speechSynthesizer?.close();
             set_microphone_state(false);
-            if(turn_timeout_id.current){
-            clearTimeout(turn_timeout_id.current);
-            }
-            if(timerIntervalId.current){
-            clearInterval(timerIntervalId.current);
-            }
+            
+            
             clearTimeout(silence_timeout_id.current);
             // setTimeLeft(0);
             set_current_state("Test Ended");
@@ -1012,12 +836,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     const formatTime = (seconds: number) => {
 
-        // if (seconds < 0 || current_state == "SPEAKING" || current_state == "Test Ended") {
-        //     return ""
-        // }
-        // if (current_state != "THINKING") {
-        //     return "";
-        // }
+       
         if(seconds < 0){
             seconds =0;
         }
@@ -1025,18 +844,13 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         const remainingSeconds = seconds % 60;
         return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
     };
-    // function countWords(sentence: string) {
-    //     // Split the sentence into words based on spaces and filter out empty strings
-    //     const words = sentence.trim().split(/\s+/);
-    //     return words.length;
-    // }
+  
 
     useEffect(()=>{
         if(timeLeft<=0){
             consoleLog("Candidate exiting from Realtime Conversation Conversation Page ")
             consoleLog("Candidate exiting from Realtime Conversation Conversation Page by Assessment Time Up");
             exit_interview();
-        // setSection("FS_Main");
         setSection(transitionMap["QuesAnsConversational"]);
     }
     },[timeLeft])
