@@ -213,7 +213,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
 
             if (isTestEnded.current == true) {
                 consoleLog("Test ended and audio completed");
-                consoleLog("Realtime Conversation: Candidate ending Conversation smoothly on audio complete");
+                consoleLog("Dialogue Discovery: Candidate ending Conversation smoothly on audio complete");
                 if (recognizer.current){
                 recognizer?.current?.stopContinuousRecognitionAsync();
                 }
@@ -323,7 +323,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
 
 
     useEffect(() => {
-        consoleLog("Current Section is Realtime Conversational")
+        consoleLog("Current Section is Dialogue Discovery Conversational")
         if (azureSpeechSynthesisRef.current == null) {
             azureSpeechSynthesisRef.current = new AzureSpeechSynthesis();
             if (has_handle_microphone_called.current == false) { handle_microphone(); has_handle_microphone_called.current = true; }
@@ -842,8 +842,8 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
 
     useEffect(()=>{
         if(timeLeft<=0){
-            consoleLog("Candidate exiting from Realtime Conversation Conversation Page ")
-            consoleLog("Candidate exiting from Realtime Conversation Conversation Page by Assessment Time Up");
+            consoleLog("Candidate exiting from Dialogue Discovery Conversation Conversation Page ")
+            consoleLog("Candidate exiting from Dialogue Discovery Conversation Conversation Page by Assessment Time Up");
             exit_interview();
         setSection(transitionMap["FS_Main"]);
     }
@@ -915,10 +915,10 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 {<button
                     onClick={() => {
                         if (microphone_state){
-                            consoleLog("Candidate ending Conversation by CLICKING EXIT CONVERSATION");
+                            consoleLog("Candidate ending Dialogue Discovery Conversation by CLICKING EXIT CONVERSATION");
                         }
                         else {
-                            consoleLog( "Candidate exiting from Realtime Conversation Conversation Page by CLICKING NEXT");
+                            consoleLog( "Candidate exiting from Dialogue Discovery Conversation Conversation Page by CLICKING NEXT");
                         }
                          handle_microphone();  }}
                     // onClick = {onOpen}
@@ -945,8 +945,8 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                                             </Button>
                                             <Button color="primary" onPress={onClose} onClick={() => {
                                                 
-                                                consoleLog("Candidate exiting from Realtime Conversation Conversation Page ")
-                                                consoleLog("Candidate exiting from Realtime Conversation Conversation Page by CLICKING EXIT INTERVIEW")
+                                                consoleLog("Candidate exiting from Dialogue Discovery Conversation Conversation Page ")
+                                                consoleLog("Candidate exiting from Dialogue Discovery Conversation Conversation Page by CLICKING EXIT INTERVIEW")
                                                 exit_interview(); setSection("PostInterview"); }}  >
                                                 Exit Interview
                                             </Button>

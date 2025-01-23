@@ -961,7 +961,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 {<button
                     onClick={() => {
                         if (microphone_state){
-                            consoleLog("Candidate ending Conversation by CLICKING EXIT CONVERSATION");
+                            consoleLog("Candidate ending Realtime Conversation by CLICKING EXIT CONVERSATION");
                         }
                         else {
                             consoleLog( "Candidate exiting from Realtime Conversation Conversation Page by CLICKING NEXT");
