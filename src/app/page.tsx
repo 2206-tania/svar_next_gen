@@ -14,6 +14,7 @@ import RS from "@/components/rs/total";
 import LR from "@/components/lr/total";
 import LS from "@/components/ls/total";
 import SS from "@/components/scene_speaks/total";
+import 'react-toastify/dist/ReactToastify.css';
 
 
 

@@ -2,6 +2,7 @@
 
 import { Dispatch, MutableRefObject, SetStateAction, useEffect, useRef, useState } from "react";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
+import { ToastContainer, toast } from "react-toastify";
 
 export default function LS_Main({ sectionString, setSection, session_id, consoleLog, transitionMap }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null>, consoleLog: (msg: string) => void , transitionMap:any }) {
 
@@ -178,6 +179,9 @@ export default function LS_Main({ sectionString, setSection, session_id, console
         }
     },[]);
     useEffect(() => {
+        if (totalTime ==15){
+            toast("Your have less than 15 seconds for this section. ");
+        }
         if (totalTime <= 0) {
             consoleLog("Candidate exiting from Listen and Summarize Main Page");
             consoleLog(" Candidate exiting from Listen and Summarize Main Page by Assessment Time Up");
@@ -192,7 +196,7 @@ export default function LS_Main({ sectionString, setSection, session_id, console
                 <div className='w-full'>
                     <div className="w-full flex justify-between items-center p-2 relative ">
                         <span className="text-2xl font-semibold  text-left ">{sectionString}</span>
-                            <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500  font-semibold">0{formatTime(totalTime)}</span>
+                            <span className={`absolute left-1/2 transform -translate-x-1/2 text-center text-2xl  ${totalTime<=15? "text-red-500": "text-black-500"}  font-semibold`}>0{formatTime(totalTime)}</span>
                                     
                         <button
                             onClick={onOpen}

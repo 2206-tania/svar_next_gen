@@ -2,6 +2,7 @@
 
 import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
+import { ToastContainer, toast } from "react-toastify";
 
 
 interface thirdPageInterface {
@@ -46,6 +47,9 @@ export default function ThirdFSInstructions({ set_next_part, next_part, sectionS
         }, 1000)
     }, [])
     useEffect(() => {
+        if(timeLeft ==15){
+            toast("Your have less than 15 seconds for this section. ")
+        }
         if (timeLeft <= 0) {
             consoleLog(" Candidate exiting from Dialogue Discovery Thinking Page")
             consoleLog(" Candidate exiting from Dialogue Discovery Thinking Page by THINKING TIME UP")
@@ -75,7 +79,7 @@ export default function ThirdFSInstructions({ set_next_part, next_part, sectionS
                     <div className="w-full flex justify-between items-center p-2 relative">
                         <span className="text-2xl font-semibold  text-left max-w-[40%] ">{sectionString}</span>
 
-                        <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTime(totalTimeLeft)}</span>
+                        <span className={`absolute left-1/2 transform -translate-x-1/2 text-center text-2xl  ${timeLeft<=15? "text-red-500": "text-black-500"} m-2 font-semibold`}>0{formatTime(totalTimeLeft)}</span>
                         <button
                         onClick={onOpen}
                             className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
@@ -83,6 +87,11 @@ export default function ThirdFSInstructions({ set_next_part, next_part, sectionS
                     </div>
                     <hr className=' border-slate-600 border-1	'></hr>
                     <div className='w-[100%] lg:w-[60%] mx-auto flex-col '>
+                    <ToastContainer
+                    pauseOnHover
+                    closeOnClick
+                    draggable
+                />
                         <div className='font-semibold text-lg mt-2 w-full text-center '>
                         Prepare for your conversation
                         </div>

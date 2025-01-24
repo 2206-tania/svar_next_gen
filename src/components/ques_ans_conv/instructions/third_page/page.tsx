@@ -1,6 +1,7 @@
 "use client"
 
 import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
+import { ToastContainer, toast } from "react-toastify";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
 
 
@@ -78,6 +79,9 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
         }
     }, [thinkingTimeLeft]);
     useEffect(() => {
+        if (timeLeft ==15){
+        toast("Your have less than 15 seconds for this section. ");
+        }
         if (timeLeft < 0) {
 
             consoleLog(" Candidate exiting from Realtime Conversation Thinking Page")
@@ -98,7 +102,7 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
                         <span className="text-2xl font-semibold  text-left max-w-[40%] ">{sectionString}</span>
 
                         {/* <span className='text-center text-2xl text-black-500 m-2 font-semibold' >0{formatTime(0)}</span> */}
-                        <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTime(timeLeft)}</span>
+                        <span className={`absolute left-1/2 transform -translate-x-1/2 text-center text-2xl  ${timeLeft<=15? "text-red-500": "text-black-500"} m-2 font-semibold`}>0{formatTime(timeLeft)}</span>
                         <button
                             onClick={onOpen}
                             className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
@@ -106,6 +110,11 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
                     </div>
                     <hr className='mb-2 border-slate-600 border-1	'></hr>
                     <div className='w-[100%] lg:w-[60%] mx-auto flex-col '>
+                    <ToastContainer
+                    pauseOnHover
+                    closeOnClick
+                    draggable
+                />
                         <div className='font-medium mt-2 w-full text-center '>
                             Please read the guidelines below carefully.
                         </div>

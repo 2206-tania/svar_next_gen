@@ -25,14 +25,12 @@ export default function NavBar({ currentState, isMobile, isNavBarOpen, setIsNavB
 
     const indexCss = (state: string, indexState: string, index: number) => {
         let ind = 20 ; 
-        console.log("aaa", state, currentState, navBarItemsList)
         for (let i=0;i<navBarItemsList.length;i++){
             if (navBarItemsList[i]['section']==currentState){
                 ind = i;
                 break;
             }
         }
-        console.log("iiii", ind)
         if (state == indexState) {
 
             return 'bg-green-500 text-white border-green-500'

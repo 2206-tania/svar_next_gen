@@ -4,8 +4,7 @@ import * as SpeechSDK from "microsoft-cognitiveservices-speech-sdk";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
 import Success_Circle from "../../fs_new/success_circle/page";
 import Speaking_Circle from "../../fs_new/speaking_circle/page";
-import { ToastContainer } from "react-toastify";
-// import {toast} from "react-toastify"
+import { ToastContainer, toast } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 
 interface conversationQuesAnsInterface {
@@ -850,6 +849,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
 
     useEffect(() => {
+        if (timeLeft==15){
+            toast("Your have less than 15 seconds for this section. ")
+        }
         if (timeLeft <= 0) {
             consoleLog("Candidate exiting from Realtime Conversation Conversation Page ")
             consoleLog("Candidate exiting from Realtime Conversation Conversation Page by Assessment Time Up");
@@ -886,7 +888,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                     <span className="text-2xl font-semibold  text-left max-w-[40%] ">{sectionString}</span>
 
                     {/* <span className='text-center text-2xl text-black-500 m-2 font-semibold' >0{formatTime(0)}</span> */}
-                    <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTime(timeLeft)}</span>
+                    <span className={`absolute left-1/2 transform -translate-x-1/2 text-center text-2xl ${timeLeft<=15? "text-red-500": "text-black-500"} m-2 font-semibold`}>0{formatTime(timeLeft)}</span>
                     <button
                         onClick={onOpen}
                         className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
@@ -953,7 +955,6 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                     {current_state == "Test Ended" ? (<Success_Circle />) : <SpeakingCircleOrInfo context={main_question_arr[0]["candidate_description"]} current_state={current_state} />}
                 </div>
                 <ToastContainer
-                    position="top-center"
                     pauseOnHover
                     closeOnClick
                     draggable

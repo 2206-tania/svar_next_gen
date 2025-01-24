@@ -2,6 +2,7 @@
 
 import { Dispatch, MutableRefObject, SetStateAction, useEffect, useRef, useState } from "react";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
+import { ToastContainer, toast } from "react-toastify";
 
 export default function LR_Main({ sectionString, setSection, session_id, consoleLog, transitionMap }: { sectionString: string, setSection: Dispatch<SetStateAction<string>>, session_id: MutableRefObject<string | null>, consoleLog: (msg: string) => void , transitionMap:any}) {
 
@@ -178,6 +179,9 @@ export default function LR_Main({ sectionString, setSection, session_id, console
         }
     },[]);
     useEffect(() => {
+        if (totalTime ==15){
+            toast("Your have less than 15 seconds for this section. ")
+        }
         if (totalTime <= 0) {
             consoleLog("Candidate exiting from Listen and Repeat Main Page");
             consoleLog(" Candidate exiting from Listen and Repeat Main Page by Assessment Time Up");
@@ -193,7 +197,7 @@ export default function LR_Main({ sectionString, setSection, session_id, console
                     <div className="w-full flex justify-between items-center p-2 relative ">
 
                         <span className="text-2xl font-semibold  text-left ">{sectionString}</span>
-                            <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500  font-semibold">0{formatTime(totalTime)}</span>
+                            <span className={`absolute left-1/2 transform -translate-x-1/2 text-center text-2xl  ${totalTime<=15? "text-red-500": "text-black-500"}  font-semibold`}>0{formatTime(totalTime)}</span>
                         
                         <button
                             onClick={onOpen}
@@ -202,9 +206,11 @@ export default function LR_Main({ sectionString, setSection, session_id, console
                     </div>
                     <hr className='mb-2 border-slate-600 border-1 	'></hr>
                     <div className='flex-grow w-[100%] lg:w-[60%]  mx-auto flex-col  '>
-
-
-
+                    <ToastContainer
+                    pauseOnHover
+                    closeOnClick
+                    draggable
+                />
 
                         <div className="flex justify-end items-center w-full mb-6 mt-2">
                             <div className="text-lg font-medium text-gray-700">

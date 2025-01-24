@@ -57,6 +57,9 @@ export default function SecondFSInstructions({ sectionString, next_part, set_nex
     },[selectedTopicsArray])
 
     useEffect(()=>{
+        if (totalTimeLeft ==15){
+            toast("Your have less than 15 seconds for this section. ");
+        }
         if(totalTimeLeft< 0){
             consoleLog("Candidate exiting from Dialogue Discovery Second Instructions Page ");
              consoleLog("Candidate exiting from Dialogue Discovery Second Instructions Page by Assessment Page Time Up");
@@ -79,7 +82,7 @@ export default function SecondFSInstructions({ sectionString, next_part, set_nex
                         <span className="text-2xl font-semibold  text-left max-w-[40%] ">{sectionString}</span>
 
                         {/* <span className='text-center text-2xl text-black-500 m-2 font-semibold' >0{formatTime(0)}</span> */}
-                        <span className="absolute left-1/2 transform -translate-x-1/2 text-center text-2xl text-black-500 m-2 font-semibold">0{formatTime(totalTimeLeft)}</span>                        
+                        <span className={`absolute left-1/2 transform -translate-x-1/2 text-center text-2xl  ${totalTimeLeft<=15? "text-red-500": "text-black-500"} m-2 font-semibold`}>0{formatTime(totalTimeLeft)}</span>                        
                         <button
                         onClick={onOpen}
                             className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
