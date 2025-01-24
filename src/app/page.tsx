@@ -29,7 +29,7 @@ export default function Home() {
   const maxLogsLimit =5;
   const max_logs_retries = 3;
 
-  const sectionNameMap = {
+  const sectionNameMap:any = {
     "QuesAnsConversational": "Realtime",
     "FS_Main": "Dialogue Discovery",
     "RS": "Read and Speak",
@@ -58,19 +58,26 @@ export default function Home() {
     }
   }, [])
   const [transitionMap, setTransitionMap] = useState<any|null>(null);
-  const sectionStringMapRef = useRef<any>({});
-  const sectionIndexingNavBarRef = useRef<any[]>([]);
+  const [navBarList, setNavBarList] = useState<any[]>([]);
+  const [sectionStringMap, setSectionStringMap] = useState<any>()
+
   useEffect(()=>{
     if (!process.env.NEXT_PUBLIC_Transition_Arr) {
       return;
   }
-  const transition_Arr:string[] = process.env.NEXT_PUBLIC_Transition_Arr.split(",")
-  const temp:any = {"start":transition_Arr[0]}
+  const tempTransition_Arr:string[] = process.env.NEXT_PUBLIC_Transition_Arr.split(",")
+  setNavBarList(tempTransition_Arr.filter((item)=>{if (item =="NewLogin"||item=="SystemRequirements"|| item =="PostInterview")return false; return true;}).map((item:string, index)=>{ return {"label": sectionNameMap[item], "section": item}; }));
+  const tempSectionStringMapArr = tempTransition_Arr.filter((item)=>{if (item =="NewLogin"||item=="SystemRequirements"|| item =="PostInterview")return false; return true;})
+  const sectionStringMaptemp:any = {}
+  tempSectionStringMapArr.forEach((item, index)=>{
+    sectionStringMaptemp[item]="Section " + String.fromCharCode(65 + index) + ": " + sectionNameMap[item]
+  })
+  setSectionStringMap(sectionStringMaptemp);
+  const temp:any = {"start":tempTransition_Arr[0]}
 
-  for (let i=0;i<transition_Arr.length-1;i++ ){
+  for (let i=0;i<tempTransition_Arr.length-1;i++ ){
    
-    // sectionIndexingNavBarRef.current.push({ label: sectionNameMap?.transition_Arr[i]  , section: transition_Arr[i] },)
-    temp[transition_Arr[i]] =transition_Arr[i+1];
+    temp[tempTransition_Arr[i]] =tempTransition_Arr[i+1];
   }
   setTransitionMap(temp);
   },[]);
@@ -218,23 +225,23 @@ export default function Home() {
         </div>
       </div>
       { transitionMap && <div className=" w-full h-[92%] bg-white flex flex-row">
-        {((section && section != "" && section != "NewLogin" && section != "SystemRequirements" && section != "PostInterview") && isMobile == false) && <NavBar currentState={section} isNavBarOpen={isNavBarOpen} setIsNavBarOpen={setIsNavBarOpen} isMobile={isMobile} />}
+        {((section && section != "" && section != "NewLogin" && section != "SystemRequirements" && section != "PostInterview") && isMobile == false) && <NavBar currentState={section} isNavBarOpen={isNavBarOpen} setIsNavBarOpen={setIsNavBarOpen} isMobile={isMobile} navBarItemsList={navBarList} />}
         <div className={`h-full ${widthOfMainEle}`}>
           {section == "NewLogin" && <NewLogin setSection={setSection} session_id={session_id} userNameRef={userNameRef} consoleLog={consoleLog} transitionMap={transitionMap} />}
           {section == "SystemRequirements" && <NewSystemRequirements setSection={setSection} transitionMap={transitionMap} />}
 
-          {section == "RS" && <RS setSection={setSection} session_id={session_id} consoleLog={consoleLog} transitionMap={transitionMap} />}
+          {section == "RS" && <RS setSection={setSection} session_id={session_id} consoleLog={consoleLog} transitionMap={transitionMap} sectionString={sectionStringMap["RS"]} />}
 
-          {section == 'LR' && <LR setSection={setSection} session_id={session_id} consoleLog={consoleLog} transitionMap={transitionMap}  />}
+          {section == 'LR' && <LR setSection={setSection} session_id={session_id} consoleLog={consoleLog} transitionMap={transitionMap} sectionString={sectionStringMap["LR"]} />}
 
-          {section == 'LS' && <LS setSection={setSection} session_id={session_id} consoleLog={consoleLog} transitionMap={transitionMap}  />}
+          {section == 'LS' && <LS setSection={setSection} session_id={session_id} consoleLog={consoleLog} transitionMap={transitionMap} sectionString={sectionStringMap["LS"]} />}
 
-          {section == "FS_Main" && <FS_Main session_id={session_id} setSection={setSection} consoleLog={consoleLog} transitionMap={transitionMap} />}
+          {section == "FS_Main" && <FS_Main session_id={session_id} setSection={setSection} consoleLog={consoleLog} transitionMap={transitionMap} sectionString={sectionStringMap["FS_Main"]} />}
 
-          {section == "QuesAnsConversational" && <QuesAnsConversational session_id={session_id} setSection={setSection} fs_part={fs_part} set_fs_part={set_fs_part} consoleLog={consoleLog} transitionMap={transitionMap} />}
+          {section == "QuesAnsConversational" && <QuesAnsConversational session_id={session_id} setSection={setSection} fs_part={fs_part} set_fs_part={set_fs_part} consoleLog={consoleLog} transitionMap={transitionMap} sectionString={sectionStringMap["QuesAnsConversational"]} />}
           {section == "PostInterview" && <PostInterview />}
           {section == "MasterPage" && <MasterPage setSection={setSection} />}
-          {section == "SS" && <SS setSection={setSection} session_id={session_id} consoleLog={consoleLog} transitionMap={transitionMap}  />}
+          {section == "SS" && <SS setSection={setSection} session_id={session_id} consoleLog={consoleLog} transitionMap={transitionMap} sectionString={sectionStringMap["SS"]} />}
         </div>
       </div>}
     </>

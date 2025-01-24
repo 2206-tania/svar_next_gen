@@ -6,7 +6,7 @@ import SecondFSInstructions from "./instructions/second_page/page";
 import ThirdFSInstructions from "./instructions/third_page/page";
 import FS_Main_New from "../fs_new/custom_conversation/new_page";
 
-export default function FS_Main({ session_id, setSection , consoleLog, transitionMap}:{session_id : MutableRefObject<string | null> , setSection: Dispatch<SetStateAction<string>>, consoleLog : (msg: string) => void , transitionMap:any}) {
+export default function FS_Main({ session_id, setSection , consoleLog, transitionMap, sectionString}:{session_id : MutableRefObject<string | null> , setSection: Dispatch<SetStateAction<string>>, consoleLog : (msg: string) => void , transitionMap:any, sectionString: string}) {
 
     const [totalTimeLeft, setTotalTimeLeft] = useState(180);
     const mainTimerIntervalId = useRef<NodeJS.Timeout|null>(null);
@@ -18,7 +18,7 @@ export default function FS_Main({ session_id, setSection , consoleLog, transitio
         Text: string;
         question_text: string;
     }[]>([]);
-    const sectionString ="Section B: Dialogue Discovery";
+    // const sectionString ="Section B: Dialogue Discovery";
     const randomTopicsRef = useRef<{
         value: number;
         sID: string;

@@ -3,9 +3,9 @@ import { Dispatch, MutableRefObject, SetStateAction, useState } from "react";
 import RSInstructions from "./instructions";
 import RS_Main from "./new_page";
 
-export default function RS({setSection , session_id, consoleLog, transitionMap}:{setSection :Dispatch<SetStateAction<string>>, session_id :MutableRefObject<string | null>, consoleLog : (msg: string) => void , transitionMap:any}){
+export default function RS({setSection , session_id, consoleLog, transitionMap, sectionString}:{setSection :Dispatch<SetStateAction<string>>, session_id :MutableRefObject<string | null>, consoleLog : (msg: string) => void , transitionMap:any, sectionString:string}){
     const [currentPart , setCurrentPart] = useState("instructions");
-    const sectionString = "Section C: Read and Speak"
+    // const sectionString = "Section C: Read and Speak"
     if (currentPart == "instructions"){
         return  <RSInstructions sectionString={sectionString} setCurrentPart={setCurrentPart} setSection={setSection} consoleLog={consoleLog}  />
     }

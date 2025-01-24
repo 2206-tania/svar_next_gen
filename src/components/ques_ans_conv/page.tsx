@@ -5,7 +5,7 @@ import SecondInstructions from "./instructions/second_page/page";
 import ThinkingPage from "./instructions/third_page/page";
 import FirstInstructions from "./instructions/first_page/page";
 
-export default function QuesAnsConversational({ session_id, setSection, fs_part, set_fs_part, consoleLog , transitionMap}:{ session_id:MutableRefObject<string | null>, setSection:Dispatch<SetStateAction<string>>, fs_part:string, set_fs_part:Dispatch<SetStateAction<string>>, consoleLog : (msg: string) => void , transitionMap:any }) {
+export default function QuesAnsConversational({ session_id, setSection, fs_part, set_fs_part, consoleLog , transitionMap, sectionString}:{ session_id:MutableRefObject<string | null>, setSection:Dispatch<SetStateAction<string>>, fs_part:string, set_fs_part:Dispatch<SetStateAction<string>>, consoleLog : (msg: string) => void , transitionMap:any, sectionString:string }) {
 
     const [main_question_arr, set_main_question_arr] = useState<{
         value: number;
@@ -44,7 +44,7 @@ export default function QuesAnsConversational({ session_id, setSection, fs_part,
     },[fs_part])
 
 
-    const sectionString = "Section A: Realtime Conversation"
+    // const sectionString = "Section A: Realtime Conversation"
     if (fs_part == "first_instructions") {
         
        return <FirstInstructions sectionString={sectionString} next_part="SecondInstructions" set_next_part={set_fs_part} setSection={setSection} timeLeft={timeLeft} consoleLog={consoleLog}  />

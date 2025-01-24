@@ -2,15 +2,15 @@
 
 import { Dispatch, SetStateAction, useEffect, useMemo, useRef, useState } from "react"
 
-export default function NavBar({ currentState, isMobile, isNavBarOpen, setIsNavBarOpen }: { currentState: string, isMobile: boolean, isNavBarOpen: boolean, setIsNavBarOpen: Dispatch<SetStateAction<boolean>> }) {
-    const sectionsArr = [
-        { label: 'Realtime', section: 'QuesAnsConversational' },
-        { label: 'Dialogue Discovery', section: 'FS_Main' },
-        { label: 'Read and Speak', section: 'RS' },
-        { label: 'Listen and Repeat', section: 'LR' },
-        { label: 'Listen and Summarize', section: 'LS' },
-        { label: 'Scene Speaks', section: 'SS' },
-    ]
+export default function NavBar({ currentState, isMobile, isNavBarOpen, setIsNavBarOpen, navBarItemsList }: { currentState: string, isMobile: boolean, isNavBarOpen: boolean, setIsNavBarOpen: Dispatch<SetStateAction<boolean>>, navBarItemsList:any }) {
+    // const sectionsArr = [
+    //     { label: 'Realtime', section: 'QuesAnsConversational' },
+    //     { label: 'Dialogue Discovery', section: 'FS_Main' },
+    //     { label: 'Read and Speak', section: 'RS' },
+    //     { label: 'Listen and Repeat', section: 'LR' },
+    //     { label: 'Listen and Summarize', section: 'LS' },
+    //     { label: 'Scene Speaks', section: 'SS' },
+    // ]
 
     const navBarWidth = useMemo(() => {
         if (isNavBarOpen == false) {
@@ -25,12 +25,14 @@ export default function NavBar({ currentState, isMobile, isNavBarOpen, setIsNavB
 
     const indexCss = (state: string, indexState: string, index: number) => {
         let ind = 20 ; 
-        for (let i=0;i<sectionsArr.length;i++){
-            if (sectionsArr[i]['section']==currentState){
+        console.log("aaa", state, currentState, navBarItemsList)
+        for (let i=0;i<navBarItemsList.length;i++){
+            if (navBarItemsList[i]['section']==currentState){
                 ind = i;
                 break;
             }
         }
+        console.log("iiii", ind)
         if (state == indexState) {
 
             return 'bg-green-500 text-white border-green-500'
@@ -44,8 +46,8 @@ export default function NavBar({ currentState, isMobile, isNavBarOpen, setIsNavB
     }
 
     useEffect(()=>{
-        for (let i =0;i < sectionsArr.length; i++){
-            if(sectionsArr[i]['section']==currentState){
+        for (let i =0;i < navBarItemsList.length; i++){
+            if(navBarItemsList[i]['section']==currentState){
                 setCurrentStateIndex(i);
             }
         }
@@ -66,7 +68,7 @@ export default function NavBar({ currentState, isMobile, isNavBarOpen, setIsNavB
         <div className="flex items-center mt-10 ">
         
             <ul className=" space-y-4 ">
-                {sectionsArr.map((state, index) => {
+                {navBarItemsList.map((state:any, index:number) => {
                     
                      return (
 
