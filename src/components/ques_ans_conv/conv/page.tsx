@@ -496,6 +496,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     }
     function removeWordFromEnd(total_res: string, partial_res: string){
+        if (partial_res.trim() == "")
+            return total_res
         if (total_res.endsWith(partial_res)) {
             return total_res.slice(0, -partial_res.length).trim(); // Remove the word and trim extra spaces
         }
@@ -518,6 +520,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         while (conversationRef.current.length > 0 && conversationRef.current[conversationRef.current.length - 1]["turn"] == "assistant") {
             conversationRef.current.pop();
         }
+        consoleLog("word to remove " + text_to_remove + " " + JSON.stringify(conversationRef.current))
         conversationRef.current[conversationRef.current.length - 1]["answer"] = removeWordFromEnd(conversationRef.current[conversationRef.current.length - 1]["answer"], text_to_remove)
 
         isbargein_started.current = true;
@@ -651,8 +654,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             };
 
             audioPlayerQueue.current = [];
-            
 
+            consoleLog("Current conversation is: "+ JSON.stringify(conversationRef.current));
 
             consoleLog("api request sent: " + JSON.stringify(inputData))
             consoleLog(`question Number : ${questionNumberRef.current}, stageIndexRef: ${stageIndexRef.current} `)
@@ -875,7 +878,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     }
 
     return (
-        <main className="flex-grow flex  h-full flex-col justify-center items-center px-2 gap-2" onClick={() => { setIsInstructionsVisible(false); }}>
+        <main className="flex-grow flex  h-full flex-col justify-center items-center px-2 gap-2" onClick={() => {if(isInstructionsVisible ==true){consoleLog("Candidate clicked on Hide Instructions")} setIsInstructionsVisible(false);  }}>
             <div className='w-full '>
                 {/* <h2 className="text-2xl font-semibold  text-left ">{sectionString}</h2> */}
                 <div className="w-full flex justify-between items-center p-2 relative">
@@ -897,6 +900,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                     if(isInstructionsVisible == false){
                         instructionsClickRef.current +=1; 
                         consoleLog("Candidate clicked on Read Instructions " +instructionsClickRef.current );
+                    }
+                    else{
+                        consoleLog("Candidate clicked on Hide Instructions")
                     }
                     
                      setIsInstructionsVisible((val) => { return (!val); });

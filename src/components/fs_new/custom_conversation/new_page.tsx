@@ -497,6 +497,8 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
 
     }
     function removeWordFromEnd(total_res: string, partial_res: string){
+        if (partial_res.trim() == "")
+            return total_res
         if (total_res.endsWith(partial_res)) {
             return total_res.slice(0, -partial_res.length).trim(); // Remove the word and trim extra spaces
         }
