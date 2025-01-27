@@ -687,6 +687,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 return;
             }
             if (last_request_id.current > Number(response["request_id"])) {
+                consoleLog("IGNORING API RESPONSE BECAUSE OF REQUEST_ID "+ last_request_id.current)
                 return;
             }
 
@@ -917,6 +918,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
 
                 {<button
                     onClick={() => {
+                        consoleLog("Candidate exiting from Dialogue Discovery Conversation Conversation Page ")
                         if (microphone_state) {
                             consoleLog("Candidate ending Dialogue Discovery Conversation by CLICKING EXIT CONVERSATION");
                         }

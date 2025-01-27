@@ -696,6 +696,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 return;
             }
             if (last_request_id.current > Number(response["request_id"])) {
+                consoleLog("IGNORING API RESPONSE BECAUSE OF REQUEST_ID "+ last_request_id.current)
                 return;
             }
 
