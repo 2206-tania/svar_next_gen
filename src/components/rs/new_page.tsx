@@ -129,6 +129,12 @@ export default function RS_Main({ sectionString, setSection, session_id, console
 
 
     } catch (error) {
+      try{
+      consoleLog("Error starting recording:" + JSON.stringify(error))
+      }
+      catch{
+        consoleLog("Error in starting recording and logging it ")
+      }
       console.error("Error starting recording:", error);
     }
   };
