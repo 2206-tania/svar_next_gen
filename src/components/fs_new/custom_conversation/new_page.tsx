@@ -339,7 +339,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
 
 
     async function sendAudioChunks(audioBlob: Blob) {
-        const file_name = "fs_1"
+        const file_name = "fs_" + String(main_question_arr[0]["sID"])
         const formData = new FormData();
 
 
