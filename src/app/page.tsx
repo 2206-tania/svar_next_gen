@@ -118,6 +118,11 @@ export default function Home() {
   }, [transitionMap])
 
   useEffect(() => {
+    if (section == "PostInterview"){
+      const logBatch = [...allLogsArr.current];
+        allLogsArr.current = [];
+        sendLogsToBackend(logBatch);
+    }
     if(section){
     sessionStorage.setItem('section', (section));
     }
