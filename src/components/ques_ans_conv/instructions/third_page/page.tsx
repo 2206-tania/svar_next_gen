@@ -51,6 +51,9 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
     // }
     // }
     const updateQuestion = () => {
+        consoleLog("Thinking Page Time Left " + thinkingTimeLeft)
+        consoleLog("Candidate exiting from Realtime Conversation Thinking Page ");
+         consoleLog("Candidate exiting from Realtime Conversation Thinking Page Page by CLICKING NEXT");
         set_next_part(next_part)
     };
     useEffect(() => {
@@ -70,6 +73,7 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
             if (timerIntervalId.current != null) {
                 clearInterval(timerIntervalId.current);
             }
+            consoleLog("Thinking Page Time Left " + thinkingTimeLeft)
             consoleLog(" Candidate exiting from Realtime Conversation Thinking Page")
             consoleLog(" Candidate exiting from Realtime Conversation Thinking Page by THINKING TIME UP")
             // sendLogsToBackend(messageArr).then(()=>{set_next_part(next_part);});
@@ -83,7 +87,7 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
         toast("Your have less than 15 seconds for this section. ");
         }
         if (timeLeft < 0) {
-
+            consoleLog("Thinking Page Time Left " + thinkingTimeLeft)
             consoleLog(" Candidate exiting from Realtime Conversation Thinking Page")
             consoleLog("Candidate exiting from Realtime Conversation Thinking Page by Total Assessment Page Time Up")
             
@@ -174,7 +178,7 @@ export default function ThinkingPage({ set_next_part, next_part, sectionString, 
                                 </Button>
                                 <Button color="primary" onPress={onClose}
                                     onClick={async() => {
-
+                                        consoleLog("Thinking Page Time Left " + thinkingTimeLeft)
                                         consoleLog("Candidate exiting from Realtime Conversation Thinking Page");
                                         consoleLog(" Candidate exiting from Realtime Conversation Thinking Page by CLICKING EXIT INTERVIEW")
                                         

@@ -33,6 +33,8 @@ export default function ThirdFSInstructions({ set_next_part, next_part, sectionS
     };
 
     const updateQuestion = () => {
+        consoleLog("Candidate exiting from Dialogue Discovery Thinking Page ");
+         consoleLog("Candidate exiting from Dialogue Discovery Thinking Page Page by CLICKING NEXT");
         set_next_part(next_part)
     };
     useEffect(() => {

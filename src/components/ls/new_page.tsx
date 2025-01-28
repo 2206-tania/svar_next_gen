@@ -155,7 +155,7 @@ export default function LS_Main({ sectionString, setSection, session_id, console
         }
         audio.onended = () => {
             setIsPlaying(false);
-            consoleLog("Listen and Repeat: Audio ended" + (maxPlays - playsLeft));
+            consoleLog("Listen and Summarize: Audio ended" + (maxPlays - playsLeft));
         }
     }
 
