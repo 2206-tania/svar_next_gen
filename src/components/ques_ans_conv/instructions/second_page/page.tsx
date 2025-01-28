@@ -47,9 +47,10 @@ export default function SecondInstructions({ sectionString, next_part, set_next_
         //     `[${new Date().toISOString()}] ` + "Candidate exiting from Realtime Conversation Second Instructions Page by CLICKING NEXT"
 
         //  ]
+        consoleLog("Realtime Conversation: Selected topics are: "+ JSON.stringify(topics[selectedTopicIndex]));
          consoleLog("Candidate exiting from Realtime Conversation Second Instructions Page ");
          consoleLog("Candidate exiting from Realtime Conversation Second Instructions Page by CLICKING NEXT");
-         consoleLog("Realtime Conversation: Selected topics are: "+ JSON.stringify(topics[selectedTopicIndex]));
+         
                  //  await sendLogsToBackend(messageArr);
         set_next_part(next_part);
     };
