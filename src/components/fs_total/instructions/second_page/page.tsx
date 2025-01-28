@@ -39,7 +39,7 @@ export default function SecondFSInstructions({ sectionString, next_part, set_nex
         }
         consoleLog("Candidate exiting from Dialogue Discovery Second Instructions Page ");
          consoleLog("Candidate exiting from Dialogue Discovery Second Instructions Page by CLICKING NEXT");
-         consoleLog("Dialogue Discovery: Selected topics are: "+ JSON.stringify(selectedTopicsArray));
+         consoleLog("Dialogue Discovery: Selected topics are: "+ JSON.stringify(topics[selectedTopicsArray[0]]));
         set_next_part(next_part)
     };
     const formatTime = (seconds: number) => {
