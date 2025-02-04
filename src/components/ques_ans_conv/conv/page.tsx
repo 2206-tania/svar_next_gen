@@ -757,6 +757,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         if (isTestEnded.current == true) {
 
             // setSection("FS_Main");
+
             setSection(transitionMap["QuesAnsConversational"])
             return;
         }
@@ -971,11 +972,13 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                     onClick={() => {
                         if (microphone_state) {
                             consoleLog("Candidate ending Realtime Conversation by CLICKING EXIT CONVERSATION");
+                            exit_interview()
                         }
                         else {
                             consoleLog("Candidate exiting from Realtime Conversation Conversation Page by CLICKING NEXT");
+                            handle_microphone();
                         }
-                        handle_microphone();
+                        // handle_microphone();
                     }}
                     // onClick = {onOpen}
                     // disabled={isTestEnded.current}
