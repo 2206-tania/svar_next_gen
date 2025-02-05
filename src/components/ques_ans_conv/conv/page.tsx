@@ -340,9 +340,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
 
     async function sendAudioChunks(audioBlob: Blob) {
+        return;
         const file_name = "realtime_" + String(main_question_arr[0]["sID"])
         const formData = new FormData();
-
 
         formData.append("file", audioBlob, file_name + '.webm');
         if (session_id.current != null) {
@@ -735,7 +735,10 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     function exit_interview() {
         consoleLog("EXITING INTERVIEW")
         pauseAudio();
+        create_new_tts_object();
+            isTestEnded.current = true;
         set_current_state(() => ("Test Ended"));
+        setShowReadInstructions(false);
         recognizer.current?.stopContinuousRecognitionAsync();
         try {
             azureSpeechSynthesisRef.current?.speechSynthesizer?.close();
