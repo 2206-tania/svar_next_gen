@@ -140,7 +140,6 @@ export default function Home() {
   };
 
   const sendLogsToBackend = async (message: string[]) => {
-return;
     console.log(message);
     const session_id = sessionStorage.getItem("sessionID");
     let retries_count =0;

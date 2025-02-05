@@ -728,6 +728,8 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
     function exit_interview() {
         consoleLog("EXITING INTERVIEW")
         pauseAudio();
+        create_new_tts_object();
+            isTestEnded.current = true;
         set_current_state(() => ("Test Ended"));
         recognizer.current?.stopContinuousRecognitionAsync();
         try {
@@ -920,12 +922,15 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                     onClick={() => {
                         consoleLog("Candidate exiting from Dialogue Discovery Conversation Conversation Page ")
                         if (microphone_state) {
+                            
                             consoleLog("Candidate ending Dialogue Discovery Conversation by CLICKING EXIT CONVERSATION");
+                            exit_interview();
                         }
                         else {
                             consoleLog("Candidate exiting from Dialogue Discovery Conversation Conversation Page by CLICKING NEXT");
+                            handle_microphone();
                         }
-                        handle_microphone();
+                        
                     }}
                     // onClick = {onOpen}
                     // disabled={isTestEnded.current}

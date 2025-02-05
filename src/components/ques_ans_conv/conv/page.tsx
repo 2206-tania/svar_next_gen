@@ -340,7 +340,6 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
 
     async function sendAudioChunks(audioBlob: Blob) {
-        return;
         const file_name = "realtime_" + String(main_question_arr[0]["sID"])
         const formData = new FormData();
 
