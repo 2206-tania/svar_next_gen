@@ -734,7 +734,12 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     function exit_interview() {
         consoleLog("EXITING INTERVIEW")
         pauseAudio();
+        try{
         create_new_tts_object();
+        }
+        catch{
+            consoleLog("Error in creating new tts ")
+        }
             isTestEnded.current = true;
         set_current_state(() => ("Test Ended"));
         setShowReadInstructions(false);

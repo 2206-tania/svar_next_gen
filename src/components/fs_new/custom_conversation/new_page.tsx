@@ -116,7 +116,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
             }
             this.player = new SpeechSDK.SpeakerAudioDestination();
 
-            this.speechConfig = SpeechSDK.SpeechConfig.fromSubscription(process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY, 'eastus');
+            this.speechConfig = SpeechSDK.SpeechConfig.fromSubscription(process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY, 'centralindia');
 
             this.speechConfig.speechSynthesisLanguage = "en-IN";
             this.speechConfig.speechSynthesisVoiceName = "en-IN-AnanyaNeural";
@@ -728,10 +728,20 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
     function exit_interview() {
         consoleLog("EXITING INTERVIEW")
         pauseAudio();
-        create_new_tts_object();
+        try{
+            create_new_tts_object();
+            }
+            catch{
+                consoleLog("Error in creating new tts ")
+            }
             isTestEnded.current = true;
         set_current_state(() => ("Test Ended"));
+        try{
         recognizer.current?.stopContinuousRecognitionAsync();
+        }
+        catch{
+            consoleLog("Unable to stop continuous recognition");
+        }
         try {
             azureSpeechSynthesisRef.current?.speechSynthesizer?.close();
         }
