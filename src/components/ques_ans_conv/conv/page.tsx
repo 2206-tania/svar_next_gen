@@ -738,8 +738,14 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             isTestEnded.current = true;
         set_current_state(() => ("Test Ended"));
         setShowReadInstructions(false);
-        recognizer.current?.stopContinuousRecognitionAsync();
+        try{
+            recognizer.current?.stopContinuousRecognitionAsync();
+        }
+        catch{
+            consoleLog("Unable to stop continuous recognition");
+        }
         try {
+            
             azureSpeechSynthesisRef.current?.speechSynthesizer?.close();
         }
         catch {
