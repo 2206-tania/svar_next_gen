@@ -32,7 +32,7 @@ export default function QuesAnsConversational({ session_id, setSection, fs_part,
     ]
 }
 
-    const [timeLeft, setTimeLeft] = useState(240);
+    const [timeLeft, setTimeLeft] = useState(800);
     const mainTimerIntervalId = useRef<NodeJS.Timeout|null>(null);
 
     useEffect(()=>{
