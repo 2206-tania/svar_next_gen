@@ -120,7 +120,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             }
             this.player = new SpeechSDK.SpeakerAudioDestination();
 
-            this.speechConfig = SpeechSDK.SpeechConfig.fromSubscription(process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY, 'eastus');
+            this.speechConfig = SpeechSDK.SpeechConfig.fromSubscription(process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY, 'centralindia');
             // this.speechConfig = SpeechSDK.SpeechConfig.fromSubscription('dbb71a74dca6412f98eea09ef9d101af', 'centralindia');
 
             this.speechConfig.speechSynthesisLanguage = "en-IN";
@@ -302,22 +302,26 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
                 const curDuration = result.audioDuration / 10000000;
                 total_audio_generated.current += curDuration;
-
+                consoleLog("hhhhh")
                 this.botSpeechTimeArr.push(curDuration);
 
                 this.currentDuration = result.audioDuration / 10000000;
-
+                consoleLog("yyyy")
                 if (this.botSpeechTime === null && this.player) {
+                    consoleLog("botttt")
                     this.botSpeechTime = this.player.internalAudio.currentTime;
                 }
 
 
+
                 if (isbargein_started.current == true) {
+                    consoleLog("4444 bargeinstasrted")
                     this.stopSpeech.call(this);
                     return result;
                 }
 
-                if (this.isSpeechPaused == true && this.player) {
+                if ( this.player) {
+                    consoleLog("resumeeddd")
                     this.player.resume();
                     this.isSpeechPaused = false;
                 }
@@ -749,7 +753,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             isTestEnded.current = true;
         set_current_state(() => ("Test Ended"));
         setShowReadInstructions(false);
-        t
+        
         recognizer.current?.stopContinuousRecognitionAsync();
         try {
             azureSpeechSynthesisRef.current?.speechSynthesizer?.close();
@@ -783,7 +787,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 if (!process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY) {
                     return;
                 }
-                const speechConfig = SpeechSDK.SpeechConfig.fromSubscription(process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY, 'eastus');
+                const speechConfig = SpeechSDK.SpeechConfig.fromSubscription(process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY, 'centralindia');
 
                 const audioConfig = SpeechSDK.AudioConfig.fromDefaultMicrophoneInput();
                 recognizer.current = new SpeechSDK.SpeechRecognizer(speechConfig, audioConfig);
