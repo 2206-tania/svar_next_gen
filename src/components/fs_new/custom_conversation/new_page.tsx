@@ -44,6 +44,9 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
     const [isThinking, setIsThinking] = useState(false);
     const bargein_timeout_id = useRef<NodeJS.Timeout | null>(null);
     const silence_timeout_id = useRef<NodeJS.Timeout>();
+    const high_latency_timeout_id = useRef<NodeJS.Timeout>();
+    const latency_timeout_count = useRef<number>(0);
+    const max_latency_wait_count = 3
     const conversationRef = useRef<any[]>([]);
 
     const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -160,6 +163,9 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
         }
         onStart() {
             consoleLog("Audio started Playing")
+            if (high_latency_timeout_id.current){
+                clearTimeout(high_latency_timeout_id.current);
+            }
             if (isbargein_started.current == true) {
                 consoleLog("Stopping the audio because of bargein")
                 this.stopSpeech.call(this);
@@ -574,6 +580,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
         isbargein_enabled.current = false;
 
         clearTimeout(silence_timeout_id.current);
+        clearTimeout(high_latency_timeout_id.current)
 
 
         silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['no_speech_threshold'])
@@ -655,6 +662,22 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
 
             let responseTemp = null;
             let retries_count = 0;
+            high_latency_timeout_id.current = setTimeout(()=>{
+                if (isThinking == false){
+                    return 
+                }
+                if (latency_timeout_count.current == max_latency_wait_count){
+                    toast("We are facing technical issue, please try again after some time.")
+                    setTimeout(()=>{
+                        exit_interview();
+                        setSection("PostInterview")
+                    }, 2000)
+                }
+                else{
+                toast("Please wait for some time, i am thinking.");
+                }
+                latency_timeout_count.current += 1;
+            }, 5000)
             while (retries_count < max_retries_limit["conversational_response"]) {
                 last_request_id.current += 1;
                 inputData["request_id"] = last_request_id.current;
@@ -673,6 +696,13 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 catch {
                     consoleLog("unable to get api response retry count: " + retries_count);
                     retries_count += 1;
+                    if (retries_count >= max_retries_limit["conversational_response"]){
+                        toast("We are facing technical issue, please try again after some time.");
+                        setTimeout(()=>{
+                            exit_interview()
+                            setSection("PostInterview")
+                        }, 2000)
+                    }
                 }
 
             }
