@@ -118,7 +118,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             }
             this.player = new SpeechSDK.SpeakerAudioDestination();
 
-            this.speechConfig = SpeechSDK.SpeechConfig.fromSubscription(process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY, 'eastus');
+            this.speechConfig = SpeechSDK.SpeechConfig.fromSubscription(process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY, 'centralindia');
 
             this.speechConfig.speechSynthesisLanguage = "en-IN";
             this.speechConfig.speechSynthesisVoiceName = "en-IN-AnanyaNeural";

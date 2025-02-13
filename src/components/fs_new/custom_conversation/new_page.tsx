@@ -773,7 +773,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 if (!process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY) {
                     return;
                 }
-                const speechConfig = SpeechSDK.SpeechConfig.fromSubscription(process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY, 'eastus');
+                const speechConfig = SpeechSDK.SpeechConfig.fromSubscription(process.env.NEXT_PUBLIC_AZURE_TTS_API_KEY, 'centralindia');
 
                 const audioConfig = SpeechSDK.AudioConfig.fromDefaultMicrophoneInput();
                 recognizer.current = new SpeechSDK.SpeechRecognizer(speechConfig, audioConfig);
