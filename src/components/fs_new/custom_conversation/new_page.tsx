@@ -298,11 +298,16 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
 
 
                 if (isbargein_started.current == true) {
+                    consoleLog("Call stopped because of bargeIN")
                     this.stopSpeech.call(this);
                     return result;
                 }
 
-                if (this.isSpeechPaused == true && this.player) {
+                // if (this.isSpeechPaused == true && this.player) {
+                //     this.player.resume();
+                //     this.isSpeechPaused = false;
+                // }
+                if ( this.player) {
                     this.player.resume();
                     this.isSpeechPaused = false;
                 }

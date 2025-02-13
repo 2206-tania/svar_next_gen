@@ -306,7 +306,11 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                     return result;
                 }
 
-                if (this.isSpeechPaused == true && this.player) {
+                // if (this.isSpeechPaused == true && this.player) {
+                //     this.player.resume();
+                //     this.isSpeechPaused = false;
+                // }
+                if ( this.player) {
                     this.player.resume();
                     this.isSpeechPaused = false;
                 }
