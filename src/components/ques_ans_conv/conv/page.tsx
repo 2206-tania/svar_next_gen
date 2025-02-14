@@ -670,9 +670,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             let responseTemp = null;
             let retries_count = 0;
             high_latency_timeout_id.current = setTimeout(()=>{
-                if (isThinking == false){
-                    return 
-                }
+              
                 if (latency_timeout_count.current == max_latency_wait_count){
                     toast("We are facing technical issue, please try again after some time.")
                     setTimeout(()=>{
