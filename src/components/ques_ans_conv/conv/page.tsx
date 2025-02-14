@@ -998,6 +998,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                     {current_state == "Test Ended" ? (<Success_Circle />) : <SpeakingCircleOrInfo context={main_question_arr[0]["candidate_description"]} current_state={current_state} />}
                 </div>
                 <ToastContainer
+                    position="top-center"
                     pauseOnHover
                     closeOnClick
                     draggable
