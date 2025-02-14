@@ -672,13 +672,13 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             high_latency_timeout_id.current = setTimeout(()=>{
               
                 if (latency_timeout_count.current == max_latency_wait_count){
-                    toast("We are facing technical issue, please try again after some time.")
+                    toast.error("We are facing technical issue, please try again after some time.")
                     setTimeout(()=>{
                         setSection("PostInterview")
                     }, 2000)
                 }
                 else{
-                toast("Please wait for some time, i am thinking.");
+                toast.warning("Please wait for some time, i am thinking.");
                 }
                 latency_timeout_count.current += 1;
             }, 5000)
@@ -701,7 +701,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                     consoleLog("unable to get api response retry count: " + retries_count);
                     retries_count += 1;
                     if (retries_count >= max_retries_limit["conversational_response"]){
-                        toast("We are facing technical issue, please try again after some time.")
+                        toast.error("We are facing technical issue, please try again after some time.")
                     }
                 }
 
