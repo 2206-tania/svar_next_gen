@@ -45,7 +45,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
     const bargein_timeout_id = useRef<NodeJS.Timeout | null>(null);
     const silence_timeout_id = useRef<NodeJS.Timeout>();
     const high_latency_timeout_id = useRef<NodeJS.Timeout>();
-    const latency_timeout_count = useRef<number>(0);
+    const latency_timeout_count = useRef<number>(1);
     const max_latency_wait_count = 3
     const conversationRef = useRef<any[]>([]);
 
@@ -672,7 +672,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                     }, 2000)
                 }
                 else{
-                toast.warning("Please wait for some time, i am thinking.");
+                toast.warning("Please wait while we fetch the appropriate response. ");
                 }
                 latency_timeout_count.current += 1;
             }, 5000)
