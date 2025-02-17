@@ -50,6 +50,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     const high_latency_timeout_id = useRef<NodeJS.Timeout>();
     const latency_timeout_count = useRef<number>(1);
     const max_latency_wait_count = 3
+
+    const azure_latency_timeout_id = useRef<NodeJS.Timeout>();
+
     const conversationRef = useRef<any[]>([]);
 
     const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -722,6 +725,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             // Change here
             const response = await responseTemp.json();
 
+            
+
 
             consoleLog("api response is : " + JSON.stringify(response))
 
@@ -743,13 +748,22 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
             if (response["final_status"] == "ended") {
                 playAudio(main_response);
+                
                 isTestEnded.current = true;
             }
             else {
 
                 playAudio(main_response);
+
+            
                 stageIndexRef.current += 1;
             }
+
+
+            azure_latency_timeout_id.current = setTimeout(()=>{
+                create_new_tts_object();
+                playAudio(main_response)
+            },2000)
 
 
 
