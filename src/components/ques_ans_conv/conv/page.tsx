@@ -125,10 +125,18 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
             this.speechConfig.speechSynthesisLanguage = "en-IN";
             this.speechConfig.speechSynthesisVoiceName = "en-IN-AnanyaNeural";
+            this.speechConfig.requestWordLevelTimestamps();
+            this.speechConfig.outputFormat = SpeechSDK.OutputFormat.Detailed
 
             this.audioConfig = SpeechSDK.AudioConfig.fromSpeakerOutput(this.player);
+            // this.audioConfig.getProperty('SpeechServiceResponse_RequestWordBoundary')
+            // this.audioConfig.getProperty('SpeechServiceResponse_RequestWordLevelTimestamps')
 
             this.speechSynthesizer = new SpeechSDK.SpeechSynthesizer(this.speechConfig, this.audioConfig);
+
+
+            this.speechSynthesizer.wordBoundary =this.wordBoundaryEvent.bind(this)
+    
             this.handleResult = this.onResult.bind(this);
             this.handleError = this.onError.bind(this);
 
@@ -161,6 +169,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             catch (err) {
                 consoleLog(JSON.stringify(err, Object.getOwnPropertyNames(err), 2));
             }
+        }
+        wordBoundaryEvent(s:SpeechSDK.SpeechSynthesizer,e:SpeechSDK.SpeechSynthesisWordBoundaryEventArgs){
+            consoleLog("word boundary " + JSON.stringify(s) + " NNNN  "+ JSON.stringify(e))
         }
         onStart() {
             consoleLog("Audio started Playing")
