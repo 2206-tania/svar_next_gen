@@ -4,7 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import FS_Main from "../components/fs_total/page";
 import QuesAnsConversational from "../components/ques_ans_conv/page";
 
-import PostInterview from "../components/post_interview/page";
+// import PostInterview from "../components/post_interview/page";
+import PostInterview from "../components/post_interview/new_page";
 import MasterPage from "../components/master_page/page";
 import NewLogin from "@/components/new_login/page";
 import NewSystemRequirements from "@/components/sysReq/new_page";
@@ -29,6 +30,9 @@ export default function Home() {
   const moduleID = "1234";
   const maxLogsLimit =5;
   const max_logs_retries = 3;
+
+  const [postInterviewStage, setPostInterviewStage] = useState<string>("feedback")
+
 
   const sectionNameMap:any = {
     "QuesAnsConversational": "Realtime",
@@ -126,7 +130,7 @@ export default function Home() {
     if(section){
     sessionStorage.setItem('section', (section));
     }
-  }, [section])
+  }, [section, postInterviewStage])
 
   useEffect(() => {
     if (section == "QuesAnsConversational" && fs_part == "ConversationQuesAns" && ((!mainTimerIntervalId.current) || mainTimerIntervalId.current == null)) {
@@ -140,7 +144,7 @@ export default function Home() {
   };
 
   const sendLogsToBackend = async (message: string[]) => {
-    console.log(message);
+    // console.log(message);
     const session_id = sessionStorage.getItem("sessionID");
     let retries_count =0;
     while(retries_count < max_logs_retries){
@@ -244,7 +248,7 @@ export default function Home() {
           {section == "FS_Main" && <FS_Main session_id={session_id} setSection={setSection} consoleLog={consoleLog} transitionMap={transitionMap} sectionString={sectionStringMap["FS_Main"]} />}
 
           {section == "QuesAnsConversational" && <QuesAnsConversational session_id={session_id} setSection={setSection} fs_part={fs_part} set_fs_part={set_fs_part} consoleLog={consoleLog} transitionMap={transitionMap} sectionString={sectionStringMap["QuesAnsConversational"]} />}
-          {section == "PostInterview" && <PostInterview />}
+          {section == "PostInterview" && <PostInterview postInterviewStage={postInterviewStage} setPostInterviewStage={setPostInterviewStage} consoleLog={consoleLog} />}
           {section == "MasterPage" && <MasterPage setSection={setSection} />}
           {section == "SS" && <SS setSection={setSection} session_id={session_id} consoleLog={consoleLog} transitionMap={transitionMap} sectionString={sectionStringMap["SS"]} />}
         </div>

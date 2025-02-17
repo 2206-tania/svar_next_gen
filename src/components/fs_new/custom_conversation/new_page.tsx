@@ -665,6 +665,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
             high_latency_timeout_id.current = setTimeout(()=>{
                
                 if (latency_timeout_count.current == max_latency_wait_count){
+                    consoleLog("Exiting because of : unable to start bot speech")
                     toast.error("We are facing technical issue, please try again after some time.")
                     setTimeout(()=>{
                         exit_interview();
@@ -672,6 +673,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                     }, 2000)
                 }
                 else{
+                    consoleLog("Unable to start bot speech, turn: "+ latency_timeout_count.current )
                 toast.warning("Please wait while we fetch the appropriate response. ");
                 }
                 latency_timeout_count.current += 1;
@@ -695,6 +697,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                     consoleLog("unable to get api response retry count: " + retries_count);
                     retries_count += 1;
                     if (retries_count >= max_retries_limit["conversational_response"]){
+                        consoleLog("Exiting because of : Got error in api response")
                         toast.error("We are facing technical issue, please try again after some time.");
                         setTimeout(()=>{
                             exit_interview()
