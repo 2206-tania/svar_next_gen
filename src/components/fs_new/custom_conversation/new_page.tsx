@@ -236,6 +236,8 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
             if (this.player) {
                 consoleLog(`PLAYER - AUDIO COMPLETE - ${this.player.internalAudio.readyState}`);
             }
+            if (this.player)
+                {this.player.internalAudio.currentTime = this.player.internalAudio.currentTime - 0.1;}
             consoleLog(`Bot - finishedSpeaking`);
 
             this.botSpeechTime = null;
