@@ -57,6 +57,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     const [microphone_state, set_microphone_state] = useState<boolean>(false);
 
     const azureSpeechSynthesisRef = useRef<AzureSpeechSynthesis | null>(null);
+    const extraAzureSpeechSynthesisRef = useRef<AzureSpeechSynthesis | null>(null);
 
     const isbargein_enabled = useRef<boolean>(false);
 
@@ -275,7 +276,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 this.isSynthesisComplete = false;
 
                 if (this.player && this.botSpeechTime) {
-                    this.player.internalAudio.currentTime = this.botSpeechTime + this.currentDuration;
+                    this.player.internalAudio.currentTime = this.botSpeechTime + this.currentDuration -0.1;
                 }
             }
             if (this.player) {
@@ -341,6 +342,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         consoleLog("Current Section is Realtime Conversational")
         if (azureSpeechSynthesisRef.current == null) {
             azureSpeechSynthesisRef.current = new AzureSpeechSynthesis();
+            // extraAzureSpeechSynthesisRef.current = new AzureSpeechSynthesis();
             if (has_handle_microphone_called.current == false) { handle_microphone(); has_handle_microphone_called.current = true; }
 
         }
@@ -607,8 +609,12 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
         clearTimeout(high_latency_timeout_id.current)
 
-
+        if (isbargein_started.current == true){
+            silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['silence_threshold'])
+        }
+        else {
         silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['no_speech_threshold'])
+        }
 
     }
 
@@ -764,7 +770,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         if (azureSpeechSynthesisRef.current) {
             azureSpeechSynthesisRef.current?.speechSynthesizer?.close();
         }
-
+        // azureSpeechSynthesisRef.current = extraAzureSpeechSynthesisRef.current
+        // extraAzureSpeechSynthesisRef.current = new AzureSpeechSynthesis()
         azureSpeechSynthesisRef.current = new AzureSpeechSynthesis()
     }
 

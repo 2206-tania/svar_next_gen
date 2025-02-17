@@ -54,6 +54,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
     const [microphone_state, set_microphone_state] = useState<boolean>(false);
 
     const azureSpeechSynthesisRef = useRef<AzureSpeechSynthesis | null>(null);
+    const extraAzureSpeechSynthesisRef = useRef<AzureSpeechSynthesis | null>(null);
 
     const isbargein_enabled = useRef<boolean>(false);
 
@@ -271,7 +272,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 this.isSynthesisComplete = false;
 
                 if (this.player && this.botSpeechTime) {
-                    this.player.internalAudio.currentTime = this.botSpeechTime + this.currentDuration;
+                    this.player.internalAudio.currentTime = this.botSpeechTime + this.currentDuration -0.1;
                 }
             }
             if (this.player) {
@@ -338,6 +339,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
         consoleLog("Current Section is Dialogue Discovery Conversational")
         if (azureSpeechSynthesisRef.current == null) {
             azureSpeechSynthesisRef.current = new AzureSpeechSynthesis();
+            // extraAzureSpeechSynthesisRef.current = new AzureSpeechSynthesis();
             if (has_handle_microphone_called.current == false) { handle_microphone(); has_handle_microphone_called.current = true; }
             // window.addEventListener('beforeunload', () => {
             //     const logBatch = [...allLogsArr.current];
@@ -603,8 +605,12 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
         clearTimeout(silence_timeout_id.current);
         clearTimeout(high_latency_timeout_id.current)
 
-
+        if (isbargein_started.current == true){
+            silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['silence_threshold'])
+        }
+        else {
         silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['no_speech_threshold'])
+        }
 
     }
 
@@ -765,6 +771,8 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
         }
 
         azureSpeechSynthesisRef.current = new AzureSpeechSynthesis()
+        // azureSpeechSynthesisRef.current = extraAzureSpeechSynthesisRef.current
+        // extraAzureSpeechSynthesisRef.current = new AzureSpeechSynthesis()
     }
 
     function exit_interview() {
