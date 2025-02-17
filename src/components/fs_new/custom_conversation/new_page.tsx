@@ -675,6 +675,21 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 else{
                     consoleLog("Unable to start bot speech, turn: "+ latency_timeout_count.current )
                 toast.warning("Please wait while we fetch the appropriate response. ");
+                high_latency_timeout_id.current = setTimeout(()=>{
+              
+                    if (latency_timeout_count.current == max_latency_wait_count){
+                        consoleLog("Exiting because of : unable to start bot speech")
+                        toast.error("We are facing technical issue, please try again after some time.")
+                        setTimeout(()=>{
+                            setSection("PostInterview")
+                        }, 2000)
+                    }
+                    else{
+                        consoleLog("Unable to start bot speech, turn: "+ latency_timeout_count.current )
+                    toast.warning("Please wait while we fetch the appropriate response. ");
+                    }
+                    latency_timeout_count.current += 1;
+                }, 5000);
                 }
                 latency_timeout_count.current += 1;
             }, 5000)
