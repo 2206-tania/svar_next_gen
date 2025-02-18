@@ -339,7 +339,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
         consoleLog("Current Section is Dialogue Discovery Conversational")
         if (azureSpeechSynthesisRef.current == null) {
             azureSpeechSynthesisRef.current = new AzureSpeechSynthesis();
-            // extraAzureSpeechSynthesisRef.current = new AzureSpeechSynthesis();
+            extraAzureSpeechSynthesisRef.current = new AzureSpeechSynthesis();
             if (has_handle_microphone_called.current == false) { handle_microphone(); has_handle_microphone_called.current = true; }
             // window.addEventListener('beforeunload', () => {
             //     const logBatch = [...allLogsArr.current];
@@ -568,7 +568,8 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
               
             if (latency_timeout_count.current == max_latency_wait_count){
                 consoleLog("Exiting because of : unable to start bot speech")
-                toast.error("We are facing technical issue, please try again after some time.")
+                toast.error("We are facing technical issue, please try again after some time.");
+                exit_interview();
                 setTimeout(()=>{
                     setSection("PostInterview")
                 }, 2000)
@@ -711,6 +712,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                     if (retries_count >= max_retries_limit["conversational_response"]){
                         consoleLog("Exiting because of : Got error in api response")
                         toast.error("We are facing technical issue, please try again after some time.");
+                        exit_interview();
                         setTimeout(()=>{
                             exit_interview()
                             setSection("PostInterview")
@@ -771,8 +773,8 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
         }
 
         azureSpeechSynthesisRef.current = new AzureSpeechSynthesis()
-        // azureSpeechSynthesisRef.current = extraAzureSpeechSynthesisRef.current
-        // extraAzureSpeechSynthesisRef.current = new AzureSpeechSynthesis()
+        azureSpeechSynthesisRef.current = extraAzureSpeechSynthesisRef.current
+        extraAzureSpeechSynthesisRef.current = new AzureSpeechSynthesis()
     }
 
     function exit_interview() {

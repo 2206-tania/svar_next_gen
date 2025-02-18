@@ -342,7 +342,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         consoleLog("Current Section is Realtime Conversational")
         if (azureSpeechSynthesisRef.current == null) {
             azureSpeechSynthesisRef.current = new AzureSpeechSynthesis();
-            // extraAzureSpeechSynthesisRef.current = new AzureSpeechSynthesis();
+            extraAzureSpeechSynthesisRef.current = new AzureSpeechSynthesis();
             if (has_handle_microphone_called.current == false) { handle_microphone(); has_handle_microphone_called.current = true; }
 
         }
@@ -568,7 +568,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
               
             if (latency_timeout_count.current == max_latency_wait_count){
                 consoleLog("Exiting because of : unable to start bot speech")
-                toast.error("We are facing technical issue, please try again after some time.")
+                toast.error("We are facing technical issue, please try again after some time.");
+                exit_interview();
                 setTimeout(()=>{
                     setSection("PostInterview")
                 }, 2000)
@@ -716,7 +717,11 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                     retries_count += 1;
                     if (retries_count >= max_retries_limit["conversational_response"]){
                         consoleLog("Exiting because of : Got error in api response")
-                        toast.error("We are facing technical issue, please try again after some time.")
+                        toast.error("We are facing technical issue, please try again after some time.");
+                        exit_interview();
+                        setTimeout(()=>{
+                            setSection("PostInterview")
+                        }, 2000)
                     }
                 }
 
@@ -770,8 +775,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         if (azureSpeechSynthesisRef.current) {
             azureSpeechSynthesisRef.current?.speechSynthesizer?.close();
         }
-        // azureSpeechSynthesisRef.current = extraAzureSpeechSynthesisRef.current
-        // extraAzureSpeechSynthesisRef.current = new AzureSpeechSynthesis()
+        azureSpeechSynthesisRef.current = extraAzureSpeechSynthesisRef.current
+        extraAzureSpeechSynthesisRef.current = new AzureSpeechSynthesis()
         azureSpeechSynthesisRef.current = new AzureSpeechSynthesis()
     }
 
