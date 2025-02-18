@@ -28,20 +28,20 @@ export default function Home() {
   const [isMobile, setIsMobile] = useState<boolean>(false);
   const allLogsArr = useRef<string[]>([]);
   const moduleID = "1234";
-  const maxLogsLimit =5;
+  const maxLogsLimit = 5;
   const max_logs_retries = 3;
 
   const [postInterviewStage, setPostInterviewStage] = useState<string>("feedback")
 
 
-  const sectionNameMap:any = {
+  const sectionNameMap: any = {
     "QuesAnsConversational": "Realtime",
     "FS_Main": "Dialogue Discovery",
     "RS": "Read and Speak",
     "LR": "Listen and Repeat",
     "LS": "Listen and Summarize",
     "SS": "Scene Speaks"
-}
+  }
 
 
   useEffect(() => {
@@ -55,43 +55,44 @@ export default function Home() {
         setIsNavBarOpen(true);
       }
 
-      window.onbeforeunload =()=>{
+      window.onbeforeunload = () => {
         const logBatch = [...allLogsArr.current];
         allLogsArr.current = [];
         sendLogsToBackend(logBatch);
       }
     }
   }, [])
-  const [transitionMap, setTransitionMap] = useState<any|null>(null);
+  const [transitionMap, setTransitionMap] = useState<any | null>(null);
   const [navBarList, setNavBarList] = useState<any[]>([]);
   const [sectionStringMap, setSectionStringMap] = useState<any>()
 
-  useEffect(()=>{
+  useEffect(() => {
     if (!process.env.NEXT_PUBLIC_Transition_Arr) {
       return;
-  }
-  const tempTransition_Arr:string[] = process.env.NEXT_PUBLIC_Transition_Arr.split(",")
-  setNavBarList(tempTransition_Arr.filter((item)=>{if (item =="NewLogin"||item=="SystemRequirements"|| item =="PostInterview")return false; return true;}).map((item:string, index)=>{ return {"label": sectionNameMap[item], "section": item}; }));
-  const tempSectionStringMapArr = tempTransition_Arr.filter((item)=>{if (item =="NewLogin"||item=="SystemRequirements"|| item =="PostInterview")return false; return true;})
-  const sectionStringMaptemp:any = {}
-  tempSectionStringMapArr.forEach((item, index)=>{
-    sectionStringMaptemp[item]="Section " + String.fromCharCode(65 + index) + ": " + sectionNameMap[item]
-  })
-  setSectionStringMap(sectionStringMaptemp);
-  const temp:any = {"start":tempTransition_Arr[0]}
+    }
+    const tempTransition_Arr: string[] = process.env.NEXT_PUBLIC_Transition_Arr.split(",")
+    setNavBarList(tempTransition_Arr.filter((item) => { if (item == "NewLogin" || item == "SystemRequirements" || item == "PostInterview") return false; return true; }).map((item: string, index) => { return { "label": sectionNameMap[item], "section": item }; }));
+    const tempSectionStringMapArr = tempTransition_Arr.filter((item) => { if (item == "NewLogin" || item == "SystemRequirements" || item == "PostInterview") return false; return true; })
+    const sectionStringMaptemp: any = {}
+    tempSectionStringMapArr.forEach((item, index) => {
+      sectionStringMaptemp[item] = "Section " + String.fromCharCode(65 + index) + ": " + sectionNameMap[item]
+    })
+    setSectionStringMap(sectionStringMaptemp);
+    const temp: any = { "start": tempTransition_Arr[0] }
 
-  for (let i=0;i<tempTransition_Arr.length-1;i++ ){
-   
-    temp[tempTransition_Arr[i]] =tempTransition_Arr[i+1];
-  }
-  setTransitionMap(temp);
-  },[]);
+    for (let i = 0; i < tempTransition_Arr.length - 1; i++) {
+
+      temp[tempTransition_Arr[i]] = tempTransition_Arr[i + 1];
+    }
+    setTransitionMap(temp);
+  }, []);
   const session_id = useRef<string | null>(null);
+  const [isSessionIdCopied, setIsSessionIdCopied] = useState<boolean>(false)
 
   useEffect(() => {
     if (sessionStorage.getItem("section") == null) {
-      
-      if (transitionMap){
+
+      if (transitionMap) {
         setSection(transitionMap["start"])
       }
     }
@@ -122,13 +123,13 @@ export default function Home() {
   }, [transitionMap])
 
   useEffect(() => {
-    if (section == "PostInterview"){
+    if (section == "PostInterview") {
       const logBatch = [...allLogsArr.current];
-        allLogsArr.current = [];
-        sendLogsToBackend(logBatch);
+      allLogsArr.current = [];
+      sendLogsToBackend(logBatch);
     }
-    if(section){
-    sessionStorage.setItem('section', (section));
+    if (section) {
+      sessionStorage.setItem('section', (section));
     }
   }, [section, postInterviewStage])
 
@@ -139,36 +140,37 @@ export default function Home() {
 
   const handleCopy = () => {
     if (session_id.current) {
-      navigator.clipboard.writeText(session_id.current)
+      navigator.clipboard.writeText(session_id.current);
+      setIsSessionIdCopied(true);
     }
   };
 
   const sendLogsToBackend = async (message: string[]) => {
     // console.log(message);
     const session_id = sessionStorage.getItem("sessionID");
-    let retries_count =0;
-    while(retries_count < max_logs_retries){
-    try {
-      console.log("sending logs with retries count: ", retries_count)
-      const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_logs', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ logs: message, session_id: session_id, moduleId: moduleID }),
-      });
-      if (response.ok){
-        retries_count = max_logs_retries;
+    let retries_count = 0;
+    while (retries_count < max_logs_retries) {
+      try {
+        console.log("sending logs with retries count: ", retries_count)
+        const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_logs', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ logs: message, session_id: session_id, moduleId: moduleID }),
+        });
+        if (response.ok) {
+          retries_count = max_logs_retries;
+        }
+        else {
+          retries_count += 1;
+        }
       }
-      else {
-        retries_count += 1; 
+      catch (err) {
+        retries_count += 1;
+        console.log("unable to send logs " + JSON.stringify(err));
       }
     }
-    catch (err) {
-      retries_count +=1;
-      console.log("unable to send logs " + JSON.stringify(err));
-    }
-  }
   }
 
   const consoleLog = (msg: string) => {
@@ -178,13 +180,13 @@ export default function Home() {
     allLogsArr.current.push(timestampedLog);
 
     if (allLogsArr.current.length > maxLogsLimit) {
-        const logBatch = [...allLogsArr.current];
-        allLogsArr.current = [];
-        sendLogsToBackend(logBatch);
+      const logBatch = [...allLogsArr.current];
+      allLogsArr.current = [];
+      sendLogsToBackend(logBatch);
     }
-}
+  }
 
-  
+
 
   const widthOfMainEle = useMemo(() => {
     if (section == "NewLogin" || section == "Login" || section == "SystemRequirements" || section == "PostInterview") {
@@ -201,8 +203,8 @@ export default function Home() {
     }
   }, [isNavBarOpen, section, isMobile]);
 
- 
-  
+
+
 
   return (
 
@@ -220,7 +222,12 @@ export default function Home() {
               <div className="flex" onClick={handleCopy} >
                 <div>{session_id.current}</div>
                 <div className="my-auto ml-1">
-                  <img src="/t1/copy.png" alt="User" className="h-3 my-auto" />
+                  <img
+                    src={isSessionIdCopied ? "/t1/copy_done.png" : "/t1/copy.png"}
+                    alt="Copy Icon"
+                    className="h-4 my-auto"
+                  />
+
                 </div>
               </div>
             </div>
@@ -233,7 +240,7 @@ export default function Home() {
 
         </div>
       </div>
-      { transitionMap && <div className=" w-full h-[92%] bg-white flex flex-row">
+      {transitionMap && <div className=" w-full h-[92%] bg-white flex flex-row">
         {((section && section != "" && section != "NewLogin" && section != "SystemRequirements" && section != "PostInterview") && isMobile == false) && <NavBar currentState={section} isNavBarOpen={isNavBarOpen} setIsNavBarOpen={setIsNavBarOpen} isMobile={isMobile} navBarItemsList={navBarList} />}
         <div className={`h-full ${widthOfMainEle}`}>
           {section == "NewLogin" && <NewLogin setSection={setSection} session_id={session_id} userNameRef={userNameRef} consoleLog={consoleLog} transitionMap={transitionMap} />}

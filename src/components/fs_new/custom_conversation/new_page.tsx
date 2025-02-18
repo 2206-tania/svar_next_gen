@@ -772,7 +772,6 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
             azureSpeechSynthesisRef.current?.speechSynthesizer?.close();
         }
 
-        azureSpeechSynthesisRef.current = new AzureSpeechSynthesis()
         azureSpeechSynthesisRef.current = extraAzureSpeechSynthesisRef.current
         extraAzureSpeechSynthesisRef.current = new AzureSpeechSynthesis()
     }

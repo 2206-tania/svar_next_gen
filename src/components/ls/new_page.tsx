@@ -223,18 +223,17 @@ export default function LS_Main({ sectionString, setSection, session_id, console
                             <p className="text-xl font-medium text-center h-8">
                                { playsLeft>0 && "Click on Speaker Icon to listen to the sentence"}
                             </p>
-                            <div className="mt-4 w-32 h-32 border-black border-2 rounded-full flex items-center justify-center cursor-pointer " onClick={handleSpeaker}>
-                                {isPlaying ?<img
-                                    src="/t1/speaker.png"
+                            <div className={`mt-4 w-32 h-32 border-black border-2 rounded-full flex items-center justify-center ${isPlaying ? 'cursor-not-allowed' : 'cursor-pointer'}`} onClick={handleSpeaker}>
+                            {isPlaying ? <img
+                                    src="/t1/pause.png"
                                     alt="Speaker"
-                                    className="w-24 h-24"
-                                />:
+                                    className="w-24 h-24  "
+                                /> :
                                 <img
-                                    src="/t1/mute_speaker.png"
-                                    alt="Mute Speaker"
-                                    className="w-24 h-24"
-                                />
-                                }
+                                src="/t1/play.png"
+                                alt="Mute Speaker"
+                                className="w-24 h-24 ml-2"
+                            /> }
 
                                 <audio id="audio-element" src={`/t1/LS/LS_${currentQuestion + 1}.mp3`}></audio>
                             </div>

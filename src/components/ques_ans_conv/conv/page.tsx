@@ -777,7 +777,6 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         }
         azureSpeechSynthesisRef.current = extraAzureSpeechSynthesisRef.current
         extraAzureSpeechSynthesisRef.current = new AzureSpeechSynthesis()
-        azureSpeechSynthesisRef.current = new AzureSpeechSynthesis()
     }
 
     function exit_interview() {
