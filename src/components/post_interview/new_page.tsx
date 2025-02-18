@@ -1,5 +1,5 @@
 import { Dispatch, SetStateAction } from "react";
-import ModernPostInterviewFeedbackForm from "./feedback";
+import ModernPostInterviewFeedbackForm from "./new_feedback";
 
 export default function PostInterview({postInterviewStage, setPostInterviewStage, consoleLog}:{postInterviewStage:string, setPostInterviewStage: Dispatch<SetStateAction<string>>, consoleLog:(msg: string) => void}) {
     return (
