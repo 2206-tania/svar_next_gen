@@ -339,7 +339,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
         consoleLog("Current Section is Dialogue Discovery Conversational")
         if (azureSpeechSynthesisRef.current == null) {
             azureSpeechSynthesisRef.current = new AzureSpeechSynthesis();
-            extraAzureSpeechSynthesisRef.current = new AzureSpeechSynthesis();
+            // extraAzureSpeechSynthesisRef.current = new AzureSpeechSynthesis();
             if (has_handle_microphone_called.current == false) { handle_microphone(); has_handle_microphone_called.current = true; }
             // window.addEventListener('beforeunload', () => {
             //     const logBatch = [...allLogsArr.current];
@@ -772,8 +772,10 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
             azureSpeechSynthesisRef.current?.speechSynthesizer?.close();
         }
 
-        azureSpeechSynthesisRef.current = extraAzureSpeechSynthesisRef.current
-        extraAzureSpeechSynthesisRef.current = new AzureSpeechSynthesis()
+        // azureSpeechSynthesisRef.current = extraAzureSpeechSynthesisRef.current
+        // extraAzureSpeechSynthesisRef.current = new AzureSpeechSynthesis()
+
+        azureSpeechSynthesisRef.current  =  new AzureSpeechSynthesis()
     }
 
     function exit_interview() {
