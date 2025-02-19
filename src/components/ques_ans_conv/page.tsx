@@ -26,7 +26,7 @@ export default function QuesAnsConversational({ session_id, setSection, fs_part,
         // {"title":"Maintain order and flow, avoiding merging questions and staying on context","description":[]}
     ],
     "2":[
-        { "title": "Gather customer details", "description": ["Ask for the customer's name", "Inquire about the type of order (delivery or pick-up)", "Ask for the delivery address"] },
+        { "title": "Gather delivery details", "description": ["Inquire about the type of order (delivery or pick-up)", "Ask for the delivery address"] },
         { "title": "Gather order specific details", "description": ["Type and size of the pizza", "Toppings for the pizza", "Ask if they would like to add any drinks"] },
         { "title": "Clarify payment mode", "description": ["Clarify the payment method the customer will use"] }
     ]
