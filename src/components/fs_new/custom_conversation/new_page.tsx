@@ -172,6 +172,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 this.stopSpeech.call(this);
             }
             setIsThinking(false);
+            set_current_state("SPEAKING");
 
             if (this.botSpeechTime == null && this.player) {
                 this.botSpeechTime = this.player.internalAudio.currentTime;

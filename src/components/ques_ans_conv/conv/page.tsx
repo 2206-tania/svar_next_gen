@@ -174,6 +174,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             }
 
             setIsThinking(false);
+            set_current_state("SPEAKING");
+            
 
             if (this.botSpeechTime == null && this.player) {
                 this.botSpeechTime = this.player.internalAudio.currentTime;
