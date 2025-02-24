@@ -173,6 +173,10 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 this.stopSpeech.call(this);
             }
 
+            if(silence_timeout_id.current){
+                clearTimeout(silence_timeout_id.current);
+            }
+
             setIsThinking(false);
             set_current_state("SPEAKING");
             
