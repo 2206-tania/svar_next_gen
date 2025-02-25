@@ -53,6 +53,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     const max_latency_wait_count = 3
     const conversationRef = useRef<any[]>([]);
 
+    const total_listening_time = useRef<number>(0);
+    const listening_turn_start_time = useRef<number>(-1);
+
     const mediaRecorderRef = useRef<MediaRecorder | null>(null);
     const recognizer = useRef<SpeechSDK.SpeechRecognizer | null>(null);
     const [microphone_state, set_microphone_state] = useState<boolean>(false);
@@ -454,7 +457,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 if (e.result.reason === SpeechSDK.ResultReason.RecognizedSpeech) {
                     last_recognizing.current = "";
                     consoleLog(`Recognized: ${e.result.text}`);
-                    if (current_state == "LISTENING") {
+                    if (current_state_ref.current == "LISTENING") {
                         let length_of_arr = conversationRef.current.length;
                         if (length_of_arr == 0 || conversationRef.current[length_of_arr - 1]["turn"] != "user") {
                             conversationRef.current.push({ "answer": "", "turn": "user" });
@@ -594,7 +597,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     }
 
     function turnChange_to_listening() {
-
+        listening_turn_start_time.current = Date.now();
+        consoleLog("Listening start time "+ listening_turn_start_time.current)
         consoleLog("TURN : ****LISTENING****");
 
         console.log("conversation arr : ", conversationRef.current)
@@ -631,6 +635,11 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     async function turnChange_to_speaking() {
         isbargein_started.current = false;
+        if (listening_turn_start_time.current != -1){
+            total_listening_time.current += ((Date.now() - listening_turn_start_time.current )/1000);
+            consoleLog("total user time : " + total_listening_time.current)
+        }
+        listening_turn_start_time.current = -1;
         turnChange_to_speaking_helper();
     }
     async function turnChange_to_speaking_helper() {
@@ -869,7 +878,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 if (e.result.reason === SpeechSDK.ResultReason.RecognizedSpeech) {
                     last_recognizing.current = ""
                     consoleLog(`Recognized: ${e.result.text}`);
-                    if (current_state == "LISTENING") {
+                    if (current_state_ref.current == "LISTENING") {
 
                         let length_of_arr = conversationRef.current.length;
                         if (length_of_arr == 0 || conversationRef.current[length_of_arr - 1]["turn"] != "user") {

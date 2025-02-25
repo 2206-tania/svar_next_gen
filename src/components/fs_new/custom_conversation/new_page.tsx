@@ -50,6 +50,9 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
     const max_latency_wait_count = 3
     const conversationRef = useRef<any[]>([]);
 
+    const total_listening_time = useRef<number>(0);
+    const f = useRef<number>(-1);
+
     const mediaRecorderRef = useRef<MediaRecorder | null>(null);
     const recognizer = useRef<SpeechSDK.SpeechRecognizer | null>(null);
     const [microphone_state, set_microphone_state] = useState<boolean>(false);
@@ -442,11 +445,11 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 last_recognizing.current = e.result.text;
                 consoleLog(`Recognizing: ${e.result.text}`);
                 clearTimeout(silence_timeout_id.current);
-                if (current_state == "LISTENING") {
+                if (current_state_ref.current   == "LISTENING") {
                     silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['silence_threshold'])
 
                 }
-                if (current_state == "SPEAKING" && isbargein_enabled.current == true) {
+                if (current_state_ref.current  == "SPEAKING" && isbargein_enabled.current == true) {
                     bargedIn(temp);
                 }
             };
@@ -454,7 +457,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 if (e.result.reason === SpeechSDK.ResultReason.RecognizedSpeech) {
                     last_recognizing.current = "";
                     consoleLog(`Recognized: ${e.result.text}`);
-                    if (current_state == "LISTENING") {
+                    if (current_state_ref.current == "LISTENING") {
                         let length_of_arr = conversationRef.current.length;
                         if (length_of_arr == 0 || conversationRef.current[length_of_arr - 1]["turn"] != "user") {
                             conversationRef.current.push({ "answer": "", "turn": "user" });
@@ -592,7 +595,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
     }
 
     function turnChange_to_listening() {
-
+        listening_turn_start_time.current = Date.now();
         consoleLog("TURN : ****LISTENING****");
 
         console.log("conversation arr : ", conversationRef.current)
@@ -601,6 +604,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
         if (length_of_arr == 0 || conversationRef.current[length_of_arr - 1]["turn"] != "user") {
             conversationRef.current.push({ "answer": "", "turn": "user" });
         }
+
 
         current_state_ref.current  = "LISTENING"
         set_current_state("LISTENING");
@@ -625,6 +629,11 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
 
     async function turnChange_to_speaking() {
         isbargein_started.current = false;
+        if (listening_turn_start_time.current != -1){
+            total_listening_time.current += ((Date.now() - listening_turn_start_time.current )/1000);
+            consoleLog("Total User Spoken Time is: " + total_listening_time.current );
+        }
+        listening_turn_start_time.current = -1;
         turnChange_to_speaking_helper();
     }
     async function turnChange_to_speaking_helper() {
@@ -848,11 +857,11 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
 
                 clearTimeout(silence_timeout_id.current);
 
-                if (current_state == "LISTENING") {
+                if (current_state_ref.current  == "LISTENING") {
                     silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['silence_threshold'])
                 }
 
-                if (current_state == "SPEAKING" && isbargein_enabled.current == true) {
+                if (current_state_ref.current  == "SPEAKING" && isbargein_enabled.current == true) {
                     bargedIn(temp);
                 }
             };
@@ -861,7 +870,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 if (e.result.reason === SpeechSDK.ResultReason.RecognizedSpeech) {
                     last_recognizing.current = ""
                     consoleLog(`Recognized: ${e.result.text}`);
-                    if (current_state == "LISTENING") {
+                    if (current_state_ref.current  == "LISTENING") {
 
                         let length_of_arr = conversationRef.current.length;
                         if (length_of_arr == 0 || conversationRef.current[length_of_arr - 1]["turn"] != "user") {
