@@ -51,7 +51,8 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
     const conversationRef = useRef<any[]>([]);
 
     const total_listening_time = useRef<number>(0);
-    const f = useRef<number>(-1);
+    
+    const listening_turn_start_time = useRef<number>(-1);
 
     const mediaRecorderRef = useRef<MediaRecorder | null>(null);
     const recognizer = useRef<SpeechSDK.SpeechRecognizer | null>(null);
