@@ -44,6 +44,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     const instructionsClickRef = useRef<number>(0);
     const last_request_id = useRef<number>(0);
     const [current_state, set_current_state] = useState<string>("");
+    const current_state_ref = useRef<string>("")
     const [isThinking, setIsThinking] = useState(false);
     const bargein_timeout_id = useRef<NodeJS.Timeout | null>(null);
     const silence_timeout_id = useRef<NodeJS.Timeout>();
@@ -178,6 +179,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             }
 
             setIsThinking(false);
+
+            current_state_ref.current = "SPEAKING";
             set_current_state("SPEAKING");
             
 
@@ -235,6 +238,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 set_microphone_state(false);
                 pauseAudio();
 
+                current_state_ref.current = "Test Ended";
                 set_current_state("Test Ended");
                 stopRecording();
             }
@@ -438,11 +442,11 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 last_recognizing.current = e.result.text;
                 consoleLog(`Recognizing: ${e.result.text}`);
                 clearTimeout(silence_timeout_id.current);
-                if (current_state == "LISTENING") {
+                if (current_state_ref.current == "LISTENING") {
                     silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['silence_threshold'])
 
                 }
-                if (current_state == "SPEAKING" && isbargein_enabled.current == true) {
+                if (current_state_ref.current == "SPEAKING" && isbargein_enabled.current == true) {
                     bargedIn(temp);
                 }
             };
@@ -600,7 +604,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             conversationRef.current.push({ "answer": "", "turn": "user" });
         }
 
-
+        current_state_ref.current = "LISTENING";
         set_current_state("LISTENING");
         setIsThinking(false);
         audioPlayerQueue.current = [];
@@ -641,7 +645,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         clearTimeout(silence_timeout_id.current);
 
 
-
+        current_state_ref.current = "SPEAKING";
         set_current_state("SPEAKING");
         setIsThinking(true);
 
@@ -797,6 +801,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             consoleLog("Error in creating new tts ")
         }
             isTestEnded.current = true;
+
+        current_state_ref.current = "Test Ended";
         set_current_state(() => ("Test Ended"));
         setShowReadInstructions(false);
         try{
@@ -850,11 +856,11 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 last_recognizing.current = e.result.text;
                 clearTimeout(silence_timeout_id.current);
 
-                if (current_state == "LISTENING") {
+                if (current_state_ref.current  == "LISTENING") {
                     silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['silence_threshold'])
                 }
 
-                if (current_state == "SPEAKING" && isbargein_enabled.current == true) {
+                if (current_state_ref.current  == "SPEAKING" && isbargein_enabled.current == true) {
                     bargedIn(temp);
                 }
             };
@@ -901,6 +907,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
             clearTimeout(silence_timeout_id.current);
             // setTimeLeft(0);
+            current_state_ref.current = "Test Ended";
             set_current_state("Test Ended");
             stopRecording();
         }

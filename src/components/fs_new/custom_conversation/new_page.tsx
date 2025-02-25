@@ -40,6 +40,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
     const moduleId = "1234"
 
     const [current_state, set_current_state] = useState<string>("");
+    const current_state_ref = useRef<string>("")
     const last_request_id = useRef<number>(0);
     const [isThinking, setIsThinking] = useState(false);
     const bargein_timeout_id = useRef<NodeJS.Timeout | null>(null);
@@ -172,6 +173,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 this.stopSpeech.call(this);
             }
             setIsThinking(false);
+            current_state_ref.current  = "SPEAKING"
             set_current_state("SPEAKING");
 
             if(silence_timeout_id.current){
@@ -230,7 +232,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 }
                 set_microphone_state(false);
                 pauseAudio();
-
+                current_state_ref.current  = "Test Ended"
                 set_current_state("Test Ended");
                 stopRecording();
             }
@@ -600,7 +602,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
             conversationRef.current.push({ "answer": "", "turn": "user" });
         }
 
-
+        current_state_ref.current  = "LISTENING"
         set_current_state("LISTENING");
         setIsThinking(false);
         audioPlayerQueue.current = [];
@@ -638,7 +640,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
         clearTimeout(silence_timeout_id.current);
 
 
-
+        current_state_ref.current  = "SPEAKING"
         set_current_state("SPEAKING");
         setIsThinking(true);
 
@@ -794,6 +796,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 consoleLog("Error in creating new tts ")
             }
             isTestEnded.current = true;
+        current_state_ref.current  = "Test Ended"
         set_current_state(() => ("Test Ended"));
         try{
         recognizer.current?.stopContinuousRecognitionAsync();
@@ -894,6 +897,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
 
 
             clearTimeout(silence_timeout_id.current);
+            current_state_ref.current  = "Test Ended"
             set_current_state("Test Ended");
             stopRecording();
         }
