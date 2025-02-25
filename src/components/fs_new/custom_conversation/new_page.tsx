@@ -528,6 +528,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
         if (bargein_timeout_id.current) {
             clearTimeout(bargein_timeout_id.current);
         }
+        
 
         // create_new_tts_object();
 

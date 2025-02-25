@@ -6,11 +6,12 @@ import { toast } from "react-toastify"
 import 'react-toastify/dist/ReactToastify.css';
 
 
-export default function NewSystemRequirements({ setSection , transitionMap }:{setSection:Dispatch<SetStateAction<string>>,  transitionMap:any}) {
+export default function NewSystemRequirements({ setSection , transitionMap , consoleLog}:{setSection:Dispatch<SetStateAction<string>>,  transitionMap:any,  consoleLog : (msg: string) => void }) {
     const [micPermission, setMicPermission] = useState<boolean | null>(null)
     const [isAudioTestDone, setIsAudioTestDone] = useState(false);
     const [isChrome, setIsChrome] = useState<boolean | null>(null);
     useEffect(() => {
+        consoleLog("Candidate entered in System Requirements Page");
         navigator.mediaDevices.getUserMedia({ audio: true }).then(() => { setMicPermission(true); })
     }, []);
 
@@ -36,6 +37,8 @@ export default function NewSystemRequirements({ setSection , transitionMap }:{se
         }
         else {
             // setSection("QuesAnsConversational");
+            consoleLog("Candidate exiting from System Requirements Page");
+        consoleLog(" Candidate exiting from System Requirements Page by CLICKING NEXT")
             setSection(transitionMap["SystemRequirements"])
         }
     }

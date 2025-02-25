@@ -16,6 +16,7 @@ import LR from "@/components/lr/total";
 import LS from "@/components/ls/total";
 import SS from "@/components/scene_speaks/total";
 import 'react-toastify/dist/ReactToastify.css';
+import PreInterviewSurvey from "@/components/pre_interview_form/page";
 
 
 
@@ -71,7 +72,7 @@ export default function Home() {
       return;
     }
     const tempTransition_Arr: string[] = process.env.NEXT_PUBLIC_Transition_Arr.split(",")
-    setNavBarList(tempTransition_Arr.filter((item) => { if (item == "NewLogin" || item == "SystemRequirements" || item == "PostInterview") return false; return true; }).map((item: string, index) => { return { "label": sectionNameMap[item], "section": item }; }));
+    setNavBarList(tempTransition_Arr.filter((item) => { if (item == "NewLogin" || item == "SystemRequirements" || item == "PostInterview"|| item == "PreInterviewSurvey") return false; return true; }).map((item: string, index) => { return { "label": sectionNameMap[item], "section": item }; }));
     const tempSectionStringMapArr = tempTransition_Arr.filter((item) => { if (item == "NewLogin" || item == "SystemRequirements" || item == "PostInterview") return false; return true; })
     const sectionStringMaptemp: any = {}
     tempSectionStringMapArr.forEach((item, index) => {
@@ -123,11 +124,11 @@ export default function Home() {
   }, [transitionMap])
 
   useEffect(() => {
-    if (section == "PostInterview") {
+    // if (section == "PostInterview") {
       const logBatch = [...allLogsArr.current];
       allLogsArr.current = [];
       sendLogsToBackend(logBatch);
-    }
+    // }
     if (section) {
       sessionStorage.setItem('section', (section));
     }
@@ -189,7 +190,7 @@ export default function Home() {
 
 
   const widthOfMainEle = useMemo(() => {
-    if (section == "NewLogin" || section == "Login" || section == "SystemRequirements" || section == "PostInterview") {
+    if (section == "NewLogin" || section == "Login" || section == "SystemRequirements" || section == "PostInterview" || section =="PreInterviewSurvey") {
       return 'w-full';
     }
     if (isMobile == true) {
@@ -241,10 +242,11 @@ export default function Home() {
         </div>
       </div>
       {transitionMap && <div className=" w-full h-[92%] bg-white flex flex-row">
-        {((section && section != "" && section != "NewLogin" && section != "SystemRequirements" && section != "PostInterview") && isMobile == false) && <NavBar currentState={section} isNavBarOpen={isNavBarOpen} setIsNavBarOpen={setIsNavBarOpen} isMobile={isMobile} navBarItemsList={navBarList} />}
+        {((section && section != "" && section != "NewLogin" && section != "SystemRequirements" && section != "PostInterview" && section != "PreInterviewSurvey") && isMobile == false) && <NavBar currentState={section} isNavBarOpen={isNavBarOpen} setIsNavBarOpen={setIsNavBarOpen} isMobile={isMobile} navBarItemsList={navBarList} />}
         <div className={`h-full ${widthOfMainEle}`}>
           {section == "NewLogin" && <NewLogin setSection={setSection} session_id={session_id} userNameRef={userNameRef} consoleLog={consoleLog} transitionMap={transitionMap} />}
-          {section == "SystemRequirements" && <NewSystemRequirements setSection={setSection} transitionMap={transitionMap} />}
+          {section == "PreInterviewSurvey" && <PreInterviewSurvey consoleLog={consoleLog} setSection={setSection}  transitionMap={transitionMap}/> }
+          {section == "SystemRequirements" && <NewSystemRequirements setSection={setSection} transitionMap={transitionMap} consoleLog={consoleLog} />}
 
           {section == "RS" && <RS setSection={setSection} session_id={session_id} consoleLog={consoleLog} transitionMap={transitionMap} sectionString={sectionStringMap["RS"]} />}
 
