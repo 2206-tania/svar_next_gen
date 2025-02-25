@@ -29,7 +29,7 @@ export default function Home() {
   const [isMobile, setIsMobile] = useState<boolean>(false);
   const allLogsArr = useRef<string[]>([]);
   const moduleID = "1234";
-  const maxLogsLimit = 5;
+  const maxLogsLimit = 8;
   const max_logs_retries = 3;
 
   const [postInterviewStage, setPostInterviewStage] = useState<string>("feedback")
