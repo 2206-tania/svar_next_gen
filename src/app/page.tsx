@@ -170,7 +170,7 @@ export default function Home() {
       catch (err) {
         retries_count += 1;
         consoleLog("unable to send logs " + JSON.stringify(err));
-        allLogsArr.current = message;
+        allLogsArr.current = [ ...message, ...allLogsArr.current ];
       }
     }
   }
