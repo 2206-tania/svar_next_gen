@@ -782,9 +782,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 main_response = ""
             }
 
-            if ("followup" in response["question_type"].toLowerCase()   ){
-                numberOfFollowups.current +=1;
-            }
+            // if ("followup" in response["question_type"].toLowerCase()   ){
+            //     numberOfFollowups.current +=1;
+            // }
 
             if (response["final_status"] == "ended") {
                 playAudio(main_response);
