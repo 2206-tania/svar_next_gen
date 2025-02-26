@@ -66,6 +66,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
     const questionNumberRef = useRef<number>(1);
     const stageIndexRef = useRef<number>(0);
     const numberOfTurns = useRef<number>(1);
+    const numberOfFollowups = useRef<number>(0);
     const is_first_quest_Ref = useRef<boolean>(true);
     const isTestEnded = useRef<boolean>(false);
 
@@ -426,7 +427,6 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
         consoleLog("STARTED RECORDING");
         recordingStartTime.current = Date.now();
         consoleLog("recording started at " + recordingStartTime.current)
-        // recordingIntervalId.current = setInterval(sendAudioChunks, 5000);
     };
 
     const stopRecording = () => {
@@ -439,42 +439,42 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
 
 
 
-    useEffect(() => {
-        if (recognizer.current != null) {
-            recognizer.current.recognizing = (s, e) => {
-                const temp = last_recognizing.current;
-                last_recognizing.current = e.result.text;
-                consoleLog(`Recognizing: ${e.result.text}`);
-                clearTimeout(silence_timeout_id.current);
-                if (current_state_ref.current   == "LISTENING") {
-                    silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['silence_threshold'])
+    // useEffect(() => {
+    //     if (recognizer.current != null) {
+    //         recognizer.current.recognizing = (s, e) => {
+    //             const temp = last_recognizing.current;
+    //             last_recognizing.current = e.result.text;
+    //             consoleLog(`Recognizing: ${e.result.text}`);
+    //             clearTimeout(silence_timeout_id.current);
+    //             if (current_state_ref.current   == "LISTENING") {
+    //                 silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['silence_threshold'])
 
-                }
-                if (current_state_ref.current  == "SPEAKING" && isbargein_enabled.current == true) {
-                    bargedIn(temp);
-                }
-            };
-            recognizer.current.recognized = (s, e) => {
-                if (e.result.reason === SpeechSDK.ResultReason.RecognizedSpeech) {
-                    last_recognizing.current = "";
-                    consoleLog(`Recognized: ${e.result.text}`);
-                    if (current_state_ref.current == "LISTENING") {
-                        let length_of_arr = conversationRef.current.length;
-                        if (length_of_arr == 0 || conversationRef.current[length_of_arr - 1]["turn"] != "user") {
-                            conversationRef.current.push({ "answer": "", "turn": "user" });
-                            length_of_arr += 1;
-                        }
-                        conversationRef.current[length_of_arr - 1]["answer"] += (" " + e.result.text);
-                    }
+    //             }
+    //             if (current_state_ref.current  == "SPEAKING" && isbargein_enabled.current == true) {
+    //                 bargedIn(temp);
+    //             }
+    //         };
+    //         recognizer.current.recognized = (s, e) => {
+    //             if (e.result.reason === SpeechSDK.ResultReason.RecognizedSpeech) {
+    //                 last_recognizing.current = "";
+    //                 consoleLog(`Recognized: ${e.result.text}`);
+    //                 if (current_state_ref.current == "LISTENING") {
+    //                     let length_of_arr = conversationRef.current.length;
+    //                     if (length_of_arr == 0 || conversationRef.current[length_of_arr - 1]["turn"] != "user") {
+    //                         conversationRef.current.push({ "answer": "", "turn": "user" });
+    //                         length_of_arr += 1;
+    //                     }
+    //                     conversationRef.current[length_of_arr - 1]["answer"] += (" " + e.result.text);
+    //                 }
 
-                    // Here you can send the recognized text to your chatbot's logic
-                } else if (e.result.reason === SpeechSDK.ResultReason.NoMatch) {
-                    consoleLog('No speech could be recognized.');
-                }
-            };
+    //                 // Here you can send the recognized text to your chatbot's logic
+    //             } else if (e.result.reason === SpeechSDK.ResultReason.NoMatch) {
+    //                 consoleLog('No speech could be recognized.');
+    //             }
+    //         };
 
-        }
-    }, [current_state])
+    //     }
+    // }, [current_state])
 
 
     function playAudio(question: string, partial_res: string = "", is_last = true) {
@@ -540,7 +540,8 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
 
         questionNumberRef.current = last_request.current["questionNumberRef"];
         numberOfTurns.current = last_request.current["numberOfTurns"];
-        stageIndexRef.current = last_request.current["stageIndexRef"]
+        stageIndexRef.current = last_request.current["stageIndexRef"];
+        numberOfFollowups.current = last_request.current["numberOfFollowups"];
 
 
         while (conversationRef.current.length > 0 && conversationRef.current[conversationRef.current.length - 1]["turn"] == "assistant") {
@@ -612,7 +613,9 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
         setIsThinking(false);
         audioPlayerQueue.current = [];
 
-        last_recognizing.current = "";
+        if (isbargein_started.current ==false){
+            last_recognizing.current = "";
+            }
 
         isbargein_enabled.current = false;
 
@@ -700,7 +703,8 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
             last_request.current = {
                 "stageIndexRef": stageIndexRef.current,
                 "questionNumberRef": questionNumberRef.current,
-                "numberOfTurns": numberOfTurns.current
+                "numberOfTurns": numberOfTurns.current,
+                "numberOfFollowups":numberOfFollowups.current
             };
 
             audioPlayerQueue.current = [];
@@ -766,6 +770,9 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
             if ((!main_response) || main_response == null || main_response == "null") {
                 main_response = ""
             }
+            // if ("followup" in response["question_type"].lower()   ){
+            //     numberOfFollowups.current +=1;
+            // }
 
             if (response["final_status"] == "ended") {
                 playAudio(main_response);
@@ -878,7 +885,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                             conversationRef.current.push({ "answer": "", "turn": "user" });
                             length_of_arr += 1;
                         }
-                        conversationRef.current[length_of_arr]["answer"] += (" " + e.result.text);
+                        conversationRef.current[length_of_arr-1]["answer"] += (" " + e.result.text);
                     }
 
                     // Here you can send the recognized text to your chatbot's logic
@@ -939,22 +946,22 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
     }, [timeLeft])
 
     const stateMappingFunction = () => {
-        if (!current_state || current_state == "") {
+        if (!current_state_ref.current || current_state_ref.current == "") {
             return "Waiting to Start..."
         }
-        if (current_state == "SPEAKING" && isThinking == true) {
+        if (current_state_ref.current == "SPEAKING" && isThinking == true) {
             return "ASSISTANT THINKING"
         }
-        else if (current_state == "SPEAKING") {
+        else if (current_state_ref.current == "SPEAKING") {
             return "ASSISTANT SPEAKING"
         }
-        else if (current_state == "THINKING") {
+        else if (current_state_ref.current == "THINKING") {
             return "USER THINKING"
         }
-        else if (current_state == "LISTENING") {
+        else if (current_state_ref.current == "LISTENING") {
             return "ASSISTANT LISTENING"
         }
-        return current_state
+        return current_state_ref.current
     }
 
     return (
@@ -986,7 +993,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
 
                 <div className="flex flex-grow justify-center justify-between" >
                     {/* {current_state == "Test Ended" ? (<Success_Circle />) : <Speaking_Circle current_state={current_state} />} */}
-                    {current_state == "Test Ended" ? (<Success_Circle />) : <SpeakingCircleOrInfo context={main_question_arr[0]["candidate_description"]} current_state={current_state} />}
+                    {current_state_ref.current == "Test Ended" ? (<Success_Circle />) : <SpeakingCircleOrInfo context={main_question_arr[0]["candidate_description"]} current_state={current_state} />}
                 </div>
                 <ToastContainer
                     position="top-center"
