@@ -54,6 +54,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     const conversationRef = useRef<any[]>([]);
 
     const total_listening_time = useRef<number>(0);
+    const last_total_listening_time = useRef<number>(0);
     const listening_turn_start_time = useRef<number>(-1);
 
     const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -542,6 +543,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         numberOfTurns.current = last_request.current["numberOfTurns"];
         stageIndexRef.current = last_request.current["stageIndexRef"];
         numberOfFollowups.current = last_request.current["numberOfFollowups"];
+        
 
 
         while (conversationRef.current.length > 0 && conversationRef.current[conversationRef.current.length - 1]["turn"] == "assistant") {
@@ -599,8 +601,6 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     }
 
     function turnChange_to_listening() {
-        listening_turn_start_time.current = Date.now();
-        consoleLog("Listening start time "+ listening_turn_start_time.current)
         consoleLog("TURN : ****LISTENING****");
 
         console.log("conversation arr : ", conversationRef.current)
@@ -617,6 +617,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
         if (isbargein_started.current ==false){
             last_recognizing.current = "";
+            
+            listening_turn_start_time.current = Date.now();
+            last_total_listening_time.current = total_listening_time.current;
         }
 
 
@@ -639,11 +642,6 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     async function turnChange_to_speaking() {
         isbargein_started.current = false;
-        if (listening_turn_start_time.current != -1){
-            total_listening_time.current += ((Date.now() - listening_turn_start_time.current )/1000);
-            consoleLog("total user time : " + total_listening_time.current)
-        }
-        listening_turn_start_time.current = -1;
         turnChange_to_speaking_helper();
     }
     async function turnChange_to_speaking_helper() {
@@ -691,6 +689,10 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             const section = "conversational.1";
             let is_last = "false";
 
+            if (listening_turn_start_time.current >0){
+                total_listening_time.current = last_total_listening_time.current + (Date.now()-listening_turn_start_time.current)/1000
+            }
+
             const emptyCounts = countEmptyResponses();
 
             const inputData = {
@@ -705,7 +707,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 is_last: is_last,
                 turn: emptyCounts,
                 test_form: "conversational",
-                request_id: 0
+                request_id: 0, 
+                total_user_speech_time : total_listening_time.current, 
+                follow_up_count : numberOfFollowups.current
             };
             last_request.current = {
                 "stageIndexRef": stageIndexRef.current,
@@ -778,9 +782,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 main_response = ""
             }
 
-            // if ("followup" in response["question_type"].lower()   ){
-            //     numberOfFollowups.current +=1;
-            // }
+            if ("followup" in response["question_type"].toLowerCase()   ){
+                numberOfFollowups.current +=1;
+            }
 
             if (response["final_status"] == "ended") {
                 playAudio(main_response);

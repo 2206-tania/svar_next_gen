@@ -51,6 +51,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
     const conversationRef = useRef<any[]>([]);
 
     const total_listening_time = useRef<number>(0);
+    const last_total_listening_time = useRef<number>(0);
     
     const listening_turn_start_time = useRef<number>(-1);
 
@@ -597,7 +598,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
     }
 
     function turnChange_to_listening() {
-        listening_turn_start_time.current = Date.now();
+        
         consoleLog("TURN : ****LISTENING****");
 
         console.log("conversation arr : ", conversationRef.current)
@@ -615,6 +616,9 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
 
         if (isbargein_started.current ==false){
             last_recognizing.current = "";
+
+            listening_turn_start_time.current = Date.now();
+            last_total_listening_time.current = total_listening_time.current;
             }
 
         isbargein_enabled.current = false;
@@ -633,11 +637,6 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
 
     async function turnChange_to_speaking() {
         isbargein_started.current = false;
-        if (listening_turn_start_time.current != -1){
-            total_listening_time.current += ((Date.now() - listening_turn_start_time.current )/1000);
-            consoleLog("Total User Spoken Time is: " + total_listening_time.current );
-        }
-        listening_turn_start_time.current = -1;
         turnChange_to_speaking_helper();
     }
     async function turnChange_to_speaking_helper() {
@@ -685,6 +684,10 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
             const section = "freeSpeech.1";
             let is_last = "false";
 
+            if (listening_turn_start_time.current >0){
+                total_listening_time.current = last_total_listening_time.current + (Date.now()-listening_turn_start_time.current)/1000
+            }
+
             const emptyCounts = countEmptyResponses();
             const inputData = {
                 CandidateID: session_id.current,
@@ -698,7 +701,9 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 is_last: is_last,
                 turn: emptyCounts,
                 test_form: "free_speech",
-                request_id: 0
+                request_id: 0,
+                total_user_speech_time : total_listening_time.current, 
+                follow_up_count : numberOfFollowups.current
             };
             last_request.current = {
                 "stageIndexRef": stageIndexRef.current,
