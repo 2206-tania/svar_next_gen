@@ -2,7 +2,7 @@ import React, { Dispatch, SetStateAction, useState } from "react";
 import { FaStar } from "react-icons/fa";
 import { ToastContainer, toast } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
-import { useRouter } from 'next/router';
+// import { useRouter } from 'next/router';
 
 const StarRating = ({ name, value, onChange, label }: { name: string, label: string, value: number, onChange: any }) => {
   const [hoverValue, setHoverValue] = useState(null);
@@ -70,7 +70,7 @@ const ModernPostInterviewFeedbackForm = ({ setPostInterviewStage, consoleLog }: 
     beneficialElements: "",
     areasForImprovement: "",
   });
-  const router = useRouter();
+  // const router = useRouter();
   
 
   const handleChange = (e: any) => {
@@ -101,7 +101,8 @@ const ModernPostInterviewFeedbackForm = ({ setPostInterviewStage, consoleLog }: 
     
     setTimeout(()=>{
       const targetUrl = 'https://app.prolific.com/submissions/complete?cc=CE8VCH4I';
-      router.push(targetUrl);
+      // router.push(targetUrl);
+      window.location.href = targetUrl;
     },1000);
 
   };
