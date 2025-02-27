@@ -75,7 +75,7 @@ export default function PreInterviewSurvey({consoleLog,setSection, transitionMap
 
     return (
         <div className="w-[100%] lg:w-[60%] mx-auto p-6 bg-white shadow-md rounded-lg">
-            <h2 className="text-2xl font-semibold mb-4">Candidate Information Form</h2>
+            <h2 className="text-2xl font-semibold mb-4">Demographic Survey</h2>
             <form onSubmit={handleSubmit} className="space-y-4">
                 {/* Prolific ID */}
                 <Input
@@ -85,6 +85,17 @@ export default function PreInterviewSurvey({consoleLog,setSection, transitionMap
                     value={formData.prolific_id}
                     onChange={(e) => handleInputChange("prolific_id", e.target.value)}
                 />
+
+                {/* English First Language */}
+                <RadioGroup
+                    label="Is English your first language?"
+                    orientation="horizontal"
+                    onValueChange={(value) => handleRadioChange("english_first_language", value)}
+                >
+                    <Radio value="Yes">Yes</Radio>
+                    <Radio value="No">No</Radio>
+                </RadioGroup>
+
 
                 {/* Hispanic or Latino */}
                 <RadioGroup
@@ -97,15 +108,7 @@ export default function PreInterviewSurvey({consoleLog,setSection, transitionMap
                     <Radio value="Prefer not to answer">Prefer not to answer</Radio>
                 </RadioGroup>
 
-                {/* English First Language */}
-                <RadioGroup
-                    label="Is English your first language?"
-                    orientation="horizontal"
-                    onValueChange={(value) => handleRadioChange("english_first_language", value)}
-                >
-                    <Radio value="Yes">Yes</Radio>
-                    <Radio value="No">No</Radio>
-                </RadioGroup>
+                
 
                 {/* Racial/Ethnic Background */}
                 <Select
