@@ -38,7 +38,10 @@ const SpeakingCircleOrInfo = ({ current_state, context = "" }: { context: string
 }
 
 export default function ConversationQuesAns({ session_id, main_question_arr, setSection, sectionString, timeLeft, consoleLog, transitionMap, startLines, instructionsArray }: conversationQuesAnsInterface) {
-    const moduleId = "1234"
+    // const moduleId = "1234"
+    // const moduleId = "9876";
+    const moduleIDRef = useRef<string>("2345")
+    // const [moduleID , setModuleID] = useState<string>("1234") ;
     // const [timeLeft, setTimeLeft] = useState(-10);
 
     const instructionsClickRef = useRef<number>(0);
@@ -361,6 +364,9 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             if (has_handle_microphone_called.current == false) { handle_microphone(); has_handle_microphone_called.current = true; }
 
         }
+        if (process.env.NEXT_PUBLIC_Module_ID){
+            moduleIDRef.current = (process.env.NEXT_PUBLIC_Module_ID);
+          }
     }, [])
     useEffect(() => {
         consoleLog("Selected topics are: " + JSON.stringify(main_question_arr))
@@ -371,13 +377,14 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
     async function sendAudioChunks(audioBlob: Blob) {
         const file_name = "realtime_" + String(main_question_arr[0]["sID"])
         const formData = new FormData();
-
+        
         formData.append("file", audioBlob, file_name + '.webm');
         if (session_id.current != null) {
             formData.append('session_id', session_id.current);
         }
         formData.append('file_name', file_name);
-        formData.append('moduleId', moduleId);
+        
+        formData.append('moduleId', moduleIDRef.current);
         const max_retries = 3;
         let current_count = 0;
         while (current_count < max_retries) {
@@ -697,7 +704,7 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
             const inputData = {
                 CandidateID: session_id.current,
-                moduleID: moduleId,
+                moduleID: moduleIDRef.current,
                 sID: main_question_arr[0]["sID"],
                 section: section,
                 question: bot_question,

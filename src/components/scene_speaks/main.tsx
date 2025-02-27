@@ -9,7 +9,9 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
     const { isOpen, onOpen, onOpenChange } = useDisclosure();
     const [isRecording, setIsRecording] = useState(false);
     const mediaRecorderRef = useRef<MediaRecorder | null>(null);
-    const moduleId = "1234";
+    // const moduleId = "1234";
+    // const [moduleID , setModuleID] = useState<string>("1234") 
+    const moduleIDRef = useRef<string>("2345")
     const audioChunks = useRef<Blob[]>([]);
     const [isNextDisabled, setIsNextDisabled] = useState<boolean>(true);
     const questionTimerIntervalId = useRef<NodeJS.Timeout | null>(null);
@@ -71,7 +73,7 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
             formData.append('session_id', session_id.current);
         }
         formData.append('file_name', "ss_" + String(currentQuestion));
-        formData.append('moduleId', moduleId);
+        formData.append('moduleId', moduleIDRef.current);
 
         const response = await fetch('https://labs.shl.com/svar-next-gen-frontend/save_fs_audio', {
             mode: 'no-cors',
@@ -151,9 +153,10 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
             assessmentIntervalId.current = setInterval(()=>{
                 setTotalTime((time)=>(time-1));
             },1000);
-
-            
         }
+        if (process.env.NEXT_PUBLIC_Module_ID){
+            moduleIDRef.current =(process.env.NEXT_PUBLIC_Module_ID);
+          }
     },[]);
     useEffect(()=>{
         if (totalTime ==15){

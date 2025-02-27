@@ -37,7 +37,9 @@ const SpeakingCircleOrInfo = ({ current_state, context = "" }: { context: string
 }
 
 export default function FS_Main_New({ session_id, main_question_arr, setSection, sectionString, timeLeft, consoleLog, transitionMap, startLines }: conversationQuesAnsInterface) {
-    const moduleId = "1234"
+    // const moduleId = "1234"
+    // const [moduleID , setModuleID] = useState<string>("1234") 
+    const moduleIDRef = useRef<string>("2345")
 
     const [current_state, set_current_state] = useState<string>("");
     const current_state_ref = useRef<string>("")
@@ -359,6 +361,9 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
             //     allLogsArr.current = []; sendLogs(logBatch);
             // });
         }
+        if (process.env.NEXT_PUBLIC_Module_ID){
+            moduleIDRef.current =(process.env.NEXT_PUBLIC_Module_ID);
+          }
     }, [])
     useEffect(() => {
         consoleLog("Selected topics are: " + JSON.stringify(main_question_arr))
@@ -376,7 +381,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
             formData.append('session_id', session_id.current);
         }
         formData.append('file_name', file_name);
-        formData.append('moduleId', moduleId);
+        formData.append('moduleId', moduleIDRef.current);
         const max_retries = 3;
         let current_count = 0;
         while (current_count < max_retries) {
@@ -691,7 +696,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
             const emptyCounts = countEmptyResponses();
             const inputData = {
                 CandidateID: session_id.current,
-                moduleID: moduleId,
+                moduleID: moduleIDRef.current,
                 sID: main_question_arr[0]["sID"],
                 section: section,
                 question: bot_question,

@@ -28,7 +28,9 @@ export default function Home() {
   const [isNavBarOpen, setIsNavBarOpen] = useState<boolean>(true);
   const [isMobile, setIsMobile] = useState<boolean>(false);
   const allLogsArr = useRef<string[]>([]);
-  const moduleID = "1234";
+  // const moduleID = "1234";
+  // const moduleID = "9876";
+  const moduleIDRef = useRef<string>("2345");
   const maxLogsLimit = 10;
   const max_logs_retries = 3;
 
@@ -62,7 +64,8 @@ export default function Home() {
         sendLogsToBackend(logBatch);
       }
     }
-  }, [])
+  }, []);
+  
   const [transitionMap, setTransitionMap] = useState<any | null>(null);
   const [navBarList, setNavBarList] = useState<any[]>([]);
   const [sectionStringMap, setSectionStringMap] = useState<any>()
@@ -70,6 +73,9 @@ export default function Home() {
   useEffect(() => {
     if (!process.env.NEXT_PUBLIC_Transition_Arr) {
       return;
+    }
+    if (process.env.NEXT_PUBLIC_Module_ID){
+      moduleIDRef.current = process.env.NEXT_PUBLIC_Module_ID;
     }
     const tempTransition_Arr: string[] = process.env.NEXT_PUBLIC_Transition_Arr.split(",")
     setNavBarList(tempTransition_Arr.filter((item) => { if (item == "NewLogin" || item == "SystemRequirements" || item == "PostInterview"|| item == "PreInterviewSurvey") return false; return true; }).map((item: string, index) => { return { "label": sectionNameMap[item], "section": item }; }));
@@ -148,6 +154,7 @@ export default function Home() {
 
   const sendLogsToBackend = async (message: string[]) => {
     // console.log(message);
+    // return;
     const session_id = sessionStorage.getItem("sessionID");
     let retries_count = 0;
     while (retries_count < max_logs_retries) {
@@ -158,7 +165,7 @@ export default function Home() {
           headers: {
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ logs: message, session_id: session_id, moduleId: moduleID }),
+          body: JSON.stringify({ logs: message, session_id: session_id, moduleId: moduleIDRef.current }),
         });
         if (response.ok) {
           retries_count = max_logs_retries;
