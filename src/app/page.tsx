@@ -79,7 +79,7 @@ export default function Home() {
     }
     const tempTransition_Arr: string[] = process.env.NEXT_PUBLIC_Transition_Arr.split(",")
     setNavBarList(tempTransition_Arr.filter((item) => { if (item == "NewLogin" || item == "SystemRequirements" || item == "PostInterview"|| item == "PreInterviewSurvey") return false; return true; }).map((item: string, index) => { return { "label": sectionNameMap[item], "section": item }; }));
-    const tempSectionStringMapArr = tempTransition_Arr.filter((item) => { if (item == "NewLogin" || item == "SystemRequirements" || item == "PostInterview") return false; return true; })
+    const tempSectionStringMapArr = tempTransition_Arr.filter((item) => { if (item == "NewLogin" || item == "SystemRequirements" || item == "PostInterview" || item == "PreInterviewSurvey") return false; return true; })
     const sectionStringMaptemp: any = {}
     tempSectionStringMapArr.forEach((item, index) => {
       sectionStringMaptemp[item] = "Section " + String.fromCharCode(65 + index) + ": " + sectionNameMap[item]
