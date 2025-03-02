@@ -6,8 +6,6 @@ services:
       dockerfile: Dockerfile
     ports:
       - "2601:2601"
-    volumes:
-      - .:/app
     deploy:
       resources:
         limits:
