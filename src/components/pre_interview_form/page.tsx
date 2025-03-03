@@ -44,7 +44,7 @@ export default function PreInterviewSurvey({consoleLog,setSection, transitionMap
     const handleSelectChange = (name: string, values: any) => {
         setFormData((prev: any) => ({
             ...prev,
-            [name]: values,
+            [name]: Array.from(values),
         }));
     };
 
