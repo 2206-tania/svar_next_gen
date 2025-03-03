@@ -6,6 +6,8 @@ services:
       dockerfile: Dockerfile
     ports:
       - "2601:2601"
+    volumes:
+      - ./.next:/app/.next
     deploy:
       resources:
         limits:
