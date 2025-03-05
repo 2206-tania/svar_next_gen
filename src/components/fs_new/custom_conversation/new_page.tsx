@@ -4,7 +4,7 @@ import * as SpeechSDK from "microsoft-cognitiveservices-speech-sdk";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure } from "@nextui-org/react";
 import Success_Circle from "../../fs_new/success_circle/page";
 import Speaking_Circle from "../../fs_new/speaking_circle/page";
-import { ToastContainer ,toast} from "react-toastify";
+import { ToastContainer, toast } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 
 interface conversationQuesAnsInterface {
@@ -54,7 +54,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
 
     const total_listening_time = useRef<number>(0);
     const last_total_listening_time = useRef<number>(0);
-    
+
     const listening_turn_start_time = useRef<number>(-1);
 
     const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -173,7 +173,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
         }
         onStart() {
             consoleLog("Audio started Playing")
-            if (high_latency_timeout_id.current){
+            if (high_latency_timeout_id.current) {
                 clearTimeout(high_latency_timeout_id.current);
             }
             if (isbargein_started.current == true) {
@@ -181,10 +181,10 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 this.stopSpeech.call(this);
             }
             setIsThinking(false);
-            current_state_ref.current  = "SPEAKING"
+            current_state_ref.current = "SPEAKING"
             set_current_state("SPEAKING");
 
-            if(silence_timeout_id.current){
+            if (silence_timeout_id.current) {
                 clearTimeout(silence_timeout_id.current);
             }
 
@@ -236,11 +236,16 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 consoleLog("Test ended and audio completed");
                 consoleLog("Dialogue Discovery: Candidate ending Conversation smoothly on audio complete");
                 if (recognizer.current) {
+                    try{
                     recognizer?.current?.stopContinuousRecognitionAsync();
+                    }
+                    catch(err){
+                        consoleLog("error in closing Speech to text "+JSON.stringify(err))
+                    }
                 }
                 set_microphone_state(false);
                 pauseAudio();
-                current_state_ref.current  = "Test Ended"
+                current_state_ref.current = "Test Ended"
                 set_current_state("Test Ended");
                 stopRecording();
             }
@@ -252,8 +257,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
             if (this.player) {
                 consoleLog(`PLAYER - AUDIO COMPLETE - ${this.player.internalAudio.readyState}`);
             }
-            if (this.player)
-                {this.player.internalAudio.currentTime = this.player.internalAudio.currentTime - 0.1;}
+            if (this.player) { this.player.internalAudio.currentTime = this.player.internalAudio.currentTime - 0.1; }
             consoleLog(`Bot - finishedSpeaking`);
 
             this.botSpeechTime = null;
@@ -287,7 +291,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 this.isSynthesisComplete = false;
 
                 if (this.player && this.botSpeechTime) {
-                    this.player.internalAudio.currentTime = this.botSpeechTime + this.currentDuration -0.1;
+                    this.player.internalAudio.currentTime = this.botSpeechTime + this.currentDuration - 0.1;
                 }
             }
             if (this.player) {
@@ -331,7 +335,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 //     this.player.resume();
                 //     this.isSpeechPaused = false;
                 // }
-                if ( this.player) {
+                if (this.player) {
                     this.player.resume();
                     this.isSpeechPaused = false;
                 }
@@ -361,9 +365,9 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
             //     allLogsArr.current = []; sendLogs(logBatch);
             // });
         }
-        if (process.env.NEXT_PUBLIC_Module_ID){
-            moduleIDRef.current =(process.env.NEXT_PUBLIC_Module_ID);
-          }
+        if (process.env.NEXT_PUBLIC_Module_ID) {
+            moduleIDRef.current = (process.env.NEXT_PUBLIC_Module_ID);
+        }
     }, [])
     useEffect(() => {
         consoleLog("Selected topics are: " + JSON.stringify(main_question_arr))
@@ -540,7 +544,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
         if (bargein_timeout_id.current) {
             clearTimeout(bargein_timeout_id.current);
         }
-        
+
 
         // create_new_tts_object();
 
@@ -582,28 +586,28 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
         return count;
     }
 
-    const noBotSpeechAlert = ()=>{
-        high_latency_timeout_id.current = setTimeout(()=>{
-              
-            if (latency_timeout_count.current == max_latency_wait_count){
+    const noBotSpeechAlert = () => {
+        high_latency_timeout_id.current = setTimeout(() => {
+
+            if (latency_timeout_count.current == max_latency_wait_count) {
                 consoleLog("Exiting because of : unable to start bot speech")
                 toast.error("We are facing technical issue, please try again after some time.");
                 exit_interview();
-                setTimeout(()=>{
+                setTimeout(() => {
                     setSection("PostInterview")
                 }, 2000)
             }
-            else{
-                consoleLog("Unable to start bot speech, turn: "+ latency_timeout_count.current )
-            toast.warning("Please wait while we fetch the appropriate response. ");
-            noBotSpeechAlert();
+            else {
+                consoleLog("Unable to start bot speech, turn: " + latency_timeout_count.current)
+                toast.warning("Please wait while we fetch the appropriate response. ");
+                noBotSpeechAlert();
             }
             latency_timeout_count.current += 1;
         }, 5000)
     }
 
     function turnChange_to_listening() {
-        
+
         consoleLog("TURN : ****LISTENING****");
 
         console.log("conversation arr : ", conversationRef.current)
@@ -614,28 +618,28 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
         }
 
 
-        current_state_ref.current  = "LISTENING"
+        current_state_ref.current = "LISTENING"
         set_current_state("LISTENING");
         setIsThinking(false);
         audioPlayerQueue.current = [];
 
-        if (isbargein_started.current ==false){
+        if (isbargein_started.current == false) {
             last_recognizing.current = "";
 
             listening_turn_start_time.current = Date.now();
             last_total_listening_time.current = total_listening_time.current;
-            }
+        }
 
         isbargein_enabled.current = false;
 
         clearTimeout(silence_timeout_id.current);
         clearTimeout(high_latency_timeout_id.current)
 
-        if (isbargein_started.current == true){
+        if (isbargein_started.current == true) {
             silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['silence_threshold'])
         }
         else {
-        silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['no_speech_threshold'])
+            silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['no_speech_threshold'])
         }
 
     }
@@ -657,7 +661,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
         clearTimeout(silence_timeout_id.current);
 
 
-        current_state_ref.current  = "SPEAKING"
+        current_state_ref.current = "SPEAKING"
         set_current_state("SPEAKING");
         setIsThinking(true);
 
@@ -689,8 +693,8 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
             const section = "freeSpeech.1";
             let is_last = "false";
 
-            if (listening_turn_start_time.current >0){
-                total_listening_time.current = last_total_listening_time.current + (Date.now()-listening_turn_start_time.current)/1000
+            if (listening_turn_start_time.current > 0) {
+                total_listening_time.current = last_total_listening_time.current + (Date.now() - listening_turn_start_time.current) / 1000
             }
 
             const emptyCounts = countEmptyResponses();
@@ -707,14 +711,14 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 turn: emptyCounts,
                 test_form: "free_speech",
                 request_id: 0,
-                total_user_speech_time : total_listening_time.current, 
-                follow_up_count : numberOfFollowups.current
+                total_user_speech_time: total_listening_time.current,
+                follow_up_count: numberOfFollowups.current
             };
             last_request.current = {
                 "stageIndexRef": stageIndexRef.current,
                 "questionNumberRef": questionNumberRef.current,
                 "numberOfTurns": numberOfTurns.current,
-                "numberOfFollowups":numberOfFollowups.current
+                "numberOfFollowups": numberOfFollowups.current
             };
 
             audioPlayerQueue.current = [];
@@ -741,11 +745,11 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 catch {
                     consoleLog("unable to get api response retry count: " + retries_count);
                     retries_count += 1;
-                    if (retries_count >= max_retries_limit["conversational_response"]){
+                    if (retries_count >= max_retries_limit["conversational_response"]) {
                         consoleLog("Exiting because of : Got error in api response")
                         toast.error("We are facing technical issue, please try again after some time.");
                         exit_interview();
-                        setTimeout(()=>{
+                        setTimeout(() => {
                             exit_interview()
                             setSection("PostInterview")
                         }, 2000)
@@ -769,11 +773,10 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 return;
             }
             if (last_request_id.current > Number(response["request_id"])) {
-                consoleLog("IGNORING API RESPONSE BECAUSE OF REQUEST_ID "+ last_request_id.current)
+                consoleLog("IGNORING API RESPONSE BECAUSE OF REQUEST_ID " + last_request_id.current)
                 return;
             }
 
-            let partial_response = ""
 
             let main_response = response["output"]
 
@@ -804,7 +807,12 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
         // return; 
 
         if (azureSpeechSynthesisRef.current) {
-            azureSpeechSynthesisRef.current?.speechSynthesizer?.close();
+            try{
+                azureSpeechSynthesisRef.current?.speechSynthesizer?.close();
+                }
+                catch(err){
+                    consoleLog("Error in closing azure text to speech.")
+                }
         }
 
         azureSpeechSynthesisRef.current = extraAzureSpeechSynthesisRef.current
@@ -816,19 +824,14 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
     function exit_interview() {
         consoleLog("EXITING INTERVIEW")
         pauseAudio();
-        try{
-            create_new_tts_object();
-            }
-            catch{
-                consoleLog("Error in creating new tts ")
-            }
-            isTestEnded.current = true;
-        current_state_ref.current  = "Test Ended"
+        
+        isTestEnded.current = true;
+        current_state_ref.current = "Test Ended"
         set_current_state(() => ("Test Ended"));
-        try{
-        recognizer.current?.stopContinuousRecognitionAsync();
+        try {
+            recognizer.current?.stopContinuousRecognitionAsync();
         }
-        catch{
+        catch {
             consoleLog("Unable to stop continuous recognition");
         }
         try {
@@ -875,11 +878,11 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
 
                 clearTimeout(silence_timeout_id.current);
 
-                if (current_state_ref.current  == "LISTENING") {
+                if (current_state_ref.current == "LISTENING") {
                     silence_timeout_id.current = setTimeout(turnChange_to_speaking, configRef.current['silence_threshold'])
                 }
 
-                if (current_state_ref.current  == "SPEAKING" && isbargein_enabled.current == true) {
+                if (current_state_ref.current == "SPEAKING" && isbargein_enabled.current == true) {
                     bargedIn(temp);
                 }
             };
@@ -888,14 +891,14 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 if (e.result.reason === SpeechSDK.ResultReason.RecognizedSpeech) {
                     last_recognizing.current = ""
                     consoleLog(`Recognized: ${e.result.text}`);
-                    if (current_state_ref.current  == "LISTENING") {
+                    if (current_state_ref.current == "LISTENING") {
 
                         let length_of_arr = conversationRef.current.length;
                         if (length_of_arr == 0 || conversationRef.current[length_of_arr - 1]["turn"] != "user") {
                             conversationRef.current.push({ "answer": "", "turn": "user" });
                             length_of_arr += 1;
                         }
-                        conversationRef.current[length_of_arr-1]["answer"] += (" " + e.result.text);
+                        conversationRef.current[length_of_arr - 1]["answer"] += (" " + e.result.text);
                     }
 
                     // Here you can send the recognized text to your chatbot's logic
@@ -913,18 +916,27 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
         else {
             //    exit_interview();
             consoleLog("EXITING INTERVIEW")
-            create_new_tts_object();
             isTestEnded.current = true;
             pauseAudio();
-            if (recognizer.current) {
-                recognizer.current.stopContinuousRecognitionAsync();
+            try {
+                if (recognizer.current) {
+                    recognizer.current.stopContinuousRecognitionAsync();
+                }
             }
+            catch(err){
+                consoleLog("Error in stopping ASR "+JSON.stringify(err))
+            }
+            try{
             azureSpeechSynthesisRef.current?.speechSynthesizer?.close();
+            }
+            catch(err){
+                consoleLog("Error in closing text to speech "+JSON.stringify(err));
+            }
             set_microphone_state(false);
 
 
             clearTimeout(silence_timeout_id.current);
-            current_state_ref.current  = "Test Ended"
+            current_state_ref.current = "Test Ended"
             set_current_state("Test Ended");
             stopRecording();
         }
@@ -944,7 +956,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
 
 
     useEffect(() => {
-        if (timeLeft ==15){
+        if (timeLeft == 15) {
             toast("Your have less than 15 seconds for this section. ");
         }
         if (timeLeft <= 0) {
@@ -980,7 +992,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                 <div className="w-full flex justify-between items-center p-2 relative">
                     <span className="text-2xl font-semibold  text-left max-w-[40%] ">{sectionString}</span>
 
-                    <span className={`absolute left-1/2 transform -translate-x-1/2 text-center text-2xl  ${timeLeft<=15? "text-red-500": "text-black-500"} m-2 font-semibold`}>0{formatTime(timeLeft)}</span>
+                    <span className={`absolute left-1/2 transform -translate-x-1/2 text-center text-2xl  ${timeLeft <= 15 ? "text-red-500" : "text-black-500"} m-2 font-semibold`}>0{formatTime(timeLeft)}</span>
                     <button
                         onClick={onOpen}
                         className={`bg-orange-400 hover:bg-green-500  text-white font-semibold py-1 px-4 rounded-lg shadow-sm transition duration-300 ease-in-out transform hover:scale-105 `}
@@ -1022,7 +1034,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                     onClick={() => {
                         consoleLog("Candidate exiting from Dialogue Discovery Conversation Conversation Page ")
                         if (microphone_state) {
-                            
+
                             consoleLog("Candidate ending Dialogue Discovery Conversation by CLICKING EXIT CONVERSATION");
                             exit_interview();
                         }
@@ -1030,7 +1042,7 @@ export default function FS_Main_New({ session_id, main_question_arr, setSection,
                             consoleLog("Candidate exiting from Dialogue Discovery Conversation Conversation Page by CLICKING NEXT");
                             handle_microphone();
                         }
-                        
+
                     }}
                     // onClick = {onOpen}
                     // disabled={isTestEnded.current}

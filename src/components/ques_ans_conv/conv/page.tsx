@@ -241,7 +241,12 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
                 consoleLog("Realtime Conversation: Candidate ending Conversation smoothly on audio complete");
                 setShowReadInstructions(false);
                 if (recognizer.current) {
+                    try{
                     recognizer?.current?.stopContinuousRecognitionAsync();
+                    }
+                    catch(err){
+                        consoleLog("error in closing Speech to text "+JSON.stringify(err));
+                    }
                 }
                 set_microphone_state(false);
                 pauseAudio();
@@ -812,7 +817,12 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         pauseAudio();
         // return; 
         if (azureSpeechSynthesisRef.current) {
+            try{
             azureSpeechSynthesisRef.current?.speechSynthesizer?.close();
+            }
+            catch(err){
+                consoleLog("Error in closing azure text to speech.")
+            }
         }
         azureSpeechSynthesisRef.current = extraAzureSpeechSynthesisRef.current
         extraAzureSpeechSynthesisRef.current = new AzureSpeechSynthesis()
@@ -822,13 +832,11 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
 
     function exit_interview() {
         consoleLog("EXITING INTERVIEW")
+        if(high_latency_timeout_id.current){
+            clearTimeout(high_latency_timeout_id.current);
+        }
         pauseAudio();
-        try{
-        create_new_tts_object();
-        }
-        catch{
-            consoleLog("Error in creating new tts ")
-        }
+        
             isTestEnded.current = true;
 
         current_state_ref.current = "Test Ended";
@@ -923,15 +931,27 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
         }
         else {
             //    exit_interview();
-            consoleLog("EXITING INTERVIEW")
-            create_new_tts_object();
+            consoleLog("EXITING INTERVIEW");
+            if(high_latency_timeout_id.current){
+                clearTimeout(high_latency_timeout_id.current);
+            }
             isTestEnded.current = true;
             pauseAudio();
             setShowReadInstructions(false);
-            if (recognizer.current) {
-                recognizer.current.stopContinuousRecognitionAsync();
+            try {
+                if (recognizer.current) {
+                    recognizer.current.stopContinuousRecognitionAsync();
+                }
             }
+            catch(err){
+                consoleLog("Error in stopping ASR "+JSON.stringify(err))
+            }
+            try{
             azureSpeechSynthesisRef.current?.speechSynthesizer?.close();
+            }
+            catch(err){
+                consoleLog("Error in closing text to speech "+JSON.stringify(err));
+            }
             set_microphone_state(false);
 
 
