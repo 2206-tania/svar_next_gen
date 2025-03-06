@@ -96,7 +96,7 @@ const ModernPostInterviewFeedbackForm = ({ setPostInterviewStage, consoleLog }: 
       }
     }
 
-    consoleLog("Form Submitted: " + JSON.stringify(formData));
+    consoleLog("Prolific Form Submitted: " + JSON.stringify(formData));
     setPostInterviewStage("Ended");
     
     setTimeout(()=>{
