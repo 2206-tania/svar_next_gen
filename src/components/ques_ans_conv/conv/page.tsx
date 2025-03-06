@@ -905,9 +905,8 @@ export default function ConversationQuesAns({ session_id, main_question_arr, set
             recognizer.current.recognized = (s, e) => {
                 if (e.result.reason === SpeechSDK.ResultReason.RecognizedSpeech) {
                     last_recognizing.current = ""
-                    consoleLog(`Recognized: ${e.result.text}  ${current_state_ref.current}`);
+                    consoleLog(`Recognized: ${e.result.text} `);
                     if (current_state_ref.current == "LISTENING") {
-                        console.log("hhhhh")
                         let length_of_arr = conversationRef.current.length;
                         if (length_of_arr == 0 || conversationRef.current[length_of_arr - 1]["turn"] != "user") {
                             conversationRef.current.push({ "answer": "", "turn": "user" });
