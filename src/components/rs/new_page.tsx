@@ -221,7 +221,7 @@ export default function RS_Main({ sectionString, setSection, session_id, console
             <div className="flex items-center justify-center space-x-4 mb-8  ">
               <div className="w-20 h-20   flex items-center justify-center">
                 <img
-                  src="/t1/speaking.png"
+                  src="/t2/speaking.png"
                   alt="Man"
                   className="w-16 h-16"
                 />
@@ -241,7 +241,7 @@ export default function RS_Main({ sectionString, setSection, session_id, console
                   }`}
               >
                 {isRecording == false && <span className="material-icons"><img
-                  src="/t1/mic.png"
+                  src="/t2/mic.png"
                   alt="Mic"
                   className="w-6 h-6 invert mr-2 ml-0"
                 /> </span>}

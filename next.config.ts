@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  basePath:"/t1",
+  basePath:"/t2",
 };
 
 export default nextConfig;

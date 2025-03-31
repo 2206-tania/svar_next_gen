@@ -115,7 +115,7 @@ export default function NewSystemRequirements({ setSection , transitionMap , con
                                     <button className="bg-blue-500 text-white font-semibold py-0.5 px-2 ml-2 rounded-lg" onClick={handleAudioTest}>
                                         Test Audio
                                     </button>
-                                    <audio id="audioPlayer" src="/t1/systemReq/systemReq.mp3" hidden></audio>
+                                    <audio id="audioPlayer" src="/t2/systemReq/systemReq.mp3" hidden></audio>
 
                                 </div>
                                 <div className="flex items-center" >

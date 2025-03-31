@@ -1,6 +1,5 @@
 'use client'
 import { useEffect, useMemo, useRef, useState } from "react";
-
 import FS_Main from "../components/fs_total/page";
 import QuesAnsConversational from "../components/ques_ans_conv/page";
 
@@ -65,7 +64,7 @@ export default function Home() {
       }
     }
   }, []);
-  
+
   const [transitionMap, setTransitionMap] = useState<any | null>(null);
   const [navBarList, setNavBarList] = useState<any[]>([]);
   const [sectionStringMap, setSectionStringMap] = useState<any>()
@@ -74,11 +73,11 @@ export default function Home() {
     if (!process.env.NEXT_PUBLIC_Transition_Arr) {
       return;
     }
-    if (process.env.NEXT_PUBLIC_Module_ID){
+    if (process.env.NEXT_PUBLIC_Module_ID) {
       moduleIDRef.current = process.env.NEXT_PUBLIC_Module_ID;
     }
     const tempTransition_Arr: string[] = process.env.NEXT_PUBLIC_Transition_Arr.split(",")
-    setNavBarList(tempTransition_Arr.filter((item) => { if (item == "NewLogin" || item == "SystemRequirements" || item == "PostInterview"|| item == "PreInterviewSurvey") return false; return true; }).map((item: string, index) => { return { "label": sectionNameMap[item], "section": item }; }));
+    setNavBarList(tempTransition_Arr.filter((item) => { if (item == "NewLogin" || item == "SystemRequirements" || item == "PostInterview" || item == "PreInterviewSurvey") return false; return true; }).map((item: string, index) => { return { "label": sectionNameMap[item], "section": item }; }));
     const tempSectionStringMapArr = tempTransition_Arr.filter((item) => { if (item == "NewLogin" || item == "SystemRequirements" || item == "PostInterview" || item == "PreInterviewSurvey") return false; return true; })
     const sectionStringMaptemp: any = {}
     tempSectionStringMapArr.forEach((item, index) => {
@@ -131,9 +130,9 @@ export default function Home() {
 
   useEffect(() => {
     // if (section == "PostInterview") {
-      const logBatch = [...allLogsArr.current];
-      allLogsArr.current = [];
-      sendLogsToBackend(logBatch);
+    const logBatch = [...allLogsArr.current];
+    allLogsArr.current = [];
+    sendLogsToBackend(logBatch);
     // }
     if (section) {
       sessionStorage.setItem('section', (section));
@@ -177,7 +176,7 @@ export default function Home() {
       catch (err) {
         retries_count += 1;
         consoleLog("unable to send logs " + JSON.stringify(err));
-        allLogsArr.current = [ ...message, ...allLogsArr.current ];
+        allLogsArr.current = [...message, ...allLogsArr.current];
       }
     }
   }
@@ -198,7 +197,7 @@ export default function Home() {
 
 
   const widthOfMainEle = useMemo(() => {
-    if (section == "NewLogin" || section == "Login" || section == "SystemRequirements" || section == "PostInterview" || section =="PreInterviewSurvey") {
+    if (section == "NewLogin" || section == "Login" || section == "SystemRequirements" || section == "PostInterview" || section == "PreInterviewSurvey") {
       return 'w-full';
     }
     if (isMobile == true) {
@@ -219,7 +218,7 @@ export default function Home() {
 
     <>
       <div className="box-border text-xl bg-green-400 font-bold h-[8%]  p-1 border-black flex justify-between items-center">
-        <img src="/t1/SHL-LOGO-1.png" alt="SHL" className="h-6" />
+        <img src="/t2/SHL-LOGO-1.png" alt="SHL" className="h-6" />
 
         <div className="h-full flex flex-row items-center ">
 
@@ -232,7 +231,7 @@ export default function Home() {
                 <div>{session_id.current}</div>
                 <div className="my-auto ml-1">
                   <img
-                    src={isSessionIdCopied ? "/t1/copy_done.png" : "/t1/copy.png"}
+                    src={isSessionIdCopied ? "/t2/copy_done.png" : "/t2/copy.png"}
                     alt="Copy Icon"
                     className="h-4 my-auto"
                   />
@@ -241,7 +240,7 @@ export default function Home() {
               </div>
             </div>
             <div className="my-auto ml-2">
-              <img src="/t1/user-logo.png" alt="User" className="h-6" />
+              <img src="/t2/user-logo.png" alt="User" className="h-6" />
 
             </div>
           </div>
@@ -253,7 +252,7 @@ export default function Home() {
         {((section && section != "" && section != "NewLogin" && section != "SystemRequirements" && section != "PostInterview" && section != "PreInterviewSurvey") && isMobile == false) && <NavBar currentState={section} isNavBarOpen={isNavBarOpen} setIsNavBarOpen={setIsNavBarOpen} isMobile={isMobile} navBarItemsList={navBarList} />}
         <div className={`h-full ${widthOfMainEle}`}>
           {section == "NewLogin" && <NewLogin setSection={setSection} session_id={session_id} userNameRef={userNameRef} consoleLog={consoleLog} transitionMap={transitionMap} />}
-          {section == "PreInterviewSurvey" && <PreInterviewSurvey consoleLog={consoleLog} setSection={setSection}  transitionMap={transitionMap}/> }
+          {section == "PreInterviewSurvey" && <PreInterviewSurvey consoleLog={consoleLog} setSection={setSection} transitionMap={transitionMap} />}
           {section == "SystemRequirements" && <NewSystemRequirements setSection={setSection} transitionMap={transitionMap} consoleLog={consoleLog} />}
 
           {section == "RS" && <RS setSection={setSection} session_id={session_id} consoleLog={consoleLog} transitionMap={transitionMap} sectionString={sectionStringMap["RS"]} />}

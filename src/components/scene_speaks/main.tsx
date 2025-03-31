@@ -206,7 +206,7 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
                         </div>
                         <img 
                         className='mx-auto max-h-64'
-                        src="/t1/SS/Image3.png"
+                        src="/t2/SS/Image3.png"
                         
                         alt="Image"
                          />
@@ -220,7 +220,7 @@ export default function SS_Main({ sectionString, setSection, session_id , consol
                                     }`}
                             >
                                 {isRecording == false && <span className="material-icons"><img
-                                    src="/t1/mic.png"
+                                    src="/t2/mic.png"
                                     alt="Mic"
                                     className="w-6 h-6 invert mr-2"
                                 /> </span>}

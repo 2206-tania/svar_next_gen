@@ -230,17 +230,17 @@ export default function LS_Main({ sectionString, setSection, session_id, console
                             </p>
                             <div className={`mt-4 w-32 h-32 border-black border-2 rounded-full flex items-center justify-center ${isPlaying ? 'cursor-not-allowed' : 'cursor-pointer'}`} onClick={handleSpeaker}>
                             {isPlaying ? <img
-                                    src="/t1/pause.png"
+                                    src="/t2/pause.png"
                                     alt="Speaker"
                                     className="w-24 h-24  "
                                 /> :
                                 <img
-                                src="/t1/play.png"
+                                src="/t2/play.png"
                                 alt="Mute Speaker"
                                 className="w-24 h-24 ml-2"
                             /> }
 
-                                <audio id="audio-element" src={`/t1/LS/LS_${currentQuestion + 1}.mp3`}></audio>
+                                <audio id="audio-element" src={`/t2/LS/LS_${currentQuestion + 1}.mp3`}></audio>
                             </div>
                             <p className="text-md font-medium text-slate-600 italic text-center mt-4">
                                 Plays Left: {playsLeft}
@@ -257,7 +257,7 @@ export default function LS_Main({ sectionString, setSection, session_id, console
                                     }`}
                             >
                                 {isRecording == false && <span className="material-icons"><img
-                                    src="/t1/mic.png"
+                                    src="/t2/mic.png"
                                     alt="Mic"
                                     className="w-6 h-6 invert mr-2"
                                 /> </span>}
